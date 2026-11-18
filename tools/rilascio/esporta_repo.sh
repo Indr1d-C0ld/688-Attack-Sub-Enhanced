@@ -28,6 +28,7 @@ P /.git/
 P /README.md
 P /.gitignore
 P /LICENZE/
+P /LICENSE
 P /docs/immagini_readme/
 # dappertutto
 - __pycache__/

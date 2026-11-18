@@ -1,7 +1,7 @@
 # 688 Attack Sub Enhanced
 
 Enhanced Edition: complete tour of the simulation, v0.1.0 preview:
-https://www.youtube.complq1yft-p0fok/watch?v=CFubJLEGWzI&list=PLQ1YFt-p0Fok
+https://www.youtube.com/watch?v=CFubJLEGWzI
 
 [![Listed on Reversed with AI](https://reversedwithai.com/badge.svg)](https://reversedwithai.com/p/688-attack-sub-9a1d49f9?utm_source=badge&utm_medium=readme (https://reversedwithai.com/p/688-attack-sub-9a1d49f9))
 
@@ -12,7 +12,7 @@ https://www.youtube.complq1yft-p0fok/watch?v=CFubJLEGWzI&list=PLQ1YFt-p0Fok
 > original only suggested: sonar and acoustics (waterfalls, LOFAR, DEMON, towed arrays), weather and sea state, real
 > bathymetry for seven theatres, real periscopes, a radio room, damage and flooding, and an AI that sees and does what
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
-> and an in-game museum and encyclopedia. Linux x86-64 for now. The first preview package (`v0.1.0-anteprima`) is
+> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.2.0-anteprima`) is
 > self-contained: binaries, data, FM and MT-32 music, and a four-volume PDF manual.
 > Not affiliated with or endorsed by Electronic Arts, who own the *688 Attack Sub* trademark. Documentation and code
 > comments are in Italian.
@@ -90,16 +90,18 @@ finestra si ingrandisce a multipli interi.
 | Il Museo: la scheda del Los Angeles (SSN-688). | La sandbox: la sala analisi dal vivo, col registro dell'IA. |
 | ![Classico: carta di navigazione del 1989](docs/immagini_readme/09_classico_carta.png) | ![Classico: sonar del 1989](docs/immagini_readme/10_classico_sonar.png) |
 | Il Classico: la carta com'era nel 1989. | Il Classico: la vista del sonar del 1989. |
+| ![Centrale del Los Angeles disegnata con PixelLab](docs/immagini_readme/11_centrale_688.png) | ![Albo dei comandanti coi ritratti PixelLab](docs/immagini_readme/12_albo_comandanti.png) |
+| La centrale del 688 nell'Enhanced, disegnata con PixelLab; di notte prende la luce rossa. | L'albo dei comandanti: i ritratti PixelLab, con gradi e decorazioni disegnati dal gioco. |
 
 ## Scaricare l'anteprima
 
-La release [`v0.1.0-anteprima`](../../releases/tag/v0.1.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-11-08-linux-x86_64-PRIVATO.tar.xz` (233 MB) e il suo `.sha256`.
+La release [`v0.2.0-anteprima`](../../releases/tag/v0.2.0-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz` (235 MB) e il suo `.sha256`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-11-08-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-11-08-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-11-08-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -219,7 +221,7 @@ che il gioco usa sono in `data/`.
 - **Scene della sandbox** (`tools/regressione/sandbox_scene.sh`): ogni scena di prova giocata fino in fondo.
 - **Verifica completa** (`tools/regressione/verifica_completa.sh`): build pulita e tutte le prove qui sopra.
 
-Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1367
+Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1376
 casi passati, 0 falliti e 20 saltati, 69 scene sandbox tutte con uscita 0. Il pacchetto estratto è stato verificato
 nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto.
 
@@ -227,8 +229,8 @@ nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto.
 
 Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 
-1. **Uso**: menu, stazioni, comandi, missioni, carriera (119 pagine).
-2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (427 pagine).
+1. **Uso**: menu, stazioni, comandi, missioni, carriera (122 pagine).
+2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (428 pagine).
 3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
 4. **Tattiche** (52 pagine).
 
