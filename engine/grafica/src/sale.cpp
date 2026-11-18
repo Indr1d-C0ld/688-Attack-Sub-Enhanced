@@ -7,6 +7,7 @@
 
 #include "grafica/palette.hpp"
 #include "grafica/periscopio.hpp"   // ALTEZZA_VISTA
+#include "grafica/pixellab.hpp"
 #include "nucleo/geometria.hpp"
 
 namespace m688 {
@@ -549,6 +550,54 @@ void schermino(Tela& t, Rettangolo r, double tempo_s, int seme) {   // un piccol
     }
 }
 
+// --grafica-pixellab: lo sfondo PixelLab (indici 96-143), sopra le scritte, le spie, i radar e gli schermi del gioco e le
+// aree dei posti dal file dati
+void vista_centrale_pixellab(Tela& t, const pixellab::Centrale& c, const FontConsolle& f, double tempo_s, std::vector<AreaPulto>* aree) {
+    for (int y = 0; y < c.sfondo.h; ++y)
+        for (int x = 0; x < c.sfondo.w; ++x)
+            t.pixel(x, y, static_cast<std::uint8_t>(pixellab::PRIMO_SFONDO + c.sfondo.pix[static_cast<std::size_t>(y) * c.sfondo.w + x]));
+    // le targhette: sulla piastra vuota dell'immagine la scritta centrata (col font grande se ci sta), o la piastra del gioco
+    const auto scritta = static_cast<std::uint8_t>(colori_tema::TARGHETTA + 2);
+    for (const auto& q : c.targhette) {
+        if (q.piastra) {   // la piastra del gioco: almeno grande quanto quella dell'immagine (che copre), centrata su di essa
+            const int w = std::max(q.r.w, f.piccolo.larghezza(q.testo, 1, spazio(f.piccolo), false) + 8);
+            const int h = std::max(q.r.h, f.piccolo.righe() + 2);
+            if (q.r.w <= 0) targhetta(t, {q.r.x, q.r.y, 0, 0}, q.testo, f.piccolo);   // solo la piastra del gioco
+            else targhetta(t, {std::max(0, q.r.x + (q.r.w - w) / 2), q.r.y + (q.r.h - h) / 2, w, h}, q.testo, f.piccolo);
+            continue;
+        }
+        const Font& fo = f.targa.larghezza(q.testo, 1, spazio(f.targa), false) <= q.r.w - 4 && f.targa.righe() <= q.r.h ? f.targa : f.piccolo;
+        const int w = fo.larghezza(q.testo, 1, spazio(fo), false);
+        fo.scrivi(t, q.r.x + (q.r.w - w + 1) / 2, q.r.y + (q.r.h - fo.righe() + 1) / 2, q.testo, scritta, 1, spazio(fo), false);
+    }
+    // le spie: accese, o che lampeggiano piano (accese per tre quarti del periodo)
+    for (const auto& sp : c.spie) {
+        const bool accesa = sp.periodo_s == 0.0 || (sp.periodo_s > 0.0 && std::fmod(tempo_s / sp.periodo_s + sp.fase, 1.0) < 0.75);
+        lampada_rettangolare(t, sp.r, sp.colore, accesa);
+    }
+    // i radar tondi: il pennello che gira, con la scia, solo sul vetro (i pixel verdi o neri dello sfondo: non sul braccio
+    // dell'operatore che lo copre)
+    const auto vetro = [&](int x, int y) {
+        if (x < 0 || y < 0 || x >= c.sfondo.w || y >= c.sfondo.h) return false;
+        const auto& k = c.colori[c.sfondo.pix[static_cast<std::size_t>(y) * c.sfondo.w + x]];
+        return k[1] >= k[0] && k[1] + 8 >= k[2] && (k[1] > k[0] + 30 || k[0] + k[1] + k[2] < 120);
+    };
+    for (const auto& q : c.tondi) {
+        const double a0 = std::fmod(tempo_s / std::max(q.giro_s, 0.5), 1.0) * 2.0 * PI;
+        for (int k = 0; k < 4; ++k) {
+            const double a = a0 - k * 0.07;
+            const int tono = 7 - 2 * k;
+            for (double rr = 1.0; rr < q.r - 0.5; rr += 0.5) {
+                const int x = static_cast<int>(q.cx + 0.5 + rr * std::sin(a)), y = static_cast<int>(q.cy + 0.5 - rr * std::cos(a));
+                if (vetro(x, y)) t.pixel(x, y, fosforo(tono));
+            }
+        }
+    }
+    // gli schermi rettangolari: righe di testo finto che cambiano piano
+    for (const auto& r : c.schermi) schermino(t, r, tempo_s, r.x + r.y);
+    for (const auto& a : c.aree) area(aree, a.pulto, a.r, a.comando);
+}
+
 }  // namespace
 
 void vista_centrale(Tela& t, const TemaStazione& tema, const FontConsolle& f, double tempo_s, std::vector<AreaPulto>* aree) {
@@ -556,6 +605,11 @@ void vista_centrale(Tela& t, const TemaStazione& tema, const FontConsolle& f, do
     const Rettangolo prima = t.ritaglio();
     const int W = LARGHEZZA_TELA, H = ALTEZZA_VISTA;
     t.imposta_ritaglio({0, 0, W, H});
+    if (const pixellab::Grafica* g = pixellab::attiva()) {   // --grafica-pixellab
+        vista_centrale_pixellab(t, g->centrale(tema.battello), f, tempo_s, aree);
+        t.imposta_ritaglio(prima);
+        return;
+    }
     const auto targa = [&](int x, int y, const char* s) { targhetta(t, {x, y, 0, 0}, s, f.piccolo); };
     if (!alfa) {
         // 688: la sala vista dall'ufficiale di guardia. Cielo con le tubolature, paratia di fondo, pagliolato

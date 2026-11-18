@@ -12,6 +12,19 @@ I posti ancora liberi sono tratteggiati e numerati da 2 a 8. Il cartellino «NUO
 marina, carriera breve o completa, indulgenza. F apre il fascicolo, B la bacheca dei riconoscimenti, O l'albo d'onore,
 S le statistiche cumulate.
 
+![Albo dei comandanti](../figure/albo_ritratti.png)
+
+*L'albo dei comandanti con sei carriere: tre della US Navy (tenente, capitano di corvetta, capitano di fregata) e tre
+della VMF (capitano-tenente, capitano di 3° e di 2° rango).*
+
+**La foto del comandante** è un ritratto generato con PixelLab: quattro volti per marina, ognuno a due età (uno anche
+a tre). Il volto lo sceglie il seme della carriera e resta lo stesso per tutta la carriera; l'età è quella più vicina
+al comandante, che invecchia con gli anni di servizio. Gradi e decorazioni li disegna il gioco sopra la foto, e cambiano
+con la carriera: la barretta dei nastrini, i dolphins, il Command at Sea; sulla tuzurka il rombo, il distintivo di
+comandante e le strisce e le stelle delle controspalline. La visiera è liscia fino a capitano di corvetta e
+capitano-tenente, con le foglie di quercia da capitano di fregata e capitano di 3° rango. Con `--grafica-procedurale` la
+foto torna quella disegnata dal codice; la divisa kaki del briefing è sempre disegnata dal codice.
+
 **Il modulo della carriera nuova** ha quattro righe: nome, marina, carriera, indulgenza. Tutte le scelte sono sempre in
 vista come caselle, e la piena è quella presa: US NAVY (688) o VMF (ALFA), BREVE o COMPLETA, le tre indulgenze. Basta un
 clic. Da tastiera si scrive il nome e Invio passa al campo seguente, non apre il fascicolo. Tab, Maiusc+Tab e su e giù
@@ -50,6 +63,11 @@ comando, solo meno punti).
 
 **Il fascicolo** («Officer Service Record», «Lichnoe delo») raccoglie anagrafica, stato di servizio, note
 caratteristiche con la graduatoria fra i pari grado, decorazioni con le motivazioni, commissioni e provvedimenti.
+
+![Fascicolo](../figure/fascicolo_ritratto.png)
+
+*La prima pagina del fascicolo di un capitano di fregata: visiera con le foglie di quercia, dolphins, barretta e
+Command at Sea.*
 
 ## 10.2 Il debriefing
 

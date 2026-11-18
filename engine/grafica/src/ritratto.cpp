@@ -4,6 +4,7 @@
 #include <cmath>
 #include <functional>
 
+#include "grafica/pixellab.hpp"
 #include "nucleo/geometria.hpp"
 
 namespace m688 {
@@ -468,6 +469,168 @@ int colore_testa(const Testa& h, const ParametriRitratto& par, int m, double L, 
     return col;
 }
 
+// Dove vanno gradi e distintivi sull'uniforme (coordinate di riferimento): i valori del ritratto procedurale, o le ancore
+// di un ritratto PixelLab, dove le controspalline sono gia' dipinte e il gioco disegna solo strisce e stelle
+struct Spalla {
+    Q a, b;           // dal bottone (verso il collo) alla spalla
+    double mezza = 6.5;
+};
+struct PosizioniDecorazioni {
+    double barretta_x = CX + 44, barretta_y = 214;
+    double destro_x = CX - 44, destro_y_usn = 204, destro_y_vmf = 190;
+    Spalla spalla_sx{{CX - 30, 143}, {CX - 78, 160}}, spalla_dx{{CX + 30, 143}, {CX + 78, 160}};
+    bool spalline_intere = true;
+};
+
+// controspalline (VMF), dolphins e barretta, Command at Sea, rombo e distintivo del comandante (VMF)
+void decorazioni_uniforme(Tela& t, const Pennello& pn, const ParametriRitratto& par, const TavolaDecorazioni* tavola,
+                          const PosizioniDecorazioni& d) {
+    const bool usn = par.marina == Marina::usn;
+    const bool kaki = usn && par.uniforme == Uniforme::kaki;
+    // --- controspalline (VMF) ---
+    if (!usn)
+        for (const int s : {-1, 1}) {
+            const Spalla& sp = s < 0 ? d.spalla_sx : d.spalla_dx;
+            const Q a = sp.a, b = sp.b;
+            const double ux = b.x - a.x, uy = b.y - a.y, lu = std::hypot(ux, uy);
+            const double nxv = -uy / lu, nyv = ux / lu, mezza = sp.mezza;
+            const std::vector<Q> v = {{a.x + nxv * mezza, a.y + nyv * mezza}, {b.x + nxv * mezza, b.y + nyv * mezza},
+                                      {b.x - nxv * mezza, b.y - nyv * mezza}, {a.x - nxv * mezza, a.y - nyv * mezza}};
+            const int g = par.grado;
+            const int strisce = g <= 4 ? 1 : g <= 7 ? 2 : 0;
+            const int stelle = g <= 4 ? g : g <= 7 ? g - 4 : g <= 10 ? g - 7 : 1;
+            const bool grandi = g >= 5;
+            pn.poligono(v, [&](double x, double y, int px, int py) {
+                const double along = ((x - a.x) * ux + (y - a.y) * uy) / lu / lu, across = ((x - a.x) * nxv + (y - a.y) * nyv) / mezza;
+                if (along < 0.08) return d.spalline_intere ? ORO + retina(3.0 - across, px, py, 7) : -1;   // bottone
+                bool scura = false;
+                if (strisce == 1) scura = std::fabs(across) < 0.16;
+                if (strisce == 2) scura = std::fabs(std::fabs(across) - 0.44) < 0.13;
+                if (scura) return NERO + 1;
+                if (!d.spalline_intere) return -1;   // PixelLab: la spallina d'oro e' dipinta, il gioco mette i gradi
+                if (std::fabs(across) > 0.9) return ORO + 1;
+                const double fili = ((px + py) % 2) ? 0.6 : -0.6;
+                return ORO + retina(5.2 - 1.6 * across * s - 1.2 * along + fili, px, py, 7);
+            });
+            for (int k = 0; k < stelle; ++k) {
+                const double f = (grandi ? 0.36 : 0.3) + (grandi ? 0.2 : 0.14) * k;
+                const double sx = a.x + ux * f, sy = a.y + uy * f;
+                const double rr = grandi ? 3.6 : 2.4;
+                pn.riempi(sx - rr, sy - rr, sx + rr, sy + rr, [&](double x, double y, int px, int py) {
+                    return stella_in(x, y, sx, sy, rr, ARGENTO) >= 0 ? ARGENTO + retina(4.6 - 0.4 * (x - sx), px, py, 5) : -1;
+                });
+            }
+        }
+
+    // --- petto sinistro (a destra nell'immagine): dolphins e barretta ---
+    const double bx = d.barretta_x;
+    const int nw = std::max(4, static_cast<int>(std::lround(14 * pn.scala()))), nh = std::max(2, static_cast<int>(std::lround(4 * pn.scala())));
+    const double y_barretta = d.barretta_y;
+    Rettangolo ingombro{};
+    if (tavola && !par.nastrini.empty() && !kaki)
+        ingombro = tavola->disegna_barretta(t, pn.px(bx), pn.py(y_barretta), par.nastrini, Carriera::per_fila(par.marina), nw, nh);
+    const double cima = kaki ? 192 : y_barretta - ingombro.h / pn.scala();
+    if (usn && par.qualificato) {
+        // dolphins d'oro: il sommergibile di prua con la vela, fra due delfini, sulle onde
+        const double dy = cima - 7, w = 1.0;
+        pn.ellisse(bx, dy, 7.0 * w, 3.0, [&](double x, double y, int px, int py) { return ORO + retina(6.2 - 0.5 * (x - bx) - 0.8 * (y - dy), px, py, 7); });
+        pn.riempi(bx - 2, dy - 6.5, bx + 2, dy - 1, [&](double x, double, int px, int py) { return ORO + retina(6.6 - 0.8 * (x - bx), px, py, 7); });
+        for (const int s : {-1, 1}) {
+            pn.tratto({bx + s * 6, dy + 1}, {bx + s * 13, dy - 1.5}, 2.6, ORO + (s < 0 ? 6 : 4));
+            pn.tratto({bx + s * 13, dy - 1.5}, {bx + s * 18, dy + 2}, 1.8, ORO + (s < 0 ? 5 : 3));
+            pn.tratto({bx + s * 18, dy + 2}, {bx + s * 19, dy + 5}, 1.2, ORO + 3);
+            pn.tratto({bx + s * 5, dy + 4}, {bx + s * 14, dy + 4.5}, 1.0, ORO + 2);   // onde
+        }
+    }
+    // --- petto destro (a sinistra nell'immagine) ---
+    const double dx = d.destro_x;
+    if (usn && par.comando && !kaki) {
+        const double cy = d.destro_y_usn;
+        pn.ellisse(dx, cy, 6.5, 4.4, [&](double x, double y, int px, int py) {
+            const bool st = stella_in(x, y, dx, cy, 3.4, ORO) >= 0;
+            return st ? ARGENTO + 5 : ORO + retina(5.0 - 0.6 * (x - dx) - 0.6 * (y - cy), px, py, 7);
+        });
+    }
+    if (!usn) {
+        double y = d.destro_y_vmf;
+        if (par.diploma) {   // rombo del diploma
+            pn.poligono({{dx, y - 8}, {dx + 6, y}, {dx, y + 8}, {dx - 6, y}}, [&](double x, double yy, int px, int py) {
+                const bool bordo = std::fabs(x - dx) / 6.0 + std::fabs(yy - y) / 8.0 > 0.72;
+                return bordo ? ARGENTO + retina(4.2 - 0.5 * (x - dx), px, py, 5) : SMALTO_BLU + retina(3.6, px, py, 5);
+            });
+            y += 18;
+        }
+        if (par.comando) {   // «Comandante di sottomarino»: sagoma d'argento con la stella rossa
+            pn.ellisse(dx, y, 15, 3.2, [&](double x, double, int px, int py) { return ARGENTO + retina(4.8 - 0.2 * (x - dx), px, py, 5); });
+            pn.riempi(dx - 5, y - 8, dx + 2, y - 2, [&](double x, double, int px, int py) { return ARGENTO + retina(4.2 - 0.3 * (x - dx), px, py, 5); });
+            pn.riempi(dx + 5, y - 6.5, dx + 13, y + 1.5, [&](double x, double yy, int, int) { return stella_in(x, yy, dx + 9, y - 2.5, 3.6, SMALTO + 4); });
+        }
+    }
+}
+
+// --grafica-pixellab: il ritratto PixelLab di questo comandante, se la grafica di prova e' accesa (solo l'uniforme di
+// servizio: il kaki del briefing e la prova dei lineamenti restano procedurali)
+const pixellab::RitrattoPL* ritratto_pixellab(const ParametriRitratto& par) {
+    const pixellab::Grafica* g = pixellab::attiva();
+    if (!g || par.solo_testa || par.uniforme != Uniforme::servizio) return nullptr;
+    return pixellab::scegli_ritratto(*g, par.marina, par.volto.seme, par.volto.eta, par.grado);
+}
+
+// L'immagine nel rettangolo come il pennello (176 x 232 scalato e centrato): ogni pixel la media dei pixel dell'immagine
+// che copre, poi il colore piu' vicino della palette condivisa
+void immagine_pixellab(Tela& t, const Pennello& pn, const pixellab::Grafica& g, const pixellab::RitrattoPL& pl) {
+    const auto& slot = pixellab::slot_ritratti();
+    const auto& col = g.colori_ritratti;
+    const Rettangolo& ar = pn.area();
+    const double s = pn.scala(), mezzo = 0.5 / s;
+    const int x0 = std::max(ar.x, pn.px(0)), x1 = std::min(ar.x + ar.w, pn.px(RW));
+    const int y0 = std::max(ar.y, pn.py(0)), y1 = std::min(ar.y + ar.h, pn.py(RH));
+    const auto fascia = [&](double c, int n, int& a, int& b) {   // i pixel dell'immagine coi centri nell'impronta
+        a = static_cast<int>(std::ceil(c - mezzo - 0.5));
+        b = static_cast<int>(std::ceil(c + mezzo - 0.5)) - 1;
+        if (b < a) a = b = static_cast<int>(std::floor(c));
+        a = std::clamp(a, 0, n - 1);
+        b = std::clamp(b, 0, n - 1);
+    };
+    for (int py = y0; py < y1; ++py) {
+        int ya, yb;
+        fascia(pn.ry(py), pl.im.h, ya, yb);
+        for (int px = x0; px < x1; ++px) {
+            int xa, xb;
+            fascia(pn.rx(px), pl.im.w, xa, xb);
+            double r = 0, gg = 0, b = 0;
+            int n = 0;
+            for (int y = ya; y <= yb; ++y)
+                for (int x = xa; x <= xb; ++x) {
+                    const auto& c = col[pl.im.pix[static_cast<std::size_t>(y) * pl.im.w + x]];
+                    r += c[0], gg += c[1], b += c[2], ++n;
+                }
+            r /= n, gg /= n, b /= n;
+            std::size_t meglio = 0;
+            double d_meglio = 1e30;
+            for (std::size_t k = 0; k < col.size(); ++k) {
+                const double dr = col[k][0] - r, dg = col[k][1] - gg, db = col[k][2] - b;
+                const double d = 0.30 * dr * dr + 0.59 * dg * dg + 0.11 * db * db;
+                if (d < d_meglio) { d_meglio = d; meglio = k; }
+            }
+            t.pixel(px, py, static_cast<std::uint8_t>(slot[meglio]));
+        }
+    }
+}
+
+void disegna_ritratto_pixellab(Tela& t, Rettangolo r, const pixellab::RitrattoPL& pl, const ParametriRitratto& par,
+                               const TavolaDecorazioni* tavola) {
+    Pennello pn(t, r);
+    immagine_pixellab(t, pn, *pixellab::attiva(), pl);
+    PosizioniDecorazioni d;
+    d.barretta_x = pl.a.barretta_x, d.barretta_y = pl.a.barretta_y;
+    d.destro_x = pl.a.destro_x, d.destro_y_usn = pl.a.destro_y, d.destro_y_vmf = pl.a.destro_y;
+    d.spalla_sx = {{pl.a.spalla_sx.ax, pl.a.spalla_sx.ay}, {pl.a.spalla_sx.bx, pl.a.spalla_sx.by}, pl.a.spalla_sx.mezza};
+    d.spalla_dx = {{pl.a.spalla_dx.ax, pl.a.spalla_dx.ay}, {pl.a.spalla_dx.bx, pl.a.spalla_dx.by}, pl.a.spalla_dx.mezza};
+    d.spalline_intere = false;
+    decorazioni_uniforme(t, pn, par, tavola, d);
+}
+
 }  // namespace
 
 void prepara_palette_ritratto(Palette& p, const ParametriRitratto& r, const TavolaDecorazioni* tavola) {
@@ -475,9 +638,14 @@ void prepara_palette_ritratto(Palette& p, const ParametriRitratto& r, const Tavo
     if (tavola) tavola->imposta_palette(p);
     imposta_capelli(p, r.volto.capelli, std::clamp((r.volto.eta - 38) / 22.0, 0.0, 0.85));
     imposta_volto(p, r.volto.carnagione, r.volto.occhi);
+    if (ritratto_pixellab(r)) pixellab::applica_ritratti(p, *pixellab::attiva());   // --grafica-pixellab
 }
 
 void disegna_ritratto(Tela& t, Rettangolo r, const ParametriRitratto& par, const TavolaDecorazioni* tavola, bool fondale) {
+    if (const pixellab::RitrattoPL* pl = ritratto_pixellab(par)) {   // --grafica-pixellab
+        disegna_ritratto_pixellab(t, r, *pl, par, tavola);
+        return;
+    }
     Pennello pn(t, r);
     const bool usn = par.marina == Marina::usn;
     const bool kaki = usn && par.uniforme == Uniforme::kaki;
@@ -646,82 +814,7 @@ void disegna_ritratto(Tela& t, Rettangolo r, const ParametriRitratto& par, const
             });
     }
 
-    // --- controspalline (VMF) ---
-    if (!usn)
-        for (const int s : {-1, 1}) {
-            const Q a{CX + s * 30, 143}, b{CX + s * 78, 160};
-            const double ux = b.x - a.x, uy = b.y - a.y, lu = std::hypot(ux, uy);
-            const double nxv = -uy / lu, nyv = ux / lu, mezza = 6.5;
-            const std::vector<Q> v = {{a.x + nxv * mezza, a.y + nyv * mezza}, {b.x + nxv * mezza, b.y + nyv * mezza},
-                                      {b.x - nxv * mezza, b.y - nyv * mezza}, {a.x - nxv * mezza, a.y - nyv * mezza}};
-            const int g = par.grado;
-            const int strisce = g <= 4 ? 1 : g <= 7 ? 2 : 0;
-            const int stelle = g <= 4 ? g : g <= 7 ? g - 4 : g <= 10 ? g - 7 : 1;
-            const bool grandi = g >= 5;
-            pn.poligono(v, [&](double x, double y, int px, int py) {
-                const double along = ((x - a.x) * ux + (y - a.y) * uy) / lu / lu, across = ((x - a.x) * nxv + (y - a.y) * nyv) / mezza;
-                if (along < 0.08) return ORO + retina(3.0 - across, px, py, 7);   // bottone
-                bool scura = false;
-                if (strisce == 1) scura = std::fabs(across) < 0.16;
-                if (strisce == 2) scura = std::fabs(std::fabs(across) - 0.44) < 0.13;
-                if (scura) return NERO + 1;
-                if (std::fabs(across) > 0.9) return ORO + 1;
-                const double fili = ((px + py) % 2) ? 0.6 : -0.6;
-                return ORO + retina(5.2 - 1.6 * across * s - 1.2 * along + fili, px, py, 7);
-            });
-            for (int k = 0; k < stelle; ++k) {
-                const double f = (grandi ? 0.36 : 0.3) + (grandi ? 0.2 : 0.14) * k;
-                const double sx = a.x + ux * f, sy = a.y + uy * f;
-                const double rr = grandi ? 3.6 : 2.4;
-                pn.riempi(sx - rr, sy - rr, sx + rr, sy + rr, [&](double x, double y, int px, int py) {
-                    return stella_in(x, y, sx, sy, rr, ARGENTO) >= 0 ? ARGENTO + retina(4.6 - 0.4 * (x - sx), px, py, 5) : -1;
-                });
-            }
-        }
-
-    // --- petto sinistro (a destra nell'immagine): dolphins e barretta ---
-    const double bx = CX + 44;
-    const int nw = std::max(4, static_cast<int>(std::lround(14 * pn.scala()))), nh = std::max(2, static_cast<int>(std::lround(4 * pn.scala())));
-    const double y_barretta = 214;
-    Rettangolo ingombro{};
-    if (tavola && !par.nastrini.empty() && !kaki)
-        ingombro = tavola->disegna_barretta(t, pn.px(bx), pn.py(y_barretta), par.nastrini, Carriera::per_fila(par.marina), nw, nh);
-    const double cima = kaki ? 192 : y_barretta - ingombro.h / pn.scala();
-    if (usn && par.qualificato) {
-        // dolphins d'oro: il sommergibile di prua con la vela, fra due delfini, sulle onde
-        const double dy = cima - 7, w = 1.0;
-        pn.ellisse(bx, dy, 7.0 * w, 3.0, [&](double x, double y, int px, int py) { return ORO + retina(6.2 - 0.5 * (x - bx) - 0.8 * (y - dy), px, py, 7); });
-        pn.riempi(bx - 2, dy - 6.5, bx + 2, dy - 1, [&](double x, double, int px, int py) { return ORO + retina(6.6 - 0.8 * (x - bx), px, py, 7); });
-        for (const int s : {-1, 1}) {
-            pn.tratto({bx + s * 6, dy + 1}, {bx + s * 13, dy - 1.5}, 2.6, ORO + (s < 0 ? 6 : 4));
-            pn.tratto({bx + s * 13, dy - 1.5}, {bx + s * 18, dy + 2}, 1.8, ORO + (s < 0 ? 5 : 3));
-            pn.tratto({bx + s * 18, dy + 2}, {bx + s * 19, dy + 5}, 1.2, ORO + 3);
-            pn.tratto({bx + s * 5, dy + 4}, {bx + s * 14, dy + 4.5}, 1.0, ORO + 2);   // onde
-        }
-    }
-    // --- petto destro (a sinistra nell'immagine) ---
-    const double dx = CX - 44;
-    if (usn && par.comando && !kaki) {
-        pn.ellisse(dx, 204, 6.5, 4.4, [&](double x, double y, int px, int py) {
-            const bool st = stella_in(x, y, dx, 204, 3.4, ORO) >= 0;
-            return st ? ARGENTO + 5 : ORO + retina(5.0 - 0.6 * (x - dx) - 0.6 * (y - 204), px, py, 7);
-        });
-    }
-    if (!usn) {
-        double y = 190;
-        if (par.diploma) {   // rombo del diploma
-            pn.poligono({{dx, y - 8}, {dx + 6, y}, {dx, y + 8}, {dx - 6, y}}, [&](double x, double yy, int px, int py) {
-                const bool bordo = std::fabs(x - dx) / 6.0 + std::fabs(yy - y) / 8.0 > 0.72;
-                return bordo ? ARGENTO + retina(4.2 - 0.5 * (x - dx), px, py, 5) : SMALTO_BLU + retina(3.6, px, py, 5);
-            });
-            y += 18;
-        }
-        if (par.comando) {   // «Comandante di sottomarino»: sagoma d'argento con la stella rossa
-            pn.ellisse(dx, y, 15, 3.2, [&](double x, double, int px, int py) { return ARGENTO + retina(4.8 - 0.2 * (x - dx), px, py, 5); });
-            pn.riempi(dx - 5, y - 8, dx + 2, y - 2, [&](double x, double, int px, int py) { return ARGENTO + retina(4.2 - 0.3 * (x - dx), px, py, 5); });
-            pn.riempi(dx + 5, y - 6.5, dx + 13, y + 1.5, [&](double x, double yy, int, int) { return stella_in(x, yy, dx + 9, y - 2.5, 3.6, SMALTO + 4); });
-        }
-    }
+    decorazioni_uniforme(t, pn, par, tavola, PosizioniDecorazioni{});
 }
 
 

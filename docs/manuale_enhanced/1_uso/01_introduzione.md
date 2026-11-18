@@ -23,7 +23,9 @@ Il programma contiene due modi di giocare, separati con cura.
   quelle della libreria, ma tutto quello che succede in mare lo decide il modello nuovo.
 
 Nell'Enhanced le stazioni hanno le consolle disegnate sulle postazioni vere dei due battelli (cap. 2). L'opzione
-`--consolle no` riporta ai pannelli semplici delle prime versioni: serve solo per confronto.
+`--consolle no` riporta ai pannelli semplici delle prime versioni: serve solo per confronto. La Centrale (F9) e i
+ritratti dei comandanti sono illustrazioni generate con PixelLab; `--grafica-procedurale` (o `grafica = "procedurale"`
+in `preferenze.toml`, §2.9) riporta quelli disegnati dal codice.
 
 > **Nota.** Il manuale originale tradotto (`docs/traduzione/manuale`) resta valido per il classico. Per l'Enhanced
 > vale questo manuale: dove i due differiscono, l'appendice C elenca le differenze.

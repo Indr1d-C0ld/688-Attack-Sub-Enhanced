@@ -1,0 +1,440 @@
+# Grafica di prova PixelLab (--grafica-pixellab), scritta da tools/pixellab_gioco/converti.py.
+# Le coordinate delle centrali vengono da tools/pixellab_gioco/centrali.toml (si possono ritoccare anche qui);
+# i colori e le immagini .img li rifa lo strumento. Crediti: CREDITI.md.
+
+
+[centrale.usa688]
+immagine = "centrale_688"
+colori = ["010201", "0a061d", "110d23", "113e21", "1a162a", "1a1a28", "1a1c39", "1f293f", "21232c", "282a33", "299030", "2c3d50", "2f363d", "354969", "374144", "42454d", "434d58", "464a4c", "47db46", "485555", "4f615e", "566571", "5e7067", "5f332e", "685e4d", "6b8173", "6e7c91", "75897f", "7e9888", "90a998", "97a8b3", "9ab7a1", "bd2d2a", "be7e51", "cbe2c7", "f6f8f5"]
+targhetta = [
+  { testo = "FLOOD CONTROL", x = 27, y = 41, w = 71, h = 10 },
+  { testo = "SHIP CONTROL", x = 23, y = 94, w = 63, h = 10 },
+  { testo = "BALLAST CONTROL", x = 126, y = 102, piastra = true, w = 0, h = 0 },
+  { testo = "ESM", x = 203, y = 148, piastra = true, w = 0, h = 0 },
+  { testo = "TYPE 2", x = 285, y = 200, w = 34, h = 10 },
+  { testo = "TYPE 18", x = 350, y = 200, w = 36, h = 10 },
+  { testo = "MK 81 FIRE CONTROL", x = 450, y = 103, w = 95, h = 10 },
+  { testo = "WCP", x = 457, y = 288, w = 23, h = 10 },
+  { testo = "SONAR", x = 590, y = 133, piastra = true, w = 0, h = 0 },
+  { testo = "R", x = 2, y = 112, piastra = true, w = 0, h = 0 },
+]
+spia = [
+  { x = 32, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 50, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 69, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 86, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 105, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 123, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 140, y = 58, w = 10, h = 5, colore = "verde" },
+  { x = 158, y = 58, w = 10, h = 5, colore = "rossa", periodo = -1 },
+  { x = 27, y = 117, w = 8, h = 3, colore = "verde", periodo = 3.1, fase = 0.1 },
+  { x = 50, y = 117, w = 7, h = 3, colore = "verde", periodo = 4.3, fase = 0.6 },
+  { x = 39, y = 130, w = 7, h = 3, colore = "verde", periodo = 2.7, fase = 0.3 },
+  { x = 62, y = 143, w = 6, h = 3, colore = "verde", periodo = 5.2, fase = 0.8 },
+  { x = 596, y = 291, w = 16, h = 5, colore = "verde", periodo = 2.2 },
+]
+schermo_tondo = [
+  { cx = 477, cy = 144, r = 20, giro = 4.0 },
+  { cx = 541, cy = 155, r = 20, giro = 5.0 },
+  { cx = 478, cy = 253, r = 18, giro = 4.5 },
+]
+schermo = [
+  { x = 588, y = 150, w = 38, h = 31 },
+  { x = 203, y = 163, w = 26, h = 18 },
+]
+area = [
+  { pulto = "bcp", comando = "stazione_stato", x = 20, y = 36, w = 162, h = 32 },
+  { pulto = "bcp", comando = "stazione_manovra", x = 120, y = 92, w = 76, h = 74 },
+  { pulto = "governo", comando = "stazione_manovra", x = 0, y = 90, w = 120, h = 220 },
+  { pulto = "governo", comando = "stazione_manovra", x = 120, y = 166, w = 138, h = 194 },
+  { pulto = "esm", comando = "stazione_radio", x = 196, y = 144, w = 44, h = 44 },
+  { pulto = "periscopio_attacco", comando = "stazione_periscopio", x = 280, y = 40, w = 44, h = 210 },
+  { pulto = "periscopio_ricerca", comando = "stazione_periscopio", x = 345, y = 40, w = 46, h = 210 },
+  { pulto = "carteggio", comando = "stazione_navigazione", x = 266, y = 250, w = 134, h = 66 },
+  { pulto = "tiro_mk81", comando = "stazione_armi", x = 440, y = 96, w = 136, h = 132 },
+  { pulto = "wcp", comando = "stazione_armi", x = 440, y = 230, w = 136, h = 74 },
+  { pulto = "sonar", comando = "stazione_sonar", x = 576, y = 128, w = 64, h = 62 },
+  { pulto = "radio", comando = "stazione_radio", x = 0, y = 40, w = 18, h = 50 },
+]
+
+[centrale.alfa]
+immagine = "centrale_alfa"
+colori = ["05010c", "050316", "090522", "090613", "0e0a22", "100912", "110d1d", "13140e", "161329", "1d1827", "1e1a3c", "241c31", "2c2334", "2d2852", "32221f", "373243", "3b2e39", "3c712e", "44353e", "473334", "493e40", "544646", "595564", "5e4c47", "69544b", "715b54", "786254", "832a2d", "847d83", "866a5c", "88705b", "8bbc52", "977a60", "9b886a", "a4856b", "b38e68", "b89a72", "c2352e", "c3a478", "d1ba92", "d4b07c", "dfbe87", "e5cfa1", "e8c98f", "f3edd5", "f4e1b7", "f5d295", "f8dc9e"]
+targhetta = [
+  { testo = "BOKSIT", x = 0, y = 172, w = 24, h = 13, piastra = true },
+  { testo = "RITM", x = 105, y = 159, w = 25, h = 11, piastra = true },
+  { testo = "MOLNIJA", x = 202, y = 152, w = 41, h = 10, piastra = true },
+  { testo = "TV-1", x = 377, y = 202, piastra = true, w = 0, h = 0 },
+  { testo = "SIGNAL", x = 296, y = 236, piastra = true, w = 0, h = 0 },
+  { testo = "SOZH", x = 431, y = 152, w = 29, h = 11, piastra = true },
+  { testo = "OKEAN", x = 506, y = 160, w = 35, h = 11, piastra = true },
+  { testo = "SARGAN", x = 589, y = 168, w = 47, h = 13, piastra = true },
+  { testo = "AKKORD", x = 543, y = 309, w = 43, h = 13, piastra = true },
+]
+spia = [
+  { x = 497, y = 196, w = 5, h = 4, colore = "verde", periodo = 2.9 },
+  { x = 509, y = 221, w = 7, h = 6, colore = "verde", periodo = 4.1, fase = 0.4 },
+  { x = 563, y = 251, w = 9, h = 5, colore = "verde", periodo = 3.3, fase = 0.7 },
+  { x = 571, y = 202, w = 3, h = 7, colore = "verde", periodo = 5.0, fase = 0.2 },
+]
+schermo_tondo = [
+  { cx = 537, cy = 197, r = 24, giro = 5.0 },
+  { cx = 623, cy = 240, r = 26, giro = 6.0 },
+]
+schermo = [
+  { x = 369, y = 157, w = 41, h = 28 },
+]
+area = [
+  { pulto = "boksit", comando = "stazione_manovra", x = 0, y = 160, w = 100, h = 200 },
+  { pulto = "ritm", comando = "stazione_stato", x = 100, y = 150, w = 92, h = 110 },
+  { pulto = "molnija", comando = "stazione_radio", x = 192, y = 140, w = 96, h = 110 },
+  { pulto = "signal", comando = "stazione_periscopio", x = 288, y = 0, w = 66, h = 330 },
+  { pulto = "tv1", comando = "stazione_periscopio", x = 356, y = 145, w = 70, h = 75 },
+  { pulto = "navigatore", comando = "stazione_navigazione", x = 426, y = 140, w = 76, h = 120 },
+  { pulto = "okean", comando = "stazione_sonar", x = 502, y = 150, w = 76, h = 110 },
+  { pulto = "sargan", comando = "stazione_armi", x = 578, y = 160, w = 62, h = 130 },
+  { pulto = "akkord", comando = "stazione_armi", x = 520, y = 290, w = 120, h = 70 },
+]
+
+
+[ritratti]
+# palette condivisa da tutti i ritratti (indici delle rampe del ritratto procedurale)
+colori = ["020202", "040409", "040616", "0b0a10", "13131b", "1b1c26", "2f1616", "212430", "262934", "252d41", "502623", "2f3a4e", "393845", "334158", "6b352d", "37475d", "434451", "3c4962", "3d5369", "42546b", "7a4730", "475973", "4d6172", "4e5f7c", "4d667b", "52697e", "94583d", "5a6c87", "5c768a", "a1634b", "627e93", "6a8599", "b97358", "b47a43", "8a8f9a", "cd8564", "c9964b", "d79473", "e69c76", "adb3bc", "ebbb58", "efb089", "c3c7cf", "ecc66e", "f8c999", "f4f8f2"]
+
+[[ritratto]]
+file = "usn_a_anziano_foglie"
+marina = "usn"
+volto = "a"
+eta = 57
+foglie = true
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_a_anziano_liscia"
+marina = "usn"
+volto = "a"
+eta = 57
+foglie = false
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_a_giovane_foglie"
+marina = "usn"
+volto = "a"
+eta = 42
+foglie = true
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_a_giovane_liscia"
+marina = "usn"
+volto = "a"
+eta = 42
+foglie = false
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_a_ragazzo_foglie"
+marina = "usn"
+volto = "a"
+eta = 32
+foglie = true
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_a_ragazzo_liscia"
+marina = "usn"
+volto = "a"
+eta = 32
+foglie = false
+barretta = [122.0, 196.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_b_anziano_foglie"
+marina = "usn"
+volto = "b"
+eta = 50
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_b_anziano_liscia"
+marina = "usn"
+volto = "b"
+eta = 50
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_b_giovane_foglie"
+marina = "usn"
+volto = "b"
+eta = 34
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_b_giovane_liscia"
+marina = "usn"
+volto = "b"
+eta = 34
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_c_anziano_foglie"
+marina = "usn"
+volto = "c"
+eta = 52
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_c_anziano_liscia"
+marina = "usn"
+volto = "c"
+eta = 52
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_c_giovane_foglie"
+marina = "usn"
+volto = "c"
+eta = 37
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_c_giovane_liscia"
+marina = "usn"
+volto = "c"
+eta = 37
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_d_anziano_foglie"
+marina = "usn"
+volto = "d"
+eta = 51
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_d_anziano_liscia"
+marina = "usn"
+volto = "d"
+eta = 51
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_d_giovane_foglie"
+marina = "usn"
+volto = "d"
+eta = 31
+foglie = true
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "usn_d_giovane_liscia"
+marina = "usn"
+volto = "d"
+eta = 31
+foglie = false
+barretta = [122.0, 192.0]
+petto_destro = [42.0, 190.0]
+
+[[ritratto]]
+file = "vmf_a_anziano_foglie"
+marina = "vmf"
+volto = "a"
+eta = 45
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.2, 132.6, 18.3, 149.0, 5.5]
+spalla_dx = [118.8, 132.4, 154.4, 146.1, 3.5]
+
+[[ritratto]]
+file = "vmf_a_anziano_liscia"
+marina = "vmf"
+volto = "a"
+eta = 45
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.2, 132.6, 18.3, 149.0, 5.5]
+spalla_dx = [118.8, 132.4, 154.4, 146.1, 3.5]
+
+[[ritratto]]
+file = "vmf_a_giovane_foglie"
+marina = "vmf"
+volto = "a"
+eta = 32
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [59.1, 132.4, 19.1, 148.5, 5.4]
+spalla_dx = [118.8, 132.3, 155.6, 146.7, 3.6]
+
+[[ritratto]]
+file = "vmf_a_giovane_liscia"
+marina = "vmf"
+volto = "a"
+eta = 32
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [59.1, 132.4, 19.1, 148.5, 5.4]
+spalla_dx = [118.8, 132.3, 155.6, 146.7, 3.6]
+
+[[ritratto]]
+file = "vmf_b_anziano_foglie"
+marina = "vmf"
+volto = "b"
+eta = 50
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [55.9, 132.5, 19.8, 147.7, 4.9]
+spalla_dx = [117.9, 132.1, 153.2, 145.8, 3.5]
+
+[[ritratto]]
+file = "vmf_b_anziano_liscia"
+marina = "vmf"
+volto = "b"
+eta = 50
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [55.9, 132.5, 19.8, 147.7, 4.9]
+spalla_dx = [117.9, 132.1, 153.2, 145.8, 3.5]
+
+[[ritratto]]
+file = "vmf_b_giovane_foglie"
+marina = "vmf"
+volto = "b"
+eta = 32
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.5, 131.6, 20.1, 147.3, 5.0]
+spalla_dx = [119.0, 131.9, 154.3, 145.3, 3.5]
+
+[[ritratto]]
+file = "vmf_b_giovane_liscia"
+marina = "vmf"
+volto = "b"
+eta = 32
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.5, 131.6, 20.1, 147.3, 5.0]
+spalla_dx = [119.0, 131.9, 154.3, 145.3, 3.5]
+
+[[ritratto]]
+file = "vmf_c_anziano_foglie"
+marina = "vmf"
+volto = "c"
+eta = 55
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [57.0, 133.1, 16.2, 149.7, 5.3]
+spalla_dx = [119.0, 132.9, 155.3, 146.3, 3.5]
+
+[[ritratto]]
+file = "vmf_c_anziano_liscia"
+marina = "vmf"
+volto = "c"
+eta = 55
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [57.0, 133.1, 16.2, 149.7, 5.3]
+spalla_dx = [119.0, 132.9, 155.3, 146.3, 3.5]
+
+[[ritratto]]
+file = "vmf_c_giovane_foglie"
+marina = "vmf"
+volto = "c"
+eta = 38
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [57.0, 133.4, 16.1, 149.6, 5.3]
+spalla_dx = [119.0, 132.8, 155.5, 146.8, 3.5]
+
+[[ritratto]]
+file = "vmf_c_giovane_liscia"
+marina = "vmf"
+volto = "c"
+eta = 38
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [57.0, 133.4, 16.1, 149.6, 5.3]
+spalla_dx = [119.0, 132.8, 155.5, 146.8, 3.5]
+
+[[ritratto]]
+file = "vmf_d_anziano_foglie"
+marina = "vmf"
+volto = "d"
+eta = 51
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [56.7, 133.0, 20.7, 147.5, 5.0]
+spalla_dx = [118.9, 132.0, 154.2, 145.7, 3.5]
+
+[[ritratto]]
+file = "vmf_d_anziano_liscia"
+marina = "vmf"
+volto = "d"
+eta = 51
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [56.7, 133.0, 20.7, 147.5, 5.0]
+spalla_dx = [118.9, 132.0, 154.2, 145.7, 3.5]
+
+[[ritratto]]
+file = "vmf_d_giovane_foglie"
+marina = "vmf"
+volto = "d"
+eta = 33
+foglie = true
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.2, 132.1, 20.0, 148.1, 5.1]
+spalla_dx = [118.9, 132.0, 154.5, 145.9, 3.5]
+
+[[ritratto]]
+file = "vmf_d_giovane_liscia"
+marina = "vmf"
+volto = "d"
+eta = 33
+foglie = false
+barretta = [130.0, 194.0]
+petto_destro = [61.0, 177.0]
+spalla_sx = [58.2, 132.1, 20.0, 148.1, 5.1]
+spalla_dx = [118.9, 132.0, 154.5, 145.9, 3.5]

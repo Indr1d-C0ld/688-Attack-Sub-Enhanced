@@ -289,7 +289,12 @@ ParametriRitratto SchermateEsito::ritratto(const Fascicolo& f) const {
 }
 
 void SchermateEsito::palette(Palette& p) const {
-    prepara_palette_ritratto(p, ritratto(c_.dopo), &tav_);
+    ParametriRitratto rp = ritratto(c_.dopo);
+    // --grafica-pixellab: la foto dell'equipaggio (decorazione di reparto) ha le teste del codice, con le rampe di sempre
+    if (pagina_ >= 0 && pagina_ < static_cast<int>(pagine_.size()) && pagine_[static_cast<std::size_t>(pagina_)].tipo == Tipo::cerimonia)
+        if (const Conferimento* k = pagine_[static_cast<std::size_t>(pagina_)].conferimento)
+            if (const Decorazione* d = r_.decorazione(k->decorazione); d && d->tipo == "reparto") rp.solo_testa = true;
+    prepara_palette_ritratto(p, rp, &tav_);
 }
 
 void SchermateEsito::disegna(Tela& t, const Font& f) const {

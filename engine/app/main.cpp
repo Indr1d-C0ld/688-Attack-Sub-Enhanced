@@ -19,6 +19,8 @@
 //               della sandbox (strumenti/serie_sandbox); in finestra un clic su una partita ne apre il replay
 //   melchior688 --missione X --ordini FILE --riprendi-da T [...]   «Riprendi da qui»: gli ordini fino a T s, poi i propri
 //   melchior688 --immagine TITLE [--nitido]          schermata originale 320x200 portata a 640x480
+//   melchior688 ... --grafica-procedurale            Enhanced: centrali (F9) e ritratti disegnati dal codice invece di quelli
+//                                                    PixelLab, che sono la grafica di base (preferenze.toml [schermo] grafica)
 //   melchior688 --istantanea FILE.bmp [--secondi N] [...]   senza finestra: simula N secondi e salva la tela
 //   melchior688 --colpo siluro_chiglia|siluro_fianco|siluro_prua|siluro_poppa|due_siluri|missile [--bersaglio perry]
 //               |deposito|coperta|carico_in_fiamme   lo scoppio secondario subito, il carico della petroliera in fiamme
@@ -105,6 +107,7 @@
 #include "grafica/cielo.hpp"
 #include "grafica/palette.hpp"
 #include "grafica/periscopio.hpp"
+#include "grafica/pixellab.hpp"
 #include "grafica/riscala.hpp"
 #include "grafica/sprite.hpp"
 #include "grafica/tela.hpp"
@@ -223,6 +226,7 @@ struct Opzioni {
     std::string esperimento;           // il vetrino di Dio (docs/28, D2): un file .m688v, codice sandbox piu' interventi
     bool senza_interventi = false;     // la partita A dell'esperimento: lo stesso codice, senza gli interventi
     bool consolle = true;              // Enhanced: i pannelli delle consolle della Fase 3 (--consolle no: quelli di prima)
+    int grafica_pixellab = -1;         // centrali e ritratti PixelLab nell'Enhanced: 1 si', 0 no (--grafica-procedurale), -1 preferenze
     double riprendi_da = -1.0;         // con --ordini: «Riprendi da qui» all'istante dato (s), gli ordini dopo si scartano
     double vento_da = 250.0, vento = 7.0;
     bool nitido = false;
@@ -267,6 +271,8 @@ Opzioni leggi_opzioni(int argc, char** argv) {
         else if (a == "--ordini") o.ordini = valore();
         else if (a == "--riprendi-da") o.riprendi_da = std::stod(valore());
         else if (a == "--consolle") o.consolle = valore() != "no";
+        else if (a == "--grafica-pixellab") o.grafica_pixellab = 1;   // e' gia' la grafica di base: resta accettata
+        else if (a == "--grafica-procedurale") o.grafica_pixellab = 0;
         else if (a == "--codice") o.codice = valore();
         else if (a == "--esperimento") o.esperimento = valore();
         else if (a == "--senza-interventi") o.senza_interventi = true;
@@ -390,6 +396,7 @@ Palette componi(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, 
         v.luce = std::min(1.0, v.luce + illuminanti);
     }
     v.tempo_s = tempo_s;
+    pixellab::luce_vista(v.luce);   // --grafica-pixellab: la notte della centrale (senza l'opzione nessuno la legge)
     if (con_vista) p.disegna(t, m, proprio, v, effetti);
     else t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);   // la stazione la copre tutta
     disegna_pannello(t, r.font, proprio, v, s, aree);
@@ -472,9 +479,11 @@ int leggi_persistenza_sonar() {
 }
 
 // L'uscita a schermo (E9 §2.1, kit 31/10/2026): [schermo] uscita = "nitida" (predefinita) o "sharp_bilinear", crt = false
+// [schermo] grafica = "pixellab" (predefinita) o "procedurale": centrali e ritratti dell'Enhanced (18/11/2026)
 struct UscitaSchermo {
     Finestra::Uscita uscita = Finestra::Uscita::nitida;
     bool crt = false;
+    bool grafica_pixellab = true;
 };
 
 UscitaSchermo leggi_uscita_schermo() {
@@ -485,9 +494,29 @@ UscitaSchermo leggi_uscita_schermo() {
         const toml::table t = toml::parse_file(p.string());
         if (t["schermo"]["uscita"].value_or(std::string{}) == "sharp_bilinear") u.uscita = Finestra::Uscita::sharp_bilinear;
         u.crt = t["schermo"]["crt"].value_or(false);
+        u.grafica_pixellab = t["schermo"]["grafica"].value_or(std::string("pixellab")) != "procedurale";
     } catch (const std::exception&) {
     }
     return u;
+}
+
+// La grafica PixelLab (grafica/pixellab.hpp) accesa nell'Enhanced se scelta (riga di comando, se no preferenze.toml), mai
+// nel classico; senza i suoi file la grafica del codice, con un avviso e senza errori
+void scegli_grafica(const Opzioni& o, bool enhanced) {
+    static std::optional<pixellab::Grafica> g;
+    static bool provata = false;
+    const bool voluta = o.grafica_pixellab >= 0 ? o.grafica_pixellab == 1 : leggi_uscita_schermo().grafica_pixellab;
+    if (!enhanced || !voluta) {
+        pixellab::attiva(nullptr);
+        return;
+    }
+    if (!provata) {
+        provata = true;
+        std::string errore;
+        g = pixellab::carica_se_c_e(o.dati + "/immagini/pixellab", &errore);
+        if (!g) std::fprintf(stderr, "grafica PixelLab non disponibile (%s): quella disegnata dal codice\n", errore.c_str());
+    }
+    pixellab::attiva(g ? &*g : nullptr);
 }
 
 // L'audio (roadmap 38): [audio] musica = 0..1, il volume della musica (predefinito 0,7); musica_uscita, la voce di M
@@ -558,7 +587,8 @@ void scrivi_preferenze(int grado, const UscitaSchermo& u, const std::optional<Pr
     std::ofstream f(p);
     f << "# preferenze di melchior688\n[sonar]\npersistenza = " << grado << "   # 0 breve, 1 normale, 2 lunga\n";
     f << "[schermo]\nuscita = \"" << (u.uscita == Finestra::Uscita::sharp_bilinear ? "sharp_bilinear" : "nitida")
-      << "\"   # nitida o sharp_bilinear\ncrt = " << (u.crt ? "true" : "false") << "\n";
+      << "\"   # nitida o sharp_bilinear\ncrt = " << (u.crt ? "true" : "false") << "\ngrafica = \""
+      << (u.grafica_pixellab ? "pixellab" : "procedurale") << "\"   # Enhanced: centrali e ritratti pixellab o procedurale (disegnati dal codice)\n";
     const PreferenzeAudio a = audio ? *audio : leggi_preferenze_audio();
     f << "[audio]\nmusica = " << a.musica << "   # il volume della musica, da 0 a 1\nmusica_uscita = \"" << a.uscita
       << "\"   # fm, mt32 (i WAV resi con l'MT-32 nella cache dell'utente), adlib, tandy, covox (1989) o spenta\n";
@@ -1176,6 +1206,9 @@ int main(int argc, char** argv) {
     try {
         Opzioni o = leggi_opzioni(argc, argv);
         if (!o.menu_prova.empty()) leggi_passi_prova(o.menu_prova);
+        // la grafica PixelLab: Enhanced da riga di comando, il menu (che la rifa' quando si sceglie il modo) e le schermate
+        // della carriera, che il classico non ha
+        scegli_grafica(o, o.regola == RegolaDanni::simulazione || o.menu || o.schermata == "albo" || o.schermata == "fascicolo");
         if (!o.scrivi_tasti.empty()) {   // il modello del file dei tasti, con quelli in uso (predefiniti o del file)
             std::ofstream f(o.scrivi_tasti);
             if (!f) throw std::runtime_error("impossibile scrivere " + o.scrivi_tasti);
@@ -1433,6 +1466,7 @@ int main(int argc, char** argv) {
                 scrivi_preferenze(leggi_persistenza_sonar(), leggi_uscita_schermo(), std::nullopt, avvio);
             }
             scelta.imposta_classico(classico);
+            scegli_grafica(o, !classico);
             // l'albo dei comandanti (C): la prima volta, senza carriere, si apre da solo (come in F-19); non nel classico
             std::optional<RegoleCarriera> regole_albo;
             std::optional<TavolaDecorazioni> tavola_albo;
@@ -1467,6 +1501,7 @@ int main(int argc, char** argv) {
                 }
                 if (scelta.classico() != classico) {   // O: si cambia, si ricorda; la prima volta nell'Enhanced si apre l'albo
                     classico = scelta.classico();
+                    scegli_grafica(o, !classico);
                     avvio.modo = classico ? 1 : 0;
                     scrivi_preferenze(leggi_persistenza_sonar(), leggi_uscita_schermo(), std::nullopt, avvio);
                     if (!classico && regole_albo && tavola_albo && leggi_albo().empty()) {
@@ -1578,6 +1613,7 @@ int main(int argc, char** argv) {
                 if (s && s->classico) {   // come --missione X --regola classica, con varianti e dadi nuovi a ogni partita
                     o.missione = s->missione;
                     o.regola = RegolaDanni::classica;
+                    scegli_grafica(o, false);
                     o.seme = seme_nuovo();
                     o.briefing = false;
                     break;
@@ -1585,6 +1621,7 @@ int main(int argc, char** argv) {
                 if (s) {
                     o.missione = s->missione;
                     o.regola = RegolaDanni::simulazione;
+                    scegli_grafica(o, true);
                     // le originali come nel 1989: varianti e dadi nuovi a ogni partita, o quelli del codice partita
                     if (!s->rapida && !dall_editor) o.seme = s->seme ? *s->seme : seme_nuovo();
                     o.sonar = s->anni_89 ? "1989" : "moderno";
@@ -1741,6 +1778,7 @@ int main(int argc, char** argv) {
             if (!o.seme_dato) o.seme = k->seme;
             o.gps = k->gps;
             o.regola = RegolaDanni::simulazione;
+            scegli_grafica(o, true);   // --codice: una missione rapida, nell'Enhanced
             o.sonar = k->anni_89 ? "1989" : "moderno";
             o.carta = k->carta_epoca ? "epoca" : "vera";
             o.meteo = k->meteo_realistico ? "realistico" : "semplificato";

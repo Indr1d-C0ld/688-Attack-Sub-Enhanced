@@ -38,6 +38,10 @@ Motore (bin/melchior688), strumenti della sandbox (bin/serie_sandbox, bin/serie_
   (musiche_fm.py, timbri_fm.py); nessun tema o banco d'epoca copiato
 - Fosforo 688, Incisione 688, Stampino URSS e Cifre (font bitmap delle stazioni) (12 file). nessuna
   fonte esterna: tracciato 5x7 disegnato a mano, alla Hershey
+- Centrali (F9) e ritratti dei comandanti dell'Enhanced, generati con PixelLab (38 file). immagini
+  generate con PixelLab, di chi le genera e distribuibili (termini del 30/10/2026, sez. 1.3 e 3.3);
+  citazione non obbligatoria ma data; vietato usarle per addestrare altri modelli senza permesso di
+  PixelLab; dettagli in data/motore/immagini/pixellab/CREDITI.md
 - Cataloghi, regole e tabelle del motore (classi, armi, sensori, acustica, meteo, carriera,
   enciclopedia, tasti...) (28 file). scritti dal progetto: i numeri vengono dai dossier di
   docs/ricerca, con la fonte per campo

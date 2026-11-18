@@ -205,10 +205,11 @@ void replay(Tela& t, const Fonti& f) {
         if (x % 4 < 2) t.pixel(p.x + x, p.y, 12);   // il bersaglio in superficie, a tratti
     }
     // la linea del tempo, fascia sottile sotto la carta: le tacche degli eventi, in rosso il lancio nemico
-    std::vector<double> tacche;
-    for (const int s : {8, 12, 160, 172, 190, 233, 251, 265, 302, 333, 445}) tacche.push_back(s / 600.0);
+    std::vector<q::TaccaTempo> tacche;
+    for (const int s : {8, 12, 160, 172, 190, 233, 251, 265, 302, 333, 445}) tacche.push_back({s / 600.0, fosforo(5), 50});
+    tacche.push_back({30 / 600.0, fosforo(6), 100});   // il lancio nemico, piu' alto
     q::fascia_tempo(t, {u.x, by, u.w, bh}, g, "0:05:00 / 0:10:00  X1  PAUSA", "03:44 CONTATTO IDENTIFICATO: SPRUANCE", 0.5,
-                    tacche, {30 / 600.0});
+                    tacche);
     lamiera::piede(t, f.orig, 428, "P GIOCA/PAUSA  + - VELOCITA'  FRECCE 30 S  TAB EVENTO  V LETTURA  I O ZOOM  CLIC: SALTA",
                    {{"ESC  ESCI", ColoreLampada::rossa}, {"V  LETTURA: VERITA'", ColoreLampada::ambra},
                     {"INVIO  RIPRENDI DA QUI", ColoreLampada::verde}},
@@ -235,9 +236,10 @@ void vivo(Tela& t, const Fonti& f) {
     }
     q::riga(t, d.registro, d.registro.y + d.registro.h - 24, g, "SEGUE IL BATTELLO", {}, {});
     q::riga(t, d.registro, d.registro.y + d.registro.h - 13, g, "TAB SCEGLI UN'UNITA'", {}, {});
-    std::vector<double> tacche;
-    for (const int s : {12, 40, 95, 160, 172, 190, 233, 251, 265}) tacche.push_back(s / 300.0);
-    q::fascia_tempo(t, d.fascia, g, "0:04:14 PERISCOPIO ESPOSTO 250 S", "ADESSO", 1.0, tacche, {251 / 300.0});
+    std::vector<q::TaccaTempo> tacche;
+    for (const int s : {12, 40, 95, 160, 172, 190, 233, 265}) tacche.push_back({s / 300.0, fosforo(5), 50});
+    tacche.push_back({251 / 300.0, fosforo(6), 100});
+    q::fascia_tempo(t, d.fascia, g, "0:04:14 PERISCOPIO ESPOSTO 250 S", "ADESSO", 1.0, tacche);
     lamiera::piede(t, f.orig, 428, "P PAUSA  + - VELOCITA'  FRECCE EVENTO  TAB UNITA'  S SEGUI  V LETTURA  I O ZOOM  G INTERVENTI",
                    {{"ESC  FINE", ColoreLampada::rossa}, {"C  CONFRONTO", ColoreLampada::ambra},
                     {"INVIO  ADESSO", ColoreLampada::verde}},

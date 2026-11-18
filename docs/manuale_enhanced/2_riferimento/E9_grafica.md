@@ -29,7 +29,9 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
   col CRT → nitida, con un avviso di due secondi in alto a sinistra. Lo gestisce la finestra
   (`Finestra::eventi`), e la scelta si salva in `~/.config/melchior688/preferenze.toml`: `[schermo]`,
   `uscita = "nitida"` o `"sharp_bilinear"`, `crt = true`. Da riga di comando `--uscita nitida|sharp`, `--crt` e
-  `--senza-crt` valgono per quella partita.
+  `--senza-crt` valgono per quella partita. Nella stessa sezione `grafica = "pixellab"` (predefinita) o
+  `"procedurale"` sceglie le centrali e i ritratti dell'Enhanced (§2.7 bis); `--grafica-procedurale` vale per quella
+  partita, `--grafica-pixellab` è accettata e non cambia niente.
 - **Palette per scena**, con gli effetti di palette dell'originale (luce del giorno e della notte, luce d'emergenza).
   La luce della vista agisce solo sulle fasce della vista (`INDICI_VISTA` in `grafica/periscopio.hpp`: 16-79, 96-143,
   144-158, 196-198, 199-247); il resto è interfaccia e non cambia (capitolo E8). Il tema delle stazioni si applica dopo
@@ -41,7 +43,7 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
 | 16-47 | tema delle stazioni: smalto, accenti, lampade, targhette, fosforo; nelle schermate a sé anche ritratti, cerimonie, decorazioni, cartoline |
 | 48-79 | rilievo della terra della carta (8 tinte × 4 luci) |
 | 80-95 | interfaccia dell'originale |
-| 96-143 | mare della vista; ridefinita dalla carta, dallo spaccato e dalla scala lunga del sonar (96-223) quando coprono la vista |
+| 96-143 | mare della vista; ridefinita dalla carta, dallo spaccato, dalla scala lunga del sonar (96-223) e dallo sfondo della centrale PixelLab (§2.7 bis) quando coprono la vista |
 | 144-158 | grigi degli sprite (anche foschia, nubi, pioggia, neve); 159 trasparente |
 | 160-174 | rampa monocroma dell'oculare: termico, intensificatore, televisione; nel debriefing, che non ha la vista, 160-191 sono i 32 colori della minicartolina |
 | 175-198 | fuoco, fumo acceso, fango, fuliggine; alcuni anche nelle sagome delle armi |
@@ -164,10 +166,38 @@ Dal dossier 19 sulle consolle vere del 688 e dell'Alfa (`grafica/sale`, `grafica
   manopole, levette, tamburi, sette segmenti, schermi sotto la cappa, cloche;
 - **sale**: le centrali del 688 (pedana dei periscopi) e dell'Alfa (ferro di cavallo), i pannelli di governo, armi,
   radio ed ESM, Ritm, Okean, Sozh, la sala sonar in luce blu, la cornice del periscopio;
+- **centrale PixelLab**: di base l'Enhanced disegna la centrale sull'illustrazione generata con PixelLab (§2.7 bis);
+  la sala di `grafica/sale` resta per `--grafica-procedurale` e quando mancano i file;
 - **caratteri** disegnati da zero (`tools/pipeline/font_stazioni.py`, formato FNT2): «Fosforo 688» 5×7 e 7×9 con
   l'alone, «Incisione 688» alla Gorton, «Stampino URSS» nelle larghezze del GOST, cifre a sette segmenti. Il font
   dell'originale (FNT1) resta per le scritte del 1989.
 
+
+### 2.7 bis La grafica PixelLab: centrali e ritratti
+
+Dal 18/11/2026 la centrale (F9) e i ritratti dei comandanti dell'Enhanced sono illustrazioni generate con PixelLab
+(`grafica/pixellab`, asset in `data/motore/immagini/pixellab`, crediti e condizioni d'uso nel suo `CREDITI.md`). Il
+classico non le usa mai. `--grafica-procedurale`, o `[schermo] grafica = "procedurale"` in `preferenze.toml`, torna alla
+grafica disegnata dal codice; se mancano i file, il gioco ci torna da solo con un avviso nel terminale.
+
+- **Asset**: immagini `.img` (IMG1, indici locali) e `pixellab.toml` coi colori, le targhette, le spie, gli schermi, le
+  aree cliccabili e, per ogni ritratto, dove vanno barretta, distintivi e controspalline. Li scrive
+  `tools/pixellab_gioco/converti.py` dagli originali PNG; le coordinate delle centrali stanno in
+  `tools/pixellab_gioco/centrali.toml`.
+- **Centrale**: lo sfondo 640×360 ridotto a non più di 48 colori negli indici 96-143 (il mare della vista, che la
+  centrale copre tutta: nessun altro disegno dello stesso fotogramma li usa). Sopra, col tema delle stazioni, le
+  targhette (sulla piastra vuota dell'immagine, o la piastra del gioco sopra quella), le spie che lampeggiano, i
+  pennelli dei radar che girano solo sul vetro, gli schermi con le righe che scorrono. Di notte, con la soglia della
+  luce rossa del 688, lo sfondo si ricolora: il 688 in rosso morbido, l'Alfa più scura e fredda; i colori emissivi
+  (fosfori e spie verdi, spie rosse e ambra sature) restano come di giorno. La luce la passa `componi` al modulo.
+- **Ritratti**: 4 volti per marina, a due età (il primo volto USN anche a 32 anni), ciascuno con la visiera liscia e con
+  le foglie di quercia. Il volto viene dal seme del `Volto` (mescolato, così semi vicini danno volti diversi), l'età è
+  la più vicina, la visiera quella del grado (foglie dal grado 5). L'immagine si ricampiona nel riquadro (media dei
+  pixel coperti) e va nella palette condivisa di 46 colori, negli indici delle rampe che usa solo il ritratto del
+  codice (pelle, capelli, occhi, fondale, kaki, labbra, iride, guance); oro, argento, smalti, nastrini e nero restano al
+  gioco, che sopra disegna barretta, dolphins, Command at Sea, rombo, distintivo del comandante, strisce e stelle con lo
+  stesso codice del ritratto procedurale, spostato alle ancore dell'immagine. La divisa kaki del briefing e la foto
+  dell'equipaggio delle decorazioni di reparto restano del codice.
 ### 2.8 La carta, lo spaccato, le cerimonie
 
 - **Carta VGA** (`grafica/carta_vga`): capitolo C12. Il fondale a fasce retinate con l'ombreggiatura, la terra in
@@ -365,7 +395,7 @@ Le schermate:
 - **Statistiche globali** (`app/statistiche.cpp`, variante C): la consolle «SALA ANALISI - STATISTICHE GLOBALI», due
   schermi. A sinistra i gruppi a righe alterne velate; a destra la carta col calore (232-247), la scala e le armi.
   Senza missioni i valori sono trattini spenti e la carta ha lo stato vuoto.
-- **Albo** (`app/albo.cpp`, variante B): ritratti, scrivania e carta usano gli indici 16-47 e le rampe di cerimonia,
+- **Albo** (`app/albo.cpp`, variante B; i ritratti PixelLab al §2.7 bis): ritratti, scrivania e carta usano gli indici 16-47 e le rampe di cerimonia,
   quindi niente lamiera né piede comune: il piede è `piede_cerimonia`. I cartellini sono alti 182 pixel (erano 196),
   col timbro «IN CARICA» sulla fototessera; i posti liberi sono `posto_libero`.
 - **Schermata dei comandi** (F11; `grafica/schermata_comandi`, dati e tasti in `app/schermata_comandi`): lamiera, una

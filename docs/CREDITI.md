@@ -336,6 +336,12 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 |---|---|---|---|---|
 | Fosforo 688, Incisione 688, Stampino URSS e Cifre (font bitmap delle stazioni) | melchior-688 (disegnati da zero) | del progetto | ok | cifre_5x9.fnt, cifre_6x11.fnt, fosforo688_5x7.fnt, fosforo688_7x9.fnt … |
 
+## Grafica generata
+
+| Titolo | Autore | Licenza | Stato | Derivati |
+|---|---|---|---|---|
+| [Centrali (F9) e ritratti dei comandanti dell'Enhanced, generati con PixelLab](https://pixellab.ai) | melchior-688, con PixelLab (Pixel Heart AB) | del progetto | ok | CREDITI.md, centrale_688.img, centrale_alfa.img, pixellab.toml … |
+
 ## Lavoro del progetto
 
 | Titolo | Autore | Licenza | Stato | Derivati |

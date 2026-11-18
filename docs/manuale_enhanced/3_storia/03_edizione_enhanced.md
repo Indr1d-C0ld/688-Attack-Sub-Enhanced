@@ -87,6 +87,9 @@ ricerca prima che si scriva il codice, giudica i risultati.
 - **Oceano e meteo**: EMODnet Bathymetry e NOAA ETOPO 2022; World Ocean Atlas 2023; Copernicus ERA5 (1981-1990).
 - **Immagini e suoni**: foto della US Navy e del Dipartimento della Difesa in pubblico dominio, file di Wikimedia Commons
   sotto CC0, CC BY o CC BY-SA, campioni audio sotto CC0, pubblico dominio o CC BY: ognuno coi suoi crediti.
+- **Illustrazioni generate**: la centrale (F9) e i ritratti dei comandanti dell'Enhanced sono generati con PixelLab
+  (pixellab.ai) e rifiniti per il gioco; i termini di PixelLab lasciano le immagini a chi le genera e ne permettono la
+  distribuzione (dettagli in `data/motore/immagini/pixellab/CREDITI.md`).
 
 Ogni numero dei file di dati porta la sua fonte e la sua confidenza. I crediti delle foto stanno nel Museo del gioco;
 quelli completi nel file `LICENZE/CREDITI.txt` del pacchetto.

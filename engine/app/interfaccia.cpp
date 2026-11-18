@@ -16,6 +16,7 @@
 #include "vista_ghiaccio.hpp"
 #include "grafica/pagina_squadre.hpp"
 #include "grafica/palette.hpp"
+#include "grafica/pixellab.hpp"
 #include "grafica/simboli_carta.hpp"
 #include "missioni/asw_missione.hpp"
 #include "missioni/contatti_giocatore.hpp"
@@ -2058,6 +2059,11 @@ void InterfacciaMissione::palette(Palette& p) const {
         if (pagina_fondale_) applica_tema(p, tema_consolle(alfa() ? BattelloTema::alfa : BattelloTema::usa688, 1.0));   // il fosforo e la carta termica
     }
     if (stazione_ == 3 && spaccato_ && st_.danni()) Spaccato::imposta_palette(p);
+    if (stazione_ == 9 && consolle_ && pixellab::attiva()) {   // --grafica-pixellab: lo sfondo della centrale (96-143)
+        // la notte con la soglia della luce rossa del 688 (tema_consolle), sulla luce della vista che componi() ha calcolato
+        const bool di_notte = tema_consolle(BattelloTema::usa688, pixellab::luce_vista()).luce == LuceSala::rossa;
+        pixellab::applica_centrale(p, *pixellab::attiva(), alfa() ? BattelloTema::alfa : BattelloTema::usa688, di_notte);
+    }
 }
 
 void InterfacciaMissione::osserva(const Ordine& o) {

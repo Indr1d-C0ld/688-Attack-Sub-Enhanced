@@ -419,6 +419,19 @@ def voci_toponimi():
                  categoria='terzi', nota='«Made with Natural Earth»: citazione gradita, non obbligatoria')] if derivati else []
 
 
+def voci_pixellab():
+    # centrali e ritratti dell'Enhanced generati con PixelLab (18/11/2026): le immagini sono di chi le genera e si possono
+    # distribuire (termini di servizio, sez. 1.3 e 3.3); unico limite, non usarle per addestrare altri modelli
+    derivati = sorted(os.path.relpath(p, RADICE) for p in glob.glob(f'{MOTORE}/immagini/pixellab/*'))
+    return [dict(gruppo='grafica generata', titolo='Centrali (F9) e ritratti dei comandanti dell\'Enhanced, generati con PixelLab',
+                 file='tools/pixellab_gioco', url='https://pixellab.ai', autore='melchior-688, con PixelLab (Pixel Heart AB)',
+                 licenza='del progetto', attribuzione=False, condivisione=False, uso='la centrale (F9) e i ritratti di albo, fascicolo e cerimonie',
+                 derivati=derivati, stato='ok', categoria='nostro',
+                 nota='immagini generate con PixelLab, di chi le genera e distribuibili (termini del 30/10/2026, sez. 1.3 e 3.3); '
+                      'citazione non obbligatoria ma data; vietato usarle per addestrare altri modelli senza permesso di PixelLab; '
+                      'dettagli in data/motore/immagini/pixellab/CREDITI.md')] if derivati else []
+
+
 def voci_nostre():
     """Il lavoro del progetto: ogni file di dati che non e' copiato da altri ha qui la sua voce (anche quando e' ricavato
     da dati di terzi, che hanno la loro voce: le due si sommano). I fatti dei dossier (docs/ricerca) vengono da fonti
@@ -515,7 +528,7 @@ def scrivi_md(voci, percorso):
                      + (f". {v['nota'][0].upper() + v['nota'][1:].rstrip('.')}" if v['nota'] else '') + '.')
         r.append('')
     for gruppo in ('foto e disegni del kit', 'batimetria e oceanografia', 'meteo e clima', 'librerie', 'caratteri dei PDF',
-                   'suoni e musica', 'font del progetto',
+                   'suoni e musica', 'font del progetto', 'grafica generata',
                    'lavoro del progetto', "asset dell'originale"):
         sel = [v for v in voci if v['gruppo'] == gruppo and (v['uso'] != 'consultata' or gruppo != 'foto e disegni del kit')]
         if not sel:
@@ -534,7 +547,7 @@ def scrivi_md(voci, percorso):
 
 def esporta_crediti(radice=RADICE):
     voci = (voci_foto() + voci_teatri() + voci_toponimi() + voci_fari() + voci_meteo() + voci_librerie() + voci_suoni()
-            + voci_mt32() + voci_font() + voci_nostre() + voci_originale())
+            + voci_mt32() + voci_font() + voci_pixellab() + voci_nostre() + voci_originale())
     for v in voci:
         v['categoria'] = categoria(v)
     controlla_copertura(voci)

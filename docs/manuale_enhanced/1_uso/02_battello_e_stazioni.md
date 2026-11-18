@@ -38,17 +38,28 @@ in superficie, quindi più in profondo si può andare più veloci senza cavitare
 
 ![Centrale del 688](../figure/centrale_688.png)
 
-*La Centrale del 688: a sinistra il governo (SHIP CONTROL, BALLAST CONTROL, FLOOD CONTROL), al centro i due
-periscopi, a destra la direzione del tiro Mk 81 e l'ESM.*
+*La Centrale del 688: in alto a sinistra il quadro degli allagamenti (FLOOD CONTROL), poi il governo (SHIP CONTROL,
+BALLAST CONTROL) coi due timonieri e l'ESM; al centro i due periscopi (TYPE 2, TYPE 18) e il tavolo di carteggio; a
+destra la direzione del tiro Mk 81 con i suoi radar, il WCP e il ripetitore del sonar.*
 
 ![Centrale dell'Alfa](../figure/centrale_alfa.png)
 
-*La Centrale dell'Alfa: i posti a ferro di cavallo, con Boksit, Ritm, Molnija, il televisore TV-1, Sozh, Okean,
-Sargan e Akkord.*
+*La Centrale dell'Alfa: i posti a ferro di cavallo attorno al periscopio Signal, con Boksit, Ritm, Molnija, il
+televisore TV-1, Sozh, Okean, Sargan e Akkord.*
 
-La **Centrale** (F9) è la vista d'insieme. Sotto il disegno della sala c'è lo stato rapido: quota, rotta, velocità,
-contatti (e quanti hanno una posizione), armi in acqua, sistemi guasti, integrità dello scafo, bersaglio. Un clic su
-un posto della sala apre la stazione corrispondente.
+La **Centrale** (F9) è la vista d'insieme. Sotto l'illustrazione della sala c'è lo stato rapido: quota, rotta,
+velocità, contatti (e quanti hanno una posizione), armi in acqua, sistemi guasti, integrità dello scafo, bersaglio. Un
+clic su un posto della sala (una consolle, un periscopio, il tavolo di carteggio) apre la stazione corrispondente.
+L'illustrazione è generata con PixelLab; le targhette, le spie che lampeggiano, i pennelli dei radar e gli schermi li
+disegna il gioco. Di notte la sala del 688 prende la luce rossa e quella dell'Alfa si attenua, più scura e fredda;
+spie e schermi restano accesi.
+
+![Centrale del 688 di notte](../figure/centrale_688_notte.png)
+
+*La Centrale del 688 di notte, con la luce rossa.*
+
+La sala disegnata dal codice delle versioni precedenti resta disponibile con `--grafica-procedurale`, o con
+`grafica = "procedurale"` nelle preferenze (sotto); vale anche per i ritratti dei comandanti (cap. 10).
 
 Nel classico la Centrale ferma il tempo, come il CONN dell'originale. Nell'Enhanced no: per fermare il tempo c'è la
 pausa (§2.7).
@@ -276,10 +287,16 @@ schermata e stazione per stazione, è nell'appendice A.
 3. lo si copia in `~/.config/melchior688/tasti.toml`, oppure lo si passa con `--tasti tasti.toml`.
 
 **Preferenze.** Accanto ai tasti, `~/.config/melchior688/preferenze.toml` tiene le scelte che restano fra una partita e
-l'altra. Il gioco lo scrive da solo quando una cambia; per ora c'è solo la persistenza del fosforo del sonar 1989
-(§3.10):
+l'altra. Il gioco lo scrive da solo quando una cambia. Fra le altre, la persistenza del fosforo del sonar 1989 (§3.10)
+e la grafica dello schermo:
 
 ```toml
 [sonar]
 persistenza = 1   # 0 breve, 1 normale, 2 lunga
+[schermo]
+uscita = "nitida"     # nitida o sharp_bilinear (F10)
+crt = false
+grafica = "pixellab"  # Enhanced: centrali e ritratti pixellab, o procedurale (disegnati dal codice)
 ```
+
+`grafica` si cambia a mano nel file, oppure per una partita con `--grafica-procedurale`. Il classico non ne è toccato.

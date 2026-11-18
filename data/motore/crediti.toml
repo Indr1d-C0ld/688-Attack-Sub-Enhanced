@@ -4990,6 +4990,21 @@ condivisione = false
 derivati = ["data/motore/font/cifre_5x9.fnt", "data/motore/font/cifre_6x11.fnt", "data/motore/font/fosforo688_5x7.fnt", "data/motore/font/fosforo688_7x9.fnt", "data/motore/font/incisione688_5.fnt", "data/motore/font/incisione688_7.fnt", "data/motore/font/stampino_urss_10.fnt", "data/motore/font/stampino_urss_10_inclinato.fnt", "data/motore/font/stampino_urss_10_ponti.fnt", "data/motore/font/stampino_urss_7.fnt", "data/motore/font/stampino_urss_7_inclinato.fnt", "data/motore/font/stampino_urss_7_ponti.fnt"]
 
 [[asset]]
+gruppo = "grafica generata"
+categoria = "nostro"
+titolo = "Centrali (F9) e ritratti dei comandanti dell'Enhanced, generati con PixelLab"
+autore = "melchior-688, con PixelLab (Pixel Heart AB)"
+licenza = "del progetto"
+stato = "ok"
+uso = "la centrale (F9) e i ritratti di albo, fascicolo e cerimonie"
+url = "https://pixellab.ai"
+file = "tools/pixellab_gioco"
+nota = "immagini generate con PixelLab, di chi le genera e distribuibili (termini del 30/10/2026, sez. 1.3 e 3.3); citazione non obbligatoria ma data; vietato usarle per addestrare altri modelli senza permesso di PixelLab; dettagli in data/motore/immagini/pixellab/CREDITI.md"
+attribuzione = false
+condivisione = false
+derivati = ["data/motore/immagini/pixellab/CREDITI.md", "data/motore/immagini/pixellab/centrale_688.img", "data/motore/immagini/pixellab/centrale_alfa.img", "data/motore/immagini/pixellab/pixellab.toml", "data/motore/immagini/pixellab/usn_a_anziano_foglie.img", "data/motore/immagini/pixellab/usn_a_anziano_liscia.img", "data/motore/immagini/pixellab/usn_a_giovane_foglie.img", "data/motore/immagini/pixellab/usn_a_giovane_liscia.img", "data/motore/immagini/pixellab/usn_a_ragazzo_foglie.img", "data/motore/immagini/pixellab/usn_a_ragazzo_liscia.img", "data/motore/immagini/pixellab/usn_b_anziano_foglie.img", "data/motore/immagini/pixellab/usn_b_anziano_liscia.img", "data/motore/immagini/pixellab/usn_b_giovane_foglie.img", "data/motore/immagini/pixellab/usn_b_giovane_liscia.img", "data/motore/immagini/pixellab/usn_c_anziano_foglie.img", "data/motore/immagini/pixellab/usn_c_anziano_liscia.img", "data/motore/immagini/pixellab/usn_c_giovane_foglie.img", "data/motore/immagini/pixellab/usn_c_giovane_liscia.img", "data/motore/immagini/pixellab/usn_d_anziano_foglie.img", "data/motore/immagini/pixellab/usn_d_anziano_liscia.img", "data/motore/immagini/pixellab/usn_d_giovane_foglie.img", "data/motore/immagini/pixellab/usn_d_giovane_liscia.img", "data/motore/immagini/pixellab/vmf_a_anziano_foglie.img", "data/motore/immagini/pixellab/vmf_a_anziano_liscia.img", "data/motore/immagini/pixellab/vmf_a_giovane_foglie.img", "data/motore/immagini/pixellab/vmf_a_giovane_liscia.img", "data/motore/immagini/pixellab/vmf_b_anziano_foglie.img", "data/motore/immagini/pixellab/vmf_b_anziano_liscia.img", "data/motore/immagini/pixellab/vmf_b_giovane_foglie.img", "data/motore/immagini/pixellab/vmf_b_giovane_liscia.img", "data/motore/immagini/pixellab/vmf_c_anziano_foglie.img", "data/motore/immagini/pixellab/vmf_c_anziano_liscia.img", "data/motore/immagini/pixellab/vmf_c_giovane_foglie.img", "data/motore/immagini/pixellab/vmf_c_giovane_liscia.img", "data/motore/immagini/pixellab/vmf_d_anziano_foglie.img", "data/motore/immagini/pixellab/vmf_d_anziano_liscia.img", "data/motore/immagini/pixellab/vmf_d_giovane_foglie.img", "data/motore/immagini/pixellab/vmf_d_giovane_liscia.img"]
+
+[[asset]]
 gruppo = "lavoro del progetto"
 categoria = "nostro"
 titolo = "Cataloghi, regole e tabelle del motore (classi, armi, sensori, acustica, meteo, carriera, enciclopedia, tasti...)"
