@@ -7,11 +7,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "missioni/danni_missione.hpp"
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/missione.hpp"
+#include "missioni/traccia_missione.hpp"
+#include "nucleo/statistiche.hpp"
+#include "nucleo/traccia_replay.hpp"
 #include "nucleo/classi.hpp"
 #include "nucleo/fondale.hpp"
 #include "nucleo/ordini.hpp"
@@ -446,4 +450,77 @@ TEST_CASE("ghiaccio nella missione: sotto il pack la chiglia confonde l'eco del 
     CHECK(echi[1] >= 10);
     // le chiglie rendono 0-5 dB, il 688 a 3 km 27: la confusione e' dei bersagli al limite della scoperta (rara qui)
     CHECK(confuse[1] == 0);
+}
+
+// Il BQS-8 si sente (18/11/2026; C7 §2.9): la spazzata dello Sturgeon dell'IA sotto il pack va agli intercettatori e ai
+// sensori passivi degli altri, come quella del BQS-15, ed entra nelle emissioni delle statistiche (R5, «sonar» col
+// sensore). Un Victor III a 7 km sulla prua la sente sotto il pack; in acqua libera, senza spazzate, no
+namespace {
+std::string scena_sturgeon_victor(double ghiaccio) {
+    const auto f = fs::temp_directory_path() / "m688_prova_ghiaccio_bqs8_udibile.lua";
+    std::ofstream(f) << "return { id = 'PROVA_GHIACCIO_BQS8', teatro = 'barents', lato = 'usa', data = '1989-01-15', ora_utc = 12,"
+                        " paesaggio_sonoro = false, meteo = { fisso = { ghiaccio = " << ghiaccio << " } }, script = {},"
+                        " varianti = { { probabilita = 1, unita = {\n"
+                        "{ id = 0, classe = 'los_angeles', categoria = 'sottomarino', flag = 9, giocatore = true, posizione = { x = -30000, y = -30000 },"
+                        "  quota_m = 150, rotta = 90, velocita_kn = 0, " << SUB << " },\n"
+                        "{ id = 3, classe = 'sturgeon', categoria = 'sottomarino', flag = 9, posizione = { x = 0, y = 0 },"
+                        "  quota_m = 60, rotta = 90, velocita_kn = 4, " << SUB << " },\n"
+                        "{ id = 4, classe = 'victor3', categoria = 'sottomarino', flag = 17, posizione = { x = 7000, y = 0 },"
+                        "  quota_m = 150, rotta = 0, velocita_kn = 0, " << SUB << " },\n"
+                        "}, timer = {} } } }\n";
+    return f.string();
+}
+}  // namespace
+
+TEST_CASE("ghiaccio nella missione: la spazzata del BQS-8 dello Sturgeon dell'IA si sente e va nelle statistiche" * doctest::skip(!c_e())) {
+    const auto gioca = [](double ghiaccio) {
+        Partita p(scena_sturgeon_victor(ghiaccio), true, 600.0);
+        p.m.registra_statistiche(true);
+        int col_sonar = 0;   // i passi in cui il Victor tiene lo Sturgeon da un sensore d'intercettazione (l'impulso)
+        for (int k = 0; k < 300; ++k) {
+            p.avanza(1.0);
+            const auto& v = p.m.unita().at(4);
+            if (const auto c = v.contatti.find(3); c != v.contatti.end() && c->second.ultima_scoperta >= p.m.tempo() - 1.0 &&
+                                                   c->second.sensore.find("intercettazione") != std::string::npos)
+                ++col_sonar;
+        }
+        int bqs8 = 0;
+        for (const auto& e : p.m.emissioni()) bqs8 += e.unita == 3 && e.tipo == "sonar" && e.dettaglio == "bqs8";
+        const auto* r = p.m.intercettatore(4);
+        return std::tuple<int, int, bool>{bqs8, col_sonar, r != nullptr};
+    };
+    const auto [sotto, sentita, ric] = gioca(1.0);
+    const auto [libera, sentita_libera, ric_l] = gioca(0.0);
+    MESSAGE("BQS-8 sotto il pack: spazzate ", sotto, ", passi col contatto dall'impulso ", sentita, "; in acqua libera ", libera, ", ", sentita_libera);
+    CHECK(sotto >= 50);          // una ogni 5 s per 300 s
+    CHECK(libera == 0);          // in acqua libera lo Sturgeon non lo accende
+    CHECK(sentita > 0);
+    CHECK(sentita_libera == 0);
+    CHECK(ric);
+    (void)ric_l;
+}
+
+TEST_CASE("ghiaccio nella missione: le spazzate del BQS-8 del giocatore nei conti e nel rapporto della missione" * doctest::skip(!c_e())) {
+    const auto gioca = [](bool acceso) {
+        Partita p(scena_sturgeon(true, 60.0, false), true, 400.0);
+        p.avanza(1.0);
+        p.m.applica({p.m.tempo(), TipoOrdine::bqs15, 0.0, 0.0, acceso ? 1 : 0});
+        p.avanza(300.0);
+        const auto& k = p.m.conti_giocatore().spazzate_sonar;
+        const auto it = k.find("bqs8");
+        RegistratoreTraccia reg("PROVA_GHIACCIO_STURGEON", 1);
+        reg.metadato("giocatore", "0");
+        metadati_conti(p.m, reg);
+        reg.aggiungi(fotogramma_da(p.m, nullptr, {}, 0, nullptr), p.m.eventi_missione().size());
+        const ReportMissione r = report_missione(leggi_traccia(reg.dati()));
+        const auto ir = r.spazzate_sonar.find("bqs8");
+        return std::pair<int, int>{it == k.end() ? 0 : it->second, ir == r.spazzate_sonar.end() ? 0 : ir->second};
+    };
+    const auto [acceso, nel_rapporto] = gioca(true);
+    const auto [spento, nel_rapporto_spento] = gioca(false);
+    MESSAGE("lo Sturgeon del giocatore: spazzate del BQS-8 acceso ", acceso, " (rapporto ", nel_rapporto, "), spento ", spento);
+    CHECK(acceso >= 50);
+    CHECK(nel_rapporto == acceso);
+    CHECK(spento == 0);
+    CHECK(nel_rapporto_spento == 0);
 }

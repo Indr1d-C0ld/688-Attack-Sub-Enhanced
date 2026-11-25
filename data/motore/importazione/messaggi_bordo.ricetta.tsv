@@ -1,0 +1,346 @@
+# Ricetta di testi/messaggi_bordo.tsv (tools/importatore/prepara_ricette.py: non modificare a mano).
+# codice TAB testo TAB fonte dell'inglese in GAME.EXE (T:NN tabella DS:0208, DS:XXXX stringa) TAB SHA-1[:10]
+1	Benvenuto a bordo, {COMANDANTE}.	T:01	f6edb0e683
+2	Siluro lanciato, {COMANDANTE}.	T:02	a80838c668
+3	Periscopio abbassato, {COMANDANTE}.	T:03	f184ff45b3
+4	Punto di rotta raggiunto, {COMANDANTE}.	T:04	712aa3d286
+5	Arma armata e pronta al lancio.	T:05	8f2a7899ac
+6	Pilota automatico disinserito, {COMANDANTE}.	T:06	3d8f283973
+7	Un siluro ha raggiunto il bersaglio.	T:07	e24f2a521c
+8	Sonar attivo.	T:08	187a47a3d4
+9	Abbiamo urtato il fondo, {COMANDANTE}!	T:09	0579f841e3
+10	Siluro armato.	T:0a	8cb275dabf
+11	Siluro armato.	T:0b	8cb275dabf
+12	Missile armato.	T:0c	6651ca9fc8
+13	Missile armato.	T:0d	6651ca9fc8
+14	Missile armato.	T:0e	6651ca9fc8
+15	Esca acustica pronta al lancio.	T:0f	41423086b3
+17	Antenna rimorchiata filata, {COMANDANTE}.	T:11	eb33257c35
+18	Antenna rimorchiata recuperata, {COMANDANTE}.	T:12	beaeefdcfc
+19	Esplosione subacquea, {COMANDANTE}!	T:13	4b5c422aae
+20	Colpiti da una bomba di profondità, {COMANDANTE}!	T:14	d13b3a39ab
+21	Fine della partita.	T:15	61efa1803a
+22	L'altro giocatore si è incagliato.	T:16	43e0ad7a29
+23	Filo di guida tranciato, {COMANDANTE}.	T:17	1e4d31e36c
+24	Un siluro è a fine corsa, {COMANDANTE}.	T:18	686e0a6c19
+25	Fine della partita.	T:19	61efa1803a
+26	Siamo stati colpiti, abbiamo danni, {COMANDANTE}!	T:1a	3c0e182dc2
+27	Sonar attivo, {COMANDANTE}.	T:1b	b058f52b98
+28	L'altro giocatore è stato colpito!	T:1c	4ad5f390d1
+29	L'altro giocatore è stato distrutto.	T:1d	92b780ce1f
+30	Abbiamo toccato il fondo, danni allo scafo!	T:1e	2e0b2b01f1
+31	Attraversato uno strato termico, {COMANDANTE}.	T:1f	93bcb5c97d
+32	Siamo stati scoperti.	T:20	2279a73fa1
+33	Possiamo lanciarne un altro, {COMANDANTE}.	T:21	a8c6266137
+34	Tempo scaduto, {COMANDANTE}.	T:22	c9f2ef8ae4
+35	Missione compiuta con successo.	T:23	e0e291347d
+36	Ci stanno illuminando col sonar attivo, {COMANDANTE}!	T:24	148ab19d0f
+37	Antenna radio abbassata, {COMANDANTE}.	T:25	72ba41b367
+38	Abbiamo perso un siluro, {COMANDANTE}.	T:26	2b2dd3bcf7
+39	Il siluro sta per uscire dalla portata del filo di guida.	T:27	fe8b0d8c14
+40	Nessun contatto visualizzato.	T:28	fb8e7235a4
+41	Programma di ricerca avviato.	T:29	871045f70f
+42	L'arma guidata ha raggiunto il punto designato.	T:2a	0c948495e3
+43	Esca acustica lanciata.	T:2b	0912e3a368
+44	Esca acustica esaurita.	T:2c	2b740563a9
+45	Regolo la velocità, {COMANDANTE}.	T:2d	01b5c83c79
+46	L'altro giocatore ha toccato il fondo.	T:2e	4172d5146c
+47	Riduco la velocità per accostare.	T:2f	5d48331fba
+48	Rilevato un lancio di missile, {COMANDANTE}!	T:30	9104b48d20
+49	Missile lanciato, {COMANDANTE}.	T:31	b532b6217b
+50	Un missile ha raggiunto il bersaglio.	T:32	3780a28e39
+51	L'unità di superficie si difende.	T:33	609e88d78a
+52	Bombardiere Backfire all'attacco!	T:34	8660776a0b
+53	{COMANDANTE}, emersione d'emergenza!!!	T:35	f342f3dc2d
+54	Sottomarino allagato e perduto!!!	T:36	a618f19d6f
+55	Rilevata una boa marcatrice sonar.	T:37	bb0309b44a
+56	L'altro giocatore è stato colpito da una bomba di profondità.	T:38	926cb11e82
+57	Regolo la velocità.	T:39	c60c1be562
+60	Analizzatore di segnale danneggiato.	T:3c	e53f4e5878
+61	L'antenna rimorchiata è persa.	T:3d	42b7a8cf4b
+62	Il periscopio è danneggiato.	T:3e	2ee6455944
+63	Il sonar di puntamento è danneggiato.	T:3f	3d1a5e6e9d
+64	Velocità massima non disponibile.	T:40	6aa5e2ac70
+65	L'antenna è danneggiata.	T:41	f873d378ac
+66	Non reggerà ancora per molto, Jim!	T:42	2a9aa2709c
+67	Abbiamo colpito un'unità amica..... {COMANDANTE}?	T:43	f04c94d6c0
+200	Rumori di rottura dal bersaglio, {COMANDANTE}.		
+201	Esplosione secondaria a bordo del bersaglio!		
+202	Il bersaglio si è fermato: eliche ferme, {COMANDANTE}.		
+203	Il bersaglio sbanda e imbarca acqua.		
+204	Il bersaglio è affondato, {COMANDANTE}.		
+205	Intercettata una richiesta di soccorso: abbandonano la nave.		
+206	Unità nemiche dirigono sul punto dell'attacco.		
+207	Intercettato dalla radio del bersaglio: incendio nel deposito.		
+208	Intercettato dalla radio del bersaglio: allagano il deposito.		
+210	Troppo vicini alla superficie per aumentare, {COMANDANTE}: sopra i 100 piedi al massimo 2/3.		
+211	Nessun punto di rotta impostato per il pilota automatico, {COMANDANTE}.		
+212	Periscopio e antenna si alzano solo a quota periscopica, {COMANDANTE}.		
+213	Con l'antenna rimorchiata fuori va tagliata: Invio per tagliarla, Esc per annullare.		
+214	Il timone non risponde, {COMANDANTE}.		
+215	I timoni orizzontali non rispondono, {COMANDANTE}.		
+216	Ci posiamo sul fondo, {COMANDANTE}: macchine ferme, discesa lenta.		
+217	Non possiamo posarci con l'antenna rimorchiata filata, {COMANDANTE}.		
+218	Il fondale qui è troppo ripido per posarci, {COMANDANTE}.		
+219	Il fondale qui è oltre la quota di collaudo, {COMANDANTE}.		
+270	Allagamento a bordo, {COMANDANTE}!		
+271	Avarie ai sistemi dopo l'urto: rapporto alla stazione Stato.		
+272	SCRAM del reattore: siamo sul motore d'emergenza, {COMANDANTE}.		
+273	Reattore di nuovo critico: propulsione ripristinata.		
+274	Riparazione completata, {COMANDANTE}.		
+275	Falla tamponata.		
+276	Ha ceduto una paratia: l'acqua passa nel compartimento vicino!		
+277	Esaurimento d'emergenza delle casse!		
+278	Aria delle bombole esaurita, {COMANDANTE}.		
+279	Rottura dello scafo resistente!		
+280	Rumori di rottura da un sottomarino, {COMANDANTE}.		
+281	Implosioni in profondità: il sottomarino è distrutto.		
+282	Siamo posati sul fondo e pesanti, {COMANDANTE}: senza esaurire le casse non risaliamo.		
+283	Un sottomarino nemico esaurisce le casse: sta emergendo in emergenza!		
+284	Incendio a bordo, {COMANDANTE}! Squadre antincendio con le maschere.		
+285	Esplosione a bordo!		
+286	Incendio spento, {COMANDANTE}.		
+287	Cloro dalle batterie allagate: maschere!		
+288	Una tubolatura dell'aria ad alta pressione alimenta l'incendio!		
+289	Esplosione a bordo di un sottomarino nemico, {COMANDANTE}.		
+263	Testa del siluro attiva, {COMANDANTE}.		
+264	Il siluro ha agganciato un bersaglio, {COMANDANTE}.		
+265	Il siluro ha perso il contatto, {COMANDANTE}.		
+266	Siluro spento via filo: affonda senza esplodere.		
+267	Stadimetro: distanza misurata, {COMANDANTE}.		
+268	Stadimetro: serve il bersaglio di superficie nel periscopio alzato, {COMANDANTE}.		
+269	Radio: per trasmettere serve l'antenna alzata a quota periscopica, {COMANDANTE}.		
+370	Sonar: nuovo tracker assegnato, {COMANDANTE}.		
+371	Sonar: tracker perso.		
+372	Sonar: possibile sottomarino, {COMANDANTE}.		
+373	Sonar: probabile sottomarino, {COMANDANTE}!		
+374	Sonar: sottomarino certo, {COMANDANTE}!		
+375	Sonar: il contatto non è un sottomarino.		
+376	Sonar: tutti i tracker sono occupati.		
+377	Radio: nessuna boa SLOT da lanciare con questo ritardo, {COMANDANTE}.		
+378	Navigazione: il fondo sale sulla rotta, oltre il margine di sicurezza, {COMANDANTE}!		
+379	Navigazione: la rotta entra in una zona da evitare, {COMANDANTE}.		
+310	Sonar: nuovo contatto, {COMANDANTE}.		
+311	Sonar: siluro in acqua!		
+312	Ci stanno pingando, {COMANDANTE}.		
+313	Stiamo cavitando, {COMANDANTE}.		
+314	Schiera cieca in virata.		
+315	Radio: messaggio in arrivo.		
+316	Radio: ricevuto un messaggio FLASH, {COMANDANTE}!		
+317	Radio: ricevuto un messaggio IMMEDIATE, {COMANDANTE}.		
+318	Radio: messaggio ricevuto.		
+319	Radio: manca un messaggio nella serie del broadcast.		
+320	Chiamata ELF: il comando chiede di salire a quota di comunicazione.		
+321	Il filo galleggiante si è spezzato, {COMANDANTE}.		
+322	Filo galleggiante senza segnale.		
+323	Satellite non disponibile.		
+324	Trasmissione completata.		
+325	Traffico del satellite ricevuto.		
+326	Radio: gli ordini in vigore sono cambiati, {COMANDANTE}.		
+327	Radio: contatto d'intelligence riportato sulla carta.		
+331	Radio: supporto in arrivo.		
+332	La boa SLOT ha trasmesso.		
+333	Comandante, quel lancio viola le regole d'ingaggio.		
+334	ESM: nuovo emettitore radar.		
+335	ESM: radar di un aereo antisommergibile!		
+336	ESM: rischio di scoperta alto, {COMANDANTE}.		
+337	ESM: siamo illuminati da un radar di tiro!		
+338	ESM: emettitore perso.		
+328	Siamo entrati in una zona protetta, {COMANDANTE}.		
+329	Radio: il compito è scaduto.		
+330	Radio: sessione mancata, il comando chiede notizie.		
+339	Radio: il gruppo d'autenticazione non torna. Messaggio falso.		
+340	Sonar: contatto classificato, sottomarino.		
+341	Sonar: contatto classificato, nave di superficie.		
+342	Analizzatore: classificazione pronta, {COMANDANTE}.		
+343	Analizzatore: classe non identificata.		
+344	Sonar: il contatto sta cavitando.		
+345	Sonar: transitorio dal contatto.		
+346	Sonar: contatto biologico.		
+347	Sonar: nuova riga al LOFAR.		
+348	Siluristi: ricarica iniziata.		
+349	Siluristi: due ricariche in corso, il tubo è in coda.		
+350	Siluristi: ricarica annullata, arma in rastrelliera.		
+351	Silenzio a bordo: ricariche rallentate, {COMANDANTE}.		
+352	Fine del silenzio a bordo.		
+353	Siluristi: tubo 1 ricaricato.		
+354	Siluristi: tubo 2 ricaricato.		
+355	Siluristi: tubo 3 ricaricato.		
+356	Siluristi: tubo 4 ricaricato.		
+357	Siluristi: tubo 5 ricaricato.		
+358	Siluristi: tubo 6 ricaricato.		
+359	Siluristi: tubo 7 ricaricato.		
+360	Siluristi: tubo disarmato, l'arma resta nel tubo.		
+361	Siluristi: cambio d'arma, ricarica iniziata.		
+362	Siluristi: arma scelta per il tubo.		
+363	Siluristi: tubo armato, prima va disarmato.		
+364	Mina: posa non possibile, {COMANDANTE}.		
+365	Siluristi: arma non in rastrelliera.		
+366	Mina armata.		
+367	Mina posata.		
+368	Mina posata su un fondale inadatto: resta inerte.		
+369	Esplosione di una mina.		
+380	Comandante, aereo antisommergibile in zona.		
+381	Sonar: tonfo in superficie, rilevamento {RIL}.		
+382	Sonar: aereo in sorvolo, {COMANDANTE}.		
+383	Sonar: sonar a immersione, rilevamento {RIL}, {COMANDANTE}!		
+384	Periscopio: fumogeno in superficie, {COMANDANTE}.		
+385	Sonar: segnalatore SUS, attacco simulato.		
+386	Sonar: ping di boa attiva, rilevamento {RIL}.		
+387	Sonar: siluro aviolanciato in acqua, rilevamento {RIL}!		
+388	ESM: radar d'aereo in modo periscopio, {COMANDANTE}!		
+389	Radio: l'aereo amico ci passa un contatto.		
+390	Sonar: riga agganciata al verniero.		
+391	Sonar: verniero sganciato.		
+392	Sonar: prima il cursore sulla riga (9), {COMANDANTE}.		
+393	Sonar: ascolto registrato.		
+394	Sonar: ascolto non registrato.		
+395	Stadimetro: allineare la testa d'albero fantasma al galleggiamento, poi H.		
+396	Schiera a contatto col fondo, {COMANDANTE}.		
+397	La schiera è danneggiata: ascolta male.		
+398	Abbiamo perso la schiera trainata.		
+399	Una rete da pesca ha agganciato la schiera!		
+400	Periscopio scelto.		
+401	Periscopio su.		
+402	Periscopio: troppa velocità, l'immagine trema, {COMANDANTE}.		
+403	Periscopio danneggiato dalla velocità!		
+404	Periscopio in avaria: non sale, {COMANDANTE}.		
+405	Comandante, siamo esposti da trenta secondi.		
+406	Periscopio nemico in vista!		
+407	Foto scattata.		
+408	Comandante, la vela affiora!		
+409	Sonar: transitorio impulsivo, nessun contatto.		
+410	Sonar: nuovo contatto, Sierra {SIERRA}, rilevamento {RIL}.		
+411	Sonar: Sierra {SIERRA} classificato {CLASSE}.		
+412	Sonar: perso il contatto con Sierra {SIERRA}.		
+413	Sonar: riacquisito Sierra {SIERRA}, rilevamento {RIL}.		
+414	Sonar: il ping precedente non e' ancora tornato, {COMANDANTE}.		
+420	Sonar: esplosioni in superficie a cadenza regolare, tiro d'artiglieria, rilevamento {RIL}!		
+421	Vedetta: vampe di cannone, rilevamento {RIL}!		
+422	Colonne d'acqua vicine, {COMANDANTE}!		
+423	Colpi d'avvertimento sulla nostra prua, {COMANDANTE}.		
+424	Il periscopio d'attacco non risponde!		
+425	Il periscopio di ricerca è colpito!		
+426	Schegge sulla testa del periscopio: vetro incrinato, entra acqua!		
+427	Colpito un albero, {COMANDANTE}!		
+428	Colpo in pieno sulla vela, {COMANDANTE}!		
+429	Illuminanti in cielo, rilevamento {RIL}: ci cercano.		
+430	Immersione d'emergenza! Avanti tutta, alla quota di sicurezza.		
+431	Sonar: contatto a rilevamento costante, si avvicina, rilevamento {RIL}!		
+432	Allarme collisione! Contatto vicinissimo, rilevamento {RIL}!		
+433	Quasi collisione con un'unità che non avevamo in contatto, {COMANDANTE}!		
+434	Quasi collisione, {COMANDANTE}: siamo passati a meno di duecento metri.		
+435	Sonar: la nave a rilevamento {RIL} fila una schiera trainata, il cavo è vicino!		
+436	Siamo impigliati in un cavo! L'elica non gira, {COMANDANTE}.		
+437	Abbiamo toccato il cavo di una schiera trainata, {COMANDANTE}.		
+438	Scegliere il punto per il siluro, {COMANDANTE}.		
+439	Siluro diretto sul punto.		
+440	Akkord guasto: nessuna arma utilizzabile, {COMANDANTE}.		
+441	Akkord di nuovo in servizio: le armi sono disponibili.		
+442	Akkord: bersaglio designato.		
+443	Tan inserito: assetto automatico.		
+444	Tan disinserito.		
+445	Tan fuori servizio: pompe in avaria.		
+446	Avaria alle casse!		
+447	Boksit: tappa del programma raggiunta.		
+448	Boksit: programma concluso.		
+449	Sfoghi aperti.		
+450	BQS-15 in trasmissione: chi ascolta ci può sentire, {COMANDANTE}.		
+451	BQS-15: mina a prua, {COMANDANTE}!		
+452	BQS-15 spento.		
+453	Siamo entrati nelle acque territoriali di un altro paese, {COMANDANTE}.		
+454	Siamo usciti dalle acque territoriali.		
+455	Esplosioni in acqua: bombe d'avvertimento, {COMANDANTE}!		
+456	Colpo a segno del siluro d'esercitazione.		
+457	Colpiti da un siluro d'esercitazione, {COMANDANTE}!		
+458	Radar acceso: ci possono intercettare, {COMANDANTE}.		
+459	Radar spento: l'albero e' sott'acqua.		
+415	Sgombero del compartimento: si chiudono le porte fra un minuto, {COMANDANTE}.		
+416	Compartimento isolato: porte chiuse.		
+417	Compartimento riaperto, le squadre possono rientrare.		
+418	Il posto di comando non si isola, {COMANDANTE}.		
+419	Gli uomini chiusi nel compartimento sono perduti, {COMANDANTE}.		
+468	Quel compartimento è perduto: non c'è niente da isolare, {COMANDANTE}.		
+469	Timoniere: sotto i 3 nodi i piani non portano su, serve velocità, {COMANDANTE}.		
+500	Periscopio e antenna si alzano solo a quota periscopica: Ctrl+P e almeno 3 nodi, {COMANDANTE}.		
+460	Sonar: un'arma in acqua a rilevamento {RIL}, non è diretta a noi.		
+461	Sonar: colpi d'artiglieria, rilevamento {RIL}.		
+462	Vedetta: vampe di cannone, rilevamento {RIL}.		
+463	Sonar: rumore d'urto fra due scafi, rilevamento {RIL}.		
+464	Sonar: esche in acqua, rilevamento {RIL}: un sottomarino si difende.		
+465	Sonar: il contatto a rilevamento {RIL} accelera e si allontana.		
+466	Sonar: il contatto a rilevamento {RIL} ci segue, {COMANDANTE}.		
+467	Una nave ci passa a meno di mille iarde, rilevamento {RIL}.		
+470	Navigatore: punto nave fatto, la stima è corretta, {COMANDANTE}.		
+471	Navigatore: in attesa del passaggio del satellite.		
+472	Navigatore: punto nave impossibile adesso.		
+473	Navigatore: punto nave interrotto.		
+474	Navigatore: inerziale fuori servizio, si naviga a stima.		
+475	Sonar: SILURO IN ACQUISIZIONE!		
+476	Il fango ci trattiene sul fondo, {COMANDANTE}.		
+477	Lo scafo striscia sulle rocce: timone e cupola a rischio.		
+478	Prese a mare intasate dal fango: avaria al raffreddamento.		
+479	Il missile ha agganciato il bersaglio, {COMANDANTE}.		
+480	Ecoscandaglio: meno di cento metri sotto la chiglia.		
+481	Ecoscandaglio: meno di trenta metri sotto la chiglia, {COMANDANTE}!		
+482	Ecoscandaglio: il fondo sale.		
+483	BQS-15: ostacolo a prua!		
+484	BQS-15: troppo veloci per quello che vediamo davanti, {COMANDANTE}.		
+485	Ecoscandaglio: nessun eco dal fondo.		
+486	Sondatore: ghiaccio basso sopra di noi, {COMANDANTE}.		
+487	Sonar del ghiaccio: chiglia a prua!		
+488	Sondatore: acqua libera sopra di noi.		
+489	Ghiaccio sopra: alberi e periscopio non possono salire.		
+490	BQS-8 acceso.		
+491	BQS-8 spento.		
+493	MG-70 in trasmissione: chi ascolta ci può sentire, {COMANDANTE}.		
+494	MG-70: mina a prua, {COMANDANTE}!		
+495	MG-70 spento.		
+496	MG-24 in trasmissione: chi ascolta ci può sentire, {COMANDANTE}.		
+497	MG-24: mina a prua, {COMANDANTE}!		
+498	MG-24 spento.		
+492	Telemetro: galleggiamento sulla linea di mezzo, cursore sulla testa d'albero ([ ]), poi H.		
+220	Tubo libero.	DS:081A	08881667eb
+221	Arma in armamento.	DS:0835	67f945ede0
+222	Tubo lanciasiluri selezionato.	DS:0867	f7a91e7438
+223	Tubo lanciamissili selezionato.	DS:087D	1048cdda63
+224	Tubo ausiliario selezionato.	DS:0893	dc9d04a74d
+225	Abbiamo esaurito quel tipo d'arma.	DS:1BA4	c2674dacc8
+226	Arma non armata, {COMANDANTE}.	DS:1CA0	a71098ff00
+227	Serve un bersaglio selezionato.	DS:1BC3	965c997a56
+228	I missili si lanciano solo contro unità di superficie.	DS:1BE3	441621fae6
+229	Per il lancio serve la distanza del bersaglio.	DS:1C2E	4c63a25d5d
+230	Bersaglio troppo vicino per il missile.	DS:1C08	7f4fd68d19
+231	Dobbiamo essere a quota periscopica, {COMANDANTE}!	DS:1C4F	33e5894c07
+232	Non possiamo ancora lanciarne un altro, {COMANDANTE}.	DS:1C73	b90d1411ab
+233	Nessuna arma selezionata, {COMANDANTE}!	DS:1CD2	9a1751ee3e
+234	Non è un'arma filoguidata, {COMANDANTE}!	DS:1CB9	8368149dcd
+235	Scegliere la destinazione dell'arma.	DS:1CEA	8854d1c98e
+236	Arma guidata sul punto, {COMANDANTE}.	DS:1D1C	1a7805ced9
+237	Bersaglio acquisito.	DS:1DB6	9d12af0f1c
+238	Nessun bersaglio acquisito.	DS:1DC6	b81a5782d0
+239	Nessuna arma filoguidata sulla carta.	DS:1DD9	5c7a04921b
+240	Emissione dell'impulso sonar attivo, {COMANDANTE}.	DS:140C	f27cc6e917
+241	Antenna rimorchiata ancora in filatura.	DS:1437	963e4db621
+242	Antenna rimorchiata ancora in recupero.	DS:1453	cf4388f64d
+243	Abbiamo tagliato l'antenna rimorchiata, {COMANDANTE}.	DS:1470	0c48d0c91a
+244	Impossibile filare l'antenna rimorchiata, {COMANDANTE}.	DS:148F	2a6cc28bca
+245	Filtro passa-alto inserito, {COMANDANTE}.	DS:14B1	aff7b48299
+246	Filtro passa-banda inserito, {COMANDANTE}.	DS:14D0	5ccad2916d
+247	Analisi in corso, {COMANDANTE}.	DS:1544	c7b6ca9232
+248	Impossibile analizzare i contatti aerei, {COMANDANTE}.	DS:1525	eb06614ca6
+249	Antenna rimorchiata tagliata, {COMANDANTE}.	DS:1B06	4858510f13
+250	Serve un bersaglio selezionato.	DS:14EF	965c997a56
+251	Contatto perso.	DS:150F	61563b863c
+252	Impossibile ingrandire ancora, {COMANDANTE}!	DS:126E	cd89d646d2
+253	Impossibile ridurre ancora, {COMANDANTE}.	DS:128E	c24748cd3f
+254	Non si possono impostare altri punti di rotta, {COMANDANTE}.	DS:15DB	7b59a104e9
+255	Punto di rotta cancellato, {COMANDANTE}.	DS:163C	866abffdd0
+256	Nessun punto di rotta impostato, {COMANDANTE}.	DS:1655	3432ca1e5a
+257	Scegliere il punto di rotta, {COMANDANTE}.	DS:1D04	569f6faba3
+258	Punto di rotta impostato, {COMANDANTE}.	DS:1D59	11b375562a
+259	Punto di rotta impostato, pilota automatico inserito.	DS:1D34	a54ee27c87
+260	Scegliere il bersaglio.	DS:1DA8	e552bff854
+261	Selezione annullata.	DS:1D6E	2812e41480
+262	Prima aggiorno l'immagine.	DS:1627	186d663a13
+499	Ghiaccio nuovo sopra di noi, {COMANDANTE}: la polynya si chiude.		

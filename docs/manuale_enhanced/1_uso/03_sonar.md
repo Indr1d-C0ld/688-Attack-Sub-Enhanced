@@ -221,38 +221,40 @@ reggono: almeno 3 righe spiegate, almeno 2 righe diverse della voce, almeno il 6
 Altrimenti è «NESSUN NOME: 2 RIGHE NON BASTANO». Non ci sono percentuale né fattore K. Il confronto è per rapporti fra le
 frequenze, quindi non lo inganna il Doppler.
 
+L'analizzatore legge le righe senza le frange d'interferenza, che fanno righe false; il LOFAR a video le mostra.
+
 **Un nome non è una certezza:** il fascio è largo e le righe possono essere di un'altra sorgente vicina. Nelle prove il
-nome era vero il 93% delle volte nelle scene, il 74% con la sfera in moto, l'80% con la TB-16 filata; il bersaglio del
-fascio era fra i nomi molto più di rado. Confrontalo con quello che sai del contatto (volume 2, C5 §7).
+nome era di una sorgente nel fascio 3 volte su 4. Su un civile il bersaglio era fra i nomi 58 volte su 100; su un
+sottomarino quasi mai, perché il fascio prende le righe più forti delle navi vicine. Confrontalo con quello che sai del
+contatto (volume 2, C5 §7).
 
 Sul fascio di un tracker l'analisi dà il passo di classificazione, dalle stesse due voci:
 
-- **PROBSUB**, probabile sottomarino: lo sono tutte e due, o ce n'è una sola ed è un sottomarino;
-- **POSSUB**, possibile sottomarino: lo è una delle due;
+- **PROBSUB**, probabile sottomarino: lo sono tutte e due, e il DEMON conferma (un sottomarino a orecchio, o le pale della
+  classe nominata);
+- **POSSUB**, possibile sottomarino: lo è una delle due, o tutte e due senza la conferma del DEMON;
 - **nessun passo e nessun rapporto:** non lo è nessuna delle due. Senza un nome il tracker resta com'era.
 
-La stazione non arriva a CERTSUB e non dice mai NONSUB: le righe di una nave nel fascio non escludono un battello. Il
-sonarista ha la sua scala, che resta a parte e può ancora dire NONSUB.
+La stazione non dice mai NONSUB: le righe di una nave nel fascio non escludono un battello. Non dice nemmeno CERTSUB:
+dall'acustica «sottomarino certo» non si dice, ci vuole la vista.
 
 Quando un'analisi arriva a PROBSUB, il contatto più vicino a quel rilevamento, entro 5°, è classificato. La
 classificazione resta agli atti: nel debriefing conta se era giusta.
 
-**La stazione tace spesso, anche quando un sottomarino c'è.** Con la sfera in moto, su 119 letture di sottomarini,
-nessun allarme, e sui civili l'1,4%. Con la TB-16 filata 7,5% sui sottomarini, tutti Alfa, e 0,8% sui civili. Nelle scene
-8,3% e 5,1%, e lì sui civili sono quasi sempre righe di un sottomarino vero, l'Alfa vicinissimo della SCENE5A. Il silenzio
-dell'analizzatore non vuol dire che il mare sia vuoto.
+**La stazione tace spesso, anche quando un sottomarino c'è.** Nelle prove, su 1.139 letture, il passo è uscito 10 volte,
+sempre POSSUB, e 3 volte era un sottomarino. Il silenzio dell'analizzatore non vuol dire che il mare sia vuoto.
 
 ![La pagina dell'analizzatore](../figure/sonar_analizzatore.png)
 
 *La pagina dell'analizzatore: il LOFAR del fascio a tutta larghezza, sotto a sinistra il DEMON, a destra la scritta e gli
-otto slot dello spettro. Il fascio è sulla Perry della figura del DEMON, a 15 nodi: si legge una riga sola, oltre a quelle del
-tuo battello, e l'analizzatore non dà un nome.*
+otto slot dello spettro. Il fascio è sulla Perry della figura del DEMON, a 15 nodi e 3 km: si leggono 4 righe basse, sotto i
+20 Hz, e l'analizzatore non dà un nome («NESSUN NOME: 4 RIGHE NON BASTANO»).*
 
 ![L'analizzatore con un nome](../figure/sonar_analizzatore_nome.png)
 
-*La stessa pagina nella SCENE2A, col fascio verso tre mercantili e un Victor: «PESCHERECCIO 5/5 RIGHE O ROMPIGHIACCI 4/5».
-Le righe sono di un peschereccio che sta nello stesso fascio: i mercantili, a 18-22 km, non si sentono. Il nome è vero, ma
-non è quello del bersaglio.*
+*Un nome, sulla stazione dell'Alfa (SCENE2B, senza traffico, a 299 s): il fascio è sul mercantile designato, a 9 km, e la
+scritta è «MERCANTILE 3/4 RIGHE». Qui il nome è proprio quello del bersaglio; spesso invece è di un'altra sorgente nello
+stesso fascio (volume 2, C5 §7).*
 
 **La pagina dell'analizzatore** si apre con ANALIZZA (4) e si chiude ripremendo 4. Mostra:
 - il LOFAR del fascio a tutta larghezza, con lo spettro, la striscia delle righe attese e la barra dello zoom: le
@@ -265,12 +267,26 @@ non è quello del bersaglio.*
 
 Tutti i comandi della stazione restano attivi anche sulla pagina.
 
-Anche con la TB-16 filata un nome è raro: nelle prove 75 letture su 1.149 con righe, e il bersaglio era fra i nomi in 17.
+Anche con la TB-16 filata un nome è raro: nelle prove del 07/11, prima del LOFAR ai raggi, 75 letture su 1.149 con righe, e il
+bersaglio era fra i nomi in 17. Con la TB-16 non è stato rimisurato.
 
 **Il sonarista dell'equipaggio** (opzione S nella scelta della missione: nessuno, recluta, medio, esperto) tiene le
 sue tracce «Sierra» e fa rapporto al comandante: «Sierra 1 classificato possibile sottomarino», «riacquisito Sierra
 2, rilevamento 299». Un sonarista esperto riferisce prima e sbaglia meno; una recluta prende i biologici per
 sottomarini, perde le tracce e le scambia negli incroci.
+
+Che cosa vogliono dire le sue parole, misurate su 85 partite (volume 2, C5 §7):
+- **«non sottomarino»** (NONSUB): le righe, l'orecchio o il suono dicono nave o biologico. Era un sottomarino 5 volte
+  su 100;
+- **«possibile sottomarino»** senza classe: non lo sa. È la media del mare, 6 su 100. Con una classe di sottomarino,
+  dalle sole righe: 30 su 100;
+- **«probabile sottomarino»** (PROBSUB): righe di sottomarino confermate dal DEMON, o un colpo metallico dello scafo.
+  Aveva ragione 3 volte su 4;
+- **«sottomarino certo»** non lo dice mai: per quello ci vuole la vista.
+
+La classe che dice è giusta più o meno una volta su due, meglio da vicino. Il Victor III, con la rete a 50 Hz come i
+mercantili sovietici, non lo riconosce dalle righe. Ogni 5 minuti riguarda le tracce, e corregge quelle che a un
+incrocio hanno preso un'altra sorgente.
 
 ## 3.6 L'antenna rimorchiata
 

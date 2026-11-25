@@ -196,6 +196,13 @@ Il ghiaccio c'è solo nell'Enhanced, col meteo e l'acustica. Nel classico il mar
 - **La carta:** le polynye candidate del quadro.
 - **I messaggi** 484 e 486-489.
 - **La cuffia del sonar:** il pack che scricchiola.
+- **Le spazzate del sonar da ghiaccio** (BQS-15, BQS-8, MG-70): l'intercettatore e i passivi le sentono, e l'avviso «Ci
+  stanno pingando» arriva al giocatore al massimo una volta al minuto per le spazzate (19/11/2026). Le statistiche le
+  contano a parte (capitoli F4 e F8).
+- **Il vetrino S9 «Lo Sturgeon sotto il pack»** (sandbox, Okhotsk a marzo, meteo del teatro): uno Sturgeon dell'IA col BQS-8
+  acceso sotto la volta, un Victor III e l'Alfa del comandante che lo cercano. Il comandante della sandbox, sotto la
+  banchisa, non sale per la radio (19/11/2026: prima l'Alfa urtava la volta). In un'ora, seme 1, l'Alfa riceve 34 avvisi
+  «Ci stanno pingando».
 
 ## 6. Taratura e prove
 
@@ -218,7 +225,10 @@ Il ghiaccio c'è solo nell'Enhanced, col meteo e l'acustica. Nel classico il mar
 - `test/prove_ghiaccio_missione.cpp` (del runtime): il pack dal meteo; la volta del 688 col BQS-15 e del Victor con
   l'MG-70; l'urto della vela; il Victor che scende sotto le chiglie; niente senza ghiaccio e nel classico; il VLF e
   l'ELF; antenna e periscopio bloccati; la testa ingannata; i falsi echi del ping del 688 e dell'IA; lo Sturgeon col
-  BQS-8; la PMR-2 aggirata.
+  BQS-8; la PMR-2 aggirata; la spazzata del BQS-8 che si sente e va nelle statistiche, e quella del giocatore nel rapporto.
+- `test/prove_libreria_missioni.cpp`: la I17, lo Sturgeon col BQS-8 sotto il pack che non vede le PMR-2 e passa dal varco.
+- `test/prove_comandante_ia.cpp`: il comandante della sandbox sotto il pack non sale per la radio e non urta la volta
+  (la scena S9).
 - `test/prove_scafo.cpp` (del runtime): lo scafo che scricchiola scendendo oltre i 100 m, sentito da una nave a
   2 km; la soffiata d'emergenza che si sente lontano.
 

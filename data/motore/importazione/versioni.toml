@@ -1,0 +1,12 @@
+# Versioni note del gioco originale: impronte dei file che legge l'importatore (prepara_ricette.py).
+
+[[versione]]
+id = "dos-1989-06-12"
+nome = "DOS 1989, GAME.EXE del 12/06/1989"
+[versione.sha256]
+"GAME.EXE" = "7159f9dbc9b89ce19e122bdeb116f7d4ed6c5aad10fe2756d7ce33862375370e"
+"CALLS.EXE" = "2ffc067a18c1ba7a98641620f9294c6ebe41d94e28b6a4613343083c496ae1c7"
+"TITLE.PAK" = "886d91ed407b5ebd5332adb13f367e6f1ec6ec88df930d933b4a90ac78a9b283"
+"TITLE.PAL" = "61fa299215d4d560dd25ce531896709badbebb219235fe3a0cc46f4ba022e01d"
+"DISK1.MLB" = "4a8a327b191d708659a994b60b3a0f7e03392b8f73a68e90f8d88e816c15dc21"
+"DISK2.MLB" = "8fc6ef2882772ed1182709e2cb795baa0c3f4fb8c2cbc5aac3f0e348f668e404"

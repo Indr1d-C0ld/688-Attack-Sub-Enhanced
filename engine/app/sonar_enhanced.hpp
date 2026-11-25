@@ -65,9 +65,10 @@ const char* nome_palette(PaletteSonar p);
 // Passi della classificazione di un contatto (docs/ricerca/09 §2.9)
 enum class PassoClassifica : std::uint8_t { nessuno, nonsub, possub, probsub, certsub };
 const char* nome_passo(PassoClassifica p);
-// Il passo dalle due voci che la stazione mostra: PROBSUB se sono sottomarini (ssn, ssgn, ssbn, ssk), POSSUB se lo e'
-// una delle due, altrimenti nessuno. Mai NONSUB
-PassoClassifica passo_da_voci(const std::vector<ConfrontoRapporti>& v, const CatalogoAcustico& cat);
+// Il passo dalle due voci che la stazione mostra (voci_rette): nessun sottomarino (ssn, ssgn, ssbn, ssk) fra le due,
+// nessun passo; uno, o tutti e due senza il DEMON, POSSUB; tutti e due col DEMON che dice sottomarino (`demon_sub`: a
+// orecchio, o le pale della voce in testa) PROBSUB. Mai NONSUB e mai CERTSUB
+PassoClassifica passo_da_voci(const std::vector<ConfrontoRapporti>& v, const CatalogoAcustico& cat, bool demon_sub = false);
 
 struct TrackerSonar {
     int numero = 0;                 // S1, S2, ...
@@ -375,11 +376,16 @@ private:
     std::array<int, 3> acc_n_{};
     std::deque<RigaCascata> btr_misure_;          // le ultime righe misurate, per l'integrazione
     std::deque<Spettro> lofar_misure_;
+    // P3 (sonarista_b, 19/11/2026): lo spettro del fascio senza le frange d'interferenza, integrato come il LOFAR, per
+    // l'analizzatore. Le frange fanno righe senza sorgente (755 su 2.417 nelle prove del 07/11); il LOFAR a video le tiene
+    std::deque<Spettro> analisi_misure_;
+    Spettro analisi_;
     Spettro demon_;
     std::optional<LetturaDemon> lettura_;
     std::vector<Ipotesi> ipotesi_;
     Casuale grana_{0x50a4u};
     Casuale grana_lofar_{0x10fau};
+    Casuale grana_analisi_{0x5a11au};   // la grana dello spettro dell'analizzatore: un generatore suo, il LOFAR resta com'era
     // presentazione
     Campo campo_ = Campo::pavimento;
     double pavimento_ = 2.0, tetto_ = 16.0;   // dB sopra il fondo: sotto i 2 dB la sola grana del rumore

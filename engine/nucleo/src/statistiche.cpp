@@ -64,6 +64,9 @@ void secondo_giro(const Traccia& t, int g, ReportMissione& r) {
     r.classificati_da_sottomarini = static_cast<int>(conto("classificati_da_sottomarini"));
     r.mine_aggirate = static_cast<int>(conto("mine_aggirate"));
     r.salvati = static_cast<int>(conto("salvati"));
+    const std::string spazzate = "conti.spazzate_sonar.";   // le spazzate del sonar per mine e ghiaccio, per sensore
+    for (auto it = t.metadati.lower_bound(spazzate); it != t.metadati.end() && it->first.rfind(spazzate, 0) == 0; ++it)
+        r.spazzate_sonar[it->first.substr(spazzate.size())] = std::atoi(it->second.c_str());
     const auto sm = t.metadati.find("conti.sensore_mine");
     const std::string sensore = sm != t.metadati.end() ? sm->second : std::string("bqs15");
     const auto categoria_di = [&](int id) {
@@ -326,6 +329,7 @@ void accumula(StatisticheCumulate& c, const ReportMissione& r) {
     c.siluri_aerei_evitati += r.siluri_aerei_evitati;
     c.salvati += r.salvati;
     for (const auto& [k, n] : r.mine_per_sensore) c.mine_per_sensore[k] += n;
+    for (const auto& [k, n] : r.spazzate_sonar) c.spazzate_sonar[k] += n;
     c.classi_giuste.insert(r.classi_giuste.begin(), r.classi_giuste.end());
     c.quota_max_m = std::max(c.quota_max_m, r.quota_max_m);
     c.velocita_max_kn = std::max(c.velocita_max_kn, r.velocita_max_kn);
@@ -381,6 +385,9 @@ toml::table scrivi(const StatisticheCumulate& c) {
     toml::table per_sensore;
     for (const auto& [k, n] : c.mine_per_sensore) per_sensore.insert(k, n);
     t.insert("mine_per_sensore", per_sensore);
+    toml::table spazzate;
+    for (const auto& [k, n] : c.spazzate_sonar) spazzate.insert(k, n);
+    t.insert("spazzate_sonar", spazzate);
     toml::array classi;
     for (const auto& k : c.classi_giuste) classi.push_back(k);
     t.insert("classi_giuste", classi);
@@ -435,6 +442,8 @@ StatisticheCumulate leggi(const toml::table& t) {
     c.sorvoli_aerei = i("sorvoli_aerei"); c.siluri_aerei_evitati = i("siluri_aerei_evitati"); c.salvati = i("salvati");
     if (const auto* a = t["mine_per_sensore"].as_table())
         for (const auto& [k, v] : *a) c.mine_per_sensore[std::string(k.str())] = v.value_or(0);
+    if (const auto* a = t["spazzate_sonar"].as_table())
+        for (const auto& [k, v] : *a) c.spazzate_sonar[std::string(k.str())] = v.value_or(0);
     if (const auto* a = t["classi_giuste"].as_array())
         for (const auto& v : *a)
             if (const auto x = v.value<std::string>()) c.classi_giuste.insert(*x);

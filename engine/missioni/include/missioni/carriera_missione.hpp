@@ -23,6 +23,10 @@ struct OpzioniRiassunto {
 
 EsitoPerCarriera riassumi(const Missione& m, const OpzioniRiassunto& o = {});
 
+// L'esito e' un fallimento per la carriera: fallimento, battello perso, richiamo, fuoco amico. Il successo, anche
+// parziale, e la missione ancora in corso no (come la musica del debriefing). Riempie EsitoPerCarriera::missione_fallita
+bool missione_fallita(EsitoDettagliato::Categoria c);
+
 // origine: originale | rapida | editor; seme: il seme registrato delle rapide
 ContestoMissione contesto_carriera(const Missione& m, const RegoleCarriera& r, const std::string& origine = "originale",
                                    std::uint64_t seme = 0);

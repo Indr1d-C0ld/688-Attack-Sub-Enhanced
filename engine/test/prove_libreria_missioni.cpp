@@ -1830,8 +1830,10 @@ TEST_CASE("libreria S15 «L'ancoraggio»: i fanali di fonda; alla bomba a mano l
     }
 }
 
-TEST_CASE("libreria I17 «La soglia di Ekaterina»: lo sbarramento amico col varco; sotto il pack l'americano vede le PMR-2 col "
-          "BQS-15, le aggira e passa dal varco; il rapporto e il Delta" *
+// Dal 19/11/2026 l'americano e' uno Sturgeon (scelta dell'utente): sotto il pack tiene acceso il BQS-8, che guarda le chiglie
+// e non vede le mine; esce per il canale profondo, che passa dal varco
+TEST_CASE("libreria I17 «La soglia di Ekaterina»: lo sbarramento amico col varco; sotto il pack lo Sturgeon accende il BQS-8, "
+          "non vede le PMR-2 e passa dal varco del canale profondo" *
           doctest::skip(!c_e() || !fs::exists(LIBRERIA / "LIB_I17_SOGLIA_DI_EKATERINA.lua"))) {   // fuori dalla libreria per ora
     ScenarioMissione s = scenario("LIB_I17_SOGLIA_DI_EKATERINA");
     CHECK(s.teatro == "kunashir");
@@ -1840,11 +1842,13 @@ TEST_CASE("libreria I17 «La soglia di Ekaterina»: lo sbarramento amico col var
     for (const auto& m : s.mine) {
         CHECK(m.tipo == "pmr2");
         CHECK(m.lato == "urss");
-        CHECK(m.sicura);   // in sicurezza in tempo di pace: inerte, ma il BQS-15 la vede
+        CHECK(m.sicura);   // in sicurezza in tempo di pace: inerte
     }
     int la = -1;
-    for (const auto& u : s.unita)
-        if (u.classe == "los_angeles" && !u.giocatore) la = u.id;
+    for (const auto& u : s.unita) {
+        CHECK(u.classe != "los_angeles");
+        if (u.classe == "sturgeon" && !u.giocatore) la = u.id;
+    }
     REQUIRE(la >= 0);
     const auto zona_di = [&](const std::string& id) { return *std::find_if(s.zone.begin(), s.zone.end(), [&](const ZonaScenario& z) { return z.id == id; }); };
     const ZonaScenario sud = zona_di("sud");
@@ -1857,6 +1861,7 @@ TEST_CASE("libreria I17 «La soglia di Ekaterina»: lo sbarramento amico col var
         if (r.id == "verso_il_pacifico") r.quando[0].valore = 60.0;
     EnhancedPieno x(scrivi(t, "lib_i17"), 1);
     x.m.usa_meteo(Missione::ModoMeteo::realistico);
+    x.m.registra_statistiche(true);   // le spazzate del BQS-8 nelle emissioni (R5)
     const double lat_sbarramento = s.mine.front().pos.y;
     double passa_x = 0.0;
     bool passato = false, sotto = false;
@@ -1870,12 +1875,15 @@ TEST_CASE("libreria I17 «La soglia di Ekaterina»: lo sbarramento amico col var
     REQUIRE(passato);
     CHECK(sotto);
     const auto* viste = x.m.mine_scoperte_ia(la);
-    REQUIRE(viste);
-    CHECK(!viste->empty());   // il BQS-15 sotto la banchisa (disassemblatore, 30/10/2026)
-    // passa lontano dalle mine (piu' di 300 m da ognuna): dal varco
+    CHECK((!viste || viste->empty()));   // il BQS-8 non vede le mine (docs/ricerca/34)
+    int bqs8 = 0;
+    for (const auto& e : x.m.emissioni()) bqs8 += e.unita == la && e.tipo == "sonar" && e.dettaglio == "bqs8";
+    CHECK(bqs8 > 0);   // sotto il pack lo tiene acceso
+    // passa lontano dalle mine (piu' di 250 m da ognuna): dal varco, dove passa il canale profondo
     double vicina = 1e18;
     for (const auto& m : s.mine) vicina = std::min(vicina, std::fabs(m.pos.x - passa_x));
-    MESSAGE("il Los Angeles passa lo sbarramento a " << vicina << " m dalla mina piu' vicina, a " << x.m.tempo() << " s");
+    MESSAGE("lo Sturgeon passa lo sbarramento a " << vicina << " m dalla mina piu' vicina, a " << x.m.tempo() << " s, " << bqs8
+            << " spazzate del BQS-8");
     CHECK(vicina > 250.0);
     CHECK(distanza(x.m.unita().at(la).pos, Vec2{sud.cerchio.x, sud.cerchio.y}) < 20000.0);
     CHECK(x.m.errori().empty());

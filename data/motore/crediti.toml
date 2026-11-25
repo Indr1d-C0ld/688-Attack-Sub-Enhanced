@@ -3902,6 +3902,23 @@ derivati = []
 [[asset]]
 gruppo = "librerie"
 categoria = "terzi"
+titolo = "geodesic (PROJ 9.8.1, GeographicLib 2.2)"
+autore = "Charles Karney"
+licenza = "MIT"
+stato = "attribuzione"
+uso = "compilata nel gioco: la proiezione dei teatri per l'importatore dei file originali (scaricata da https://github.com/OSGeo/PROJ, tag 9.8.1, src/geodesic.c e geodesic.h, il 19/11/2026)"
+url = "https://geographiclib.sourceforge.io"
+file = "engine/terzi/geodesic"
+nota = "la licenza va inclusa con i binari"
+testo_licenza = "engine/terzi/geodesic/LICENSE"
+file_licenza = "geodesic.txt"
+attribuzione = true
+condivisione = false
+derivati = []
+
+[[asset]]
+gruppo = "librerie"
+categoria = "terzi"
 titolo = "doctest"
 autore = "Viktor Kirilov"
 licenza = "MIT"
@@ -5080,6 +5097,36 @@ condivisione = false
 derivati = ["data/missioni/API.md", "data/missioni/asw/SCENE1A.lua", "data/missioni/asw/SCENE7A.lua", "data/missioni/asw/SCENE7B.lua", "data/missioni/asw/SCENE7C.lua", "data/missioni/libreria/LIB_I01_BALENA_DI_FERRO.lua", "data/missioni/libreria/LIB_I01_BALENA_DI_FERRO.m688m", "data/missioni/libreria/LIB_I02_PESCATORE_DI_TERIBERKA.lua", "data/missioni/libreria/LIB_I02_PESCATORE_DI_TERIBERKA.m688m", "data/missioni/libreria/LIB_I03_ACQUE_BASSE.lua", "data/missioni/libreria/LIB_I03_ACQUE_BASSE.m688m", "data/missioni/libreria/LIB_I04_PORTA_DI_ERCOLE.lua", "data/missioni/libreria/LIB_I04_PORTA_DI_ERCOLE.m688m", "data/missioni/libreria/LIB_I05_IL_DISERTORE.lua", "data/missioni/libreria/LIB_I05_IL_DISERTORE.m688m", "data/missioni/libreria/LIB_I06_PONTE_DI_EKATERINA.lua", "data/missioni/libreria/LIB_I06_PONTE_DI_EKATERINA.m688m", "data/missioni/libreria/LIB_I07_LUPO_FERITO.lua", "data/missioni/libreria/LIB_I07_LUPO_FERITO.m688m", "data/missioni/libreria/LIB_I08_OMBRA_LUNGA.lua", "data/missioni/libreria/LIB_I08_OMBRA_LUNGA.m688m", "data/missioni/libreria/LIB_I09_SOTTO_IL_BASTIONE.lua", "data/missioni/libreria/LIB_I09_SOTTO_IL_BASTIONE.m688m", "data/missioni/libreria/LIB_I10_CORSA_AL_RELITTO.lua", "data/missioni/libreria/LIB_I10_CORSA_AL_RELITTO.m688m", "data/missioni/libreria/LIB_I11_IL_PRIMO_ECO.lua", "data/missioni/libreria/LIB_I11_IL_PRIMO_ECO.m688m", "data/missioni/libreria/LIB_I12_FINESTRA_DI_LANCIO.lua", "data/missioni/libreria/LIB_I12_FINESTRA_DI_LANCIO.m688m", "data/missioni/libreria/LIB_I13_SAGOME_NELLO_STRETTO.lua", "data/missioni/libreria/LIB_I13_SAGOME_NELLO_STRETTO.m688m", "data/missioni/libreria/LIB_I14_LEVANTE.lua", "data/missioni/libreria/LIB_I14_LEVANTE.m688m", "data/missioni/libreria/LIB_I15_FANALI.lua", "data/missioni/libreria/LIB_I15_FANALI.m688m", "data/missioni/libreria/LIB_I16_BASTIONE_BIANCO.lua", "data/missioni/libreria/LIB_I16_BASTIONE_BIANCO.m688m", "data/missioni/libreria/LIB_I17_SOGLIA_DI_EKATERINA.lua", "data/missioni/libreria/LIB_I17_SOGLIA_DI_EKATERINA.m688m", "data/missioni/libreria/LIB_S01_VESTFJORD.lua", "data/missioni/libreria/LIB_S01_VESTFJORD.m688m", "data/missioni/libreria/LIB_S02_NAVE_MINERARIA.lua", "data/missioni/libreria/LIB_S02_NAVE_MINERARIA.m688m", "data/missioni/libreria/LIB_S03_QUARANTENA.lua", "data/missioni/libreria/LIB_S03_QUARANTENA.m688m", "data/missioni/libreria/LIB_S04_CAMPANE_D_EDERA.lua", "data/missioni/libreria/LIB_S04_CAMPANE_D_EDERA.m688m", "data/missioni/libreria/LIB_S05_GUARDIANO_DEL_CAVO.lua", "data/missioni/libreria/LIB_S05_GUARDIANO_DEL_CAVO.m688m", "data/missioni/libreria/LIB_S06_PETROLIERE.lua", "data/missioni/libreria/LIB_S06_PETROLIERE.m688m", "data/missioni/libreria/LIB_S07_TAPPO.lua", "data/missioni/libreria/LIB_S07_TAPPO.m688m", "data/missioni/libreria/LIB_S08_VALONA.lua", "data/missioni/libreria/LIB_S08_VALONA.m688m", "data/missioni/libreria/LIB_S09_APORT.lua", "data/missioni/libreria/LIB_S09_APORT.m688m", "data/missioni/libreria/LIB_S10_CAVO_DELLA_FREGATA.lua", "data/missioni/libreria/LIB_S10_CAVO_DELLA_FREGATA.m688m", "data/missioni/libreria/LIB_S11_TENETE_IL_CONFINE.lua", "data/missioni/libreria/LIB_S11_TENETE_IL_CONFINE.m688m", "data/missioni/libreria/LIB_S12_GRUPPO_CACCIATORE.lua", "data/missioni/libreria/LIB_S12_GRUPPO_CACCIATORE.m688m", "data/missioni/libreria/LIB_S13_OUTLAW_SHARK.lua", "data/missioni/libreria/LIB_S13_OUTLAW_SHARK.m688m", "data/missioni/libreria/LIB_S14_PEDINATORE_IN_ATTESA.lua", "data/missioni/libreria/LIB_S14_PEDINATORE_IN_ATTESA.m688m", "data/missioni/libreria/LIB_S15_ANCORAGGIO.lua", "data/missioni/libreria/LIB_S15_ANCORAGGIO.m688m", "data/missioni/libreria/LIB_S16_SCALA.lua", "data/missioni/libreria/LIB_S16_SCALA.m688m", "data/missioni/libreria/LIB_S17_SOTTO_LA_PRORA.lua", "data/missioni/libreria/LIB_S17_SOTTO_LA_PRORA.m688m", "data/missioni/libreria/LIB_S18_ARCIPELAGO.lua", "data/missioni/libreria/LIB_S18_ARCIPELAGO.m688m", "data/missioni/libreria/LIB_S19_PIETRA_SANTA.lua", "data/missioni/libreria/LIB_S19_PIETRA_SANTA.m688m", "data/missioni/libreria/LIB_S20_CINQUECENTO_IARDE.lua", "data/missioni/libreria/LIB_S20_CINQUECENTO_IARDE.m688m", "data/missioni/libreria/LIB_S22_ROTTA_LUNGA.lua", "data/missioni/libreria/LIB_S22_ROTTA_LUNGA.m688m", "data/missioni/libreria/LIB_S23_ACQUA_A_DUE_GRADI.lua", "data/missioni/libreria/LIB_S23_ACQUA_A_DUE_GRADI.m688m", "data/missioni/libreria/LIB_S24_QUOTA_ZERO.lua", "data/missioni/libreria/LIB_S24_QUOTA_ZERO.m688m", "data/missioni/libreria/LIB_S25_OMBRA_DEL_BOOMER.lua", "data/missioni/libreria/LIB_S25_OMBRA_DEL_BOOMER.m688m", "data/missioni/prove/PROVA_M1_ANTINAVE.lua", "data/missioni/prove/PROVA_M2_TLAM.lua", "data/missioni/prove/PROVA_M3_ORIZZONTE.lua", "data/missioni/prove/PROVA_M4_QUADRO.lua", "data/missioni/prove/PROVA_S1G_KPUG_GUERRA.lua", "data/missioni/prove/PROVA_S1_KPUG.lua", "data/missioni/prove/PROVA_S2_PEDINAMENTO.lua", "data/missioni/prove/PROVA_S3A_BASTIONE_ALFA.lua", "data/missioni/prove/PROVA_S3_BASTIONE.lua", "data/missioni/prove/PROVA_S4_DUE_SSN.lua", "data/missioni/prove/PROVA_S5_CONVOGLIO.lua", "data/missioni/prove/PROVA_S6_USCITA.lua", "data/missioni/prove/PROVA_S7_PORTAEREI.lua", "data/missioni/prove/PROVA_S8_LUOGO.lua", "data/missioni/prove/PROVA_T1_EMERSIONE.lua", "data/missioni/prove/PROVA_T2_MISSILI.lua", "data/missioni/prove/PROVA_T3_FUOCO.lua", "data/missioni/prove/PROVA_T4_ELICOTTERO.lua", "data/missioni/prove/PROVA_T5_VOLTA.lua", "data/missioni/prove/PROVA_T6_POLYNYA.lua", "data/missioni/prove/PROVA_T7_MARGINE.lua", "data/missioni/prove/PROVA_T8_FANALI.lua", "data/missioni/prove/PROVA_T9_COSTA.lua", "data/missioni/prove/vetrini.toml", "data/missioni/radio/SCENE0A.lua", "data/missioni/radio/SCENE1A.lua", "data/missioni/radio/SCENE1B.lua", "data/missioni/radio/SCENE1C.lua", "data/missioni/radio/SCENE2A.lua", "data/missioni/radio/SCENE2B.lua", "data/missioni/radio/SCENE2C.lua", "data/missioni/radio/SCENE3B.lua", "data/missioni/radio/SCENE4A.lua", "data/missioni/radio/SCENE5A.lua", "data/missioni/radio/SCENE5B.lua", "data/missioni/radio/SCENE5C.lua", "data/missioni/radio/SCENE6A.lua", "data/missioni/radio/SCENE7A.lua", "data/missioni/radio/SCENE7B.lua", "data/missioni/radio/SCENE7C.lua", "data/missioni/radio/SCENE8A.lua", "data/missioni/radio/SCENE8B.lua", "data/missioni/radio/SCENE8C.lua", "data/missioni/radio/SCENE9A.lua", "data/missioni/radio/SCENE9B.lua", "data/missioni/radio/SCENE9C.lua", "data/motore/apertura/APERTURA_688.lua", "data/motore/apertura/APERTURA_ALFA.lua", "data/motore/esperimenti/allerta_anticipata.m688v", "data/motore/esperimenti/burrasca.m688v", "data/motore/esperimenti/falso_ordine_rientro.m688v", "data/motore/esperimenti/nave_spia.m688v", "data/motore/esperimenti/quadro_m4_krivak.m688v", "data/motore/esperimenti/quadro_m4_spia.m688v", "data/motore/esperimenti/scoppio_nel_transito.m688v", "data/motore/esperimenti/scorta_assente.m688v", "data/motore/esperimenti/sonar_scorta_guasto.m688v", "data/motore/esperimenti/spia_oltre_orizzonte.m688v"]
 
 [[asset]]
+gruppo = "lavoro del progetto"
+categoria = "nostro"
+titolo = "Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox"
+autore = "melchior-688"
+licenza = "del progetto"
+stato = "ok"
+uso = "gli obiettivi e il comandante IA delle missioni originali (servono solo con le missioni importate)"
+url = ""
+file = "data/missioni/obiettivi (scritti a mano), tools/pipeline/sandbox_originali.py"
+nota = "scritti dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; le citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del 18/11/2026: nel pacchetto base)"
+attribuzione = false
+condivisione = false
+derivati = ["data/missioni/obiettivi/SCENE0A.lua", "data/missioni/obiettivi/SCENE1A.lua", "data/missioni/obiettivi/SCENE1B.lua", "data/missioni/obiettivi/SCENE1C.lua", "data/missioni/obiettivi/SCENE2A.lua", "data/missioni/obiettivi/SCENE2B.lua", "data/missioni/obiettivi/SCENE2C.lua", "data/missioni/obiettivi/SCENE3B.lua", "data/missioni/obiettivi/SCENE4A.lua", "data/missioni/obiettivi/SCENE5A.lua", "data/missioni/obiettivi/SCENE5B.lua", "data/missioni/obiettivi/SCENE5C.lua", "data/missioni/obiettivi/SCENE6A.lua", "data/missioni/obiettivi/SCENE7A.lua", "data/missioni/obiettivi/SCENE7B.lua", "data/missioni/obiettivi/SCENE7C.lua", "data/missioni/obiettivi/SCENE8A.lua", "data/missioni/obiettivi/SCENE8B.lua", "data/missioni/obiettivi/SCENE8C.lua", "data/missioni/obiettivi/SCENE9A.lua", "data/missioni/obiettivi/SCENE9B.lua", "data/missioni/obiettivi/SCENE9C.lua", "data/motore/sandbox_originali.toml"]
+
+[[asset]]
+gruppo = "lavoro del progetto"
+categoria = "nostro"
+titolo = "Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni"
+autore = "melchior-688"
+licenza = "del progetto"
+stato = "ok"
+uso = "l'importatore rifa' dalla copia del giocatore i file del 1989 che il pacchetto base non contiene"
+url = ""
+file = "tools/importatore/prepara_ricette.py, docs/30_importatore_originale.md"
+nota = "impronte SHA-256 dei file attesi e dei file letti (non contengono le opere); le traduzioni italiane dei testi del 1989 come patch legata all'impronta dell'inglese della copia del giocatore (D1 del 18/11/2026); nessun testo inglese dell'originale"
+attribuzione = false
+condivisione = false
+derivati = ["data/motore/importazione/attesi.toml", "data/motore/importazione/messaggi_bordo.ricetta.tsv", "data/motore/importazione/posa_scene.toml", "data/motore/importazione/scene_traduzioni.tsv", "data/motore/importazione/versioni.toml"]
+
+[[asset]]
 gruppo = "asset dell'originale"
 categoria = "originale"
 titolo = "688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo"
@@ -5142,14 +5189,14 @@ derivati = ["data/motore/suoni_classici/exp1.t", "data/motore/suoni_classici/pro
 [[asset]]
 gruppo = "asset dell'originale"
 categoria = "originale"
-titolo = "Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del comandante IA della sandbox"
+titolo = "Ricavati dalle missioni del 1989: kit delle missioni rapide"
 autore = "melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic Arts (1988-1989)"
 licenza = "proprietaria"
 stato = "proprietario"
 uso = "derivata"
 url = ""
-file = "tools/rapide/estrai_kit.py, tools/pipeline/sandbox_originali.py"
-nota = "Il kit e' estratto dal codice delle missioni convertite; gli obiettivi riassumono briefing e condizioni di vittoria degli script; il piano della sandbox cita i briefing. Senza le missioni originali non servono"
+file = "tools/rapide/estrai_kit.py"
+nota = "Estratto dal codice delle missioni convertite: stessi vincoli. Lo rifa' l'importatore"
 attribuzione = true
 condivisione = false
-derivati = ["data/missioni/obiettivi/SCENE0A.lua", "data/missioni/obiettivi/SCENE1A.lua", "data/missioni/obiettivi/SCENE1B.lua", "data/missioni/obiettivi/SCENE1C.lua", "data/missioni/obiettivi/SCENE2A.lua", "data/missioni/obiettivi/SCENE2B.lua", "data/missioni/obiettivi/SCENE2C.lua", "data/missioni/obiettivi/SCENE3B.lua", "data/missioni/obiettivi/SCENE4A.lua", "data/missioni/obiettivi/SCENE5A.lua", "data/missioni/obiettivi/SCENE5B.lua", "data/missioni/obiettivi/SCENE5C.lua", "data/missioni/obiettivi/SCENE6A.lua", "data/missioni/obiettivi/SCENE7A.lua", "data/missioni/obiettivi/SCENE7B.lua", "data/missioni/obiettivi/SCENE7C.lua", "data/missioni/obiettivi/SCENE8A.lua", "data/missioni/obiettivi/SCENE8B.lua", "data/missioni/obiettivi/SCENE8C.lua", "data/missioni/obiettivi/SCENE9A.lua", "data/missioni/obiettivi/SCENE9B.lua", "data/missioni/obiettivi/SCENE9C.lua", "data/motore/missioni_rapide/kit_urss.lua", "data/motore/missioni_rapide/kit_usa.lua", "data/motore/sandbox_originali.toml"]
+derivati = ["data/motore/missioni_rapide/kit_urss.lua", "data/motore/missioni_rapide/kit_usa.lua"]

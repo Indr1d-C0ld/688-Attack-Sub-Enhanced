@@ -576,6 +576,13 @@ MESSAGGI_MOTORE.update({
     492: 'Telemetro: galleggiamento sulla linea di mezzo, cursore sulla testa d\'albero ([ ]), poi H.',
 })
 
+# Messaggi del motore in coda al file, dopo le frasi dell'EXE (l'ordine del TSV conta per l'importatore: ricetta e file
+# devono uscire identici). 499: la polynya che si richiude sopra il battello (missione_ghiaccio, registro_missione.cpp);
+# era stata scritta a mano solo nel TSV il 06/11/2026, qui dal 19/11/2026
+MESSAGGI_CODA = {
+    499: 'Ghiaccio nuovo sopra di noi, {COMANDANTE}: la polynya si chiude.',
+}
+
 def esporta_testi():
     d = json.load(open(f'{RADICE}/docs/traduzione/messaggi_bordo.json'))
     exe = json.load(open(f'{RADICE}/docs/traduzione/messaggi_exe.json'))
@@ -588,6 +595,7 @@ def esporta_testi():
         righe.append(f"{k}\t{exe[f'0x{k:02x}']['it']}")
     righe += [f'{k}\t{t}' for k, t in MESSAGGI_MOTORE.items()]
     righe += [f"{k}\t{exe[ds]['it']}" for k, ds in MESSAGGI_EXE_DS.items()]
+    righe += [f'{k}\t{t}' for k, t in MESSAGGI_CODA.items()]
     open(f'{USCITA}/testi/messaggi_bordo.tsv', 'w').write('\n'.join(righe) + '\n')
     return len(righe)
 

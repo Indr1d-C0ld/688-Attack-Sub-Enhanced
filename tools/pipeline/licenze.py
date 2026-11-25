@@ -173,7 +173,16 @@ def proprietari(voci, base, mt32):
     r = ['FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE', '=' * 48, '']
     orig = [v for v in voci if v['categoria'] == 'originale']
     if base:
-        r += [a_capo('Questo pacchetto NON contiene file del gioco originale ne\' brani resi con le ROM MT-32.', ''), '']
+        n = sum(len(v['derivati']) for v in orig)
+        r += [a_capo('Questo pacchetto NON contiene file del gioco originale ne\' brani resi con le ROM MT-32.', ''), '',
+              a_capo(f'Al primo avvio il gioco ricava {n} file dalla copia di 688 Attack Sub (DOS, 1989) del giocatore e li '
+                     'scrive nella sua casa, in ~/.local/share/melchior688/originale/ (o $XDG_DATA_HOME/melchior688/'
+                     'originale). Sono per uso personale di chi possiede il gioco: non si ridistribuiscono. Il pacchetto ne '
+                     'porta solo le impronte (data/motore/importazione/attesi.toml) e le traduzioni italiane dei testi, legate '
+                     'all\'impronta dell\'inglese. Quali sono:', ''), '']
+        for v in orig:
+            r += [v['titolo'], a_capo(f"autori: {v['autore']}"), '  file (nella casa del giocatore, non qui):',
+                  *elenco_file(v['derivati']), '']
         return '\n'.join(r)
     n = sum(len(v['derivati']) for v in orig)
     r += [a_capo(f'{n} file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John '

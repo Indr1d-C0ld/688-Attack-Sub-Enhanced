@@ -38,7 +38,8 @@ constexpr double QUOTA_MAX_IA_M = 300.0;        // senza mai scendere oltre (il 
 constexpr double VELOCITA_MIN_IA_KN = 4.0;
 constexpr double MG70_SL_DB = 210.0, MG70_HZ = 20000.0;   // l'impulso dell'MG-70 (emissioni.mg70 di acustica.toml, STIMA)
 constexpr double MG70_SETTORE_DEG = 60.0, MG70_LOBI_DB = 20.0;
-constexpr double BQS8_SL_DB = 205.0, BQS8_HZ = 40000.0;   // il BQS-8 degli Sturgeon (emissioni.bqs8, docs/ricerca/34: STIMA)
+constexpr double MG70_IMPULSO_S = 0.01;
+constexpr double BQS8_SL_DB = 205.0, BQS8_HZ = 40000.0, BQS8_IMPULSO_S = 0.005;   // il BQS-8 degli Sturgeon (emissioni.bqs8, docs/ricerca/34: STIMA)
 constexpr double MARGINE_CHIGLIA_M = 10.0;      // la chiglia-ostacolo: fino a 10 m sopra la cima della vela
 constexpr double VOLTA_BASSA_M = 15.0;          // l'avviso: la volta a meno di 15 m sopra la cima della vela (STIMA)
 constexpr double URTO_DI_NUOVO_S = 20.0;        // un urto per chiglia: il prossimo dopo 20 s
@@ -163,7 +164,7 @@ void Missione::passo_ghiaccio(double dt) {
         }
         // le chiglie: il BQS-15 acceso dei Los Angeles (l'impulso lo emette spazzata_bqs15); il BQS-8 dello Sturgeon del
         // giocatore quando l'ha acceso (docs/ricerca/34); l'MG-70 dei sovietici e il BQS-8 degli Sturgeon dell'IA salvo in
-        // silenzio. L'impulso, fuori dai Los Angeles, qui: quello del sistema
+        // silenzio. L'impulso, fuori dai Los Angeles, qui: quello del sistema, che gli altri sentono come il BQS-15
         const bool los_angeles = ha_bqs15(u.classe);
         const bool a_comando = los_angeles || (del_giocatore && v->bqs && !v->bqs->mine);
         if (v->bqs && (a_comando ? bqs15_.count(id) > 0 : sonda) && tempo_ + 1e-9 >= v->prossima_spazzata) {   // col sonar del fondo
@@ -171,8 +172,8 @@ void Missione::passo_ghiaccio(double dt) {
             spazzata_volta(u);
             if (!los_angeles) {
                 const bool bqs8 = v->bqs->emissione == "bqs8";
-                emetti_impulso(id, v->bqs->emissione, bqs8 ? BQS8_SL_DB : MG70_SL_DB, bqs8 ? BQS8_HZ : MG70_HZ,
-                               bqs8 ? v->bqs->settore_az_deg : MG70_SETTORE_DEG, MG70_LOBI_DB);
+                spazzata_udibile(u, v->bqs->emissione, bqs8 ? BQS8_SL_DB : MG70_SL_DB, bqs8 ? BQS8_HZ : MG70_HZ,
+                                 bqs8 ? BQS8_IMPULSO_S : MG70_IMPULSO_S, bqs8 ? v->bqs->settore_az_deg : MG70_SETTORE_DEG, MG70_LOBI_DB);
             }
         }
         if (tempo_ < v->prossimi_avvisi) continue;

@@ -196,7 +196,7 @@ tasto = [
     { uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "sopra la carta la ingrandisce o la riduce, attorno al punto sotto il cursore; trascinare sposta la carta" },
     { uso = ["campo:stazione"], tasti = ["comando:stazione_armi"], cosa = "la sala siluri: il carico (cap. 6)" },
     { uso = ["campo:invio"], cosa = "in mare" },
-    { uso = ["campo:esc"], cosa = "rifiuta la missione" },
+    { uso = ["campo:esc"], cosa = "rifiuta la missione e torna alla scelta della missione" },
     { uso = ["campo:clic"], cosa = "accende o spegne un livello dal pannello dei livelli; nel piede i tre pulsanti" },
 ]
 
@@ -490,6 +490,21 @@ tasto = [
 
 # --- la schermata dei comandi in partita (F11; manuale_tasti.py la genera in data/motore/comandi_schermata.toml) -------
 # I consigli, in evidenza in cima alla scheda. {comando:NOME} si scrive coi tasti di quel comando.
+
+[[schermata]]
+titolo = "File del gioco originale (pacchetto base, al primo avvio o con --schermata importazione)"
+funzioni = ["schermata_importazione.cpp:SchermataImportazione::comandi"]
+nota = "Cap. 13. La schermata usa il font del progetto: quello dell'originale arriva proprio dall'importazione."
+tasto = [
+    { uso = ["campo:su_giu"], cosa = "la copia del gioco nell'elenco di quelle trovate" },
+    { uso = ["campo:cifre"], tasti = ["pulsanti:1-9"], cosa = "importa dalla copia con quel numero" },
+    { uso = ["lettera:C"], tasti = ["fisso:C"], cosa = "la finestra di sistema per scegliere la cartella del gioco" },
+    { uso = ["lettera:P"], tasti = ["fisso:P"], cosa = "scrive a mano il percorso della cartella o dello zip" },
+    { uso = ["campo:testo", "campo:cancella"], tasti = ["fisso:lettere", "fisso:Backspace"], cosa = "il percorso: le lettere lo scrivono, Backspace cancella" },
+    { uso = ["lettera:R"], tasti = ["fisso:R"], cosa = "cerca di nuovo le copie" },
+    { uso = ["campo:invio"], cosa = "importa dalla copia scelta (o dal percorso scritto); alla fine, gioca" },
+    { uso = ["campo:esc"], cosa = "esce; mentre si scrive il percorso, torna all'elenco; dopo il rapporto, riprova" },
+]
 
 [[consiglio]]
 scheda = "F5"

@@ -265,6 +265,7 @@ eventi), che si possono cambiare prima di partire.
 | S6 - L'uscita del Typhoon | Un Typhoon esce da Kola con la nave spia e i pescherecci; un SSN aspetta fuori. | 120 min |
 | S7 - La crisi diventa guerra | Un gruppo portaerei e un Victor: la crisi diventa guerra, e ogni unità lo sa in tempi diversi. | 120 min |
 | S8 - La parte del luogo | La parte del luogo: una Koni in crisi con gli USA e in pace con l'URSS caccia solo il 688, e a 15 minuti dichiara la guerra. | 60 min |
+| S9 - Lo Sturgeon sotto il pack | Uno Sturgeon sotto il pack di Okhotsk: il BQS-8 lo guida sotto le chiglie, e la sua spazzata si sente. Un Victor III e l'Alfa lo cercano. | 60 min |
 | M3 - Oltre l'orizzonte | Uno Slava e due Perry a 120 km, in guerra: nessuno vede l'altro. Da sola non succede nulla; è la scena dell'esperimento della spia. | 60 min |
 | M1 - Antinave con scorta e un neutrale *(in ritaratura: non ancora nella libreria)* | Harpoon su uno Slava con due Krivak e un cargo neutrale dentro la scatola: il seeker prende il primo eco. | 60 min |
 | M2 - TLAM: area di lancio e navigazione incerta *(in ritaratura: non ancora nella libreria)* | Una missione TLAM dalla libreria di bordo: l'area di lancio, la navigazione incerta e l'ordine dalla radio. | 240 min |

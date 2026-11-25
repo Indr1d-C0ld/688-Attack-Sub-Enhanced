@@ -254,6 +254,26 @@ TEST_CASE("briefing: una pressione gira una pagina sola, per quanto duri" * doct
     CHECK(b->pagina_ordini() == 1);
 }
 
+// Difetto della release (18/11/2026): Esc nella sala briefing aperta dal menu chiudeva il gioco. Dal menu l'Esc, e il suo
+// pulsante nel piede, riportano alla scelta della missione; da riga di comando (--briefing) restano il rifiuto che esce
+TEST_CASE("briefing: Esc dalla sala aperta dal menu torna alla scelta, non chiude il gioco" * doctest::skip(!CON_DATI)) {
+    const Missione m(M688_MISSIONI "/SCENE1A.lua", 1, false);
+    Comandi esc;
+    esc.esc = true;
+    Comandi clic_esc;
+    clic_esc.clic.push_back({100, 460});   // il primo tasto del piede: «ESC RIFIUTA LA MISSIONE»
+    SchermataBriefing da_riga(m, false, false, StileCarta::vga, M688_DATI);
+    CHECK(da_riga.comandi(esc, 0.02) == SchermataBriefing::Uscita::rifiuta);
+    CHECK(da_riga.comandi(clic_esc, 0.02) == SchermataBriefing::Uscita::rifiuta);
+    SchermataBriefing dal_menu(m, false, false, StileCarta::vga, M688_DATI);
+    dal_menu.aperta_dal_menu(true);
+    CHECK(dal_menu.comandi(esc, 0.02) == SchermataBriefing::Uscita::scelta);
+    CHECK(dal_menu.comandi(clic_esc, 0.02) == SchermataBriefing::Uscita::scelta);
+    Comandi invio;   // gli altri tasti non cambiano
+    invio.invio = true;
+    CHECK(dal_menu.comandi(invio, 0.02) == SchermataBriefing::Uscita::in_mare);
+}
+
 TEST_CASE("bacheca: una pressione sposta di un medaglione solo, per quanto duri" * doctest::skip(!CON_DATI)) {
     CartellaProva cartella;
     Finestra& w = finestra();

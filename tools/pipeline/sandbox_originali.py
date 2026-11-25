@@ -24,6 +24,7 @@ Campi (metri di missione, x verso est, y verso nord; velocita' in nodi):
 - tubi: le armi del catalogo del carico (data/motore/carico.toml) nei tubi 1..n alla partenza (nei pozzi sul Flight II).
 Numeri STIMA DI GIOCO dove non vengono dal briefing o dagli script (quote, velocita' di dottrina, distanze di stazione).
 Uso: sandbox_originali.py <radice del progetto>"""
+import json
 import os
 import re
 import sys
@@ -228,6 +229,27 @@ ORDINE = ['condotta', 'fonte', 'armi', 'classi', 'quota_m', 'velocita_kn', 'semi
           'limite', 'pim', 'avanti_m', 'distanza_m', 'ping_m', 'attesa_s', 'tubi']
 
 
+def accorcia_citazioni(radice, scena, fonte):
+    """D2 del 18/11/2026: il piano va nel pacchetto base, senza le frasi lunghe dei briefing del 1989. Una citazione oltre
+    8 parole diventa le sue prime 6 e il riferimento al paragrafo del briefing (id dell'inglese, come in
+    docs/traduzione/scene) o al manuale. Qui nello script restano intere, per chi lo legge."""
+    paragrafi = []
+    p = os.path.join(radice, 'docs', 'traduzione', 'scene', f'{scena}.json')
+    if os.path.exists(p):
+        paragrafi = [x for pg in json.load(open(p, encoding='utf-8'))['pagine'] for x in pg['paragrafi']]
+
+    def breve(m):
+        q = m.group(1)
+        parole = q.split()
+        if len(parole) <= 8:
+            return m.group(0)
+        pezzo = q.split('...')[0].strip()
+        trovato = next((x['id'] for x in paragrafi if pezzo and pezzo in x['en']), None)
+        dove = f'paragrafo {trovato}' if trovato else 'manuale' if 'manuale' in m.string[max(0, m.start() - 14):m.start()] else 'briefing'
+        return '«' + ' '.join(parole[:6]).rstrip('.') + '…» (' + dove + ')'
+    return re.sub(r'«(.*?)»', breve, fonte)
+
+
 def main(radice):
     cartella = os.path.join(radice, 'data', 'missioni')
     scene = {f[:-4]: Scena(os.path.join(cartella, f)) for f in sorted(os.listdir(cartella)) if re.match(r'SCENE\w+\.lua$', f)}
@@ -239,6 +261,7 @@ def main(radice):
              '# tools/pipeline/sandbox_originali.py: non modificare a mano). Campi e fonti: vedi lo script.', '']
     for k in sorted(p):
         righe.append(f'[{k}]')
+        p[k]['fonte'] = accorcia_citazioni(radice, k, p[k].get('fonte', ''))
         for campo in ORDINE:
             if campo in p[k]:
                 righe.append(f'{campo} = {toml_valore(p[k][campo])}')

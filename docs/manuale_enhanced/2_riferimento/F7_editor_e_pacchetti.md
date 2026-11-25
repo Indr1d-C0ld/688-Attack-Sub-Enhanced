@@ -112,7 +112,7 @@ sua unità: quella di una condizione «unità in zona», altrimenti il giocatore
 | unità in superficie, in avaria, a rimorchio | un diesel emerso; un'unità in avaria o incagliata; a rimorchio |
 | giocatore ha trasmesso | il giocatore ha fatto una trasmissione di un tipo (contatto, attacco, situazione, conferma, richiesta, previsione) dopo N secondi |
 | evento | nel registro c'è un evento con quel nome (incaglio, collisione, colpo d'esercitazione…) dopo N secondi |
-| unità classifica | il sonarista di un'unità dell'IA ha classificato un'altra unità (il giocatore, se non indicata) almeno con una confidenza: NONSUB, POSSUB, PROBSUB, CERTSUB; o il suo contatto è lungo (Enhanced) |
+| unità classifica | il sonarista di un'unità dell'IA ha classificato un'altra unità (il giocatore, se non indicata) almeno con una confidenza: NONSUB, POSSUB, PROBSUB, CERTSUB (CERTSUB solo a vista: dall'acustica il sonarista arriva a PROBSUB, C5 §2.5); o il suo contatto è lungo (Enhanced) |
 | giocatore vicino a | il giocatore è a meno di N metri da un'unità (la posizione vera: la regola fa da arbitro) |
 
 **Azioni** (`AzioneScenario::Tipo`):
@@ -315,6 +315,7 @@ la data del loro file (`app/data_missione.hpp`), come dal menu, e `--data` e `--
 | `PROVA_S6_USCITA` | S6 - L'uscita del Typhoon | Alfa | Mare di Barents, approcci a Kola | pace |
 | `PROVA_S7_PORTAEREI` | S7 - La crisi diventa guerra | 688 | Stretto di Gibilterra | crisi |
 | `PROVA_S8_LUOGO` | S8 - La parte del luogo | 688 | Canale d'Otranto | pace |
+| `PROVA_S9_STURGEON_PACK` | S9 - Lo Sturgeon sotto il pack | Alfa | Passo di Kunashir e Mare di Okhotsk | pace |
 | `PROVA_T1_EMERSIONE` | T1 - Un sottomarino colpito torna su | 688 | Margine della Piattaforma Celtica | pace |
 | `PROVA_T2_MISSILI` | T2 - Missili nel mare grosso | 688 | Fær Øer e Mar di Norvegia | pace |
 | `PROVA_T3_FUOCO` | T3 - Il fuoco di notte | Alfa | Margine della Piattaforma Celtica | guerra |

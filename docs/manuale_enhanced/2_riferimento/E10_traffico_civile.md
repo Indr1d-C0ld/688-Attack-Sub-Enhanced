@@ -57,10 +57,17 @@ navi nella stessa partita, anche in una ripresa.
   - a doppio senso sta a destra dell'asse, da un decimo della larghezza in su (σ un quarto della larghezza);
   - a senso unico è attorno all'asse.
 - Ai vertici della spezzata lo scarto gira su 3 km.
+- Lo scarto resta in acqua. Per ogni corsia, e per ogni lato, la missione calcola una volta lo scarto più largo in acqua
+  (almeno 10 m di fondale) ogni 500 m lungo l'asse, a passi di 250 m di lato. Il limite si stringe al più di 200 m per
+  km percorso, quindi una nave larga dell'asse gli si accosta prima di uno stretto e si riallarga dopo, senza salti.
+  Prima della correzione del 24/11/2026 la corsia dei pescherecci sovietici in transito alle Faroe, larga 27,8 km,
+  portava BMRT e pescherecci fino a 12 km dall'asse, sopra le isole.
 
 **Zone di pesca.** Ogni peschereccio rimorchia da un punto della zona a uno vicino, entro 15 km, alla velocità della
 zona (±20%). I rimorchi partono dall'inizio della partita, ognuno a metà di un rimorchio: la stessa barca anche in
-una ripresa.
+una ripresa. Il peschereccio rimorchia solo verso i vicini che raggiunge senza toccare terra (un campione ogni 250 m,
+almeno 10 m di fondale); se non ne ha, resta sul suo punto, al lavoro. Prima un BMRT della I17 rimorchiava sopra
+Iturup.
 
 **I mesi e l'ora.** Corsie e zone con i mesi valgono solo in quei mesi: il mese è quello della missione (la sua data,
 o quello di riserva del teatro). L'ora locale degli orari è l'ora solare: l'ora UTC della missione più la longitudine
@@ -73,7 +80,7 @@ del centro diviso 15.
   può rientrare col suo indice.
 - La firma di ogni nave è l'individuo del capitolo C4, 2.10.
 - **Fuga:** vicino a un'esplosione la missione chiama `fuggi`. La nave si allontana alla velocità massima del suo
-  individuo, e finita la fuga torna in rotta in 10 minuti.
+  individuo, e finita la fuga torna in rotta in 10 minuti. Se la fuga porta verso terra, la nave si ferma alla costa.
 - **Perdita:** colpita, affondata o incagliata, la nave esce dal traffico per sempre (`perduta`), e il resto lo fa la
   missione come per ogni nave.
 
@@ -168,7 +175,18 @@ Volume 1: capitolo 3 (il traffico civile sul sonar) e capitolo 11 (il codice par
 - «le navi scorrono, a destra nel doppio senso, e i pescherecci restano sul banco»;
 - «il tetto tiene le più vicine, le uscite e le entrate seguono il giocatore»;
 - «i traghetti di linea partono all'ora, e le navi fuggono e si perdono»;
-- «i file dei teatri si caricano e le corsie hanno tipi noti».
+- «i file dei teatri si caricano e le corsie hanno tipi noti»;
+- «col controllo dell'acqua i rimorchi dei pescherecci non attraversano un'isola»: 7586 passi sull'isola senza
+  controllo, 0 con;
+- «un peschereccio senza vicini raggiungibili resta sul suo punto»;
+- «col controllo dell'acqua lo scarto laterale delle corsie resta fuori dalle isole»: uno stretto largo 3 km su una
+  corsia larga 20 km, 5909 passi sulle isole senza controllo e 0 con. La nave si sposta di lato al più di 0,2 m per
+  metro avanti, e una nave in fuga verso l'isola si ferma alla costa.
+
+Il controllo su tutte le missioni (24/11/2026, `tools/re/prove/sonarista_b/terra.sh`): ogni missione della libreria e
+scena originale sui semi 1 e 2, più le scene di prova, 7200 s col traffico, con la posizione di ogni unità ogni 10 minuti.
+Prima della correzione delle corsie c'erano 148 posizioni di navi con meno di 3 m d'acqua; dopo, nessuna, e nessun
+sottomarino sotto il fondo.
 
 `test/prove_traffico_missione.cpp` (`traffico nella missione:`):
 - «spento di norma, acceso con le navi vere sotto il tetto»;
@@ -189,7 +207,11 @@ file si scrive comunque.
 
 - Le navi non si evitano fra loro: lo scarto laterale le separa, ma due che si sorpassano allo stesso scarto possono
   sovrapporsi. Non si urtano, perché la missione non guarda le collisioni fra navi (capitolo E3).
-- Le navi del traffico non evitano il giocatore né le secche: seguono la corsia, validata sul fondale dal pipeline.
+- Le navi del traffico non evitano il giocatore. Le secche le evitano solo attraverso la corsia validata dal pipeline e il
+  controllo dell'acqua sullo scarto. Se l'asse stesso tocca terra, è un errore dei dati da correggere nel pipeline:
+  oggi il controllo non ne trova.
+- Il controllo dell'acqua vale solo nella missione, che ha il fondale. Il modulo da solo, nelle prove, si comporta come
+  prima, bit per bit.
 - L'ora degli orari è l'ora solare del centro del teatro, non l'ora legale del porto.
 - Niente ora del giorno per la pesca: le lampare di notte e il rientro in porto la sera non ci sono. Niente ghiaccio
   che chiude le rotte, a parte i mesi dei rompighiaccio.

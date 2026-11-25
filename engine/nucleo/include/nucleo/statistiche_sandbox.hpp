@@ -70,6 +70,7 @@ struct EsposizioneUnita {
     int unita = -1;
     double periscopio_s = 0.0, antenna_s = 0.0, schiera_s = 0.0, radar_s = 0.0;
     int ping = 0, radio = 0;
+    int sonar = 0;                 // spazzate dei sonar per mine e ghiaccio (BQS-15, BQS-8, MG-70, MG-24)
     int contro_scoperte = 0;       // contatti nuovi su di lei via ESM o mentre emetteva
 };
 
@@ -93,7 +94,7 @@ struct StatParte {
     double gambe_medie = -1.0;                                // della TMA
     // esposizione: medie su tutte le unita' della parte (anche quelle senza alberi), somme
     double periscopio_medio_s = -1.0, antenna_media_s = -1.0, radar_medio_s = -1.0;
-    int ping = 0, radio = 0, contro_scoperte = 0;
+    int ping = 0, radio = 0, contro_scoperte = 0, sonar = 0;
     // navigazione: le unita' che navigano a stima
     double errore_nav_medio_m = -1.0, errore_nav_max_m = -1.0;
     int punti_nave = 0;

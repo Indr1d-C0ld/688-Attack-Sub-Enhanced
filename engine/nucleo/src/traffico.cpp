@@ -18,6 +18,10 @@ constexpr double VICINI_PESCA_M = 15000.0;   // un rimorchio va da un punto dell
 constexpr double RIENTRO_S = 600.0;          // dopo la fuga la nave torna in rotta in 10 minuti
 constexpr double SCAVALCA_M = 10000.0;       // una nave fuori dal tetto entra se e' piu' vicina di 10 km della piu' lontana
 constexpr int SCAMBI_PER_PASSO = 2;
+constexpr double PASSO_LIBERO_M = 500.0;     // il profilo dell'acqua libera di una corsia: un campione ogni 500 m
+constexpr double PASSO_LATERALE_M = 250.0;   // di lato, a passi di 250 m fino alla larghezza della corsia
+constexpr double STRINGE_M_PER_M = 0.2;      // lo scarto si stringe al piu' di 200 m per km percorso (STIMA)
+constexpr double LIBERO_TUTTO = 1e12;        // acqua fino in fondo alla ricerca: nessun limite
 
 std::uint64_t mescola(std::uint64_t z) {
     z += 0x9e3779b97f4a7c15ull;
@@ -177,6 +181,56 @@ Traffico::Traffico(const RotteTraffico& rotte, const CatalogoAcustico& catalogo,
     }
 }
 
+void Traffico::usa_acqua(std::function<bool(Vec2, Vec2)> tratto_in_acqua) {
+    acqua_ = std::move(tratto_in_acqua);
+    vicini_in_acqua_.clear();
+    for (std::size_t ci = 0; ci < rotte_.corsie.size(); ++ci) {
+        const CorsiaTraffico& c = rotte_.corsie[ci];
+        Geometria& g = geometrie_[ci];
+        const double lunghezza = g.cumulata.back();
+        const std::size_t n = static_cast<std::size_t>(std::ceil(lunghezza / PASSO_LIBERO_M)) + 1;
+        const double fino = std::max(c.larghezza_m, PASSO_LATERALE_M);
+        for (int lato = 0; lato < 2; ++lato) {
+            std::vector<double>& l = g.libero[static_cast<std::size_t>(lato)];
+            l.assign(n, 0.0);
+            for (std::size_t k = 0; k < n; ++k) {
+                const double x = std::min(static_cast<double>(k) * PASSO_LIBERO_M, lunghezza);
+                const auto punto = [&](double d) { return sulla_spezzata(c.punti, g.cumulata, x, false, lato == 0 ? d : -d); };
+                Vec2 p = punto(0.0);
+                if (!acqua_(p, p)) continue;   // l'asse stesso a terra: la nave sta sull'asse (da correggere nei dati)
+                double d = 0.0;
+                for (; d < fino; d += PASSO_LATERALE_M) {
+                    const Vec2 q = punto(std::min(d + PASSO_LATERALE_M, fino));
+                    if (!acqua_(p, q)) break;
+                    p = q;
+                }
+                l[k] = d >= fino ? LIBERO_TUTTO : d;
+            }
+            // addolcito: il limite cresce al piu' di STRINGE_M_PER_M per metro dal punto piu' stretto, avanti e indietro
+            const double salto = STRINGE_M_PER_M * PASSO_LIBERO_M;
+            for (std::size_t k = 1; k < n; ++k) l[k] = std::min(l[k], l[k - 1] + salto);
+            for (std::size_t k = n - 1; k-- > 0;) l[k] = std::min(l[k], l[k + 1] + salto);
+            // prudente: ogni campione e' il minimo coi vicini, cosi' l'interpolazione fra due campioni non supera nessuno dei due
+            // (una costa fra due campioni non resta tagliata dalla retta)
+            std::vector<double> m = l;
+            for (std::size_t k = 0; k < n; ++k) {
+                if (k > 0) m[k] = std::min(m[k], l[k - 1]);
+                if (k + 1 < n) m[k] = std::min(m[k], l[k + 1]);
+            }
+            l = std::move(m);
+        }
+    }
+}
+
+double Traffico::scarto_libero(const Geometria& g, double x, double scarto) {
+    const std::vector<double>& l = g.libero[scarto >= 0.0 ? 0 : 1];
+    if (l.empty()) return scarto;
+    const double f = std::clamp(x / PASSO_LIBERO_M, 0.0, static_cast<double>(l.size() - 1));
+    const std::size_t i = std::min(static_cast<std::size_t>(f), l.size() - 1), j = std::min(i + 1, l.size() - 1);
+    const double lim = l[i] + (l[j] - l[i]) * (f - static_cast<double>(i));
+    return std::copysign(std::min(std::fabs(scarto), lim), scarto);
+}
+
 void Traffico::da_corsie(std::vector<Candidata>& out, double t, Vec2 centro, double ora_locale) const {
     for (std::size_t ci = 0; ci < rotte_.corsie.size(); ++ci) {
         const CorsiaTraffico& c = rotte_.corsie[ci];
@@ -219,9 +273,15 @@ void Traffico::da_corsie(std::vector<Candidata>& out, double t, Vec2 centro, dou
                 // a destra dell'asse a doppio senso, attorno all'asse a senso unico (sigma un quarto della larghezza)
                 const double sigma = 0.25 * c.larghezza_m;
                 const double scarto = c.doppio_senso ? 0.1 * c.larghezza_m + std::fabs(normale(k ^ 5u)) * sigma : normale(k ^ 5u) * sigma;
-                const Vec2 pos = sulla_spezzata(c.punti, g.cumulata, s, senso == 1, scarto);
+                // lo scarto nel verso diretto (sulla_spezzata lo gira per il senso inverso), ridotto all'acqua libera
+                const auto lungo = [&](double si) {
+                    const double x = senso == 1 ? lunghezza - si : si;
+                    const double o = scarto_libero(g, x, senso == 1 ? -scarto : scarto);
+                    return sulla_spezzata(c.punti, g.cumulata, si, senso == 1, senso == 1 ? -o : o);
+                };
+                const Vec2 pos = lungo(s);
                 if (distanza(pos, centro) > margine_m_) continue;
-                const Vec2 avanti = sulla_spezzata(c.punti, g.cumulata, std::min(s + 100.0, lunghezza), senso == 1, scarto);
+                const Vec2 avanti = lungo(std::min(s + 100.0, lunghezza));
                 Candidata x;
                 x.chiave = k;
                 x.tipo = tipo;
@@ -248,7 +308,14 @@ void Traffico::da_zone(std::vector<Candidata>& out, double t, Vec2 centro) {
             std::vector<int> vicini;
             for (std::size_t i = 0; i < np; ++i)
                 if (static_cast<int>(i) != r.a && distanza(da, z.punti[i]) < VICINI_PESCA_M) vicini.push_back(static_cast<int>(i));
-            const int a = vicini.empty() ? static_cast<int>(mescola(k) % np) : vicini[mescola(k) % vicini.size()];
+            int a = vicini.empty() ? static_cast<int>(mescola(k) % np) : vicini[mescola(k) % vicini.size()];
+            if (acqua_) {   // solo i vicini che si raggiungono in acqua; nessuno: resta sul punto
+                auto [it, nuovo] = vicini_in_acqua_.try_emplace({static_cast<int>(zi), r.a});
+                if (nuovo)
+                    for (const int i : vicini)
+                        if (acqua_(da, z.punti[static_cast<std::size_t>(i)])) it->second.push_back(i);
+                a = it->second.empty() ? r.a : it->second[mescola(k) % it->second.size()];
+            }
             const double v = z.velocita_kn * (0.8 + 0.4 * u01(k ^ 9u)) * NODO;
             r.da = r.a;
             r.a = a;
@@ -322,7 +389,8 @@ NaveTraffico Traffico::nave_da(const Candidata& c, Stato& st, double t, double d
     n.attivita = c.attivita;
     if (st.fuga_fino_s > t) {   // in fuga: via dal punto, alla velocita' massima
         const Vec2 via = unitario(meno(st.pos_fuga, st.fuga_da));
-        st.pos_fuga = piu(st.pos_fuga, per(via, st.individuo.velocita_max_kn * NODO * dt));
+        const Vec2 dopo = piu(st.pos_fuga, per(via, st.individuo.velocita_max_kn * NODO * dt));
+        if (!acqua_ || acqua_(st.pos_fuga, dopo)) st.pos_fuga = dopo;   // alla costa si ferma
         st.scarto = meno(st.pos_fuga, c.pos);
         st.scarto_da_s = t;
         n.pos = st.pos_fuga;

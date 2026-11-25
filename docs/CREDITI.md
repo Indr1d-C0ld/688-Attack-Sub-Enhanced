@@ -15,7 +15,7 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 - **688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua** — John W. Ratcliff, Paul Grace e Randall Breen (progetto); Electronic Arts (1988-1989), proprietaria. Derivati: `data/missioni/SCENE0A.lua`, `data/missioni/SCENE1A.lua`, `data/missioni/SCENE1B.lua`, `data/missioni/SCENE1C.lua`, `data/missioni/SCENE2A.lua`, `data/missioni/SCENE2B.lua` …. Conversione degli scenari originali: stessi vincoli dei file da cui derivano.
 - **688 Attack Sub (1989): musica dei titoli (AdLib, Tandy, Covox)** — Rob Hubbard (musica); Electronic Arts (1988-1989), proprietaria. Derivati: `data/motore/musica/titolo_adlib.wav`, `data/motore/musica/titolo_covox.wav`, `data/motore/musica/titolo_tandy.wav`. Copiati o convertiti dai file del gioco originale: non ridistribuibili. Vanno estratti dalla copia del giocatore al primo avvio (o forniti a parte da chi ne ha i diritti). Rese dal sequencer di CALLS.EXE.
 - **688 Attack Sub (1989): i sei campioni .T del classico** — Rob Hubbard (effetti sonori, crediti della scatola); Electronic Arts (1988-1989), proprietaria. Derivati: `data/motore/suoni_classici/exp1.t`, `data/motore/suoni_classici/prop2.t`, `data/motore/suoni_classici/propv2.t`, `data/motore/suoni_classici/sonar1.t`, `data/motore/suoni_classici/torpramp.t`, `data/motore/suoni_classici/whale2.t`. Copiati o convertiti dai file del gioco originale: non ridistribuibili. Vanno estratti dalla copia del giocatore al primo avvio (o forniti a parte da chi ne ha i diritti). Copiati senza modifiche.
-- **Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del comandante IA della sandbox** — melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic Arts (1988-1989), proprietaria. Derivati: `data/missioni/obiettivi/SCENE0A.lua`, `data/missioni/obiettivi/SCENE1A.lua`, `data/missioni/obiettivi/SCENE1B.lua`, `data/missioni/obiettivi/SCENE1C.lua`, `data/missioni/obiettivi/SCENE2A.lua`, `data/missioni/obiettivi/SCENE2B.lua` …. Il kit e' estratto dal codice delle missioni convertite; gli obiettivi riassumono briefing e condizioni di vittoria degli script; il piano della sandbox cita i briefing. Senza le missioni originali non servono.
+- **Ricavati dalle missioni del 1989: kit delle missioni rapide** — melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic Arts (1988-1989), proprietaria. Derivati: `data/motore/missioni_rapide/kit_urss.lua`, `data/motore/missioni_rapide/kit_usa.lua`. Estratto dal codice delle missioni convertite: stessi vincoli. Lo rifa' l'importatore.
 
 ### CC BY-SA: i file derivati vanno distribuiti con la stessa licenza e attribuiti
 
@@ -39,6 +39,7 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 - **ymfm** — Aaron Giles, BSD 3-Clause ([pagina](https://github.com/aaronsgiles/ymfm)). La licenza va inclusa con i binari.
 - **SDL3 3.2.10** — Sam Lantinga e collaboratori, zlib ([pagina](https://www.libsdl.org)). La licenza va inclusa con i binari.
 - **sndio 1.10** — Alexandre Ratchov e collaboratori, ISC ([pagina](https://sndio.org)). La licenza va inclusa con i binari.
+- **geodesic (PROJ 9.8.1, GeographicLib 2.2)** — Charles Karney, MIT ([pagina](https://geographiclib.sourceforge.io)). La licenza va inclusa con i binari.
 - **doctest** — Viktor Kirilov, MIT ([pagina](https://github.com/doctest/doctest)). Non distribuita.
 - **libmt32emu (Munt) 2.8.3** — Dean Beeler, Jerome Fisher e il gruppo Munt (mt32emu/AUTHORS.txt), LGPL-2.1+ ([pagina](https://github.com/munt/munt)). Le ROM dell'MT-32 restano dell'utente, fuori dal progetto.
 - **Charis 7.000** — SIL Global (1997-2025), nomi riservati «Charis» e «SIL», SIL OFL 1.1 ([pagina](https://software.sil.org/charis/)). Incorporato nei PDF del manuale: la licenza va con i PDF.
@@ -248,6 +249,7 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 | [ymfm](https://github.com/aaronsgiles/ymfm) | Aaron Giles | BSD 3-Clause | attribuzione |  |
 | [SDL3 3.2.10](https://www.libsdl.org) | Sam Lantinga e collaboratori | zlib | attribuzione |  |
 | [sndio 1.10](https://sndio.org) | Alexandre Ratchov e collaboratori | ISC | attribuzione |  |
+| [geodesic (PROJ 9.8.1, GeographicLib 2.2)](https://geographiclib.sourceforge.io) | Charles Karney | MIT | attribuzione |  |
 | [doctest](https://github.com/doctest/doctest) | Viktor Kirilov | MIT | attribuzione |  |
 | [libmt32emu (Munt) 2.8.3](https://github.com/munt/munt) | Dean Beeler, Jerome Fisher e il gruppo Munt (mt32emu/AUTHORS.txt) | LGPL-2.1+ | attribuzione |  |
 
@@ -351,6 +353,8 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 | Foto del Museo digitalizzate «alla 1989» (320x200, 16 grigi) | melchior-688 | del progetto | ok | aereo.be12_foto1.img, aereo.il38_foto1.img, aereo.il38_foto2.img, aereo.p3c_foto1.img … |
 | Fondali, carte d'epoca, carte delle basi, profili del suono, toponimi e traffico dei teatri | melchior-688 | del progetto | ok | alboran.fdl, baltijsk.fdl, brawdy.fdl, brindisi.fdl … |
 | Missioni del progetto: libreria, prove della sandbox, esperimenti, video d'apertura, radio e ASW aereo delle missioni originali | melchior-688 | del progetto | ok | API.md, SCENE1A.lua, SCENE7A.lua, SCENE7B.lua … |
+| Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox | melchior-688 | del progetto | ok | SCENE0A.lua, SCENE1A.lua, SCENE1B.lua, SCENE1C.lua … |
+| Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni | melchior-688 | del progetto | ok | attesi.toml, messaggi_bordo.ricetta.tsv, posa_scene.toml, scene_traduzioni.tsv … |
 
 ## Asset dell'originale
 
@@ -360,7 +364,7 @@ Una foto è **derivata** quando una classe del kit la proietta negli sprite e ne
 | 688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua | John W. Ratcliff, Paul Grace e Randall Breen (progetto); Electronic Arts (1988-1989) | proprietaria | proprietario | SCENE0A.lua, SCENE1A.lua, SCENE1B.lua, SCENE1C.lua … |
 | 688 Attack Sub (1989): musica dei titoli (AdLib, Tandy, Covox) | Rob Hubbard (musica); Electronic Arts (1988-1989) | proprietaria | proprietario | titolo_adlib.wav, titolo_covox.wav, titolo_tandy.wav |
 | 688 Attack Sub (1989): i sei campioni .T del classico | Rob Hubbard (effetti sonori, crediti della scatola); Electronic Arts (1988-1989) | proprietaria | proprietario | exp1.t, prop2.t, propv2.t, sonar1.t … |
-| Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del comandante IA della sandbox | melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic Arts (1988-1989) | proprietaria | proprietario | SCENE0A.lua, SCENE1A.lua, SCENE1B.lua, SCENE1C.lua … |
+| Ricavati dalle missioni del 1989: kit delle missioni rapide | melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic Arts (1988-1989) | proprietaria | proprietario | kit_urss.lua, kit_usa.lua |
 
 ## Fonti consultate (non proiettate)
 

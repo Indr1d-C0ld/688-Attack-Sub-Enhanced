@@ -33,7 +33,9 @@ namespace m688 {
 
 class SchermataBriefing {
 public:
-    enum class Uscita { nessuna, in_mare, armi, rifiuta };
+    // rifiuta: Esc (o il suo pulsante) con la sala aperta da riga di comando, si esce dal gioco; scelta: lo stesso con la
+    // sala aperta dal menu, si torna alla scelta della missione (difetto della release del 18/11/2026)
+    enum class Uscita { nessuna, in_mare, armi, rifiuta, scelta };
     static constexpr int LIVELLI = 8;
 
     // `urss`: il giocatore e' sovietico (timbro, carta della sua parte); `anni_89`: le stazioni nel modo d'epoca
@@ -42,6 +44,8 @@ public:
 
     // il codice partita (app/codice_partita.hpp) o della rapida, in fondo alla colonna di destra
     void imposta_codice(std::string c) { codice_ = std::move(c); }
+    // la sala e' aperta dalla scelta della missione (--menu): Esc ci riporta, invece di chiudere il gioco
+    void aperta_dal_menu(bool si) { dal_menu_ = si; }
     Uscita comandi(const Comandi& c, double dt);
     void disegna(Tela& t, const Font& f, const Missione& m) const;
     void palette(Palette& p) const;
@@ -56,6 +60,7 @@ public:
 
 private:
     std::string codice_;
+    bool dal_menu_ = false;
     std::optional<Font> targa_;     // incisione688_7 (senza la cartella dei dati: il font del chiamante)
     int pagina_ = 0;                // la pagina degli ordini
     int prec_su_giu_ = 0;

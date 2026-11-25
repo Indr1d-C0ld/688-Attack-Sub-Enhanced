@@ -174,8 +174,8 @@ if(M688_FINESTRA)
   target_include_directories(piattaforma PUBLIC piattaforma/include)
   target_link_libraries(piattaforma PUBLIC grafica SDL3::SDL3-shared)
 
-  add_executable(melchior688 app/main.cpp app/schermata_modo.cpp app/partita.cpp app/briefing.cpp app/debriefing.cpp app/esito.cpp app/schermata_siluri.cpp app/scelta_missione.cpp app/scena_prova.cpp app/interfaccia.cpp app/schermata_comandi.cpp app/carta.cpp app/sonar_enhanced.cpp app/stazione_radio.cpp app/ripetitori.cpp app/museo.cpp app/albo.cpp app/bacheca.cpp app/coda_messaggi.cpp app/albo_onore.cpp app/editor_missione.cpp app/replay.cpp app/pannello_interventi.cpp app/regia_audio.cpp app/effetti_bordo.cpp app/confronto_ab.cpp app/schermata_confronto.cpp app/replay_affiancati.cpp app/esperimento_ab.cpp app/esperimento.cpp app/statistiche.cpp app/codice_partita.cpp app/musica_titoli.cpp app/regolazioni_sandbox.cpp app/serie_dati.cpp app/schermata_serie.cpp app/stazione_missili.cpp app/pagina_intercettazione.cpp app/cascata_demon.cpp app/righe_automatiche.cpp app/vista_storia.cpp app/vista_fondale.cpp app/video_apertura.cpp)
-  target_link_libraries(melchior688 PRIVATE piattaforma missioni)
+  add_executable(melchior688 app/main.cpp app/schermata_modo.cpp app/partita.cpp app/briefing.cpp app/debriefing.cpp app/esito.cpp app/schermata_siluri.cpp app/scelta_missione.cpp app/scena_prova.cpp app/interfaccia.cpp app/schermata_comandi.cpp app/carta.cpp app/sonar_enhanced.cpp app/stazione_radio.cpp app/ripetitori.cpp app/museo.cpp app/albo.cpp app/bacheca.cpp app/coda_messaggi.cpp app/albo_onore.cpp app/editor_missione.cpp app/replay.cpp app/pannello_interventi.cpp app/regia_audio.cpp app/effetti_bordo.cpp app/confronto_ab.cpp app/schermata_confronto.cpp app/replay_affiancati.cpp app/esperimento_ab.cpp app/esperimento.cpp app/statistiche.cpp app/codice_partita.cpp app/musica_titoli.cpp app/regolazioni_sandbox.cpp app/serie_dati.cpp app/schermata_serie.cpp app/stazione_missili.cpp app/pagina_intercettazione.cpp app/cascata_demon.cpp app/righe_automatiche.cpp app/vista_storia.cpp app/vista_fondale.cpp app/video_apertura.cpp app/schermata_importazione.cpp)
+  target_link_libraries(melchior688 PRIVATE piattaforma missioni importatore)   # importatore: pacchetto base (docs/30)
   target_include_directories(melchior688 SYSTEM PRIVATE terzi/tomlplusplus)   # serie.toml (app/serie_dati)
   target_compile_definitions(melchior688 PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
   if(M688_RILASCIO)
@@ -245,7 +245,7 @@ target_link_libraries(serie_sandbox PRIVATE missioni)
 add_executable(serie_ab strumenti/serie_ab.cpp app/confronto_ab.cpp app/schermata_confronto.cpp app/carta.cpp)
 target_include_directories(serie_ab PRIVATE app piattaforma/include)   # solo le struct dei comandi (finestra.hpp), non SDL
 target_include_directories(serie_ab SYSTEM PRIVATE terzi/tomlplusplus)
-target_link_libraries(serie_ab PRIVATE grafica missioni)
+target_link_libraries(serie_ab PRIVATE grafica missioni importatore)   # importatore: i file importati del pacchetto base
 if(M688_RILASCIO)
   target_compile_definitions(serie_ab PRIVATE M688_DATI="")   # i dati del pacchetto accanto all'eseguibile
 else()
@@ -340,3 +340,34 @@ target_link_libraries(prove PRIVATE grafica missioni)
 target_compile_definitions(prove PRIVATE M688_DATI="${M688_DATI}" M688_MISSIONI="${CMAKE_CURRENT_SOURCE_DIR}/../data/missioni")
 target_compile_definitions(prove PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
 add_test(NAME prove COMMAND prove)
+
+# importatore dei file del gioco originale (docs/30_importatore_originale.md): libreria senza SDL, lo strumento da riga
+# di comando e le sue prove (quelle sui file del 1989 si saltano senza original-game/)
+add_library(importatore STATIC importatore/src/impronte.cpp importatore/src/formati.cpp importatore/src/copia_originale.cpp
+  importatore/src/importatore.cpp importatore/src/produttori.cpp importatore/src/produttori_base.cpp
+  importatore/src/produttori_scene.cpp importatore/src/scena_tok.cpp importatore/src/scena_esecutore.cpp importatore/src/scena_lua.cpp
+  importatore/src/scena_kit.cpp importatore/src/numeri_python.cpp importatore/src/proiezione.cpp
+  importatore/src/produttori_musica.cpp importatore/src/vista.cpp)
+target_include_directories(importatore PUBLIC importatore/include)
+# geodetica di Karney (terzi/geodesic, da PROJ 9.8.1, MIT): la proiezione dei teatri identica a pyproj
+add_library(geodesic STATIC terzi/geodesic/geodesic.c)
+target_include_directories(geodesic PUBLIC terzi/geodesic)
+target_compile_options(geodesic PRIVATE -w -ffp-contract=off)
+target_link_libraries(importatore PRIVATE geodesic)
+target_compile_options(importatore PRIVATE -ffp-contract=off)   # le cifre come Python: niente FMA
+target_include_directories(importatore SYSTEM PRIVATE terzi/tomlplusplus)
+target_link_libraries(importatore PUBLIC nucleo)
+add_executable(importa_originale strumenti/importa_originale.cpp)
+target_link_libraries(importa_originale PRIVATE importatore)
+target_compile_definitions(importa_originale PRIVATE M688_DATI="${M688_DATI}")
+add_executable(prove_importatore test/main.cpp test/prove_importatore.cpp)
+target_include_directories(prove_importatore SYSTEM PRIVATE terzi/doctest)
+target_link_libraries(prove_importatore PRIVATE importatore)
+target_compile_definitions(prove_importatore PRIVATE M688_DATI="${M688_DATI}" M688_BUILD="${CMAKE_CURRENT_BINARY_DIR}")
+add_test(NAME prove_importatore COMMAND prove_importatore)
+if(TARGET piattaforma)
+  # anteprima senza finestra della schermata d'importazione (app/schermata_importazione), un BMP per stato
+  add_executable(anteprima_importazione strumenti/anteprima_importazione.cpp app/schermata_importazione.cpp)
+  target_include_directories(anteprima_importazione PRIVATE app)
+  target_link_libraries(anteprima_importazione PRIVATE piattaforma importatore)
+endif()

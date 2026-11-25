@@ -108,7 +108,10 @@ SchermataBriefing::Uscita SchermataBriefing::comandi(const Comandi& c, double dt
             const auto i = static_cast<std::size_t>((y - y_livelli) / RIGA_LIVELLO);
             livelli_[i] = !livelli_[i];
         }
-        if (y >= PIEDE_Y + 22 && y < PIEDE_Y + 48) return PULSANTI[x < 214 ? 0 : x < 424 ? 1 : 2].uscita;
+        if (y >= PIEDE_Y + 22 && y < PIEDE_Y + 48) {
+            const Uscita u = PULSANTI[x < 214 ? 0 : x < 424 ? 1 : 2].uscita;
+            return u == Uscita::rifiuta && dal_menu_ ? Uscita::scelta : u;
+        }
     }
     applica_livelli();
     if (c.tab) ordini_ = !ordini_;
@@ -131,7 +134,7 @@ SchermataBriefing::Uscita SchermataBriefing::comandi(const Comandi& c, double dt
             zoom_sul_cursore(c, mappa_, prima, mpp(), centro_);
         }
     trascina_carta(c, mappa_, mpp(), presa_, centro_);
-    if (c.esc) return Uscita::rifiuta;
+    if (c.esc) return dal_menu_ ? Uscita::scelta : Uscita::rifiuta;   // dal menu si torna alla scelta della missione
     if (c.stazione == 7) return Uscita::armi;
     if (c.invio) return Uscita::in_mare;
     return Uscita::nessuna;

@@ -122,14 +122,17 @@ double ampiezza_sorgente(const Sorgente& s, double d) {
 // diretto, il fondo o l'acqua bassa, 0 nei rifratti (condotto, zone di convergenza)
 struct PerditaInterpolata {
     std::vector<double> lf, tl, diretti;
-    PerditaInterpolata(double f_min, double f_max, double r, double zs, double zr, const Ambiente& amb) {
+    // `campo`: la perdita dei raggi del sensore dove c'e' (come in cascata), il livello A dove no; i pesi dei diretti per le
+    // frange restano quelli del livello A
+    PerditaInterpolata(double f_min, double f_max, double r, double zs, double zr, const Ambiente& amb, const CampoPerdita* campo = nullptr) {
         constexpr int NODI = 7;
         const double a = std::log(std::max(f_min, 1.0)), b = std::log(std::max(f_max, f_min * 1.01 + 1.0));
         for (int k = 0; k < NODI; ++k) {
             const double x = a + (b - a) * k / (NODI - 1);
             lf.push_back(x);
             const Perdita p = perdita_trasmissione(std::exp(x), r, zs, zr, amb);
-            tl.push_back(p.tl_db);
+            const auto raggi = campo ? campo->tl(std::exp(x), r, zr) : std::nullopt;
+            tl.push_back(raggi ? *raggi : p.tl_db);
             diretti.push_back(p.percorso == Percorso::diretto || p.percorso == Percorso::fondo || p.percorso == Percorso::acqua_bassa ? 1.0 : 0.0);
         }
     }
@@ -276,7 +279,9 @@ Interferenza frange_di(const Sorgente& s, const Ricevitore& r, const Ambiente& a
 // `coerente`: le frange d'interferenza dei cammini diretti sul continuo e sulle righe
 Spettro spettro_interno(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
                         double rilevamento_fascio, double f_min, double f_max, double bin, bool finestra,
-                        std::vector<RigaRicevuta>* ricevute, bool con_righe = true, bool coerente = false) {
+                        std::vector<RigaRicevuta>* ricevute, bool con_righe = true, bool coerente = false,
+                        const std::vector<const CampoPerdita*>* campi = nullptr) {
+    const auto campo_di = [&](std::size_t i) { return campi && i < campi->size() ? (*campi)[i] : nullptr; };
     Spettro out;
     out.f0_hz = f_min;
     out.df_hz = bin;
@@ -319,12 +324,13 @@ Spettro spettro_interno(const std::vector<Sorgente>& sorgenti, const Ricevitore&
             return potenza(va + t * (vb - va));
         };
         const double cieco = fa.cieco && !fa.baffles ? CIECO_DB : 0.0;
-        for (const Sorgente& s : sorgenti) {
+        for (std::size_t si = 0; si < sorgenti.size(); ++si) {
+            const Sorgente& s = sorgenti[si];
             if (!s.firma && !s.fonte) continue;
             const double d = distanza(r.pos, s.pos);
             const double brg = d > 0.0 ? rilevamento(r.pos, s.pos) : rilevamento_fascio;
             const double ampiezza = ampiezza_sorgente(s, d);
-            const PerditaInterpolata tl(f_min, f_max, d, s.quota_m, r.quota_m, amb);
+            const PerditaInterpolata tl(f_min, f_max, d, s.quota_m, r.quota_m, amb, campo_di(si));
             const double doppler = 1.0 + avvicinamento(s, r) / C_RIFERIMENTO;
             const std::optional<Interferenza> frange = coerente ? std::optional<Interferenza>(frange_di(s, r, amb, d, bin)) : std::nullopt;
             for (const RigaEmessa& re : righe_emesse(s)) {
@@ -356,12 +362,13 @@ Spettro spettro_interno(const std::vector<Sorgente>& sorgenti, const Ricevitore&
     for (double& x : rumore) x = potenza(x);
     std::vector<double> segnale(n, 0.0);
     const double cieco = fa.cieco && !fa.baffles ? CIECO_DB : 0.0;   // nei baffles il rumore e' gia' alto
-    for (const Sorgente& s : sorgenti) {
+    for (std::size_t si = 0; si < sorgenti.size(); ++si) {
+        const Sorgente& s = sorgenti[si];
         if (!s.firma && !s.fonte) continue;
         const double d = distanza(r.pos, s.pos);
         const double brg = d > 0.0 ? rilevamento(r.pos, s.pos) : rilevamento_fascio;
         const double ampiezza = ampiezza_sorgente(s, d);
-        const PerditaInterpolata tl(f_min, f_max, d, s.quota_m, r.quota_m, amb);
+        const PerditaInterpolata tl(f_min, f_max, d, s.quota_m, r.quota_m, amb, campo_di(si));
         const double doppler = 1.0 + avvicinamento(s, r) / C_RIFERIMENTO;
         // i pezzi che non dipendono dalla frequenza, una volta per sorgente (livelli delle componenti, banda larga)
         const std::vector<double> livelli = s.fonte ? livelli_componenti(s) : std::vector<double>{};
@@ -444,8 +451,9 @@ Spettro spettro_interno(const std::vector<Sorgente>& sorgenti, const Ricevitore&
 }  // namespace
 
 Spettro spettro_fascio(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
-                       double rilevamento_fascio, double f_min, double f_max, double bin, bool coerente) {
-    return spettro_interno(sorgenti, r, amb, rilevamento_fascio, f_min, f_max, bin, false, nullptr, true, coerente);
+                       double rilevamento_fascio, double f_min, double f_max, double bin, bool coerente,
+                       const std::vector<const CampoPerdita*>* campi) {
+    return spettro_interno(sorgenti, r, amb, rilevamento_fascio, f_min, f_max, bin, false, nullptr, true, coerente, campi);
 }
 
 Spettro spettro_verniero(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
@@ -476,9 +484,9 @@ double snr_impulso_db(const Sorgente& s, const Ricevitore& r, const Ambiente& am
 
 std::vector<RigaRicevuta> righe_ricevute(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
                                          double rilevamento_fascio, double f_min_hz, double f_max_hz, double bin_hz,
-                                         bool coerente) {
+                                         bool coerente, const std::vector<const CampoPerdita*>* campi) {
     std::vector<RigaRicevuta> out;
-    spettro_interno(sorgenti, r, amb, rilevamento_fascio, f_min_hz, f_max_hz, bin_hz, false, &out, false, coerente);   // solo le righe
+    spettro_interno(sorgenti, r, amb, rilevamento_fascio, f_min_hz, f_max_hz, bin_hz, false, &out, false, coerente, campi);   // solo le righe
     return out;
 }
 
@@ -917,6 +925,35 @@ std::vector<ConfrontoRapporti> confronta_rapporti(const std::vector<RigaOsservat
     for (auto& r : out) somma += r.confidenza = std::exp((r.punteggio - massimo) / TEMP);
     for (auto& r : out) r.confidenza /= somma;
     std::stable_sort(out.begin(), out.end(), [](const auto& a, const auto& b) { return a.confidenza > b.confidenza; });
+    return out;
+}
+
+bool voce_di_sottomarino(const CatalogoAcustico& c, const std::string& id) {
+    const auto v = voce_libreria(c, id);
+    return v && (v->tipo_unita == "ssn" || v->tipo_unita == "ssgn" || v->tipo_unita == "ssbn" || v->tipo_unita == "ssk");
+}
+
+std::vector<VoceRetta> voci_rette(const std::vector<ConfrontoRapporti>& confronti, const CatalogoAcustico* battelli) {
+    constexpr int SPIEGATE = 3, DELLA_VOCE = 2;
+    constexpr double QUOTA = 0.6;
+    const auto distinte = [](const ConfrontoRapporti& c, bool della_voce) {
+        std::vector<double> visti;
+        for (const auto& [o, l] : c.concordi)
+            if (const double x = della_voce ? l.hz : o.hz; std::find(visti.begin(), visti.end(), x) == visti.end()) visti.push_back(x);
+        return static_cast<int>(visti.size());
+    };
+    std::vector<VoceRetta> out;
+    for (const auto& c : confronti) {
+        if (battelli) {
+            const auto v = voce_libreria(*battelli, c.id);
+            const std::string t = v ? v->tipo_unita : std::string();
+            if (!v || t == "siluro" || t == "esca" || t == "biologico" || t == "pesce" || t == "ghiaccio" || t == "vulcano") continue;
+        }
+        const int o = distinte(c, false);
+        const double lette = static_cast<double>(o) + static_cast<double>(c.in_piu.size());
+        if (o >= SPIEGATE && distinte(c, true) >= DELLA_VOCE && o >= QUOTA * lette) out.push_back({&c, o});
+    }
+    std::stable_sort(out.begin(), out.end(), [](const VoceRetta& a, const VoceRetta& b) { return a.spiegate > b.spiegate; });
     return out;
 }
 

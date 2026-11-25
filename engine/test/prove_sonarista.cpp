@@ -4,6 +4,7 @@
 #include <algorithm>
 
 #include <cmath>
+#include <optional>
 
 #include "nucleo/sonarista.hpp"
 
@@ -75,11 +76,32 @@ TEST_CASE("sonarista: ritardo, Sierra, classificazione, traccia persa e ritrovat
     REQUIRE(x != nullptr);
     CHECK(x->numero == 1);
     CHECK(x->stato == TracciaSonar::Stato::classificata);
-    if (!x->errata) {
+    if (!x->errata) {   // le righe nominano il Charlie, ma da sole non dicono «sottomarino» oltre POSSUB (19/11/2026)
         CHECK(x->classe == "charlie2");
-        CHECK(x->confidenza >= Confidenza::probsub);
+        CHECK(x->confidenza == Confidenza::possub);
     }
     CHECK(std::fabs(normalizza_180(x->rilevamento - 245.0)) < 10.0);
+}
+
+// La scala del 19/11/2026 (sonarista_b): le righe da sole danno POSSUB; il DEMON che conferma (le pale della classe
+// nominata, o un sottomarino a orecchio) porta a PROBSUB; dall'acustica mai CERTSUB, nemmeno alle rivalutazioni
+TEST_CASE("sonarista: PROBSUB col riscontro del DEMON, mai CERTSUB") {
+    const auto gioca = [](std::optional<int> pale, double fino) {
+        Sonarista op(Esperienza::esperto, &catalogo());
+        Casuale caso(11);
+        auto a = ascolto(7, 245.0, 9.0, righe_di("charlie2"));
+        a.pale = pale;
+        for (double t = 0.0; t <= fino; t += 5.0) op.passo(t, {a}, caso);
+        REQUIRE(op.traccia_di(7));
+        return *op.traccia_di(7);
+    };
+    const TracciaSonar senza = gioca(std::nullopt, 100.0), cinque = gioca(5, 100.0), quattro = gioca(4, 100.0), poi = gioca(5, 500.0);
+    CHECK(senza.classe == "charlie2");
+    CHECK(senza.confidenza == Confidenza::possub);
+    CHECK(cinque.confidenza == Confidenza::probsub);     // le 5 pale del Charlie II
+    CHECK(quattro.confidenza == Confidenza::possub);     // 4 pale: niente riscontro
+    CHECK(poi.confidenza == Confidenza::probsub);        // la rivalutazione a 300 s tiene il PROBSUB
+    CHECK(poi.classe == "charlie2");
 }
 
 TEST_CASE("sonarista: l'esperienza cambia soglia, ritardo ed errori") {
@@ -135,8 +157,9 @@ TEST_CASE("sonarista: biologici presi per sottomarini, tracce scambiate negli in
     CHECK(std::string(nome_esperienza(Esperienza::esperto)) == "esperto");
 }
 
-TEST_CASE("sonarista: una nave con una riga sola resta NONSUB; senza righe non si classifica") {
-    // la turbina a 118 Hz di una Spruance vista sopra soglia, la rete no: niente classe, ma la natura e' di superficie
+TEST_CASE("sonarista: una riga sola non basta, resta POSSUB; le righe di una nave danno NONSUB; senza righe non si classifica") {
+    // la turbina a 118 Hz di una Spruance vista sopra soglia, la rete no: niente classe e niente natura (19/11/2026: prima il
+    // voto delle ipotesi la diceva NONSUB, e un sottomarino con una riga sola finiva NONSUB allo stesso modo)
     const auto classifica = [](const std::vector<RigaOsservata>& righe) {
         Sonarista op(Esperienza::medio, &catalogo());
         Casuale caso(3);
@@ -146,7 +169,10 @@ TEST_CASE("sonarista: una nave con una riga sola resta NONSUB; senza righe non s
     };
     const TracciaSonar una = classifica({{118.0, 10.0}});
     CHECK(una.stato == TracciaSonar::Stato::classificata);
-    CHECK(una.confidenza == Confidenza::nonsub);
+    CHECK(una.confidenza == Confidenza::possub);
+    CHECK(una.classe.empty());
+    const TracciaSonar spruance = classifica(righe_di("spruance"));   // le righe della sua voce: NONSUB
+    CHECK(spruance.confidenza == Confidenza::nonsub);
     // senza righe: resta in analisi; con righe sotto la soglia del medio (3 dB) idem
     CHECK(classifica({}).stato == TracciaSonar::Stato::in_analisi);
     CHECK(classifica({{118.0, 2.0}}).stato == TracciaSonar::Stato::in_analisi);

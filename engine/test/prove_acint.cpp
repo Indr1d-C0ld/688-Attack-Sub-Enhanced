@@ -1,6 +1,7 @@
 // Registratore dei contatti e rapporto ACINT (S5d).
 #include <doctest.h>
 
+#include <algorithm>
 #include <cmath>
 
 #include "nucleo/acint.hpp"
@@ -86,7 +87,7 @@ TEST_CASE("acint: classificazione dalla storia e righe nuove per la libreria") {
     const VoceAcint v = classifica_contatto(3, *reg.storia(3), catalogo());
     CHECK(v.classe == "charlie2");
     CHECK(v.sottomarino);
-    CHECK(v.confidenza >= Confidenza::probsub);
+    CHECK(v.confidenza == Confidenza::possub);   // le righe da sole: POSSUB (19/11/2026); col DEMON, la prova sotto
     CHECK(v.t_ultimo - v.t_primo == doctest::Approx(1200.0));
     bool nuova = false;
     for (const auto& r : v.nuove) nuova |= std::fabs(r.hz - 333.3) < 0.5;
@@ -127,18 +128,33 @@ TEST_CASE("acint: una nave e' NONSUB, un contatto senza righe POSSUB; rapporto d
     CHECK(std::string(nome_confidenza(Confidenza::certsub)) == "CERTSUB");
 }
 
+// La scala del 19/11/2026 (voci_rette): le pale del DEMON confermano la classe nominata dalle righe
+TEST_CASE("acint: il DEMON con le pale della classe porta a PROBSUB, le righe da sole no") {
+    std::vector<RigaOsservata> righe;
+    for (const auto& r : voce_libreria(catalogo(), "charlie2")->righe) righe.push_back({r.hz, 10.0 + r.db_relativo});
+    CHECK(classifica_righe(righe, std::nullopt, catalogo()).confidenza == Confidenza::possub);
+    const Classificazione k = classifica_righe(righe, 5, catalogo());   // le 5 pale del Charlie II
+    CHECK(k.classe == "charlie2");
+    CHECK(k.confidenza >= Confidenza::probsub);
+    CHECK(classifica_righe(righe, 4, catalogo()).confidenza == Confidenza::possub);
+}
+
 TEST_CASE("acint: una riga sola non da' una classe, anche se concorda con due righe del catalogo") {
     // la riga a 120 Hz del 688, l'unica che il sonarista medio non maschera in M1: prima bastava per «kidd» su ogni
     // contatto, perche' concordava con due righe della voce e il minimo contava le coppie
     const Classificazione k = classifica_righe({{120.0, 15.0}}, std::nullopt, catalogo());
     CHECK(k.classe.empty());
-    // due righe distinte bastano ancora
-    bool una_classe = false;
+    // due righe nemmeno (la regola delle voci rette: almeno 3 righe spiegate, 19/11/2026); le righe intere della voce si'
+    // (la prova del DEMON qui sopra), tre sole spesso no: molte voci le spiegano a pari
+    bool due_classe = false;
     for (const auto& [classe, f] : catalogo().firme) {
-        std::vector<RigaOsservata> due;
+        std::vector<RigaOsservata> tre;
         for (const auto& r : f.righe)
-            if (r.multiplo_asse == 0 && due.size() < 2 && (due.empty() || std::fabs(due.front().hz - r.hz) > 5.0)) due.push_back({r.hz, 15.0});
-        if (due.size() == 2 && !classifica_righe(due, std::nullopt, catalogo()).classe.empty()) { una_classe = true; break; }
+            if (r.multiplo_asse == 0 && tre.size() < 3 &&
+                std::none_of(tre.begin(), tre.end(), [&](const RigaOsservata& x) { return std::fabs(x.hz - r.hz) <= 5.0; }))
+                tre.push_back({r.hz, 15.0});
+        if (tre.size() < 3) continue;
+        due_classe = due_classe || !classifica_righe({tre[0], tre[1]}, std::nullopt, catalogo()).classe.empty();
     }
-    CHECK(una_classe);
+    CHECK_FALSE(due_classe);
 }

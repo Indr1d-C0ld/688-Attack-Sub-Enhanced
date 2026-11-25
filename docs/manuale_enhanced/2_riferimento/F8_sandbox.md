@@ -150,8 +150,10 @@ I record P e K non servono alle statistiche. Senza record I (una traccia vecchia
   - il tempo con periscopio, antenna o schiera fuori, dai campioni, senza i buchi oltre 30 s;
   - radar, ping e radio da R5; senza R5 il radar viene dalle emissioni dei campioni (record V), ping e radio dal
     registro (`ping_attivo`, `trasmissione`, `messaggio_ia`);
+  - le spazzate dei sonar per mine e ghiaccio (BQS-15, BQS-8 degli Sturgeon, MG-70, MG-24), da R5 (`sonar:<sensore>`,
+    dal 18/11/2026): la colonna SONAR della pagina dell'esposizione, a parte dai ping;
   - la contro-scoperta: un contatto nuovo di un'altra parte via ESM, o mentre l'unità emetteva, o entro 60 s da un
-    suo ping.
+    suo ping o da una sua spazzata.
 - **Navigazione:** l'errore fra la posizione stimata e la vera, medio nel tempo e massimo, e i punti nave (eventi
   `punto_nave` per il giocatore, R6 per l'IA).
 - **Per parte:** le perse sono gli affondamenti; le inflitte vanno a chi ha sparato l'ultimo colpo. Lo scambio è
@@ -190,8 +192,8 @@ serie_sandbox --semi N [--da S] [--lavori J] [--uscita CARTELLA] [--secondi T] [
 
   I numeri per parte (`StatParte`, `numeri_parte`) sono: scambio, perse, inflitte, scoperte e subite, ritardo e
   distanza media di scoperta, lanci e a segno, esche, i tempi medi di reazione, ingaggio, lancio, soluzione ed
-  evasione, le gambe medie, l'errore al lancio, l'esposizione (periscopio, antenna, radar, ping, radio,
-  contro-scoperte), l'errore di navigazione e i punti nave. Scrive `serie.toml` (formato in `app/serie_dati.hpp`):
+  evasione, le gambe medie, l'errore al lancio, l'esposizione (periscopio, antenna, radar, ping, spazzate
+  del sonar, radio, contro-scoperte), l'errore di navigazione e i punti nave. Scrive `serie.toml` (formato in `app/serie_dati.hpp`):
   - `[serie]`: missione, codice, primo seme, semi, durata, data;
   - `[esiti]`: per codice d'esito, partite, testo e frequenza;
   - `[parti.nato]`, `[parti.patto]`, `[parti.neutrali]`: il riassunto di ogni numero;

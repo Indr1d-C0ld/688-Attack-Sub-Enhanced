@@ -1235,6 +1235,7 @@ public:
         std::set<int> navi_traino_vicine;                // navi col VDS o la schiera filati passate entro 5 km
         std::map<int, double> mine_vicine_m;             // mina scoperta -> la distanza minima dopo la scoperta
         int luci_accese_notte = 0;                       // episodi con le luci proprie accese emerso di notte (l'esposizione)
+        std::map<std::string, int> spazzate_sonar;       // le spazzate dei sonar per mine e ghiaccio (bqs15, bqs8, mg70, mg24)
         // lo stato dei conti fra un passo e l'altro
         bool emerso = false, luci_notte = false;
         double coda_ora_s = 0.0, vicino_ora_s = 0.0;
@@ -1632,6 +1633,10 @@ private:
     double piuma_giocatore() const;   // la piuma della testa alzata del giocatore (nucleo/periscopi), 0 senza
     bool bombe_avvertimento(const UnitaClassica& nave, const UnitaClassica& giocatore);
     void spazzata_bqs15(UnitaClassica& u);
+    // una spazzata del sonar per mine e ghiaccio (BQS-15, BQS-8, MG-70, MG-24) che gli altri sentono: l'impulso agli
+    // intercettatori, ai sensori passivi (nel fascio, fuori coi lobi laterali), alle emissioni R5 e ai conti del giocatore
+    void spazzata_udibile(UnitaClassica& u, const std::string& chiave, double sl_db, double f_hz, double impulso_s, double settore_deg,
+                          double lobi_db);
     // l'impulso di p ai sensori passivi di b (contro-scoperta: ping e BQS-15)
     void intercetta_impulso(UnitaClassica& p, UnitaClassica& b, const Sorgente& sp, const Ambiente& amb);
     std::vector<UrtoMissione> urti_;

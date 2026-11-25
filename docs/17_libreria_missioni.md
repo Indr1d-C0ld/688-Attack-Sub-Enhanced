@@ -1306,7 +1306,7 @@ giorni:
 |---|---|---|---|---|---|---|
 | LIB-S14 | Il pedinatore in attesa | Alfa | Celtica, notte | pace | 3 | luci, libretto, telemetro, VDS e SH-2F della Knox (**costruita**) |
 | LIB-S15 | L'ancoraggio | 688 | Otranto, notte | crisi | 4 | fanali di fonda e di moto, libretto, telemetro, rotte dai fanali, VDS Vega (**costruita**) |
-| LIB-I17 | La soglia di Ekaterina | Alfa | Curili, Okhotsk | pace | 3 | banchisa e polynya, le PMR-2 che l'IA aggira, VDS Polinom (**costruita**) |
+| LIB-I17 | La soglia di Ekaterina | Alfa | Curili, Okhotsk | pace | 3 | banchisa e polynya, lo Sturgeon col BQS-8, le PMR-2 e il varco, VDS Polinom (**costruita**) |
 
 ### LIB-S14 — «Il pedinatore in attesa»
 
@@ -1468,8 +1468,8 @@ giorni:
   - Il comando sa, dal SOSUS sovietico e da un Il-38, che un sottomarino americano gira da giorni sotto il margine del
     pack. L'Alfa deve «ripulire» la soglia prima del Delta: trovarlo, classificarlo, riferire.
   - Sotto la banchisa passa solo l'ELF, e per trasmettere serve una polynya.
-  - Nello stretto c'è lo sbarramento difensivo di PMR-2, con un varco noto solo ai sovietici. L'americano ha il BQS-15
-    e vede le mine: le aggirerà.
+  - Nello stretto c'è lo sbarramento difensivo di PMR-2, con un varco noto solo ai sovietici. L'americano non vede le
+    mine (dal 19/11/2026 col BQS-8: vedi «Costruita»): esce per il canale profondo, che passa dal varco.
 - **Obiettivi:**
   - primari:
     - classificare il sottomarino americano (`scoprire`);
@@ -1536,6 +1536,20 @@ giorni:
   - **La storia della costruzione:** per qualche ora e' stata fuori dalla libreria. Le PMR-2 con `armata = false` si
     armavano lo stesso, e in pace una ha affondato il Los Angeles; il pilota passava fra due mine a 200 m. I due pezzi del
     runtime (mine in sicurezza, ricerca del varco) l'hanno rimessa.
+- **Lo Sturgeon, dal 19/11/2026** (scelta dell'utente; sessione sonar-ia). Torna lo Sturgeon della scheda: nel 1989 sotto il
+  pack andavano gli Sturgeon, e i 688 non erano rinforzati per il ghiaccio (lo saranno i 688i, dal 1990). Il suo sonar da
+  ghiaccio e' il BQS-8 (dossier 34), acceso sotto la banchisa: guarda le chiglie e non vede le mine.
+  - **Lo sbarramento resta.** Le PMR-2 sono in sicurezza in tempo di pace, quindi non sono un pericolo per nessuno, ma
+    restano sulla carta del giocatore e segnano il varco, dove il canale profondo attraversa la soglia. Lo Sturgeon non le
+    aggira: per andare a sud segue il canale profondo (una tappa nel varco, la zona `varco`, poi il canale a sud), e il
+    canale passa dal varco. Per il giocatore il gesto e' lo stesso di prima: sa dove l'americano passera'. Toglierlo
+    avrebbe tolto la «soglia» e la lettura della carta, senza guadagnare niente; armarlo in pace non ha senso.
+  - **Il briefing** lo dice: «L'americano e' uno Sturgeon: il suo sonar da ghiaccio guarda la volta, non le mine. Per
+    uscire seguira' il canale profondo, e il canale passa dal varco».
+  - **Nella prova** lo Sturgeon passa lo sbarramento dal varco, a 449 m dalla mina piu' vicina, con 1.094 spazzate del
+    BQS-8 e nessuna mina vista (`test/prove_libreria_missioni.cpp`).
+  - **Le partite cambiano:** l'americano e' piu' rumoroso e piu' lento del Los Angeles (26 nodi), e le sue spazzate a
+    40 kHz si sentono (l'intercettatore e i passivi dell'Alfa).
 
 ---
 

@@ -8,12 +8,10 @@ namespace m688 {
 
 namespace {
 
-// soglie della scala NATO sulla confidenza del confronto per rapporti (STIMA DI GIOCO, dossier 09 §2.9)
-constexpr double CERTSUB_CONFIDENZA = 0.8, PROBSUB_CONFIDENZA = 0.55;
-constexpr int CERTSUB_RIGHE = 5, PROBSUB_RIGHE = 3;
-constexpr int MINIMO_RIGHE = 2;   // con una riga sola concorde non si classifica (resta POSSUB)
+// la scala NATO dalle voci che le righe reggono (voci_rette; 19/11/2026, sonarista_b: prima dalla confidenza del confronto,
+// relativa alle voci, che con righe a caso dava nomi sicuri). STIMA DI GIOCO, dossier 09 §2.9
+constexpr int PALE_SOTTOMARINO = 7;   // il DEMON: sette pale o piu' sono di un sottomarino (come classifica_a_orecchio)
 
-bool tipo_sottomarino(const std::string& t) { return t == "ssn" || t == "ssgn" || t == "ssbn" || t == "ssk"; }
 
 std::string ora(double t) {
     const long s = std::lround(std::max(0.0, t));
@@ -108,32 +106,33 @@ std::vector<RigaStabile> righe_stabili(const std::vector<CampioneContatto>& stor
 
 // --- classificazione e rapporto ---
 
-namespace {
-// le righe osservate distinte fra le concordi: una riga che concorda con due righe del catalogo (120 Hz con 120 e 119,8)
-// conta una volta. Contando le coppie, la sola riga a 120 Hz di un 688 non mascherata bastava per «kidd» su ogni
-// contatto di M1
-int osservate_concordi(const ConfrontoRapporti& m) {
-    std::vector<double> hz;
-    for (const auto& [o, l] : m.concordi)
-        if (std::find(hz.begin(), hz.end(), o.hz) == hz.end()) hz.push_back(o.hz);
-    return static_cast<int>(hz.size());
-}
-}  // namespace
-
 Classificazione classifica_righe(const std::vector<RigaOsservata>& righe, std::optional<int> pale, const CatalogoAcustico& c) {
     Classificazione k;   // senza altro: una prima rilevazione subacquea e' POSSUB (§2.9)
     if (righe.empty()) return k;
     k.ipotesi = confronta_rapporti(righe, c, pale);
-    if (k.ipotesi.size() > 3) k.ipotesi.resize(3);
-    if (k.ipotesi.empty() || osservate_concordi(k.ipotesi.front()) < MINIMO_RIGHE) return k;
-    const ConfrontoRapporti& m = k.ipotesi.front();
-    k.classe = m.id;
-    const auto voce = voce_libreria(c, m.id);
-    k.sottomarino = voce && tipo_sottomarino(voce->tipo_unita);
-    const int concordi = osservate_concordi(m);
-    if (!k.sottomarino) k.confidenza = Confidenza::nonsub;
-    else if (m.confidenza >= CERTSUB_CONFIDENZA && concordi >= CERTSUB_RIGHE) k.confidenza = Confidenza::certsub;
-    else if (m.confidenza >= PROBSUB_CONFIDENZA && concordi >= PROBSUB_RIGHE) k.confidenza = Confidenza::probsub;
+    const auto rette = voci_rette(k.ipotesi, &c);
+    // la classe solo se la prima voce retta ne spiega piu' della seconda; la natura dalle prime due: nessun sottomarino
+    // NONSUB, uno POSSUB, due PROBSUB col DEMON che dice sottomarino (le righe da sole no). Mai CERTSUB: dall'acustica
+    // «sottomarino certo» non si dice (come il sonarista, 19/11/2026)
+    if (!rette.empty()) {
+        const std::size_t mostrate = std::min<std::size_t>(rette.size(), 2);
+        std::size_t sub = 0;
+        for (std::size_t i = 0; i < mostrate; ++i) sub += voce_di_sottomarino(c, rette[i].c->id);
+        const bool unica = rette.size() == 1 || rette[0].spiegate > rette[1].spiegate;
+        if (unica) k.classe = rette[0].c->id;
+        k.sottomarino = unica ? voce_di_sottomarino(c, k.classe) : sub > 0 && sub == mostrate;
+        // il riscontro del DEMON: sette pale o piu', o le pale della classe nominata
+        const auto voce = unica ? voce_libreria(c, k.classe) : std::nullopt;
+        const bool demon_sub = pale && (*pale >= PALE_SOTTOMARINO || (voce && voce->pale > 0 && voce->pale == *pale));
+        k.confidenza = sub == 0 ? Confidenza::nonsub : sub < mostrate || !demon_sub ? Confidenza::possub : Confidenza::probsub;
+    }
+    // le ipotesi: prima le voci rette nel loro ordine, poi le altre; le prime tre
+    std::vector<ConfrontoRapporti> ordinate;
+    for (const auto& x : rette) ordinate.push_back(*x.c);
+    for (const auto& x : k.ipotesi)
+        if (std::none_of(rette.begin(), rette.end(), [&](const VoceRetta& r) { return r.c->id == x.id; })) ordinate.push_back(x);
+    if (ordinate.size() > 3) ordinate.resize(3);
+    k.ipotesi = std::move(ordinate);
     return k;
 }
 
@@ -184,10 +183,13 @@ VoceAcint classifica_contatto(int contatto, const std::vector<CampioneContatto>&
                      std::to_string(minuti) + " min), bearing " + numero(normalizza_360(v.rilevamento_primo), 0, false) +
                      " -> " + numero(normalizza_360(v.rilevamento_ultimo), 0, false) + "; " + nome_en + ", " +
                      nome_confidenza(v.confidenza);
-    if (!v.ipotesi.empty() && !v.classe.empty()) {
-        const auto& m = v.ipotesi.front();
-        it += " (confidenza " + numero(m.confidenza, 2, true) + ", " + std::to_string(m.concordi.size()) + " righe concordi)";
-        en += " (confidence " + numero(m.confidenza, 2, false) + ", " + std::to_string(m.concordi.size()) + " matching lines)";
+    if (!v.ipotesi.empty() && !v.classe.empty()) {   // quante righe la voce spiega su quante lette (la confidenza del confronto
+        const auto& m = v.ipotesi.front();             // e' relativa alle voci e non dice niente)
+        std::vector<double> hz;
+        for (const auto& [o, l] : m.concordi) if (std::find(hz.begin(), hz.end(), o.hz) == hz.end()) hz.push_back(o.hz);
+        const std::string quante = std::to_string(hz.size()) + "/" + std::to_string(v.righe.size());
+        it += " (" + quante + " righe spiegate)";
+        en += " (" + quante + " lines explained)";
     }
     if (v.pale) {
         it += "; pale " + std::to_string(*v.pale);

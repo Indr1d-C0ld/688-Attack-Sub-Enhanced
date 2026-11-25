@@ -72,6 +72,7 @@ struct ReportMissione {
     double errore_telemetro_pct = 0.0, errore_aob_deg = 0.0; // medi, in valore assoluto
     int missili_lanciati = 0, missili_a_segno = 0, neutrali_in_scatola = 0;   // i missili del modello
     int ping_ecoscandaglio = 0;
+    std::map<std::string, int> spazzate_sonar;              // le spazzate del sonar per mine e ghiaccio, per sensore
     int punti_nave = 0;                                     // riusciti; l'errore e' lo spostamento della stima al fix
     double errore_navigazione_medio_m = 0.0, errore_navigazione_max_m = 0.0;
     int allarmi_siluro = 0, siluri_evitati_allarme = 0;     // l'intercettatore; evitati entro 10 minuti dall'allarme
@@ -114,6 +115,7 @@ struct StatisticheCumulate {
     // docs/26 §3 (le medie dalle somme)
     int visive_giuste = 0, visive_errate = 0, misure_telemetro = 0, osservazioni_aob = 0;
     int missili_lanciati = 0, missili_a_segno = 0, neutrali_in_scatola = 0, ping_ecoscandaglio = 0, punti_nave = 0;
+    std::map<std::string, int> spazzate_sonar;           // per sensore
     int allarmi_siluro = 0, siluri_evitati_allarme = 0, mine_scoperte = 0, attraversamenti_mine = 0;
     int verifiche_radio = 0, non_autentici = 0, collisioni = 0, quasi_collisioni = 0, colpi_artiglieria = 0;
     double errore_telemetro_pct_tot = 0.0, errore_aob_deg_tot = 0.0, errore_navigazione_tot_m = 0.0, errore_navigazione_max_m = 0.0;

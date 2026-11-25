@@ -87,7 +87,8 @@ void Missione::passo_fondale_ia() {
             // l'MG-70, l'MG-24 e il BQS-8 degli Sturgeon nel settore di prua (emissioni.<emissione> di acustica.toml; livello
             // STIMA)
             const bool bqs8 = f.bqs->emissione == "bqs8";
-            if (!los_angeles) emetti_impulso(id, f.bqs->emissione, bqs8 ? 205.0 : 210.0, bqs8 ? 40000.0 : 20000.0, f.bqs->settore_az_deg, 20.0);
+            if (!los_angeles)   // e gli altri la sentono come quella del BQS-15 (spazzata_udibile)
+                spazzata_udibile(u, f.bqs->emissione, bqs8 ? 205.0 : 210.0, bqs8 ? 40000.0 : 20000.0, bqs8 ? 0.005 : 0.01, f.bqs->settore_az_deg, 20.0);
             // e le mine nel settore, come il BQS-15 (missione_bqs15.cpp, runtime): il pilota le aggira. Il BQS-8 degli Sturgeon
             // non le vede (docs/ricerca/34)
             if (!los_angeles && f.bqs->mine) rileva_mine(u, mine_scoperte_ia_[id], 1.0, caso_mine_ia_);

@@ -20,6 +20,7 @@ constexpr double ECO_ESCA_S = 2.0;            // l'eco d'esca del falso contatto
 constexpr double RIGHE_OGNI_S = 5.0;          // le righe del fascio di una sorgente si rifanno ogni 5 s
 constexpr std::size_t RIGHE_CONTATTI_MAX = 8;  // i contatti piu' forti con le righe, per unita' (STIMA: il costo dei fasci)
 constexpr double LOFAR_MIN_HZ = 5.0, LOFAR_MAX_HZ = 1000.0;
+constexpr double TRAFFICO_CAMPO_M = 30000.0;   // come missione.cpp: oltre, il traffico senza campo di raggi (livello A)
 constexpr double SOGLIA_RIGHE_DB = 0.0;       // tutte le righe sopra il rumore: la soglia vera e' del Sonarista (ProfiloSonarista::soglia_righe_db)
 
 int codice_di(RapportoSonar::Tipo t) {
@@ -91,6 +92,18 @@ void Missione::passo_sonarista() {
     }
     if (tempo_ < prossimo_sonarista_) return;
     prossimo_sonarista_ = tempo_ + 1.0;
+    // le righe del LOFAR con la perdita che il sensore usa per la sorgente, come la cascata (scena_acustica): il campo dei
+    // raggi, il livello A per il traffico oltre i 30 km. Col livello A il sonarista vedeva poche righe dei sottomarini e
+    // classificava a caso (sonarista_b, 19/11/2026: classi giuste dei civili dal 12-29% al 57%). Il falso contatto del vetrino
+// (D3) resta al livello A: col suo campo non dava nessuna riga a 4 km, mentre un Victor III vero nello stesso punto si
+// classificava (prove_interventi, «D3: il falso contatto»)
+    std::vector<const CampoPerdita*> campi_v(1, nullptr);
+    const auto campi_di = [&](int sid, Vec2 da) -> const std::vector<const CampoPerdita*>* {
+        const auto b = unita_.find(sid);
+        const bool col_campo = b != unita_.end() && !contatto_falso(sid) && (!del_traffico(sid) || distanza(da, b->second.pos) <= TRAFFICO_CAMPO_M);
+        campi_v[0] = col_campo ? raggi_.in_vigore(sid) : nullptr;
+        return &campi_v;
+    };
     // le righe del fascio puntato sulla sorgente, col sensore che l'ha sentita (LOFAR), ogni RIGHE_OGNI_S
     std::vector<AscoltoSonar> ascolti;
     std::map<int, bool> biologici;   // per la verita' delle classificazioni
@@ -120,7 +133,7 @@ void Missione::passo_sonarista() {
                 demon = leggi_demon_fascio(demon_fascio({*s}, ricevitore_acustico(*g, usato), ambiente_acustico(g->pos, it->second.pos), a.rilevamento));
             if (usato && s && usato->lofar_bin_hz > 0.0)
                 for (const auto& r : righe_ricevute({*s}, ricevitore_acustico(*g, usato), ambiente_acustico(g->pos, it->second.pos),
-                                                    a.rilevamento, LOFAR_MIN_HZ, LOFAR_MAX_HZ, usato->lofar_bin_hz))
+                                                    a.rilevamento, LOFAR_MIN_HZ, LOFAR_MAX_HZ, usato->lofar_bin_hz, false, campi_di(id, g->pos)))
                     if (r.snr_db >= SOGLIA_RIGHE_DB) {
                         righe.push_back({r.hz, r.snr_db});
                         // del proprio battello (-3) e della vibrazione del cavo della schiera filata (-2): le maschera
@@ -203,6 +216,18 @@ void Missione::passo_sonaristi_ia() {
         if (tempo_ < si.prossimo) continue;
         si.prossimo = tempo_ + 1.0;
         const UnitaClassica& o = u->second;
+        // le righe del LOFAR con la perdita che il sensore usa per la sorgente, come la cascata (scena_acustica): il campo dei
+        // raggi, il livello A per il traffico oltre i 30 km. Col livello A il sonarista vedeva poche righe dei sottomarini e
+        // classificava a caso (sonarista_b, 19/11/2026: classi giuste dei civili dal 12-29% al 57%). Il falso contatto del vetrino
+// (D3) resta al livello A: col suo campo non dava nessuna riga a 4 km, mentre un Victor III vero nello stesso punto si
+// classificava (prove_interventi, «D3: il falso contatto»)
+        std::vector<const CampoPerdita*> campi_v(1, nullptr);
+        const auto campi_di = [&](int sid, Vec2 da) -> const std::vector<const CampoPerdita*>* {
+            const auto b = unita_.find(sid);
+            const bool col_campo = b != unita_.end() && !contatto_falso(sid) && (!del_traffico(sid) || distanza(da, b->second.pos) <= TRAFFICO_CAMPO_M);
+            campi_v[0] = col_campo ? raggi_.in_vigore(sid) : nullptr;
+            return &campi_v;
+        };
         std::vector<AscoltoSonar> ascolti;
         std::map<int, bool> biologici;
         // le righe per ogni contatto con traccia solida, di qualunque parte (simmetria, punto 1: il sonarista del
@@ -252,7 +277,7 @@ void Missione::passo_sonaristi_ia() {
                         demon = leggi_demon_fascio(demon_fascio({*s}, ricevitore_acustico(o, usato), ambiente_acustico(o.pos, b->second.pos), a.rilevamento));
                     if (usato && s && usato->lofar_bin_hz > 0.0)
                         for (const auto& r : righe_ricevute({*s}, ricevitore_acustico(o, usato), ambiente_acustico(o.pos, b->second.pos),
-                                                            a.rilevamento, LOFAR_MIN_HZ, LOFAR_MAX_HZ, usato->lofar_bin_hz))
+                                                            a.rilevamento, LOFAR_MIN_HZ, LOFAR_MAX_HZ, usato->lofar_bin_hz, false, campi_di(sid, o.pos)))
                             if (r.snr_db >= SOGLIA_RIGHE_DB) {
                                 righe.push_back({r.hz, r.snr_db});
                                 if (r.sorgente == -3 || r.sorgente == -2) proprie.push_back(r.hz);   // le proprie e il cavo, come per il giocatore

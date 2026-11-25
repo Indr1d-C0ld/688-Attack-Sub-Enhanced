@@ -113,6 +113,17 @@ navigazione_realistica = false
 ferma_all_esito = false
 
 [[vetrino]]
+missione = "PROVA_S9_STURGEON_PACK"
+titolo = { it = "S9 - Lo Sturgeon sotto il pack", en = "S9 - The Sturgeon under the pack" }
+mostra = { it = "Uno Sturgeon sotto il pack di Okhotsk: il BQS-8 lo guida sotto le chiglie, e la sua spazzata si sente. Un Victor III e l'Alfa lo cercano.", en = "A Sturgeon under the Okhotsk pack: her BQS-8 guides her under the keels, and its sweep can be heard. A Victor III and the Alfa hunt for her." }
+pronto = true
+durata_min = 60
+[vetrino.regolazioni]
+meteo_realistico = true   # il meteo del teatro: il pack di marzo
+navigazione_realistica = false
+ferma_all_esito = false
+
+[[vetrino]]
 missione = "PROVA_M3_ORIZZONTE"
 titolo = { it = "M3 - Oltre l'orizzonte", en = "M3 - Beyond the horizon" }
 mostra = { it = "Uno Slava e due Perry a 120 km, in guerra: nessuno vede l'altro. Da sola non succede nulla; e' la scena dell'esperimento della spia.", en = "A Slava and two Perrys 120 km apart, at war: neither sees the other. Alone nothing happens; it is the scene of the spy experiment." }

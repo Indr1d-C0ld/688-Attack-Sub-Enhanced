@@ -259,11 +259,17 @@ void SonarEnhanced::aggiorna(const Missione& m, int bersaglio) {
     Cronometro cr_spettri(&RegistroTempi::Riga::sonar_spettri);
     // il colore per rilevamento (moderno): i fasci a 10 e 20 gradi dai due lati; un bin la cui riga e' piu' forte di
     // 3 dB in un fascio vicino (e sopra i 3 dB) prende quel lato. Tutti insieme, su piu' fili (app/spettri_fasci.hpp)
+    // In fondo lo spettro dell'analizzatore (P3): lo stesso fascio senza le frange. Tutti con la perdita dei raggi del
+    // sensore, come la cascata (sonarista_b, 19/11/2026: col livello A il LOFAR non mostrava le righe che il sonar sente)
     static constexpr int SCARTI[] = {-20, -10, 10, 20};
     std::vector<FascioChiesto> fasci{{fascio_, true}};
     if (colore_rilevamento())
         for (const int sc : SCARTI) fasci.push_back({normalizza_360(fascio_ + sc), false});
-    std::vector<Spettro> spettri = spettri_dei_fasci(scena.sorgenti, scena.ricevitore, scena.ambiente, fasci, f_min(), F_MAX, BIN_HZ, fili_per_gli_spettri());
+    fasci.push_back({fascio_, false});
+    std::vector<Spettro> spettri = spettri_dei_fasci(scena.sorgenti, scena.ricevitore, scena.ambiente, fasci, f_min(), F_MAX, BIN_HZ, fili_per_gli_spettri(),
+                                                     &scena.campi);
+    Spettro senza_frange = std::move(spettri.back());
+    spettri.pop_back();
     Spettro sp = std::move(spettri.front());
     std::vector<std::int8_t> lati;
     if (spettri.size() > 1) {
@@ -287,8 +293,13 @@ void SonarEnhanced::aggiorna(const Missione& m, int bersaglio) {
     }
     // un altro filtro o un salto del fascio oltre la sua larghezza: le misure vecchie non si sommano alle nuove (il
     // fascio che segue il bersaglio si sposta di poco e continua a integrare)
+    for (auto& v : senza_frange.snr_db) {   // la stessa grana, da un generatore suo
+        const double u1 = std::max(grana_analisi_.uniforme(), 1e-12), u2 = grana_analisi_.uniforme();
+        v = static_cast<float>(std::max(0.0, v + GRANA_LOFAR_DB * std::sqrt(-2.0 * std::log(u1)) * std::cos(2.0 * PI * u2)));
+    }
     if (!lofar_misure_.empty() && (lofar_misure_.front().f0_hz != sp.f0_hz || std::fabs(normalizza_180(fascio_ - fascio_misure_)) > 10.0)) {
         lofar_misure_.clear();
+        analisi_misure_.clear();
         rilevatore_.azzera();
         storia_lofar_.reset();   // un altro fascio: un'altra storia
     }
@@ -296,6 +307,9 @@ void SonarEnhanced::aggiorna(const Missione& m, int bersaglio) {
     lofar_misure_.push_front(std::move(sp));
     while (lofar_misure_.size() > 8) lofar_misure_.pop_back();
     Spettro integrato = media(lofar_misure_, integrazione_, &Spettro::snr_db);
+    analisi_misure_.push_front(std::move(senza_frange));
+    while (analisi_misure_.size() > 8) analisi_misure_.pop_back();
+    analisi_ = media(analisi_misure_, integrazione_, &Spettro::snr_db);
     if (modo_ == ModoSonar::moderno) rilevatore_.aggiungi(integrato, tempo_);   // le righe automatiche (ALI/ALT)
     // la storia lunga: il LOFAR del fascio com'e', il BTR riportato su 72 fasci veri fissi (la prua cambia)
     if (!storia_lofar_ || storia_lofar_->bin() != integrato.snr_db.size() || storia_lofar_->f0() != integrato.f0_hz)
@@ -665,6 +679,8 @@ void SonarEnhanced::sensore_successivo() {
     }
     btr_misure_.clear();
     lofar_misure_.clear();
+    analisi_misure_.clear();
+    analisi_ = {};
     lati_.clear();
 }
 
@@ -738,33 +754,12 @@ void SonarEnhanced::muovi_cursore(double d_hz, int d_righe) {
 void SonarEnhanced::zoom(int verso) { zoom_ = std::clamp(verso > 0 ? zoom_ * 2 : zoom_ / 2, 1, 16); }
 
 namespace {
-// Le voci che le righe lette reggono: almeno 3 righe osservate spiegate, almeno 2 righe della voce e il 60% di quelle
-// lette; prima chi ne spiega di piu'. La confidenza del confronto e' relativa alle voci: dice un nome anche con una riga
-// sola o con nessuna concorde, e piu' righe a caso la alzano (07/11/2026: 6% di classi giuste sui contatti veri, nota
-// analizzatore-07-11). Il confronto resta com'e': lo usano il sonarista e l'IA
-struct VoceRetta {
-    const ConfrontoRapporti* c = nullptr;
-    int spiegate = 0;
-};
-constexpr int RETTA_SPIEGATE = 3, RETTA_DELLA_VOCE = 2;
-constexpr double RETTA_QUOTA = 0.6;
-template <typename T>
-int distinte(const std::vector<std::pair<RigaOsservata, RigaLibreria>>& concordi, T campo) {
+// Le voci che le righe lette reggono: voci_rette del nucleo (la regola P1 del 07/11/2026, la stessa del sonarista e
+// dell'ACINT dal 19/11). Qui tutte le voci, anche il paesaggio: lo schermo nomina anche un vulcano o un biologico
+int righe_spiegate(const ConfrontoRapporti& c) {
     std::vector<double> visti;
-    for (const auto& p : concordi)
-        if (const double x = campo(p); std::find(visti.begin(), visti.end(), x) == visti.end()) visti.push_back(x);
+    for (const auto& p : c.concordi) if (std::find(visti.begin(), visti.end(), p.first.hz) == visti.end()) visti.push_back(p.first.hz);
     return static_cast<int>(visti.size());
-}
-int righe_spiegate(const ConfrontoRapporti& c) { return distinte(c.concordi, [](const auto& p) { return p.first.hz; }); }
-std::vector<VoceRetta> voci_rette(const std::vector<ConfrontoRapporti>& v) {
-    std::vector<VoceRetta> out;
-    for (const auto& c : v) {
-        const int o = righe_spiegate(c), della_voce = distinte(c.concordi, [](const auto& p) { return p.second.hz; });
-        const double lette = static_cast<double>(o) + static_cast<double>(c.in_piu.size());
-        if (o >= RETTA_SPIEGATE && della_voce >= RETTA_DELLA_VOCE && o >= RETTA_QUOTA * lette) out.push_back({&c, o});
-    }
-    std::stable_sort(out.begin(), out.end(), [](const VoceRetta& a, const VoceRetta& b) { return a.spiegate > b.spiegate; });
-    return out;
 }
 bool voce_sottomarino(const CatalogoAcustico& cat, const std::string& id) {
     const auto* f = cat.firma(id);
@@ -772,17 +767,23 @@ bool voce_sottomarino(const CatalogoAcustico& cat, const std::string& id) {
 }
 }  // namespace
 
-// Mai NONSUB: nel fascio largo le righe di una nave non dicono che il contatto non sia un sottomarino (a Foxtrot e
-// Victor III il fascio prestava le righe di petroliere e pescherecci, 2-4 letture su 100 anche con le soglie). Solo le
-// due voci mostrate: un sottomarino fuori di li' era quasi sempre una coincidenza (sfera in moto: allarme 3% sui
-// sottomarini, 6% sui civili). PROBSUB e' il massimo che le righe sostengono da sole
-PassoClassifica passo_da_voci(const std::vector<ConfrontoRapporti>& v, const CatalogoAcustico& cat) {
+// Solo le due voci mostrate: un sottomarino fuori di li' era quasi sempre una coincidenza (07/11/2026, sfera in moto:
+// allarme 3% sui sottomarini, 6% sui civili). Mai NONSUB: nel fascio largo le righe di una nave non dicono che il contatto
+// non sia un sottomarino (19/11/2026, col LOFAR ai raggi: dove la stazione avrebbe detto NONSUB, il bersaglio era un
+// sottomarino 23 volte su 123, piu' spesso che a caso). Mai CERTSUB: dall'acustica «sottomarino certo» non si dice, come il
+// sonarista (la conferma dalle righe aveva torto 2 volte su 2, 19/11/2026)
+PassoClassifica passo_da_voci(const std::vector<ConfrontoRapporti>& v, const CatalogoAcustico& cat, bool demon_sub) {
     const auto rette = voci_rette(v);
     const std::size_t mostrate = std::min<std::size_t>(rette.size(), 2);
+    if (mostrate == 0) return PassoClassifica::nessuno;
     std::size_t sub = 0;
     for (std::size_t i = 0; i < mostrate; ++i)
         if (voce_sottomarino(cat, rette[i].c->id)) ++sub;
-    return sub == 0 ? PassoClassifica::nessuno : sub == mostrate ? PassoClassifica::probsub : PassoClassifica::possub;
+    if (sub == 0) return PassoClassifica::nessuno;
+    if (sub < mostrate) return PassoClassifica::possub;
+    // tutte e due sottomarini: le righe da sole dicono POSSUB (come il sonarista: una classe di sottomarino dalle sole righe
+    // era giusta 30 volte su 100), PROBSUB col DEMON che conferma
+    return demon_sub ? PassoClassifica::probsub : PassoClassifica::possub;
 }
 
 SonarEnhanced::LetturaAnalisi SonarEnhanced::lettura_analisi(std::size_t lungo, bool una_voce) const {
@@ -837,7 +838,11 @@ int SonarEnhanced::analizza(const Missione& m) {
                 t = &x;
     const auto rette = voci_rette(confronti_);
     if (t && !rette.empty()) {   // sotto le soglie il tracker resta com'era: nessuna classe, nessun passo, nessun messaggio
-        const PassoClassifica p = passo_da_voci(confronti_, *c);
+        // il riscontro del DEMON, come per il sonarista: a orecchio un sottomarino, o le pale della voce in testa
+        const ClassificazioneUdito orecchio = ld ? classifica_a_orecchio({*ld}) : ClassificazioneUdito{};
+        const auto in_testa = voce_libreria(*c, rette.front().c->id);
+        const bool demon_sub = (orecchio.valida && orecchio.sottomarino) || (ld && in_testa && in_testa->pale > 0 && in_testa->pale == ld->pale);
+        const PassoClassifica p = passo_da_voci(confronti_, *c, demon_sub);
         t->classe = rette.front().c->id;
         t->confidenza = static_cast<double>(rette.front().spiegate) / static_cast<double>(righe.size());
         if (p != t->passo) {
@@ -887,7 +892,8 @@ cascate::Fosforo::Effetti SonarEnhanced::effetti_fosforo() {
 }
 
 std::vector<RigaOsservata> SonarEnhanced::righe_per_analisi() const {
-    std::vector<RigaOsservata> r = righe_osservate(lofar_[0].front());
+    // P3: dallo spettro senza le frange, integrato come il LOFAR (prima del primo aggiornamento, il LOFAR)
+    std::vector<RigaOsservata> r = righe_osservate(analisi_.snr_db.empty() ? lofar_[0].front() : analisi_);
     if (maschera_) {   // senza maschera il sonarista puo' scambiare una riga propria per un contatto (dossier 09 §3.9)
         std::vector<double> hz;
         for (const auto& p : righe_proprie_) hz.push_back(p.hz);

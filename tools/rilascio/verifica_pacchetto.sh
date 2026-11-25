@@ -13,6 +13,13 @@
 #      di prova: deve essere vuoto. A parte i percorsi del pacchetto cercati e non trovati (spesso facoltativi).
 # La partita sotto X con la musica FM e MT-32 si fa a parte con partita_pacchetto.py, che usa la stessa isola e la stessa
 # traccia (CARTELLA/traccia.log): poi `verifica_pacchetto.sh --solo-elenco CARTELLA` rifa' l'elenco.
+# Dal 19/11/2026 (importatore, docs/30_importatore_originale.md), prima dei passi:
+#   0. impronte: nessun file del pacchetto base ha lo SHA-256 di uno dei 41 file ricavati dal gioco del 1989
+#      (data/motore/importazione/attesi.toml) ne' dei sei file del gioco letti dall'importatore (versioni.toml); nel
+#      privato i 41 ci sono. Gli obiettivi e il piano della sandbox stanno nel base per la decisione D2 e si contano a parte;
+#   0b. solo nel pacchetto base: la copia del gioco (ORIGINALE, predefinito original-game/688_attack_sub.zip) si copia in
+#      CARTELLA/copia, fuori dal pacchetto, e dentro l'isola si importa con --importa (41 su 41) prima dei casi e delle
+#      schermate.
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd)
 QUI=$(cd "$(dirname "$0")" && pwd)
@@ -52,6 +59,40 @@ chmod +x "$V/isola.sh"
 # SOLO_ISOLA=1: solo il pacchetto estratto e l'isola, per una partita con partita_pacchetto.py (schermate del README)
 [ "${SOLO_ISOLA:-}" = 1 ] && { echo "isola pronta: $V/isola.sh (punto di montaggio $A: rmdir alla fine)"; exit 0; }
 isola() { unshare -rm "$V/isola.sh" "$@"; }
+
+echo "=== 0. impronte dei file del gioco del 1989 nel pacchetto"
+BASE=0; [ -e "$P/data/motore/palette/giorno.pal" ] || BASE=1
+python3 -I - "$R" "$P" "$BASE" <<'PY'
+import hashlib, os, sys, tomllib
+R, P, base = sys.argv[1], sys.argv[2], sys.argv[3] == '1'
+att = tomllib.load(open(f'{R}/data/motore/importazione/attesi.toml', 'rb'))['file']
+proibite = {a['sha256']: 'ricavato ' + a['percorso'] for a in att}
+for v in tomllib.load(open(f'{R}/data/motore/importazione/versioni.toml', 'rb'))['versione']:
+    for n, h in v['sha256'].items(): proibite[h] = f'file del gioco {n} ({v["id"]})'
+trovati, d2, tutti = [], 0, 0
+for c, _, fs in os.walk(P):
+    for f in fs:
+        q = os.path.join(c, f)
+        if os.path.islink(q): continue
+        tutti += 1
+        h = hashlib.sha256(open(q, 'rb').read()).hexdigest()
+        if h in proibite: trovati.append((os.path.relpath(q, P), proibite[h]))
+        r = os.path.relpath(q, P)
+        if r.startswith('data/missioni/obiettivi/') or r == 'data/motore/sandbox_originali.toml': d2 += 1
+print(f'  pacchetto {"BASE" if base else "PRIVATO"}: {tutti} file guardati; con l\'impronta di un file del 1989: {len(trovati)}'
+      f'{" (atteso 0)" if base else f" (attesi {len(att)})"}; obiettivi e piano della sandbox (D2): {d2}')
+for r, cosa in trovati[:50] if base else []: print(f'  !! {r}: {cosa}')
+sys.exit(1 if (base and trovati) or (not base and len(trovati) != len(att)) else 0)
+PY
+rc=$?; echo "  esito impronte: $([ $rc = 0 ] && echo OK || echo NON VA)"
+if [ $BASE = 1 ]; then
+    echo "=== 0b. importazione dalla copia del gioco, dentro l'isola"
+    O=${ORIGINALE:-$R/original-game/688_attack_sub.zip}
+    mkdir -p "$V/copia" && cp -r "$O" "$V/copia/" || exit 1
+    isola "$P/bin/melchior688" --importa "$V/copia/$(basename "$O")" > "$V/importazione.txt" 2> "$V/importazione.err"
+    echo "  rc $?: $(tail -1 "$V/importazione.txt")"
+    grep -v '^versione' "$V/importazione.txt" | head -20
+fi
 
 echo "=== 1. ldd (dentro l'isola, senza LD_LIBRARY_PATH)"
 for b in melchior688 serie_sandbox serie_ab; do

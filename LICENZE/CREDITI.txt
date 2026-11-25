@@ -21,8 +21,7 @@ Questo pacchetto contiene file ricavati dal gioco originale, per uso personale: 
 - 688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua: 22 file
 - 688 Attack Sub (1989): musica dei titoli (AdLib, Tandy, Covox): 3 file
 - 688 Attack Sub (1989): i sei campioni .T del classico: 6 file
-- Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del
-  comandante IA della sandbox: 25 file
+- Ricavati dalle missioni del 1989: kit delle missioni rapide: 2 file
 
 2. IL LAVORO DEL PROGETTO
 -------------------------
@@ -54,6 +53,14 @@ Motore (bin/melchior688), strumenti della sandbox (bin/serie_sandbox, bin/serie_
 - Missioni del progetto: libreria, prove della sandbox, esperimenti, video d'apertura, radio e ASW
   aereo delle missioni originali (145 file). radio/ e asw/ aggiungono alle missioni originali
   contenuti scritti dal progetto; non contengono testi del 1989
+- Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox (23 file). scritti
+  dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; le
+  citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del
+  18/11/2026: nel pacchetto base)
+- Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni (5 file).
+  impronte SHA-256 dei file attesi e dei file letti (non contengono le opere); le traduzioni
+  italiane dei testi del 1989 come patch legata all'impronta dell'inglese della copia del giocatore
+  (D1 del 18/11/2026); nessun testo inglese dell'originale
 
 3. OPERE DI TERZI
 -----------------
@@ -75,6 +82,11 @@ Motore (bin/melchior688), strumenti della sandbox (bin/serie_sandbox, bin/serie_
 
 - sndio 1.10, Alexandre Ratchov e collaboratori. Licenza ISC. https://sndio.org. Uso: nel pacchetto
   (lib/libsndio.so.7): dipendenza di SDL3. Testo della licenza: sndio.txt.
+
+- geodesic (PROJ 9.8.1, GeographicLib 2.2), Charles Karney. Licenza MIT.
+  https://geographiclib.sourceforge.io. Uso: compilata nel gioco: la proiezione dei teatri per
+  l'importatore dei file originali (scaricata da https://github.com/OSGeo/PROJ, tag 9.8.1,
+  src/geodesic.c e geodesic.h, il 19/11/2026). Testo della licenza: geodesic.txt.
 
 - doctest, Viktor Kirilov. Licenza MIT. https://github.com/doctest/doctest. Uso: solo le prove: non
   entra nel gioco ne' nel pacchetto.

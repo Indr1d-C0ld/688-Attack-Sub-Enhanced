@@ -265,12 +265,57 @@ def genera_annotazioni(T, carta, zona, P, C, blocco, prof, pred, rng):
         elif tipo == 'ed': s = rng.uniform(0.2, 1.0) * NM
         else: s = rng.uniform(0.0, 0.3) * NM
         a = rng.uniform(0, 2 * math.pi)
-        x += cb['dx'] + s * math.sin(a); y += cb['dy'] + s * math.cos(a)
-        if abs(x) > T.w * T.cella / 2 or abs(y) > T.hh * T.cella / 2: continue   # nota fuori dal foglio
-        profondita = 0.0 if tipo == 'acqua_scolorita' else float(round(pr * (1 + rng.normal(0, 0.05))))
-        anno = int(rng.integers(p['anni'][0], p['anni'][1] + 1))
+        # dalla cella e dalla carta della parte: le direzioni di riserva e, se servono, profondita' e anno, senza toccare
+        # `rng`, cosi' le estrazioni delle altre note restano quelle di prima
+        alt = np.random.default_rng([int(r), int(c), int(round(abs(carta[r, c]) * 10)), len(C), len(out)])
+        x0, y0 = x + cb['dx'] + s * math.sin(a), y + cb['dy'] + s * math.cos(a)
+        g = rng if abs(x0) <= T.w * T.cella / 2 and abs(y0) <= T.hh * T.cella / 2 else alt   # fuori dal foglio: `rng` non estraeva
+        profondita = 0.0 if tipo == 'acqua_scolorita' else float(round(pr * (1 + g.normal(0, 0.05))))
+        anno = int(g.integers(p['anni'][0], p['anni'][1] + 1))
+        testo = testo_nota(tipo, profondita, anno)
+        # lo spostamento puo' portare la nota sulla terra o fuori dal foglio: si ricontrolla il punto finale e, se non
+        # va, si provano altre direzioni alla stessa distanza; se nessuna va, la nota non si disegna
+        for k in range(TENTATIVI_NOTA):
+            if k: a = alt.uniform(0, 2 * math.pi)
+            xn, yn = x + cb['dx'] + s * math.sin(a), y + cb['dy'] + s * math.cos(a)
+            if not posto_per_nota(T, xn, yn, testo): break
+        else:
+            continue
+        x, y = xn, yn
         out.append(dict(tipo=tipo, x=float(x), y=float(y), profondita=profondita, anno=anno, vera=(float(T.xs[c]), float(T.ys[r]), float(pr))))
     return out
+
+
+TENTATIVI_NOTA = 12        # direzioni provate per lo spostamento di una nota
+FRANCO_NOTA_M = 0.25 * NM  # mare tutt'attorno al quadratino della nota
+BORDO_NOTA_M = 2 * NM      # distanza minima dal bordo del foglio (la griglia)
+M_PER_PX_NOTA = 74.08      # la scala 4 della carta col passo piu' largo (37,04 m per unita'): la scritta a destra del punto, sul mare
+PX_CARATTERE = 6           # larghezza media di un carattere del font della carta, con lo spazio
+
+
+def testo_nota(tipo, profondita, anno):
+    """La scritta della nota come la compone il gioco (engine/app/carta.cpp, disegna_note_carta)."""
+    s = {'ed': 'ED', 'pa': 'PA', 'acqua_scolorita': 'ACQUA SCOL.'}.get(tipo) or f'{int(round(profondita))} M'
+    return f'{s} ({anno})' if anno else s
+
+
+def posto_per_nota(T, x, y, testo=''):
+    """None se la nota in (x, y) (metri della carta) sta bene, altrimenti il motivo: punto o scritta sulla terra, o
+    troppo vicino al bordo del foglio. Usata da genera_annotazioni e da controlla_annotazioni.py."""
+    mx, my = T.w * T.cella / 2 - BORDO_NOTA_M, T.hh * T.cella / 2 - BORDO_NOTA_M
+    larg = (4 + PX_CARATTERE * len(testo)) * M_PER_PX_NOTA
+    if abs(x) > mx or abs(y) > my or x + larg > mx: return 'troppo vicino al bordo del foglio'
+    col, rig = (x + T.w * T.cella / 2) / T.cella - 0.5, (T.hh * T.cella / 2 - y) / T.cella - 0.5
+    f = int(math.ceil(FRANCO_NOTA_M / T.cella))
+    c0, r0 = int(round(col)), int(round(rig))
+    rr, cc = np.ogrid[-f:f + 1, -f:f + 1]
+    tondo = rr * rr + cc * cc <= f * f
+    if T.terra[r0 - f:r0 + f + 1, c0 - f:c0 + f + 1][tondo].any(): return 'punto sulla terra o a meno di 0,25 NM'
+    # la scritta: da 4 pixel a destra del punto, alta 9 pixel attorno al punto (alla scala 4)
+    c1, c2 = int(math.floor(col + 4 * M_PER_PX_NOTA / T.cella)), int(math.ceil(col + larg / T.cella))
+    h = int(math.ceil(5 * M_PER_PX_NOTA / T.cella))
+    if T.terra[r0 - h:r0 + h + 1, c1:c2 + 1].any(): return f'scritta «{testo}» sulla terra'
+    return None
 
 
 def blocchi_carta(T, edizione, camp, tabella, annotazioni):

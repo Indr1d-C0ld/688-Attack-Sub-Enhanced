@@ -109,6 +109,12 @@ quello spiega il gioco del 1989, questo spiega cosa fa l'edizione Enhanced e com
     7. Il codice sandbox
     8. Le serie e i vetrini pronti
     9. Il vetrino di Dio
+13. **Installazione e file del gioco originale** (`13_installazione.md`)
+    1. Cosa serve
+    2. Il primo avvio
+    3. Dove finiscono i file
+    4. Come il gioco controlla i file
+    5. Se manca qualcosa
 
 ## Appendici (`appendici.md`)
 

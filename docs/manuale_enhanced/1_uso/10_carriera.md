@@ -153,7 +153,7 @@ Poi le **cerimonie**, se ci sono:
   barretta, la motivazione su carta timbrata. Dalla Navy Achievement Medal alla Medal of Honor; dalla medaglia «Per il
   merito militare» all'Eroe dell'Unione Sovietica. La seconda decorazione uguale vuole di più. Nessuna decorazione con
   le violazioni;
-- la **decorazione di reparto**, con l'equipaggio schierato davanti alla vela;
+- la **decorazione di reparto**, con l'equipaggio schierato davanti alla vela; mai se la missione è fallita;
 - la **promozione** e i **provvedimenti**: richiamo, inchiesta, rimozione dal comando;
 - il **giornale**, per gli esiti che fanno notizia: il «Norfolk Herald» o il comunicato TASS;
 - **In memoriam**, se il comandante cade: «On Eternal Patrol», o «Vechnaya pamyat'».

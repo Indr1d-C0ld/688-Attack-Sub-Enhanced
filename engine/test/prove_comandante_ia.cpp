@@ -203,3 +203,31 @@ TEST_CASE("comandante IA: stesso seme stessi ordini, e gli ordini registrati rif
     CHECK(ga->pos.x == doctest::Approx(gr->pos.x));
     CHECK(ga->pos.y == doctest::Approx(gr->pos.y));
 }
+
+// Sotto la banchisa il comandante non sale per la radio (19/11/2026): nella S9 l'Alfa del comandante saliva a quota
+// periscopica per il broadcast sotto il pack di Okhotsk e urtava la volta. Come il giocatore, sotto il pack resta giu'
+TEST_CASE("comandante IA: sotto la banchisa non sale per la radio e non urta la volta" *
+          doctest::skip(!c_e() || !fs::exists(std::string(M688_MISSIONI) + "/prove/PROVA_S9_STURGEON_PACK.lua"))) {
+    Sandbox s(1, true, std::string(M688_MISSIONI) + "/prove/PROVA_S9_STURGEON_PACK.lua");
+    s.m.usa_meteo(Missione::ModoMeteo::realistico);   // il pack di marzo
+    s.m.radio_enhanced();
+    double quota_min = 1e9;
+    int sotto = 0;
+    for (int k = 0; k < 1800; ++k) {
+        s.avanza(1.0);
+        const auto* g = s.m.giocatore();
+        REQUIRE(g);
+        if (s.m.sotto_banchisa(g->id)) {
+            ++sotto;
+            quota_min = std::min(quota_min, g->quota);
+        }
+    }
+    const auto* g = s.m.giocatore();
+    const auto urti = std::count_if(s.m.urti().begin(), s.m.urti().end(), [&](const Missione::UrtoMissione& u) {
+        return u.urto.a.unita == g->id && u.urto.b.unita < 0;
+    });
+    MESSAGE("l'Alfa del comandante: ", sotto, " s sotto il pack, quota minima ", quota_min, " m, urti col ghiaccio ", urti);
+    CHECK(sotto > 600);
+    CHECK(quota_min > 30.0);
+    CHECK(urti == 0);
+}

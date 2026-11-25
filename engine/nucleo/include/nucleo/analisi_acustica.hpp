@@ -38,8 +38,11 @@ struct Spettro {
 // `coerente` (blocco 1 del sonar, docs/20 §4): le frange d'interferenza dei cammini diretti (nucleo/interferenza) sul
 // continuo e sulle righe, sopra la perdita del livello A (il livello medio resta); la distanza cambia per la velocita'
 // radiale nel tempo 1 / bin. Con false lo spettro e' quello di prima, bit per bit. Lo stesso per le altre tre
+// `campi`, uno per sorgente (o nullptr), come in cascata: la perdita dei raggi che il sensore sta usando, cosi' il LOFAR
+// mostra le righe che il sonar sente (sonarista_b, 19/11/2026); senza campo, il livello A
 Spettro spettro_fascio(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
-                       double rilevamento, double f_min_hz, double f_max_hz, double bin_hz, bool coerente = false);
+                       double rilevamento, double f_min_hz, double f_max_hz, double bin_hz, bool coerente = false,
+                       const std::vector<const CampoPerdita*>* campi = nullptr);
 
 // Verniero (S5d; dossier 09 §2.2): lo spettro di zoom di `larghezza_hz` attorno a `centro_hz` con un bin fine
 // (0,01-0,02 Hz, cioe' 50-100 s d'integrazione); le righe si spargono sui bin vicini con la risposta di Hann, cosi' il
@@ -64,7 +67,7 @@ struct RigaRicevuta {
 };
 std::vector<RigaRicevuta> righe_ricevute(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb,
                                          double rilevamento_fascio, double f_min_hz, double f_max_hz, double bin_hz,
-                                         bool coerente = false);
+                                         bool coerente = false, const std::vector<const CampoPerdita*>* campi = nullptr);
 
 // --- cascata a banda larga per rilevamento (BTR) ---
 struct RigaCascata {
@@ -170,6 +173,18 @@ struct ConfrontoRapporti {
 std::vector<ConfrontoRapporti> confronta_rapporti(const std::vector<RigaOsservata>& righe, const CatalogoAcustico& c,
                                                   std::optional<int> pale = std::nullopt, double tolleranza_rel = 0.003,
                                                   double doppler_max = 0.012);
+
+// Le voci che le righe reggono (la regola P1 dell'analizzatore, 07/11/2026; nel nucleo dal 19/11 per la stazione, il
+// sonarista e l'ACINT): almeno 3 righe osservate spiegate, almeno 2 righe diverse della voce, almeno il 60% delle righe
+// lette; prima chi ne spiega di piu'. La confidenza del confronto e' relativa alle voci e non dice niente: con righe a caso
+// da' un nome sicuro (6% di classi giuste sui contatti veri). Con `battelli` solo le navi e i sottomarini della libreria:
+// un siluro, un biologico, il ghiaccio o un vulcano non si nominano dalle righe (il sonarista, che li riconosce a orecchio)
+struct VoceRetta {
+    const ConfrontoRapporti* c = nullptr;   // punta dentro il vettore dato
+    int spiegate = 0;                       // righe osservate distinte spiegate
+};
+std::vector<VoceRetta> voci_rette(const std::vector<ConfrontoRapporti>& confronti, const CatalogoAcustico* battelli = nullptr);
+bool voce_di_sottomarino(const CatalogoAcustico& c, const std::string& id);   // ssn, ssgn, ssbn, ssk
 
 // Famiglie armoniche fra le righe osservate (§3.5): fondamentale (ai minimi quadrati), multipli presenti, copertura
 // (presenti / attesi fino a f_max) e un indizio: rete 50, 60 o 400 Hz, una famiglia della libreria (per nome breve),

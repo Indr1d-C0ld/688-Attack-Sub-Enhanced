@@ -23,6 +23,8 @@ namespace {
 constexpr double FUGA_M = 10000.0, FUGA_S = 1800.0;   // chi sente un'esplosione entro 10 km scappa per mezz'ora (STIMA)
 constexpr std::uint8_t FLAG_TRAFFICO = 0x42;           // nave (02h), non combattente (40h), neutrale (bit 18h a zero)
 constexpr double TRAFFICO_PASSO_S = 1.0;
+constexpr double CAMPIONE_ACQUA_M = 250.0;             // il controllo dei rimorchi: un campione ogni 250 m
+constexpr double ACQUA_MINIMA_M = 10.0;                // e almeno 10 m d'acqua (i pescherecci pescano 4-6 m; STIMA)
 
 }  // namespace
 
@@ -43,6 +45,17 @@ void Missione::passo_traffico(double h) {
             return;
         }
         traffico_.emplace(*rotte_traffico_, *catalogo_, mese_acustica(), seme_);
+        // i rimorchi dei pescherecci solo in acqua (24/11/2026: un BMRT della I17 passava sopra Iturup): un campione ogni
+        // CAMPIONE_ACQUA_M lungo il tratto, con almeno ACQUA_MINIMA_M d'acqua. Senza fondale niente controllo
+        if (fondale_)
+            traffico_->usa_acqua([this](Vec2 a, Vec2 b) {
+                const int n = std::max(1, static_cast<int>(std::ceil(distanza(a, b) / CAMPIONE_ACQUA_M)));
+                for (int i = 0; i <= n; ++i) {
+                    const double u = static_cast<double>(i) / n;
+                    if (profondita({a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u}) < ACQUA_MINIMA_M) return false;
+                }
+                return true;
+            });
     }
     // le navi perdute nella missione: escono dal traffico e restano unita' come le altre
     for (auto it = id_traffico_.begin(); it != id_traffico_.end();) {

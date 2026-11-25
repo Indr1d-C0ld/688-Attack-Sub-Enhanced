@@ -172,7 +172,9 @@ conta uomini salvati (`m688.salvati`, rapide ed editor col blocco carriera). All
 salvataggio, sobria (formula `soccorso`): «per l'eroismo dimostrato nel soccorso di uomini in mare», e per la VMF «Per
 il coraggio e l'abnegazione dimostrati nel salvataggio di vite umane in mare».
 
-**Di reparto**: MUC, NUC e PUC per la US Navy; l'encomio e la Bandiera Rossa al battello per la VMF.
+**Di reparto**: MUC, NUC e PUC per la US Navy; l'encomio e la Bandiera Rossa al battello per la VMF. Mai con un esito
+di fallimento (fallimento, battello perso, richiamo, fuoco amico), qualunque sia il punteggio: serve il successo, anche
+parziale.
 
 **Automatiche**: Sea Service Deployment, Expeditionary, Arctic, Combat Action Ribbon, Purple Heart; il Servizio
 impeccabile per gli anni. **Distintivi**: dolphins, Command at Sea, Comandante di sottomarino. Alla fine del comando,

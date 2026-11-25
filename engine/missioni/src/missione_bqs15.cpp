@@ -43,6 +43,8 @@ constexpr double MARGINE_MINA_M = 300.0;          // l'IA passa a questa distanz
 constexpr double GUARDA_MINE_M = 2000.0;          // le mine viste cosi' avanti contano per la rotta
 constexpr double MEMORIA_MINA_S = 3600.0;         // una mina vista entro un'ora (le ormeggiate non si spostano)
 constexpr double PASSO_VARCO_GRADI = 5.0;         // la ricerca del varco
+constexpr int MSG_CI_PINGANO = 312;               // missione.cpp: «Ci stanno pingando, Comandante»
+constexpr double CI_PINGANO_SPAZZATE_S = 60.0;    // per le spazzate, al giocatore al massimo una volta al minuto
 
 double normale(Casuale& c) {
     const double u1 = std::max(c.uniforme(), 1e-12), u2 = c.uniforme();
@@ -148,18 +150,38 @@ void Missione::spazzata_bqs15(UnitaClassica& u) {
     } else if (u.categoria == "sottomarino") {
         rileva_mine(u, mine_scoperte_ia_[u.id], 1.0, caso_mine_ia_);   // l'IA: per il suo pilota (evita_mine)
     }
-    // la contro-scoperta: l'impulso ai sensori passivi degli altri, nel fascio o coi lobi laterali
+    // la contro-scoperta: l'impulso agli intercettatori e ai sensori passivi degli altri, nel fascio o coi lobi laterali
+    spazzata_udibile(u, sovietico ? par_bqs_fondo_->emissione : "bqs15", SL_DB, FREQUENZA_HZ, IMPULSO_S, SETTORE_DEG, LOBI_DB);
+}
+
+// Ogni spazzata dei sonar per mine e ghiaccio si sente come quella del BQS-15 (C7 §2.9): agli intercettatori (E), ai sensori
+// passivi degli altri col livello del fascio o dei lobi laterali, nelle emissioni R5 delle statistiche («sonar», col sensore)
+// e nei conti del giocatore. Il BQS-8 degli Sturgeon e l'MG-70 sotto il pack andavano ai soli intercettatori, e nessuna
+// spazzata entrava nelle statistiche (18/11/2026)
+void Missione::spazzata_udibile(UnitaClassica& u, const std::string& chiave, double sl_db, double f_hz, double impulso_s,
+                                double settore_deg, double lobi_db) {
     if (!catalogo_) return;
-    emetti_impulso(u.id, sovietico ? par_bqs_fondo_->emissione : "bqs15", SL_DB, FREQUENZA_HZ, SETTORE_DEG, LOBI_DB);   // e agli intercettatori (E)
+    emetti_impulso(u.id, chiave, sl_db, f_hz, settore_deg, lobi_db);
+    if (statistiche_) emissioni_.push_back({tempo_, u.id, "sonar", impulso_s, chiave});
+    if (const auto* g = giocatore(); g && g->id == u.id) ++conti_.spazzate_sonar[chiave];
     auto sp = sorgente_acustica(u);
     if (!sp) return;
-    sp->ping_hz = FREQUENZA_HZ;
-    sp->ping_s = IMPULSO_S;
+    sp->ping_hz = f_hz;
+    sp->ping_s = impulso_s;
+    const auto* g = giocatore();
     for (auto& [idb, b] : unita_) {
         if (idb == u.id || b.distrutta || b.persa) continue;
-        const bool nel_fascio = std::abs(scarto(rilevamento(u.pos, b.pos), u.rotta)) <= SETTORE_DEG;
-        sp->ping_db = SL_DB - (nel_fascio ? 0.0 : LOBI_DB);
+        const bool nel_fascio = std::abs(scarto(rilevamento(u.pos, b.pos), u.rotta)) <= settore_deg;
+        sp->ping_db = sl_db - (nel_fascio ? 0.0 : lobi_db);
+        const std::size_t prima = messaggi_sonar_.size();
         intercetta_impulso(u, b, *sp, ambiente_acustico(u.pos, b.pos));
+        // il giocatore che sente una spazzata ogni 5-8 s: l'avviso una volta al minuto (19/11/2026, la scena S9: 404 avvisi in
+        // un'ora dal BQS-8 dello Sturgeon). Il contatto e le reazioni restano a ogni spazzata
+        if (g && idb == g->id && messaggi_sonar_.size() > prima && messaggi_sonar_.back().codice == MSG_CI_PINGANO &&
+            std::any_of(messaggi_sonar_.begin(), messaggi_sonar_.begin() + static_cast<std::ptrdiff_t>(prima), [&](const Messaggio& x) {
+                return x.codice == MSG_CI_PINGANO && tempo_ - x.tempo < CI_PINGANO_SPAZZATE_S;
+            }))
+            messaggi_sonar_.pop_back();
     }
 }
 

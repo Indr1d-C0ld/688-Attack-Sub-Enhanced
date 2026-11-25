@@ -323,7 +323,7 @@ Due pagine: le statistiche (abitudini, armi, la carta dei teatri) e le imprese (
 | rotella | sopra la carta la ingrandisce o la riduce, attorno al punto sotto il cursore; trascinare sposta la carta |
 | `F7` | la sala siluri: il carico (cap. 6) |
 | `Invio`, `Tastierino Invio` | in mare |
-| `Esc` | rifiuta la missione |
+| `Esc` | rifiuta la missione e torna alla scelta della missione |
 | clic | accende o spegne un livello dal pannello dei livelli; nel piede i tre pulsanti |
 
 ### A.15 Sala siluri
@@ -689,6 +689,21 @@ Dopo S nelle regolazioni, o con --serie (§12.8).
 | `Backspace` | cancella l'ultima lettera |
 | `Invio`, `Tastierino Invio` | conferma |
 | `Esc` | annulla |
+
+### A.25 File del gioco originale (pacchetto base, al primo avvio o con --schermata importazione)
+
+Cap. 13. La schermata usa il font del progetto: quello dell'originale arriva proprio dall'importazione.
+
+| Tasti | Che cosa fa |
+|---|---|
+| `Su`, `Giu` | la copia del gioco nell'elenco di quelle trovate |
+| `1`-`9` | importa dalla copia con quel numero |
+| C | la finestra di sistema per scegliere la cartella del gioco |
+| P | scrive a mano il percorso della cartella o dello zip |
+| lettere, Backspace | il percorso: le lettere lo scrivono, Backspace cancella |
+| R | cerca di nuovo le copie |
+| `Invio`, `Tastierino Invio` | importa dalla copia scelta (o dal percorso scritto); alla fine, gioca |
+| `Esc` | esce; mentre si scrive il percorso, torna all'elenco; dopo il rapporto, riprova |
 <!-- fine: tasti_schermate -->
 
 ## B. Glossario e sigle

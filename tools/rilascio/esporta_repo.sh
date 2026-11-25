@@ -5,7 +5,7 @@
 # Uso: esporta_repo.sh [CARTELLA]. Scritto l'08/11/2026 (sessione del pacchetto).
 #
 # Entra, con un elenco esplicito (le regole sotto, la prima che combacia vince):
-#   - engine/ senza le build: app, grafica, missioni, nucleo, piattaforma, strumenti, terzi, test, CMakeLists.txt,
+#   - engine/ senza le build: app, grafica, importatore, missioni, nucleo, piattaforma, strumenti, terzi, test, CMakeLists.txt,
 #     costruisci.sh, README.md;
 #   - data/ intera, compresi i file dell'originale (il repo e' privato), senza il riquadro di prova del Baltico;
 #   - docs/ senza docs/trailer, senza le trascrizioni dei testi del 1989 (docs/originale/*.txt, docs/traduzione);
@@ -42,6 +42,7 @@ P /docs/immagini_readme/
 + /engine/
 + /engine/app/***
 + /engine/grafica/***
++ /engine/importatore/***
 + /engine/missioni/***
 + /engine/nucleo/***
 + /engine/piattaforma/***
@@ -104,6 +105,7 @@ P /docs/immagini_readme/
 + /tools/estetica/***
 + /tools/schermate/***
 + /tools/rapide/***
++ /tools/importatore/***
 + /tools/radio/***
 + /tools/anteprime/***
 + /tools/toponimi/***

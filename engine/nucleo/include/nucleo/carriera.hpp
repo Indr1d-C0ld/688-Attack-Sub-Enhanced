@@ -26,6 +26,9 @@ std::optional<Situazione> situazione_da_nome(std::string_view s);
 // Riassunto della partita per il punteggio (dal registro della M1; conti senza pesi: i pesi sono qui)
 struct EsitoPerCarriera {
     double riuscita = 0.0, completezza = 0.0;           // 0..1, pesati sugli obiettivi primari e secondari
+    // l'esito della missione e' un fallimento (fallimento, battello perso, richiamo, fuoco amico; non il successo
+    // parziale ne' la missione ancora in corso): niente decorazione di reparto, qualunque sia il punteggio (18/11/2026)
+    bool missione_fallita = false;
     int classificazioni_giuste = 0, classificazioni_errate = 0;
     double anticipo_medio_s = 0.0;
     int rapporti_richiesti = 0, rapporti_inviati = 0;

@@ -239,13 +239,14 @@ l'allerta (§2.6).
 **Che cosa cambia per l'IA** (`ascolta_con_acustica`, `passo_sonaristi_ia`, una volta al secondo per unità):
 - la traccia solida e la durata aspettano il sonarista (§2.3);
 - le righe LOFAR e il DEMON del fascio (`SonaristaIa::demon`) si calcolano ogni 5 s per ogni contatto con traccia
-  solida, di qualunque parte, ma solo per gli 8 più forti di ogni unità (`RIGHE_CONTATTI_MAX`, **STIMA**: il costo dei
+  solida, con la perdita dei raggi del sensore come per il giocatore (dal 19/11/2026, capitolo C5 §2.3), di qualunque
+  parte, ma solo per gli 8 più forti di ogni unità (`RIGHE_CONTATTI_MAX`, **STIMA**: il costo dei
   fasci). Fino al 31/10/2026 valevano solo per le coppie ostili: il sonarista sapeva la parte vera prima di
   classificare;
 - se la classificazione è giusta o sbagliata si decide sulla sorgente vera (`errata_per_verita`), per gli avvisi 411 e
   per `classificazioni_ia()`; la parte creduta (sotto) usa lo sbaglio del sonarista;
-- le classificazioni vanno nel registro (`classificazione_ia`: classe creduta, se giusta, confidenza POSSUB, PROBSUB
-  o CERTSUB);
+- le classificazioni vanno nel registro (`classificazione_ia`: classe creduta, se giusta, confidenza POSSUB o PROBSUB;
+  CERTSUB solo dall'identificazione a vista (il libretto, qui sotto), perché dall'acustica il sonarista non lo dice (C5 §2.5));
 - la **parte creduta** (`lato_creduto`) è quella vera, salvo una classificazione sbagliata: allora è la parte di
   un'unità della missione di quella classe. Un biologico non è di nessuno. Su questa parte l'IA decide le armi, i
   rapporti, le reazioni e il pedinamento. Dopo un cambio di parte del vetrino di Dio, chi non lo sa ancora la crede della

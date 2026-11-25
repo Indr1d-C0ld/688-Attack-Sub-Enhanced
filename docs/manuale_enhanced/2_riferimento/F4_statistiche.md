@@ -22,7 +22,7 @@ campioni distanti più di 30 s non si integra.
 |---|---|
 | tempi | in superficie (sotto 2 m), a quota periscopica (2-7,1 m), sopra la velocità di cavitazione; durata e distanza percorsa |
 | quota e velocità | media e massima |
-| esposizioni | secondi col periscopio, con l'antenna, con la schiera fuori; trasmissioni radio; ping |
+| esposizioni | secondi col periscopio, con l'antenna, con la schiera fuori; trasmissioni radio; ping; le spazzate del sonar per mine e ghiaccio, per sensore (BQS-15, BQS-8, MG-70, MG-24; metadati `conti.spazzate_sonar.<sensore>`). Nel report la riga «PING ATTIVI» diventa «PING / SPAZZATE SONAR» quando ce ne sono; nelle cumulate, «SPAZZATE DEL BQS-8» e le altre per sensore |
 | armi | lanci e colpi per classe d'arma; per ogni unità colpita la classe, i colpi, se è affondata |
 | scoperta nemica | la prima volta che il nemico ci ha trovati (avvistati, un fix radiogoniometrico dopo una trasmissione, un ping subito): quando, chi, a che distanza; e quante volte in tutto |
 | i nostri contatti | quanti, quanti classificati, giusti ed errati, il tempo medio dalla scoperta alla classificazione. Quelle del sonarista dell'equipaggio (messaggio 411) a parte |

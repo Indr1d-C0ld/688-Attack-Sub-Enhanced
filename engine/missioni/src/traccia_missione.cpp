@@ -88,7 +88,8 @@ std::vector<EventoIa> RaccoltaTraccia::nuovi(const Missione& m) {
         for (; r5_ < m.emissioni().size(); ++r5_) {
             const auto& x = m.emissioni()[r5_];
             EventoIa e;
-            e.t = x.t; e.tipo = "emissione"; e.unita = x.unita; e.a = x.durata_s; e.s = x.tipo;
+            e.t = x.t; e.tipo = "emissione"; e.unita = x.unita; e.a = x.durata_s;
+            e.s = x.tipo == "sonar" ? "sonar:" + x.dettaglio : x.tipo;   // la spazzata del sonar per mine e ghiaccio, col sensore
             out.push_back(std::move(e));
             if (x.tipo == "radar" && x.durata_s < 0.0) radar_aperti_.push_back(r5_);
         }
@@ -433,6 +434,7 @@ void metadati_conti(const Missione& m, RegistratoreTraccia& r) {
     metti("mine_aggirate", static_cast<double>(std::count_if(k.mine_vicine_m.begin(), k.mine_vicine_m.end(),
                                                              [](const auto& x) { return x.second >= MINA_AGGIRATA_M; })));
     metti("salvati", m.salvati().salvati);
+    for (const auto& [sensore, n] : k.spazzate_sonar) metti(("spazzate_sonar." + sensore).c_str(), n);   // bqs15, bqs8, mg70, mg24
     int urti = 0;
     for (const auto& u : m.urti()) urti += u.urto.a.unita == g->id && u.urto.b.unita < 0;
     metti("urti_ghiaccio", urti);

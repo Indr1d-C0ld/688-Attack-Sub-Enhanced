@@ -16,9 +16,10 @@
 # - data/mt32: i brani della musica resi con le ROM Roland MT-32 (da $MT32, predefinita ~/.cache/melchior688/mt32), che
 #   il gioco cerca prima della cache dell'utente (RegiaAudio::cartella_mt32_per). Le ROM no. Solo nel pacchetto privato;
 # - i file derivati dal gioco originale: i «derivati» delle voci di categoria «originale» di crediti.toml. Nel
-#   pacchetto privato ci sono, elencati in LICENZE/PROPRIETARI.txt. Con BASE=si
-#   restano fuori e il tar perde «-PRIVATO»: e' il pacchetto distribuibile per quando il motore li importera' dalla
-#   copia del giocatore. Oggi senza di loro il gioco non parte (palette/giorno.pal), e BASE=si non e' verificato;
+#   pacchetto privato ci sono, elencati in LICENZE/PROPRIETARI.txt. Con BASE=si restano fuori e il tar perde «-PRIVATO»:
+#   e' il pacchetto distribuibile. Al primo avvio il gioco li rifa' dalla copia del giocatore (importatore,
+#   docs/30_importatore_originale.md; ricette in data/motore/importazione) nella sua casa. Dal 19/11/2026 lo controlla
+#   verifica_pacchetto.sh (ORIGINALE=zip o cartella del gioco: importazione nell'isola, 41/41, impronte dei file);
 # - mai nel pacchetto, in nessun caso: original-game/, extracted/, re/, roland-mt32/, le ROM MT-32 e i sorgenti;
 # - LICENZE/: tools/pipeline/licenze.py (sessione dei crediti): CREDITI.txt, PROPRIETARI.txt e le licenze delle librerie;
 # - manuale/: i quattro volumi in PDF del kit (rilascio/manuale/manuale_[1-4]_*.pdf), insieme perche' i rimandi fra
@@ -145,6 +146,19 @@ Le opzioni date sulla riga di comando vanno al gioco.
 
 MUSICA
 FM dal vivo (predefinita), MT-32 (i brani di data/mt32) o i titoli del 1989: si sceglie col tasto M nel menu.
+FINE
+[ "$BASE" = si ] && cat <<'FINE'
+
+FILE DEL GIOCO ORIGINALE
+Questo pacchetto non contiene file di Electronic Arts. Per giocare serve la tua copia di 688 Attack Sub (DOS, 1989):
+al primo avvio il gioco la cerca da solo (nella tua cartella personale e nei dischi collegati) o te la fa scegliere,
+e ne ricava una volta per tutte font, palette, schermate, missioni e musica dei titoli, in
+~/.local/share/melchior688/originale/. Da riga di comando:
+  bin/melchior688 --importa "CARTELLA_DEL_GIOCO"      (vale anche lo zip)
+Servono GAME.EXE, CALLS.EXE, TITLE.PAK, TITLE.PAL, DISK1.MLB e DISK2.MLB. Quei file restano per uso personale.
+Dettagli: manuale, volume 1, «Installazione e file del gioco originale».
+FINE
+cat <<FINE
 
 MANUALE
 In manuale/, quattro volumi in PDF: 1 uso, 2 riferimento tecnico, 3 storia e unita', 4 tattiche. Vanno tenuti

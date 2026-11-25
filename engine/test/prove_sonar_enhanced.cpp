@@ -175,7 +175,8 @@ TEST_CASE("sonar enhanced: l'analizzatore da' un nome solo se le righe lo reggon
     CHECK(poche.testo == "NESSUN NOME: 1 RIGA NON BASTA");
     const auto tante = lettura("charlie2");
     CHECK(tante.nome);
-    CHECK(tante.testo.rfind("CHARLIE2 5/5 RIGHE", 0) == 0);   // senza percentuale: quante righe spiega su quelle lette
+    // 19/11/2026: col LOFAR ai raggi e lo spettro senza frange (P3) il Charlie a 3 km da' 7 righe, tutte sue
+    CHECK(tante.testo.rfind("CHARLIE2 7/7 RIGHE", 0) == 0);   // senza percentuale: quante righe spiega su quelle lette
 }
 
 TEST_CASE("sonar enhanced: senza righe non resta la lettura del fascio di prima" * doctest::skip(!ci_sono_dati())) {
@@ -206,10 +207,12 @@ TEST_CASE("sonar enhanced: il tracker non dice mai NONSUB, e sotto le soglie non
         fs::remove(f);
     };
     const auto c_e = [](const std::vector<int>& m, int k) { return std::find(m.begin(), m.end(), k) != m.end(); };
-    for (const char* nave : {"mercantile", "petroliera"})   // le sue righe bastano: la classe si', la natura no
+    // le navi a 150 m della scena: senza le frange (P3, 19/11/2026) restano 1-2 righe e nessun nome; se ce n'e' uno e' il
+    // loro. Mai la natura
+    for (const char* nave : {"mercantile", "petroliera"})
         for (const double kn : {3.0, 8.0})
             tracker_su(nave, [&](const TrackerSonar& t, const std::vector<int>& m) {
-                CHECK(t.classe == nave);
+                if (!t.classe.empty()) CHECK(t.classe == nave);
                 CHECK(t.passo != PassoClassifica::nonsub);
                 CHECK_FALSE(c_e(m, MSG_NONSUB));
             }, kn);
@@ -218,10 +221,12 @@ TEST_CASE("sonar enhanced: il tracker non dice mai NONSUB, e sotto le soglie non
         CHECK(t.passo == PassoClassifica::nessuno);
         for (const int k : {MSG_NONSUB, MSG_POSSUB, MSG_PROBSUB, MSG_CERTSUB}) CHECK_FALSE(c_e(m, k));
     });
-    tracker_su("charlie2", [&](const TrackerSonar& t, const std::vector<int>& m) {   // le sue righe bastano: PROBSUB, non di piu'
+    // le sue righe bastano per la classe, ma da sole dicono POSSUB: a 3 nodi il Charlie non cavita e il DEMON tace (19/11/2026)
+    tracker_su("charlie2", [&](const TrackerSonar& t, const std::vector<int>& m) {
         CHECK(t.classe == "charlie2");
-        CHECK(t.passo == PassoClassifica::probsub);
-        CHECK(c_e(m, MSG_PROBSUB));
+        CHECK(t.passo == PassoClassifica::possub);
+        CHECK(c_e(m, MSG_POSSUB));
+        CHECK_FALSE(c_e(m, MSG_PROBSUB));
     });
 }
 
@@ -240,8 +245,11 @@ TEST_CASE("sonar enhanced: il passo conta solo le due voci mostrate" * doctest::
     };
     using P = PassoClassifica;
     CHECK(passo_da_voci({}, cat) == P::nessuno);
-    CHECK(passo_da_voci({voce("charlie2", 3)}, cat) == P::probsub);
-    CHECK(passo_da_voci({voce("charlie2", 4), voce("victor3", 3)}, cat) == P::probsub);
+    CHECK(passo_da_voci({voce("charlie2", 3)}, cat) == P::possub);   // le righe da sole: POSSUB (19/11/2026)
+    CHECK(passo_da_voci({voce("charlie2", 3)}, cat, true) == P::probsub);   // col DEMON che conferma
+    CHECK(passo_da_voci({voce("charlie2", 4), voce("victor3", 3)}, cat, true) == P::probsub);
+    CHECK(passo_da_voci({voce("charlie2", 9), voce("victor3", 3)}, cat, true) == P::probsub);   // mai CERTSUB
+    CHECK(passo_da_voci({voce("mercantile", 6), voce("petroliera", 5)}, cat, true) == P::nessuno);   // mai NONSUB
     CHECK(passo_da_voci({voce("mercantile", 4), voce("charlie2", 3)}, cat) == P::possub);   // uno dei due, in seconda
     CHECK(passo_da_voci({voce("charlie2", 4), voce("mercantile", 3)}, cat) == P::possub);   // e in prima
     CHECK(passo_da_voci({voce("mercantile", 4), voce("petroliera", 3)}, cat) == P::nessuno);

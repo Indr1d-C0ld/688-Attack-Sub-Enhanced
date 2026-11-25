@@ -591,8 +591,11 @@ void Missione::passo_missili_ia() {
             if (const auto e = esm_ia_.find(id); e != esm_ia_.end() && e->second)
                 for (const Intercettazione& i : e->second->intercettazioni())
                     if (i.unita == cid && i.identificato) return true;
+            // il sonarista: una classificazione con la classe. POSSUB o NONSUB senza classe non dicono che cosa sia (19/11/2026:
+            // col LOFAR ai raggi la Perry sentiva qualche riga del cargo a 30 km, «possibile sottomarino», e gli tirava gli Harpoon)
             if (const auto si = sonaristi_ia_.find(id); si != sonaristi_ia_.end())
-                if (const TracciaSonar* tr = si->second.s->traccia_di(cid); tr && tr->stato == TracciaSonar::Stato::classificata) return true;
+                if (const TracciaSonar* tr = si->second.s->traccia_di(cid); tr && tr->stato == TracciaSonar::Stato::classificata && !tr->classe.empty())
+                    return true;
             return false;
         };
         // si comporta da unita' militare (decisione dell'utente, 29/10/2026: niente colpi sui mercantili non identificati):

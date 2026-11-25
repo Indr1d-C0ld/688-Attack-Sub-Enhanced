@@ -14,7 +14,9 @@
 // Dati: data/motore/teatri/<teatro>.traffico.toml (tools/pipeline/traffico.py), sul piano del teatro (metri, come il
 // fondale e i toponimi). Fonti: docs/ricerca/26_navi_civili_traffico.md.
 
+#include <array>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <string>
 #include <utility>
@@ -94,6 +96,14 @@ public:
     // La nave e' stata colpita, affondata o incagliata nella missione: esce da navi() senza passare dalle uscite e non
     // si muove piu' (il resto lo fa la missione come per ogni nave). La firma resta; il posto sotto il tetto si libera
     void perduta(int indice);
+    // Il controllo dell'acqua (24/11/2026): vero se il tratto da a a b sta tutto in acqua navigabile. Con il controllo un
+    // peschereccio rimorchia solo verso i punti della sua zona che raggiunge senza toccare terra (prima un rimorchio di 9 km
+    // nella zona «merluzzo_okhotsk» di Kunashir passava sopra Iturup), e se non ne ha resta sul punto, al lavoro. I vicini
+    // raggiungibili si calcolano una volta per punto. Sulle corsie lo scarto laterale resta in acqua: ogni corsia ha, per
+    // lato, lo scarto piu' largo in acqua ogni 500 m, che si stringe al piu' di 200 m per km (la nave si accosta all'asse
+    // prima dello stretto, senza salti); prima la «transito_pesca» delle Faroe, larga 27,8 km, spargeva BMRT e pescherecci
+    // sopra le isole. La fuga si ferma alla costa. Senza (il modulo da solo, le prove): come prima, bit per bit
+    void usa_acqua(std::function<bool(Vec2, Vec2)> tratto_in_acqua);
 
 private:
     // Il traffico e' una funzione del tempo: ogni corsia e' un nastro (arrivi di Poisson a ogni capo, da semi fissi per
@@ -122,7 +132,12 @@ private:
     struct Geometria {   // di una corsia: lunghezze cumulate e la velocita' piu' bassa dei suoi tipi (m/s)
         std::vector<double> cumulata;
         double v_min = 1.0;
+        // col controllo dell'acqua: per lato (0 a destra del verso diretto, 1 a sinistra) lo scarto massimo in acqua ogni
+        // PASSO_LIBERO_M lungo la corsia, gia' addolcito; vuoto senza controllo
+        std::array<std::vector<double>, 2> libero;
     };
+    // lo scarto (a destra del verso diretto, negativo a sinistra) ridotto all'acqua libera a x metri dal primo punto
+    static double scarto_libero(const Geometria& g, double x, double scarto);
     std::vector<Candidata> candidate(double tempo_s, Vec2 centro, double ora_locale);
     void da_corsie(std::vector<Candidata>& out, double tempo_s, Vec2 centro, double ora_locale) const;
     void da_zone(std::vector<Candidata>& out, double tempo_s, Vec2 centro);
@@ -142,6 +157,8 @@ private:
     std::map<int, std::uint64_t> chiavi_;            // indice -> chiave
     std::map<int, std::vector<Rimorchio>> rimorchi_; // zona -> pescherecci
     std::vector<std::uint64_t> perdute_;
+    std::function<bool(Vec2, Vec2)> acqua_;
+    std::map<std::pair<int, int>, std::vector<int>> vicini_in_acqua_;   // (zona, punto) -> i punti vicini raggiungibili
 };
 
 }  // namespace m688

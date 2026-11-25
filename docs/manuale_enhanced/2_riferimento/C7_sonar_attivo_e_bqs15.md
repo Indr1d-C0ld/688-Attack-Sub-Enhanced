@@ -285,7 +285,9 @@ STIME DI GIOCO del dossier 06, perché quelle vere sono classificate.
   pilota le aggira a 300 m (`Missione::evita_mine`, capitolo D4 §2.8).
 - **La contro-scoperta:** ogni spazzata è un impulso di 205 dB a 25 kHz per 10 ms. A ogni unità arriva con
   `intercetta_impulso`: a pieno livello se è nel settore di prua (si guarda solo l'azimut), 25 dB sotto (i lobi
-  laterali, `LOBI_DB`) se è fuori. A 25 kHz lo sentono solo gli intercettatori (WLR-9, Enisej). Chi lo sente reagisce
+  laterali, `LOBI_DB`) se è fuori. A 25 kHz lo sentono solo gli intercettatori (WLR-9, Enisej). Lo stesso vale, dal
+  18/11/2026, per le spazzate del BQS-8 e dell'MG-70 sotto il pack e dell'MG-70 e dell'MG-24 sul fondo
+  (`Missione::spazzata_udibile`); prima arrivavano solo agli intercettatori. Chi lo sente reagisce
   come a un ping (§2.8): allerta, ritirata in pace, stimolo d'evasione. La contro-scoperta c'è solo con l'acustica.
 
 Il calcolo della portata nel dossier 06 §1.1: SL 205 dB, NL 66 dB nella banda di 500 Hz col mare 3, DI 20 dB, DT
@@ -302,7 +304,8 @@ stava solo sulla Lipscomb (SSN 685), il BQS-14A sulla Parche.
 - **Il giocatore** con uno Sturgeon lo accende e lo spegne col tasto del BQS-15 (Ctrl+M): messaggi 490 «BQS-8 acceso»
   e 491 spento. L'avviso della chiglia è il messaggio 487 «Sonar del ghiaccio: chiglia a prua!».
 - **L'IA:** lo Sturgeon lo tiene acceso sotto il pack, salvo quando è in silenzio. La sua spazzata è un impulso di
-  205 dB a 40 kHz che gli altri possono sentire, come quella del BQS-15 (`missione_ghiaccio.cpp`). Il BQS-8 non sonda il
+  205 dB a 40 kHz e 5 ms che gli altri sentono come quella del BQS-15: gli intercettatori e i sensori passivi che
+  arrivano alla banda (`missione_ghiaccio.cpp`, `spazzata_udibile`). Il BQS-8 non sonda il
   fondo: la spazzata del fondo dell'IA (`missione_fondale_ia.cpp`) vale solo per i sonar che guardano sotto l'orizzonte.
 - La sua riga è nella tabella del capitolo C1.
 
@@ -472,7 +475,9 @@ passano solo dall'intercettazione e dal 312. Senza i dati acustici l'Enhanced to
 - **Registro e debriefing** (capitolo F1): `ping_attivo` per ogni ping proprio, `ping_subito` per ogni ping
   intercettato, `mina_scoperta` per ogni mina vista dal BQS-15. Le reazioni dell'IA scrivono «tiene sotto col sonar
   attivo» e «scoperto dal ping, si allontana».
-- **Statistiche e carriera:** «PING ATTIVI» nel report (capitolo F4); i ping subiti contano fra le esposizioni. Il
+- **Statistiche e carriera:** «PING ATTIVI» nel report (capitolo F4); i ping subiti contano fra le esposizioni. Le
+  spazzate del BQS-15, del BQS-8, dell'MG-70 e dell'MG-24 contano a parte, per sensore: nel report «PING / SPAZZATE
+  SONAR», nella sandbox la colonna SONAR (capitolo F8). Il
   terzo gradino dell'achievement «fantasma» vuole zero ping propri e zero transitori (capitolo F3).
 - **Script:** `m688.ping_giocatore_entro(u, raggio_m [, ultimi_s])` dice se il giocatore ha pingato vicino a
   un'unità; `m688.mine_scoperte()` quante mine ha visto il BQS-15.

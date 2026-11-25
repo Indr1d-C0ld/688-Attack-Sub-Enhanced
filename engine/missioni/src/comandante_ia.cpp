@@ -902,6 +902,9 @@ void ComandanteIa::guida_fili(const Missione& m, std::vector<Ordine>& v, double 
 bool ComandanteIa::radio(Missione& m, std::vector<Ordine>& v, double t, const UnitaClassica& g) {
     const SalaRadio* r = m.radio();
     if (!r) return false;
+    // sotto la banchisa non si sale, come per il punto nave: niente antenna, la radio e' solo l'ELF (missione_ghiaccio.cpp).
+    // 19/11/2026, la scena S9: l'Alfa del comandante saliva per il broadcast sotto il pack di Okhotsk e urtava la volta
+    if (m.sotto_banchisa(g.id)) return false;
     const bool a_quota = g.quota <= QUOTA_PERISCOPICA_M;
     const auto su = [&] {
         quota(v, t, QUOTA_ORDINE_PERISCOPICA_M);

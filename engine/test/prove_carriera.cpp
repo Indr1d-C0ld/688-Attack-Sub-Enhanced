@@ -524,3 +524,31 @@ TEST_CASE("carriera: fuoco senza provocazione nell'esito di una missione origina
     CHECK(x.provvedimento->tipo == "richiamo");
     CHECK(!x.personale);   // nessuna decorazione con violazioni
 }
+
+// Difetto della release (18/11/2026): SCENE2A, seme 1, a 1800 s l'esito diceva FALLIMENTO ma la pagina 2 del debriefing
+// conferiva la Meritorious Unit Commendation, coi punti delle altre voci. Una missione fallita non da' decorazioni di reparto
+TEST_CASE("carriera: una missione fallita non da' la decorazione di reparto, qualunque sia il punteggio") {
+    using C = EsitoDettagliato::Categoria;
+    CHECK(missione_fallita(C::fallimento));
+    CHECK(missione_fallita(C::battello_perso));
+    CHECK(missione_fallita(C::richiamato));
+    CHECK(missione_fallita(C::fuoco_amico));
+    CHECK(!missione_fallita(C::successo));
+    CHECK(!missione_fallita(C::successo_parziale));
+    CHECK(!missione_fallita(C::in_corso));
+    for (const Marina marina : {Marina::usn, Marina::vmf}) {
+        CAPTURE(static_cast<int>(marina));
+        for (const Situazione s : {Situazione::pace, Situazione::guerra}) {
+            CAPTURE(static_cast<int>(s));
+            Carriera riuscita(regole(), Carriera::nuovo(regole(), marina, "Comandante Prova", true, Indulgenza::realistica));
+            Carriera fallita(regole(), Carriera::nuovo(regole(), marina, "Comandante Prova", true, Indulgenza::realistica));
+            EsitoPerCarriera e = pulita();
+            const EsitoCarriera x = gioca(riuscita, 1, s, e);
+            REQUIRE(x.reparto);   // gli stessi punti, riuscita: la decorazione di reparto c'e'
+            e.missione_fallita = true;
+            const EsitoCarriera y = gioca(fallita, 1, s, e);
+            CHECK(y.punti == doctest::Approx(x.punti));
+            CHECK(!y.reparto);
+        }
+    }
+}

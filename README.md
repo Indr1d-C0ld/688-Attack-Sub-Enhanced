@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=CFubJLEGWzI
 > original only suggested: sonar and acoustics (waterfalls, LOFAR, DEMON, towed arrays), weather and sea state, real
 > bathymetry for seven theatres, real periscopes, a radio room, damage and flooding, and an AI that sees and does what
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
-> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.2.0-anteprima`) is
+> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.3.0-anteprima`) is
 > self-contained: binaries, data, FM and MT-32 music, and a four-volume PDF manual.
 > Not affiliated with or endorsed by Electronic Arts, who own the *688 Attack Sub* trademark. Documentation and code
 > comments are in Italian.
@@ -44,7 +44,8 @@ Il modo si cambia quando si vuole dal menu delle missioni, col tasto `O`, e la s
 - **Sonar.** Cascate (waterfall) nello stile dei ricevitori SDR, LOFAR, DEMON e analizzatore di banda stretta. Le
   schiere sono quattro: sferica BQQ-5, di prua, rimorchiata TB-16 col filo filato e VDS sulle navi. Il sonar attivo ha
   echi e riverbero. Il tracker assegna i contatti. Il sonarista dell'equipaggio ha quattro livelli, da nessuno a
-  esperto.
+  esperto, e classifica con la scala vera: NONSUB, POSSUB, PROBSUB solo con la conferma del DEMON, CERTSUB mai dalla
+  sola acustica.
 - **Acustica.** Propagazione coi profili del suono di ogni teatro, rumore del mare e del traffico, firme acustiche
   delle classi, cavitazione e transitori. L'audio di bordo cambia stazione per stazione.
 - **Fondali veri e carte d'epoca.** Sette teatri (Baltico, Barents, Mar Celtico, Fær Øer, Gibilterra, Kunashir,
@@ -93,15 +94,28 @@ finestra si ingrandisce a multipli interi.
 | ![Centrale del Los Angeles disegnata con PixelLab](docs/immagini_readme/11_centrale_688.png) | ![Albo dei comandanti coi ritratti PixelLab](docs/immagini_readme/12_albo_comandanti.png) |
 | La centrale del 688 nell'Enhanced, disegnata con PixelLab; di notte prende la luce rossa. | L'albo dei comandanti: i ritratti PixelLab, con gradi e decorazioni disegnati dal gioco. |
 
+## Novità della v0.3.0
+
+- **Importatore del gioco originale.** Il gioco ricava da solo i suoi dati da una copia del 1989 del giocatore,
+  cartella o zip, con `--importa` o dalla schermata di importazione. Rifà i 41 file e controlla ognuno con lo SHA-256.
+- **Sonarista e analizzatore.** Classificazione con la scala NONSUB, POSSUB, PROBSUB e CERTSUB. Su 85 partite i
+  PROBSUB giusti passano dal 47% al 74%. LOFAR a raggi e analizzatore che legge senza frange.
+- **BQS-8.** Le spazzate udibili contano nell'esposizione e compaiono nelle statistiche.
+- **Traffico.** Pescherecci, BMRT e mercantili non finiscono più sopra isole e coste: 0 posizioni a terra su tutte le
+  missioni e le scene.
+- **Carta.** Le note d'epoca stanno in mare e dentro il foglio.
+- **Correzioni e scenari.** Esc nel briefing torna al menu, una missione fallita non dà decorazioni all'unità. Nuova
+  scena S9 e variante della I17 con uno Sturgeon sotto il pack.
+
 ## Scaricare l'anteprima
 
-La release [`v0.2.0-anteprima`](../../releases/tag/v0.2.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz` (235 MB) e il suo `.sha256`.
+La release [`v0.3.0-anteprima`](../../releases/tag/v0.3.0-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz` (235 MB) e il suo `.sha256`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-11-18-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -187,7 +201,8 @@ F1 apre la scheda del Museo e F11 l'elenco dei comandi. Il manuale (volume 1) li
 | `engine/app/` | L'eseguibile `melchior688`: schermate, interfaccia delle stazioni, regia audio e musica. |
 | `engine/strumenti/` | `serie_sandbox`, `serie_ab`, il rilievo delle missioni e altri strumenti a riga di comando. |
 | `engine/test/` | La suite doctest. |
-| `engine/terzi/` | Lua, toml++, doctest, ymfm. |
+| `engine/importatore/` | L'importatore del gioco originale: formati MLB, LZW, EXEPACK e zip, SHA-1 e SHA-256, conversione degli scenari. Le ricette sono in `data/motore/importazione/`. |
+| `engine/terzi/` | Lua, toml++, doctest, ymfm, geodesic (PROJ). |
 | `data/motore/` | I dati del gioco esportati dalla pipeline: classi, sprite, modelli, teatri, carte, testi, musica, enciclopedia, crediti. |
 | `data/missioni/` | Le 22 missioni originali in Lua, la libreria delle nuove, le prove, l'API (`API.md`). |
 | `data/teatri/`, `data/basi/`, `data/suoni/` | Batimetrie sorgenti, basi e fari, campioni sonori. |
@@ -221,18 +236,18 @@ che il gioco usa sono in `data/`.
 - **Scene della sandbox** (`tools/regressione/sandbox_scene.sh`): ogni scena di prova giocata fino in fondo.
 - **Verifica completa** (`tools/regressione/verifica_completa.sh`): build pulita e tutte le prove qui sopra.
 
-Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1376
-casi passati, 0 falliti e 20 saltati, 69 scene sandbox tutte con uscita 0. Il pacchetto estratto è stato verificato
+Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1386
+casi passati, 0 falliti e 20 saltati, 72 scene sandbox tutte con uscita 0. Il pacchetto estratto è stato verificato
 nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto.
 
 ## Manuale
 
 Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 
-1. **Uso**: menu, stazioni, comandi, missioni, carriera (122 pagine).
-2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (428 pagine).
+1. **Uso**: menu, stazioni, comandi, missioni, carriera (125 pagine).
+2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (432 pagine).
 3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
-4. **Tattiche** (52 pagine).
+4. **Tattiche** (53 pagine).
 
 I sorgenti sono in `docs/manuale_enhanced/`; i PDF li impagina `tools/pdf/`.
 

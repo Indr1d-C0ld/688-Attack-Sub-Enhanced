@@ -11,6 +11,9 @@
 // tutte le coppie ci sono, 1 se ne manca qualcuna, 2 per un errore.
 #include <toml.hpp>
 
+#include "importatore/importatore.hpp"
+#include "importatore/vista.hpp"
+
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -52,7 +55,7 @@ int main(int argc, char** argv) {
     std::string dati = cartella_dati(eseguibile_in_corso(), "data/motore", M688_DATI);   // il pacchetto, poi la build
     int semi = 0, lavori = std::max(1u, std::thread::hardware_concurrency() > 1 ? std::thread::hardware_concurrency() - 1 : 1u);
     std::uint64_t da = 0;
-    bool solo_confronto = false;
+    bool solo_confronto = false, dati_espliciti = false;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         const auto valore = [&]() -> std::string {
@@ -67,7 +70,7 @@ int main(int argc, char** argv) {
             else if (a == "--uscita") uscita = valore();
             else if (a == "--motore") motore = valore();
             else if (a == "--serie") serie = valore();
-            else if (a == "--dati") dati = valore();
+            else if (a == "--dati") dati = valore(), dati_espliciti = true;
             else if (a == "--solo-confronto") solo_confronto = true;
             else {
                 std::fprintf(stderr, "serie_ab: opzione sconosciuta: %s\n", a.c_str());
@@ -82,6 +85,14 @@ int main(int argc, char** argv) {
     if (esperimento.empty()) {
         uso();
         return 2;
+    }
+    // pacchetto base: il font e la palette dell'originale stanno fra i file importati (la vista di app/avvio_originale.hpp)
+    if (!dati_espliciti) {
+        namespace imp = importatore;
+        const fs::path pacchetto = fs::path(dati).parent_path();
+        const auto st = imp::stato_originale(pacchetto, imp::cartella_importazione_predefinita());
+        if (st.ricette && !st.completo_nel_pacchetto())
+            if (const auto v = imp::prepara_vista(pacchetto, imp::cartella_importazione_predefinita())) dati = (*v / "motore").string();
     }
     // dal file: i testi, i semi (il resto lo legge melchior688)
     DatiConfronto testa;

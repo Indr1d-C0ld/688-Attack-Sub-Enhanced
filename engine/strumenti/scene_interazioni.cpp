@@ -695,8 +695,46 @@ ScenarioMissione s8(const DatiScenario& d) {
     return s;
 }
 
+// S9 — Lo Sturgeon sotto il pack (sonar-ia, 19/11/2026; docs/ricerca/34): uno Sturgeon americano entra sotto il pack del
+// bastione di Okhotsk il 14 marzo 1989, verso nord a 6 nodi e 60 m, come la Parche e gli altri Sturgeon degli anni '80.
+// Il BQS-8 acceso sotto la volta lo guida sotto le chiglie, e la sua spazzata (40 kHz) si sente: un Victor III di
+// pattuglia 9 km a nord, e l'Alfa del comandante (il «giocatore» della sandbox) a 14 km a nord-est, con l'intercettatore
+// e i passivi. Pace: si cercano, nessuno spara. Il meteo realistico (il pack di marzo dai punti ERA5, come la T5)
+ScenarioMissione s9(const DatiScenario& d) {
+    const Fondale f = Fondale::carica(DATI + "/teatri/kunashir.fdl");
+    ScenarioMissione s;
+    base(s, d, f, "PROVA_S9_STURGEON_PACK", "kunashir", true);
+    s.titolo = {"S9 - Lo Sturgeon sotto il pack", "S9 - The Sturgeon under the pack"};
+    s.giorno = 14, s.mese = 3, s.ora_utc = 1.0;
+    s.situazione = "pace";
+    s.meteo_realistico = true;
+    s.durata_s = 3600.0;
+    const Vec2 p = acqua(f, f.proiettata({44.85, 146.45}), 1200.0);
+    s.unita.push_back(giocatore(true, acqua(f, polare(p, 45.0, 14000.0), 1000.0), 250.0, 200.0));
+    s.unita.front().velocita = 4.0;
+    UnitaScenario sturgeon = unita(2, "sturgeon", "sottomarino", "usa", p, 0.0, 6.0, "");
+    sturgeon.quota = 60.0;
+    sturgeon.punti = {acqua(f, polare(p, 0.0, 20000.0), 1000.0), acqua(f, polare(p, 20.0, 40000.0), 1000.0)};
+    sturgeon.ruolo = "Sturgeon sotto il pack";
+    s.unita.push_back(sturgeon);
+    UnitaScenario victor = unita(3, "victor3", "sottomarino", "urss", acqua(f, polare(p, 0.0, 9000.0), 1000.0), 90.0, 5.0, "R_sottomarino");
+    victor.quota = 150.0;
+    victor.profonda = 250.0;
+    for (int q = 0; q < 4; ++q) victor.punti.push_back(acqua(f, polare(polare(p, 0.0, 9000.0), 90.0 * q, 5000.0), 1000.0));
+    victor.ciclica = true;
+    victor.ruolo = "Victor III di pattuglia nel bastione";
+    s.unita.push_back(victor);
+    RadioScenario r;
+    r.ordini = OrdiniScenario{"KOMANDUYUSHCHIY TOF", "K-463 (PROGETTO 705)", "PATRULIROVANIE", "SEKRETNO"};
+    r.roe = roe_tutte("trattenuto");
+    s.radio = r;
+    s.briefing[0] = {"PROVA S9", "Uno Sturgeon sotto il pack di Okhotsk col BQS-8 acceso; un Victor III e l'Alfa lo cercano."};
+    s.briefing[1] = {"TEST S9", "A Sturgeon under the Okhotsk pack with her BQS-8 on; a Victor III and the Alfa hunt for her."};
+    return s;
+}
+
 std::vector<ScenarioMissione> scene(const DatiScenario& d) {
-    return {s1(d, false), s1(d, true), s2(d), s3(d, false), s3(d, true), s4(d), s5(d), s6(d), s7(d), s8(d)};
+    return {s1(d, false), s1(d, true), s2(d), s3(d, false), s3(d, true), s4(d), s5(d), s6(d), s7(d), s8(d), s9(d)};
 }
 std::vector<ScenarioMissione> scene_missili(const DatiScenario& d);
 std::vector<ScenarioMissione> scene_trailer(const DatiScenario& d);
@@ -1458,6 +1496,7 @@ struct Vetrino {
     const char* mostra_it;
     const char* mostra_en;
     bool pronto;
+    bool meteo_realistico = false;   // il meteo del teatro (il pack della S9): le altre scene hanno il meteo fisso
 };
 const Vetrino VETRINI[] = {
     {"PROVA_S1_KPUG", "Un gruppo ASW sovietico trova uno Sturgeon alleato: il VDS lo sente subito, la traccia solida arriva per integrazione.",
@@ -1480,6 +1519,8 @@ const Vetrino VETRINI[] = {
      "A carrier group and a Victor: the crisis turns into war, and each unit learns it at a different time.", true},
     {"PROVA_S8_LUOGO", "La parte del luogo: una Koni in crisi con gli USA e in pace con l'URSS caccia solo il 688, e a 15 minuti dichiara la guerra.",
      "The local party: a Koni in crisis with the US and at peace with the USSR hunts only the 688, and after 15 minutes declares war.", true},
+    {"PROVA_S9_STURGEON_PACK", "Uno Sturgeon sotto il pack di Okhotsk: il BQS-8 lo guida sotto le chiglie, e la sua spazzata si sente. Un Victor III e l'Alfa lo cercano.",
+     "A Sturgeon under the Okhotsk pack: her BQS-8 guides her under the keels, and its sweep can be heard. A Victor III and the Alfa hunt for her.", true, true},
     // le scene dei missili (docs/21 §11.13): in ritaratura finche' il comandante IA non tira i missili del giocatore
     {"PROVA_M3_ORIZZONTE", "Uno Slava e due Perry a 120 km, in guerra: nessuno vede l'altro. Da sola non succede nulla; e' la scena dell'esperimento della spia.",
      "A Slava and two Perrys 120 km apart, at war: neither sees the other. Alone nothing happens; it is the scene of the spy experiment.", true},
@@ -1506,8 +1547,9 @@ void scrivi_vetrini(const fs::path& cartella, const std::vector<ScenarioMissione
         o << "\n[[vetrino]]\nmissione = " << stringa(v.id) << "\ntitolo = { it = " << stringa(it->titolo[0]) << ", en = " << stringa(it->titolo[1])
           << " }\nmostra = { it = " << stringa(v.mostra_it) << ", en = " << stringa(v.mostra_en) << " }\npronto = " << (v.pronto ? "true" : "false")
           << "\ndurata_min = " << static_cast<int>(std::lround(it->durata_s / 60.0))
-          << "\n[vetrino.regolazioni]\nmeteo_realistico = false   # le scene hanno il meteo fisso\nnavigazione_realistica = false\n"
-             "ferma_all_esito = false\n";
+          << "\n[vetrino.regolazioni]\n"
+          << (v.meteo_realistico ? "meteo_realistico = true   # il meteo del teatro: il pack di marzo\n" : "meteo_realistico = false   # le scene hanno il meteo fisso\n")
+          << "navigazione_realistica = false\nferma_all_esito = false\n";
     }
     std::ofstream f(cartella / "vetrini.toml", std::ios::binary);
     if (!f) throw std::runtime_error("impossibile scrivere vetrini.toml");

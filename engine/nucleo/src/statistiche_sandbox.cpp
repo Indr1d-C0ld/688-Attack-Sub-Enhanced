@@ -377,6 +377,7 @@ StatisticheSandbox statistiche_sandbox(const Traccia& t) {
             for (const EventoIa& e : t.eventi_ia) {
                 if (e.tipo != "emissione" || e.unita != id) continue;
                 if (e.s == "ping") ++s.ping, ping.push_back(e.t);
+                else if (e.s.rfind("sonar", 0) == 0) ++s.sonar, ping.push_back(e.t);   // la spazzata del sonar per mine e ghiaccio
                 else if (e.s == "radio") ++s.radio;
                 else if (e.s == "radar") {   // acceso: la durata alla chiusura, o fino alla fine
                     double d = e.a;
@@ -410,7 +411,7 @@ StatisticheSandbox statistiche_sandbox(const Traccia& t) {
             }
         }
         if (s.periscopio_s > 0.0 || s.antenna_s > 0.0 || s.schiera_s > 0.0 || s.radar_s > 0.0 || s.ping || s.radio ||
-            s.contro_scoperte)
+            s.contro_scoperte || s.sonar)
             out.esposizione.push_back(s);
     }
 
@@ -502,6 +503,7 @@ StatisticheSandbox statistiche_sandbox(const Traccia& t) {
         antenna[p] += e.antenna_s;
         radar[p] += e.radar_s;
         s.ping += e.ping;
+        s.sonar += e.sonar;
         s.radio += e.radio;
         s.contro_scoperte += e.contro_scoperte;
     }
@@ -565,6 +567,7 @@ std::map<std::string, double> numeri_parte(const StatParte& p) {
             {"antenna_media_s", p.antenna_media_s},
             {"radar_medio_s", p.radar_medio_s},
             {"ping", p.ping},
+            {"sonar", p.sonar},
             {"radio", p.radio},
             {"contro_scoperte", p.contro_scoperte},
             {"errore_nav_medio_m", p.errore_nav_medio_m},

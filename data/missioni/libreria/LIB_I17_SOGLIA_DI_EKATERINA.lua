@@ -66,8 +66,8 @@ local missione = {
       testo = { it = "Riportare a casa il battello", en = "Bring the boat home" } },
   },
   briefing = {
-    it = { "ORDINI DI MISSIONE", "DA: Comando della Flotta del Pacifico", "A: K-463 (PROGETTO 705)", "OGG.: LA SOGLIA DI EKATERINA", "20 marzo 1989, ore 1800Z (le 5 del mattino). Teatro: Stretto di Ekaterina, fra Kunashir e Iturup, lato di Okhotsk. Pace. Pack di primo anno.", "Fra due ore un Delta III rientra nel bastione dal Pacifico, per lo stretto. Il SOSUS e un Il-38 dicono che un sottomarino americano gira da giorni sotto il margine del pack, a nord della soglia.", "Ripulite la soglia: trovatelo, classificatelo, tenetelo, e riferite prima che il Delta passi il varco. Sotto la banchisa arriva solo l'ELF: per trasmettere serve acqua libera, una polynya o il margine.", "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano non lo conosce; il suo sonar da mine lo vedra' e lo fara' girare. Sapete dove non puo' passare.", "Il battello e' un Alfa al posto di un Victor III della Flotta del Pacifico. Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 3 ore.", "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia." },
-    en = { "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE EKATERINA SILL", "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.", "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.", "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.", "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American does not know it; his mine sonar will see it and turn him. You know where he cannot pass.", "Your boat is an Alfa standing in for a Pacific Fleet Victor III. Rules of engagement: peacetime. Weapons hold.", "Time available: 3 hours.", "Note: original, set against the Okhotsk bastions and the American boats in the Sea of Okhotsk in the 1970s and 1980s. Names and units are fictional." },
+    it = { "ORDINI DI MISSIONE", "DA: Comando della Flotta del Pacifico", "A: K-463 (PROGETTO 705)", "OGG.: LA SOGLIA DI EKATERINA", "20 marzo 1989, ore 1800Z (le 5 del mattino). Teatro: Stretto di Ekaterina, fra Kunashir e Iturup, lato di Okhotsk. Pace. Pack di primo anno.", "Fra due ore un Delta III rientra nel bastione dal Pacifico, per lo stretto. Il SOSUS e un Il-38 dicono che un sottomarino americano gira da giorni sotto il margine del pack, a nord della soglia.", "Ripulite la soglia: trovatelo, classificatelo, tenetelo, e riferite prima che il Delta passi il varco. Sotto la banchisa arriva solo l'ELF: per trasmettere serve acqua libera, una polynya o il margine.", "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano e' uno Sturgeon: il suo sonar da ghiaccio guarda la volta, non le mine. Per uscire seguira' il canale profondo, e il canale passa dal varco. Sapete dove passera'.", "Il battello e' un Alfa al posto di un Victor III della Flotta del Pacifico. Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 3 ore.", "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia." },
+    en = { "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE EKATERINA SILL", "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.", "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.", "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.", "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American is a Sturgeon: her ice sonar watches the canopy, not mines. To get out she will follow the deep channel, and the channel runs through the gap. You know where she will pass.", "Your boat is an Alfa standing in for a Pacific Fleet Victor III. Rules of engagement: peacetime. Weapons hold.", "Time available: 3 hours.", "Note: original, set against the Okhotsk bastions and the American boats in the Sea of Okhotsk in the 1970s and 1980s. Names and units are fictional." },
   },
   esiti = {
     [20] = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." },
@@ -135,7 +135,7 @@ local missione = {
         pos = { x = -7905.2910286517035, y = 44454.817810293294 }, quota = 100, rotta = 134.61793286281971, velocita = 8, punti = { },
         ciclica = false, esce = false, comportamento = "", profonda = 0, entra_con = "",
         parametri = { } },
-      { id = 2, classe = "los_angeles", categoria = "sottomarino", parte = "usa", ruolo = "SSN americano sotto il margine del pack", flag = 9, giocatore = false, non_combattente = false, nascosta = false,
+      { id = 2, classe = "sturgeon", categoria = "sottomarino", parte = "usa", ruolo = "SSN americano sotto il margine del pack", flag = 9, giocatore = false, non_combattente = false, nascosta = false,
         pos = { x = 11909.032248005647, y = 19679.300799404133 }, quota = 200, rotta = 90, velocita = 5, punti = { { x = 14909.032248005647, y = 16679.300799404133 }, { x = 11909.032248005647, y = 13679.300799404133 }, { x = 8909.0322480056475, y = 16679.300799404133 }, { x = 11909.032248005647, y = 19679.300799404133 }, },
         ciclica = true, esce = false, comportamento = "", profonda = 0, entra_con = "",
         parametri = { paranoia = 2, } },
@@ -175,11 +175,12 @@ local missione = {
       { unita = 5, base_unita = 4, situazione = "pace", contro_giocatore = false, bersagli = {  }, zona = { x = 13483.017857930048, y = 23349.87214697542 }, raggio = 15000 },
       { unita = 6, base_unita = -1, base = { x = 98128.307781927841, y = 89656.260021748385 }, situazione = "pace", contro_giocatore = false, bersagli = {  }, zona = { x = 13483.017857930048, y = 23349.87214697542 }, raggio = 15000 },
     },
-    briefing = { it = { "ORDINI DI MISSIONE", "DA: Comando della Flotta del Pacifico", "A: K-463 (PROGETTO 705)", "OGG.: LA SOGLIA DI EKATERINA", "20 marzo 1989, ore 1800Z (le 5 del mattino). Teatro: Stretto di Ekaterina, fra Kunashir e Iturup, lato di Okhotsk. Pace. Pack di primo anno.", "Fra due ore un Delta III rientra nel bastione dal Pacifico, per lo stretto. Il SOSUS e un Il-38 dicono che un sottomarino americano gira da giorni sotto il margine del pack, a nord della soglia.", "Ripulite la soglia: trovatelo, classificatelo, tenetelo, e riferite prima che il Delta passi il varco. Sotto la banchisa arriva solo l'ELF: per trasmettere serve acqua libera, una polynya o il margine.", "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano non lo conosce; il suo sonar da mine lo vedra' e lo fara' girare. Sapete dove non puo' passare.", "Il battello e' un Alfa al posto di un Victor III della Flotta del Pacifico. Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 3 ore.", "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia.", }, en = { "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE EKATERINA SILL", "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.", "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.", "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.", "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American does not know it; his mine sonar will see it and turn him. You know where he cannot pass.", "Your boat is an Alfa standing in for a Pacific Fleet Victor III. Rules of engagement: peacetime. Weapons hold.", "Time available: 3 hours.", "Note: original, set against the Okhotsk bastions and the American boats in the Sea of Okhotsk in the 1970s and 1980s. Names and units are fictional.", } },
+    briefing = { it = { "ORDINI DI MISSIONE", "DA: Comando della Flotta del Pacifico", "A: K-463 (PROGETTO 705)", "OGG.: LA SOGLIA DI EKATERINA", "20 marzo 1989, ore 1800Z (le 5 del mattino). Teatro: Stretto di Ekaterina, fra Kunashir e Iturup, lato di Okhotsk. Pace. Pack di primo anno.", "Fra due ore un Delta III rientra nel bastione dal Pacifico, per lo stretto. Il SOSUS e un Il-38 dicono che un sottomarino americano gira da giorni sotto il margine del pack, a nord della soglia.", "Ripulite la soglia: trovatelo, classificatelo, tenetelo, e riferite prima che il Delta passi il varco. Sotto la banchisa arriva solo l'ELF: per trasmettere serve acqua libera, una polynya o il margine.", "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano e' uno Sturgeon: il suo sonar da ghiaccio guarda la volta, non le mine. Per uscire seguira' il canale profondo, e il canale passa dal varco. Sapete dove passera'.", "Il battello e' un Alfa al posto di un Victor III della Flotta del Pacifico. Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 3 ore.", "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia.", }, en = { "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE EKATERINA SILL", "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.", "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.", "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.", "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American is a Sturgeon: her ice sonar watches the canopy, not mines. To get out she will follow the deep channel, and the channel runs through the gap. You know where she will pass.", "Your boat is an Alfa standing in for a Pacific Fleet Victor III. Rules of engagement: peacetime. Weapons hold.", "Time available: 3 hours.", "Note: original, set against the Okhotsk bastions and the American boats in the Sea of Okhotsk in the 1970s and 1980s. Names and units are fictional.", } },
     esito_fine = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." }, esito_tempo = { it = "Tempo scaduto: la missione si chiude qui.", en = "Time is up: the mission ends here." },
     chiusura = { tipo = "solo_tempo", unita = {  }, zona = { x = 0, y = 0, r = 0 }, fuori = { x = 0, y = 0, r = 0 } },
     zone = {
       { id = "sud", nome = { it = "il canale a sud della soglia", en = "the channel south of the sill" }, cerchio = { x = 3988.0178049971146, y = -13333.165336138578, r = 2000 } },
+      { id = "varco", nome = { it = "il varco dello sbarramento", en = "the gap in the barrier" }, cerchio = { x = 4215.0670169877912, y = 5557.441584036761, r = 2000 } },
       { id = "pacifico", nome = { it = "il margine dal lato del Pacifico", en = "the ice edge on the Pacific side" }, cerchio = { x = 23960.58776893876, y = -22179.939420602175, r = 6000 } },
     },
     regole = {
@@ -195,7 +196,14 @@ local missione = {
           { tipo = "tempo", valore = 1800, unita = -1, indice = 0, zona = "", regola = "", confronto = "=" },
         },
         allora = {
-          { tipo = "vai_a", codice = 0, unita = 2, indice = 0, valore = 0, comportamento = "", operazione = "=", categoria = "", zona = "", punto = { x = 3988.0178049971146, y = -13333.165336138578 }, raggio = 1852, testo = { it = "", en = "" }, velocita = 10 },
+          { tipo = "vai_a", codice = 0, unita = 2, indice = 0, valore = 0, comportamento = "", operazione = "=", categoria = "", zona = "", punto = { x = 4215.0670169877912, y = 5557.441584036761 }, raggio = 1852, testo = { it = "", en = "" }, velocita = 10 },
+        } },
+      { id = "dal_varco", una_volta = true,
+        quando = {
+          { tipo = "unita_in_zona", valore = 0, unita = 2, indice = 0, zona = "varco", regola = "", confronto = "=" },
+        },
+        allora = {
+          { tipo = "vai_a", codice = 0, unita = 2, indice = 0, valore = 0, comportamento = "", operazione = "=", categoria = "", zona = "", punto = { x = 3988.0178049971146, y = -13333.165336138578 }, raggio = 1852, testo = { it = "", en = "" }, velocita = 8 },
         } },
       { id = "al_margine", una_volta = true,
         quando = {
@@ -294,9 +302,9 @@ local missione = {
         posizione = { x = -7905.3, y = 44454.8 }, quota_m = 100, rotta = 134.6, velocita_kn = 8,
         modello = { massima_kn = 42, virata_gradi_s = 3.6, accel_kn_s = 0.257, quota_m_s = 6.858, quota_max_m = 548.64, integrita = 175, rumore = 10, sonar = 18, schiera_trainata = false, controllo_fondale = true, periodo_controlli = 1 },
         gestori = { bersaglio = nil, reazione = nil, arrivo = nil } },
-      { id = 2, classe = "los_angeles", categoria = "sottomarino", schieramento = "usa", flag = 9,
+      { id = 2, classe = "sturgeon", categoria = "sottomarino", schieramento = "usa", flag = 9,
         posizione = { x = 11909, y = 19679.3 }, quota_m = 200, rotta = 90, velocita_kn = 5,
-        modello = { massima_kn = 37, virata_gradi_s = 3.6, accel_kn_s = 0.257, quota_m_s = 5.4864, quota_max_m = 457.2, integrita = 200, rumore = 6, sonar = 22, difesa = 128, schiera_trainata = true, controllo_fondale = true, periodo_controlli = 1 },
+        modello = { massima_kn = 26, virata_gradi_s = 3.6, accel_kn_s = 0.2, quota_m_s = 5.4864, quota_max_m = 400, integrita = 180, rumore = 8, sonar = 21, difesa = 128, schiera_trainata = true, controllo_fondale = true, periodo_controlli = 1 },
         rotta_punti = { { x = 14909, y = 16679.3 } }, rotta_ciclica = true,
         gestori = { bersaglio = nil, reazione = nil, arrivo = "R_2_p2" } },   -- SSN americano sotto il margine del pack
       { id = 3, classe = "delta3", categoria = "sottomarino", schieramento = "urss", flag = 17,
@@ -333,10 +341,11 @@ local missione = {
       { dopo_s = 7200, unita = 0, gestore = "R_regola_0" },
       { dopo_s = 1800, unita = 0, gestore = "R_regola_1" },
       { dopo_s = 10, unita = 2, gestore = "R_regola_2" },
-      { dopo_s = 10, unita = 0, gestore = "R_regola_3" },
+      { dopo_s = 10, unita = 2, gestore = "R_regola_3" },
       { dopo_s = 10, unita = 0, gestore = "R_regola_4" },
       { dopo_s = 10, unita = 0, gestore = "R_regola_5" },
       { dopo_s = 10, unita = 0, gestore = "R_regola_6" },
+      { dopo_s = 10, unita = 0, gestore = "R_regola_7" },
     },
     variabili = { [10] = 0, [11] = 0 },
     },
@@ -1026,7 +1035,7 @@ local AVVICINAMENTO = 0.25  -- telegrafo dei sottomarini in avvicinamento
 -- per unita': parte, telegrafo di crociera, comportamento, rotta, quota d'evasione e i parametri del
 -- comportamento (paranoia 0-3, il minimo dell'allerta; salve, portata e distanza del pedinamento in nm)
 local UNITA = {
-  [2] = { parte = "usa", crociera = 0.148, comportamento = "", rotta = true, profonda = 0,
+  [2] = { parte = "usa", crociera = 0.21, comportamento = "", rotta = true, profonda = 0,
       paranoia = 2, salve = 2, portata = 4, distanza = 2 },
   [3] = { parte = "urss", crociera = 0.156, comportamento = "", rotta = true, profonda = 0,
       paranoia = 2, salve = 2, portata = 4, distanza = 2 },
@@ -1410,6 +1419,7 @@ end
 -- regole «quando... allora...» dell'editor: un controllo ogni 10 s sull'unita' della regola
 local ZONE = {
   ["sud"] = { 3988, -13333.2, 2000 },
+  ["varco"] = { 4215.1, 5557.4, 2000 },
   ["pacifico"] = { 23960.6, -22179.9, 6000 },
 }
 local function su_unita(u, id, domanda, ...)
@@ -1440,38 +1450,55 @@ script.R_regola_1 = function(u)
     m688.variabile(u, 201, 1)
     if m688.unita_esiste(u, 2) then
       m688.seleziona(u, 2)
-      m688.vai_a(u, 3988, -13333.2, 30, "")
-      m688.telegrafo(u, 0.296)
+      m688.vai_a(u, 4215.1, 5557.4, 30, "")
+      m688.telegrafo(u, 0.421)
       m688.salva_modello(u)
       UNITA[2].rotta = true
-      UNITA[2].crociera = 0.296
+      UNITA[2].crociera = 0.421
     end
     m688.seleziona(u, u)
     do return end
   end
   m688.dopo(u, 10, "R_regola_1")
 end
--- al_margine
+-- dal_varco
 script.R_regola_2 = function(u)
-  if m688.variabile_uguale(u, 202, 0) and m688.in_cerchio(u, table.unpack(ZONE["sud"])) then
+  if m688.variabile_uguale(u, 202, 0) and m688.in_cerchio(u, table.unpack(ZONE["varco"])) then
     m688.variabile(u, 202, 1)
     if m688.unita_esiste(u, 2) then
       m688.seleziona(u, 2)
-      m688.vai_a(u, 23960.6, -22179.9, 30, "")
-      m688.telegrafo(u, 0.177)
+      m688.vai_a(u, 3988, -13333.2, 30, "")
+      m688.telegrafo(u, 0.337)
       m688.salva_modello(u)
       UNITA[2].rotta = true
-      UNITA[2].crociera = 0.177
+      UNITA[2].crociera = 0.337
     end
     m688.seleziona(u, u)
     do return end
   end
   m688.dopo(u, 10, "R_regola_2")
 end
--- rapporto
+-- al_margine
 script.R_regola_3 = function(u)
-  if m688.variabile_uguale(u, 203, 0) and m688.obiettivo_compiuto(u, "trovato") and m688.trasmesso(u, "contatto", 0) then
+  if m688.variabile_uguale(u, 203, 0) and m688.in_cerchio(u, table.unpack(ZONE["sud"])) then
     m688.variabile(u, 203, 1)
+    if m688.unita_esiste(u, 2) then
+      m688.seleziona(u, 2)
+      m688.vai_a(u, 23960.6, -22179.9, 30, "")
+      m688.telegrafo(u, 0.252)
+      m688.salva_modello(u)
+      UNITA[2].rotta = true
+      UNITA[2].crociera = 0.252
+    end
+    m688.seleziona(u, u)
+    do return end
+  end
+  m688.dopo(u, 10, "R_regola_3")
+end
+-- rapporto
+script.R_regola_4 = function(u)
+  if m688.variabile_uguale(u, 204, 0) and m688.obiettivo_compiuto(u, "trovato") and m688.trasmesso(u, "contatto", 0) then
+    m688.variabile(u, 204, 1)
     m688.variabile(u, 302, 1)
     if m688.unita_esiste(u, 4) then
       m688.seleziona(u, 4)
@@ -1497,34 +1524,34 @@ script.R_regola_3 = function(u)
     m688.seleziona(u, u)
     do return end
   end
-  m688.dopo(u, 10, "R_regola_3")
-end
--- copertura
-script.R_regola_4 = function(u)
-  if m688.variabile_uguale(u, 204, 0) then
-    m688.variabile(u, 204, 1)
-    m688.variabile(u, 305, 1)
-    do return end
-  end
   m688.dopo(u, 10, "R_regola_4")
 end
--- classificati
+-- copertura
 script.R_regola_5 = function(u)
-  if m688.variabile_uguale(u, 205, 0) and su_unita(u, 2, m688.classificato, 0, 1) and m688.variabile_uguale(u, 305, 1) then
+  if m688.variabile_uguale(u, 205, 0) then
     m688.variabile(u, 205, 1)
-    m688.variabile(u, 305, 0)
+    m688.variabile(u, 305, 1)
     do return end
   end
   m688.dopo(u, 10, "R_regola_5")
 end
--- pulita
+-- classificati
 script.R_regola_6 = function(u)
-  if m688.variabile_uguale(u, 206, 0) and m688.obiettivo_compiuto(u, "seguito") and m688.variabile_uguale(u, 302, 1) then
+  if m688.variabile_uguale(u, 206, 0) and su_unita(u, 2, m688.classificato, 0, 1) and m688.variabile_uguale(u, 305, 1) then
     m688.variabile(u, 206, 1)
-    m688.messaggio(u, 140)
+    m688.variabile(u, 305, 0)
     do return end
   end
   m688.dopo(u, 10, "R_regola_6")
+end
+-- pulita
+script.R_regola_7 = function(u)
+  if m688.variabile_uguale(u, 207, 0) and m688.obiettivo_compiuto(u, "seguito") and m688.variabile_uguale(u, 302, 1) then
+    m688.variabile(u, 207, 1)
+    m688.messaggio(u, 140)
+    do return end
+  end
+  m688.dopo(u, 10, "R_regola_7")
 end
 
 return missione

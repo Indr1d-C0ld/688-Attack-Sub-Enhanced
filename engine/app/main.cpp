@@ -6,6 +6,8 @@
 //                                                    missione originale convertita (data/missioni); regola dei danni:
 //                                                    classica (script fedeli, relitti realistici) o simulazione
 //   melchior688 --cartella-missioni DIR --missione X    una missione di prova fuori da data/missioni
+//   melchior688 --importa CARTELLA_O_ZIP                 importa i file del gioco del 1989 (pacchetto base, docs/30)
+//   melchior688 --schermata importazione                 la schermata d'importazione, per importare di nuovo
 //   melchior688 --codice XXXX-XXXX-XXXXX [...]          una missione rapida dal suo codice (missioni/missione_rapida)
 //   melchior688 --codice XXXXXX-XXXXXX-XXXXXX [--seme N]  una partita dal codice partita (18 caratteri) o sandbox (30): la
 //               missione, il seme e le opzioni, e per la sandbox le regolazioni per parte, la durata e gli interruttori
@@ -101,6 +103,7 @@
 
 #include <toml.hpp>
 
+#include "avvio_originale.hpp"
 #include "grafica/effetti.hpp"
 #include "grafica/font.hpp"
 #include "grafica/modello.hpp"
@@ -238,6 +241,8 @@ struct Opzioni {
     DataOra inizio{1989, 10, 15, 9.0};
     bool data_data = false;            // --data/--ora: senza, le originali dell'Enhanced partono dalla data dei loro ordini
     bool seme_dato = false;            // --seme vince sul seme del --codice (le serie della sandbox: stesso codice, N semi)
+    bool dati_espliciti = false;       // --dati o --cartella-missioni: niente vista dei file importati (docs/30)
+    std::string importa;               // --importa: la copia del 1989 da cui importare
 };
 
 Opzioni leggi_opzioni(int argc, char** argv) {
@@ -250,12 +255,13 @@ Opzioni leggi_opzioni(int argc, char** argv) {
             if (i + 1 >= argc) throw std::runtime_error("manca il valore di " + a);
             return argv[++i];
         };
-        if (a == "--dati") o.dati = valore();
+        if (a == "--dati") o.dati = valore(), o.dati_espliciti = true;
         else if (a == "--istantanea") o.istantanea = valore();
         else if (a == "--immagine") o.immagine = valore();
         else if (a == "--nitido") o.nitido = true;
         else if (a == "--missione") o.missione = valore();
-        else if (a == "--cartella-missioni") o.cartella_missioni = valore();   // missioni di prova fuori da data/missioni
+        else if (a == "--cartella-missioni") o.cartella_missioni = valore(), o.dati_espliciti = true;   // missioni di prova fuori da data/missioni
+        else if (a == "--importa") o.importa = valore();
         else if (a == "--seme") o.seme = std::stoull(valore()), o.seme_dato = true;
         else if (a == "--colpo") o.colpo = valore();
         else if (a == "--bersaglio") o.bersaglio = valore();
@@ -1206,6 +1212,10 @@ int main(int argc, char** argv) {
     try {
         Opzioni o = leggi_opzioni(argc, argv);
         if (!o.menu_prova.empty()) leggi_passi_prova(o.menu_prova);
+        // il pacchetto base: i file del 1989 importati dalla copia del giocatore (docs/30_importatore_originale.md)
+        if (!o.importa.empty()) return importa_da_riga_di_comando(o.dati, o.importa);
+        if (o.schermata == "importazione") return mostra_importazione(o.dati, false) ? 0 : 1;
+        if (!prepara_file_originali(o.dati, o.cartella_missioni, o.dati_espliciti, o.istantanea.empty())) return 1;
         // la grafica PixelLab: Enhanced da riga di comando, il menu (che la rifa' quando si sceglie il modo) e le schermate
         // della carriera, che il classico non ha
         scegli_grafica(o, o.regola == RegolaDanni::simulazione || o.menu || o.schermata == "albo" || o.schermata == "fascicolo");
@@ -1400,6 +1410,10 @@ int main(int argc, char** argv) {
         std::optional<MissioneRapida> rapida;   // la missione rapida scelta nel menu: codice e seme per la carriera
         bool dall_editor = false;               // la missione e' dell'editor: conta solo nella carriera aperta
         bool dalla_libreria = false;            // ... della libreria (data/missioni/libreria): origine «libreria»
+        // Esc nella sala briefing aperta dal menu riporta qui (difetto della release, 18/11/2026): la scelta della missione
+        // resta quella di prima (scheda e missione evidenziata), le opzioni tornano quelle d'avvio
+        std::optional<SchermataScelta> scelta_menu;
+        const Opzioni opzioni_avvio = o;
         if (o.schermata == "editor" && !o.istantanea.empty()) {   // l'editor senza finestra: nuova, o la rapida di --codice
             std::optional<ScenarioMissione> iniziale;
             if (const auto p = leggi_codice(o.codice)) iniziale = genera_missione_rapida(*p, o.dati).scenario;
@@ -1421,8 +1435,11 @@ int main(int argc, char** argv) {
             std::printf("schermata regolazioni in %s\n", o.istantanea.c_str());
             return 0;
         }
+    torna_al_menu:
         if (o.menu || o.schermata == "scelta" || o.schermata == "scelta-rapida" || o.schermata == "scelta-editor") {
-            SchermataScelta scelta(elenco_missioni(o.cartella_missioni), o.dati);
+            const bool primo_ingresso = !scelta_menu;   // al ritorno dal briefing: niente albo che si apre da solo
+            if (!scelta_menu) scelta_menu.emplace(elenco_missioni(o.cartella_missioni), o.dati);
+            SchermataScelta& scelta = *scelta_menu;
             scelta.imposta_cartella_missioni(o.cartella_missioni);
             if (o.regola_data) scelta.imposta_classico(o.regola == RegolaDanni::classica);
             if (!o.istantanea.empty()) {   // la schermata senza finestra
@@ -1438,9 +1455,11 @@ int main(int argc, char** argv) {
                 std::printf("schermata scelta in %s\n", o.istantanea.c_str());
                 return 0;
             }
-            finestra_menu = std::make_unique<Finestra>("688 Attack Sub - Enhanced");
-            finestra_menu->imposta_tasti(carica_tasti(o.tasti));
-            applica_uscita(*finestra_menu, o);
+            if (!finestra_menu) {   // al ritorno dal briefing la finestra c'e' gia'
+                finestra_menu = std::make_unique<Finestra>("688 Attack Sub - Enhanced");
+                finestra_menu->imposta_tasti(carica_tasti(o.tasti));
+                applica_uscita(*finestra_menu, o);
+            }
             apri_audio(o);
             PreferenzeAvvio avvio = leggi_preferenze_avvio();
             scelta.imposta_video(avvio.video);
@@ -1474,7 +1493,7 @@ int main(int argc, char** argv) {
                 regole_albo = carica_carriera(o.dati + "/carriera.toml");
                 tavola_albo = TavolaDecorazioni::carica(*regole_albo, o.dati + "/decorazioni_grafica.toml");
                 std::optional<Marina> marina;
-                if (!classico && leggi_albo().empty() && !mostra_albo(*finestra_menu, tela, r, *regole_albo, *tavola_albo, o.dati, &marina)) return 0;
+                if (primo_ingresso && !classico && leggi_albo().empty() && !mostra_albo(*finestra_menu, tela, r, *regole_albo, *tavola_albo, o.dati, &marina)) return 0;
                 comandanti_in_carica(scelta, *regole_albo);
                 if (marina) scelta.vai_al_battello(*marina == Marina::vmf);
             } catch (const std::exception& e) {
@@ -2473,13 +2492,22 @@ int main(int argc, char** argv) {
             if (o.briefing && !ripresa && mis && o.regola == RegolaDanni::simulazione) {   // sala briefing (Fase 4a): Invio in mare, Esc rifiuta
                 SchermataBriefing b(*mis, urss, o.sonar == "1989", stile_carta, o.dati);
                 b.imposta_codice(codice_partita);
+                b.aperta_dal_menu(scelta_menu.has_value());
                 for (;;) {
                     const Comandi c = leggi_eventi(finestra);
                     if (c.esci) return 0;
                     const double t_ora = Finestra::secondi(), dt = t_ora - t_prec;
                     t_prec = t_ora;
                     const auto u = b.comandi(c, dt);
-                    if (u == SchermataBriefing::Uscita::rifiuta) return 0;
+                    if (u == SchermataBriefing::Uscita::rifiuta) return 0;   // Esc senza menu (--briefing): si esce
+                    if (u == SchermataBriefing::Uscita::scelta) {   // Esc dal menu: di nuovo la scelta della missione
+                        imposta_effetti_di_bordo(nullptr);
+                        o = opzioni_avvio;
+                        o.regola = RegolaDanni::simulazione;   // il briefing e' dell'Enhanced: il menu resta nell'Enhanced
+                        rapida.reset();
+                        dall_editor = dalla_libreria = false;
+                        goto torna_al_menu;
+                    }
                     if (u == SchermataBriefing::Uscita::in_mare) break;
                     if (u == SchermataBriefing::Uscita::armi && sala) {   // la Sala siluri: Esc torna qui, Invio in mare
                         SchermataSiluri s(*sala, nome_battello(), mis->limiti_carico().anno, mis->limiti_carico().tipo_missione, compiti_carico);

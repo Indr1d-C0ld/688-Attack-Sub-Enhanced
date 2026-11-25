@@ -233,6 +233,7 @@ std::pair<Imprese, Imprese> imprese_di(const S& s, double in_coda_s, double erro
                  s.neutrali_in_scatola ? std::uint8_t{12} : std::uint8_t{0}});
     b.push_back({"ARMI E NAVIGAZIONE", "PUNTI NAVE (ERRORE MEDIO)", std::to_string(s.punti_nave) + ", " + metri_o_trattino(errore_navigazione_m)});
     b.push_back({"ARMI E NAVIGAZIONE", "PING DELL'ECOSCANDAGLIO", std::to_string(s.ping_ecoscandaglio)});
+    for (const auto& [sensore, n] : s.spazzate_sonar) b.push_back({"ARMI E NAVIGAZIONE", "SPAZZATE DEL " + sensore_mine(sensore), std::to_string(n)});
     b.push_back({"ARMI E NAVIGAZIONE", "VERIFICHE RADIO / FALSI SCOPERTI", su(s.verifiche_radio, s.non_autentici)});
     b.push_back({"ARMI E NAVIGAZIONE", "COLLISIONI / SFIORATE", su(s.collisioni, s.quasi_collisioni),
                  s.collisioni ? std::uint8_t{12} : std::uint8_t{0}});
@@ -505,11 +506,14 @@ void SchermataStatistiche::disegna_tempi(Tela& t, const Font& f, Rettangolo r) c
                 {"QUOTA MEDIA", numero(r_.quota_media_m) + " M"},
                 {"QUOTA MAX", numero(r_.quota_max_m) + " M"},
                 {"LIVELLO MEDIO", r_.livello_medio_db > 0.0 ? numero(r_.livello_medio_db) + " DB" : "-"}});
+    int spazzate = 0;   // le spazzate del sonar per mine e ghiaccio (BQS-15, BQS-8, MG-70, MG-24)
+    for (const auto& [x, n] : r_.spazzate_sonar) spazzate += n;
     colonna(2, {{"PERISCOPIO ALZATO", orologio(r_.periscopio_s)},
                 {"ANTENNA ALZATA", orologio(r_.antenna_s)},
                 {"SCHIERA FILATA", orologio(r_.schiera_s)},
                 {"TRASMISSIONI", std::to_string(r_.trasmissioni)},
-                {"PING ATTIVI", std::to_string(r_.ping)}});
+                spazzate > 0 ? std::pair<std::string, std::string>{"PING / SPAZZATE SONAR", std::to_string(r_.ping) + " / " + std::to_string(spazzate)}
+                             : std::pair<std::string, std::string>{"PING ATTIVI", std::to_string(r_.ping)}});
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -849,11 +853,11 @@ void SchermataStatisticheSandbox::prepara(const Traccia&) {
     // 5. esposizione e navigazione
     {
         auto& p = pagine_[4];
-        colonne_[4] = {6, 140, 220, 300, 380, 460, 510, 560};
-        p.push_back(titolo({"UNITA'", "PERISCOPIO", "ANTENNA", "SCHIERA", "RADAR", "PING", "RADIO", "CONTRO"}));
+        colonne_[4] = {6, 130, 205, 280, 355, 430, 475, 530, 575};
+        p.push_back(titolo({"UNITA'", "PERISCOPIO", "ANTENNA", "SCHIERA", "RADAR", "PING", "SONAR", "RADIO", "CONTRO"}));
         for (const auto& e : s_.esposizione)
             p.push_back(riga({nome(e.unita), secondi(e.periscopio_s), secondi(e.antenna_s), secondi(e.schiera_s), secondi(e.radar_s), std::to_string(e.ping),
-                              std::to_string(e.radio), std::to_string(e.contro_scoperte)}));
+                              std::to_string(e.sonar), std::to_string(e.radio), std::to_string(e.contro_scoperte)}));
         p.push_back(riga({""}));
         p.push_back(titolo({"UNITA'", "ERRORE MEDIO", "ERRORE MASSIMO", "PUNTI NAVE", "MANCATI"}));
         for (const auto& n : s_.navigazione)

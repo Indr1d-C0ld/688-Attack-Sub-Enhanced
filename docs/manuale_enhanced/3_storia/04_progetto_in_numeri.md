@@ -4,14 +4,14 @@ Quanto è grande l'edizione Enhanced, contato direttamente dai file del progetto
 `tools/pipeline/manuale.py`, quindi i numeri sono quelli del giorno indicato.
 
 <!-- generato: progetto_in_numeri -->
-*Contati il 07/11/2026 da `tools/pipeline/manuale.py`.*
+*Contati il 19/11/2026 da `tools/pipeline/manuale.py`.*
 
 | | Quanti | Note |
 |---|---|---|
-| Righe di C++ del motore e delle prove | 195.209 | 616 file |
-| Righe di Python degli strumenti | 43.132 | 279 file |
-| Righe di Lua delle missioni | 125.972 | 134 file |
-| Casi di prova automatici | 1415 | doctest |
+| Righe di C++ del motore e delle prove | 197.486 | 625 file |
+| Righe di Python degli strumenti | 46.724 | 325 file |
+| Righe di Lua delle missioni | 127.126 | 135 file |
+| Casi di prova automatici | 1441 | doctest |
 | Dossier di ricerca | 37 | `docs/ricerca` |
 | Voci dell'enciclopedia | 239 | il Museo |
 | Classi di unità | 72 | `classi.toml` |
@@ -23,7 +23,7 @@ Quanto è grande l'edizione Enhanced, contato direttamente dai file del progetto
 | Riconoscimenti (achievement) | 68 |  |
 | Decorazioni | 42 | due marine |
 | Font | 13 | l'originale e quelli delle stazioni |
-| Parole di questo manuale | 386.061 | 93 file |
+| Parole di questo manuale | 389.391 | 94 file |
 <!-- fine: progetto_in_numeri -->
 
 Dietro i numeri ci sono anche le cose che non si contano: le 110 partite del classico che restano identiche a ogni

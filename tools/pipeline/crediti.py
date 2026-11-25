@@ -240,14 +240,11 @@ def voci_originale():
             dict(voce, titolo='688 Attack Sub (1989): i sei campioni .T del classico', file='extracted/raw/DISK2',
                  autore=f'Rob Hubbard (effetti sonori, crediti della scatola); {EA}', derivati=rel('data/motore/suoni_classici/*'),
                  nota=NON_RIDISTRIBUIBILE + '. Copiati senza modifiche'),
-            # scritti dal progetto, ma col contenuto delle missioni originali: seguono le missioni da cui vengono
-            dict(voce, titolo='Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del '
-                 'comandante IA della sandbox', file='tools/rapide/estrai_kit.py, tools/pipeline/sandbox_originali.py',
-                 autore=f'melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; {EA}',
-                 derivati=rel('data/motore/missioni_rapide/kit_*.lua', 'data/missioni/obiettivi/*.lua',
-                              'data/motore/sandbox_originali.toml'),
-                 nota='Il kit e\' estratto dal codice delle missioni convertite; gli obiettivi riassumono briefing e condizioni '
-                      'di vittoria degli script; il piano della sandbox cita i briefing. Senza le missioni originali non servono')]
+            # il kit e' codice delle missioni convertite: segue le missioni da cui viene (lo rifa' l'importatore)
+            dict(voce, titolo='Ricavati dalle missioni del 1989: kit delle missioni rapide',
+                 file='tools/rapide/estrai_kit.py', autore=f'melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e '
+                 f'Randall Breen; {EA}', derivati=rel('data/motore/missioni_rapide/kit_*.lua'),
+                 nota='Estratto dal codice delle missioni convertite: stessi vincoli. Lo rifa\' l\'importatore')]
 
 
 # codice di terzi: quello compilato nel gioco o messo nel pacchetto ha il testo della licenza in `testo_licenza` (file
@@ -268,6 +265,10 @@ LIBRERIE = [
     ('sndio 1.10', 'tools/deps/sysroot (pacchetto Debian libsndio7.0)', 'Alexandre Ratchov e collaboratori', 'ISC',
      'https://sndio.org', 'nel pacchetto (lib/libsndio.so.7): dipendenza di SDL3',
      'tools/deps/sysroot/usr/share/doc/libsndio7.0/copyright', 'sndio.txt'),
+    ('geodesic (PROJ 9.8.1, GeographicLib 2.2)', 'engine/terzi/geodesic', 'Charles Karney', 'MIT',
+     'https://geographiclib.sourceforge.io', 'compilata nel gioco: la proiezione dei teatri per l\'importatore dei file '
+     'originali (scaricata da https://github.com/OSGeo/PROJ, tag 9.8.1, src/geodesic.c e geodesic.h, il 19/11/2026)',
+     'engine/terzi/geodesic/LICENSE', 'geodesic.txt'),
     ('doctest', 'engine/terzi/doctest', 'Viktor Kirilov', 'MIT', 'https://github.com/doctest/doctest',
      'solo le prove: non entra nel gioco ne\' nel pacchetto', '', ''),
     ('libmt32emu (Munt) 2.8.3', 'tools/mt32', 'Dean Beeler, Jerome Fisher e il gruppo Munt (mt32emu/AUTHORS.txt)', 'LGPL-2.1+',
@@ -463,7 +464,21 @@ def voci_nostre():
                               'data/missioni/asw/*', 'data/missioni/API.md', 'data/motore/esperimenti/*',
                               'data/motore/apertura/*'),
                  nota='radio/ e asw/ aggiungono alle missioni originali contenuti scritti dal progetto; non contengono testi '
-                      'del 1989')]
+                      'del 1989'),
+            dict(voce, titolo='Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox',
+                 file='data/missioni/obiettivi (scritti a mano), tools/pipeline/sandbox_originali.py',
+                 uso='gli obiettivi e il comandante IA delle missioni originali (servono solo con le missioni importate)',
+                 derivati=rel('data/missioni/obiettivi/*.lua', 'data/motore/sandbox_originali.toml'),
+                 nota='scritti dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; '
+                      'le citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del '
+                      '18/11/2026: nel pacchetto base)'),
+            dict(voce, titolo='Ricette dell\'importatore dei file originali: impronte attese, versioni note, traduzioni',
+                 file='tools/importatore/prepara_ricette.py, docs/30_importatore_originale.md',
+                 uso='l\'importatore rifa\' dalla copia del giocatore i file del 1989 che il pacchetto base non contiene',
+                 derivati=rel('data/motore/importazione/*'),
+                 nota='impronte SHA-256 dei file attesi e dei file letti (non contengono le opere); le traduzioni italiane '
+                      'dei testi del 1989 come patch legata all\'impronta dell\'inglese della copia del giocatore (D1 del '
+                      '18/11/2026); nessun testo inglese dell\'originale')]
 
 
 def categoria(v):

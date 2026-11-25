@@ -204,6 +204,28 @@ TEST_CASE("statistiche sandbox: la contro-scoperta non conta i contatti che torn
     CHECK(e->contro_scoperte == 2);
 }
 
+// le spazzate dei sonar per mine e ghiaccio (R5 «sonar:<sensore>», 18/11/2026): contano nella colonna SONAR, non nei ping,
+// e un contatto nuovo su chi spazza entro un minuto e' una contro-scoperta, come dopo un ping
+TEST_CASE("statistiche sandbox: le spazzate del BQS-8 contano a parte e fanno contro-scoperta") {
+    Traccia t;
+    t.versione = 2;
+    t.durata = 300.0;
+    t.metadati["giocatore"] = "1";
+    unita(t, 1, "los_angeles", "sottomarino", 0x09, 0, 300, {0, 0});
+    unita(t, 2, "victor3", "sottomarino", 0x11, 0, 300, {20000, 0});
+    unita(t, 3, "sturgeon", "sottomarino", 0x09, 0, 300, {10000, 0});
+    t.eventi_ia = {fatto("emissione", 100.0, 3, -1, 0.0, "sonar:bqs8"), fatto("emissione", 105.0, 3, -1, 0.0, "sonar:bqs8"),
+                   fatto("emissione", 110.0, 3, -1, 0.0, "sonar:bqs8"), fatto("contatto_nuovo", 130.0, 2, 3, 10000, "intercettazione_sov")};
+    const StatisticheSandbox s = statistiche_sandbox(t);
+    const EsposizioneUnita* e = nullptr;
+    for (const auto& x : s.esposizione) if (x.unita == 3) e = &x;
+    REQUIRE(e);
+    CHECK(e->sonar == 3);
+    CHECK(e->ping == 0);
+    CHECK(e->contro_scoperte == 1);
+    CHECK(s.parti.at(NATO).sonar == 3);
+}
+
 TEST_CASE("statistiche sandbox: la serie fa media e dispersione, i mancanti restano fuori") {
     StatisticheSandbox a = statistiche_sandbox(sintetica());
     StatisticheSandbox b = a;

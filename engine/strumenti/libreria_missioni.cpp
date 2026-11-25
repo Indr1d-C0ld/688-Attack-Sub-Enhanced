@@ -3570,14 +3570,15 @@ ScenarioMissione pedinatore_in_attesa(const DatiScenario& d) {
 
 // LIB-I17 «La soglia di Ekaterina» (docs/17 §2f, approvata il 30/10/2026): la I16 dall'altra parte. Prima dell'alba
 // l'Alfa (al posto di un Victor III della Flotta del Pacifico) deve ripulire la soglia di Ekaterina da un SSN americano che
-// gira sotto il margine del pack, e riferire da acqua libera prima che il Delta III entri dal Pacifico. L'americano e' un
-// Los Angeles: nel motore il sonar da mine e ghiaccio (BQS-15) e' dei Los Angeles, e sotto la banchisa l'IA lo tiene acceso
-// (disassemblatore, 30/10/2026); il 688 nel pack di primo anno di Okhotsk lo giustifica gia' la I16. Nel canale profondo
-// dello stretto c'e' lo sbarramento di PMR-2 della parte sovietica, in sicurezza in tempo di pace (non armate): l'Alfa lo
-// vede sulla carta come campo noto, col varco di 2,5 km dal lato di Kunashir; l'americano non lo conosce, lo vede col BQS-15 e
-// lo aggira (runtime, 30/10/2026), e passa dal varco. A 30 minuti va verso il margine dal lato del Pacifico per il suo
-// rapporto; a 2 ore entra il Delta dal Pacifico, e l'americano lo cerca. Dopo il rapporto dell'Alfa arrivano l'Udaloy col
-// Polinom, il Ka-27 e l'Il-38 (boe solo in acqua libera).
+// gira sotto il margine del pack, e riferire da acqua libera prima che il Delta III entri dal Pacifico. L'americano e' uno
+// Sturgeon (scelta dell'utente, 19/11/2026): nel 1989 sotto il pack andavano gli Sturgeon, i 688 non erano rinforzati per
+// il ghiaccio (lo saranno i 688i, dal 1990). Sotto la banchisa l'IA tiene acceso il suo BQS-8 (docs/ricerca/34), che guarda
+// le chiglie e non vede le mine. Nel canale profondo dello stretto c'e' lo sbarramento di PMR-2 della parte sovietica, in
+// sicurezza in tempo di pace (non armate): l'Alfa lo vede sulla carta come campo noto, col varco di 2,5 km dal lato di
+// Kunashir. L'americano non lo conosce e non lo vede; per uscire segue il canale profondo, che passa dal varco (fino al
+// 18/11/2026 era un Los Angeles che vedeva le mine col BQS-15 e le aggirava). A 30 minuti va verso il margine dal lato del
+// Pacifico per il suo rapporto; a 2 ore entra il Delta dal Pacifico, e l'americano lo cerca. Dopo il rapporto dell'Alfa
+// arrivano l'Udaloy col Polinom, il Ka-27 e l'Il-38 (boe solo in acqua libera).
 ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
     const Fondale f = Fondale::carica(DATI + "/teatri/kunashir.fdl");
     ScenarioMissione s;
@@ -3607,10 +3608,10 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
     s.unita.front().velocita = 8.0;
     // l'americano: un circuito sotto il margine, a nord dello stretto
     const Vec2 circuito = acqua(f, f.proiettata({44.60, 146.80}), 400.0);   // 11 km a nord dello sbarramento, sotto il pack
-    UnitaScenario la = unita(1, "los_angeles", "sottomarino", "usa", polare(circuito, 0.0, 3000.0), 90.0, 5.0, "");
+    UnitaScenario la = unita(1, "sturgeon", "sottomarino", "usa", polare(circuito, 0.0, 3000.0), 90.0, 5.0, "");
     for (int q = 0; q < 4; ++q) la.punti.push_back(acqua(f, polare(circuito, 90.0 * q + 90.0, 3000.0), 300.0));
     la.ciclica = true;
-    la.quota = 200.0;   // nel canale profondo, vicino alla quota delle PMR-2 (300 m): il BQS-15 le vede da lontano
+    la.quota = 200.0;   // nel canale profondo, sotto le chiglie del pack
     la.parametri.paranoia = 2;
     la.ruolo = "SSN americano sotto il margine del pack";
     s.unita.push_back(la);
@@ -3659,7 +3660,8 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
     s.unita.push_back(carico);
     // lo sbarramento: PMR-2 ogni 300 m sul parallelo 44,50 nel canale profondo, dove il fondo passa i 200 m; il varco di
     // 2,5 km dal lato di Kunashir, dove il canale profondo prosegue a sud (dal lato di Iturup il fondo risale a 60 m). In
-    // sicurezza in tempo di pace (`sicura`, runtime 30/10/2026): ostacoli che il BQS-15 vede, non armi
+    // sicurezza in tempo di pace (`sicura`, runtime 30/10/2026): non armi. Lo Sturgeon non le vede (il BQS-8 guarda le
+    // chiglie); per il giocatore segnano il varco, dove passa il canale profondo
     const Vec2 ovest = f.proiettata({44.50, 146.64}), est = f.proiettata({44.50, 146.87});
     const double passo = 300.0, lungo = distanza(ovest, est);   // fra due mine non si passa a 300 m da entrambe
     for (double x = 0.0; x <= lungo; x += passo) {
@@ -3667,6 +3669,7 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
         if (f.profondita(p) >= 200.0 && distanza(p, varco) > 1250.0) s.mine.push_back(MinaScenario{"pmr2", p, "urss", true, true});
     }
     zona(s, "sud", {"il canale a sud della soglia", "the channel south of the sill"}, sud, 2000.0);
+    zona(s, "varco", {"il varco dello sbarramento", "the gap in the barrier"}, varco, 2000.0);   // oltre il raggio del vai_a (1 miglio)
     zona(s, "pacifico", {"il margine dal lato del Pacifico", "the ice edge on the Pacific side"}, pacifico, 6000.0);
     // la radio: la campana dell'ELF a 2 ore (riferire prima del Delta); il rapporto solo in acqua libera
     RadioScenario r;
@@ -3677,9 +3680,13 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
                                 "The Delta is entering from the Pacific now. Report the contact on the American: transmit from open water."}));
     s.radio = r;
     regola(s, "delta", {quando(C::tempo, 7200.0)}, {azione(A::entra, 2)});
-    // l'americano va verso il margine dal lato del Pacifico, per il varco; il BQS-15 sotto la banchisa lo fa girare
-    // attorno alle mine che vede
-    regola(s, "verso_il_pacifico", {quando(C::tempo, 1800.0)}, {vai(1, sud, 10.0)});   // sotto il pack va a 6-7 nodi
+    // l'americano va verso il margine dal lato del Pacifico per il canale profondo, cioe' dal varco: le mine non le vede,
+    // ci passa perche' il canale e' li'
+    regola(s, "verso_il_pacifico", {quando(C::tempo, 1800.0)}, {vai(1, varco, 10.0)});   // sotto il pack va a 6-7 nodi
+    CondizioneScenario al_varco = quando(C::unita_in_zona, 0.0);
+    al_varco.unita = 1;
+    al_varco.zona = "varco";
+    regola(s, "dal_varco", {al_varco}, {vai(1, sud, 8.0)});
     CondizioneScenario a_sud = quando(C::unita_in_zona, 0.0);
     a_sud.unita = 1;
     a_sud.zona = "sud";
@@ -3705,7 +3712,7 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
         "20 marzo 1989, ore 1800Z (le 5 del mattino). Teatro: Stretto di Ekaterina, fra Kunashir e Iturup, lato di Okhotsk. Pace. Pack di primo anno.",
         "Fra due ore un Delta III rientra nel bastione dal Pacifico, per lo stretto. Il SOSUS e un Il-38 dicono che un sottomarino americano gira da giorni sotto il margine del pack, a nord della soglia.",
         "Ripulite la soglia: trovatelo, classificatelo, tenetelo, e riferite prima che il Delta passi il varco. Sotto la banchisa arriva solo l'ELF: per trasmettere serve acqua libera, una polynya o il margine.",
-        "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano non lo conosce; il suo sonar da mine lo vedra' e lo fara' girare. Sapete dove non puo' passare.",
+        "Nel canale profondo dello stretto c'e' il nostro sbarramento di mine a razzo, in sicurezza in tempo di pace, con un varco di 2,5 km dal lato di Kunashir: e' sulla carta. L'americano e' uno Sturgeon: il suo sonar da ghiaccio guarda la volta, non le mine. Per uscire seguira' il canale profondo, e il canale passa dal varco. Sapete dove passera'.",
         "Il battello e' un Alfa al posto di un Victor III della Flotta del Pacifico. Regole d'ingaggio: tempo di pace. Armi trattenute.",
         "Tempo a disposizione: 3 ore.",
         "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia."};
@@ -3714,7 +3721,7 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
         "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.",
         "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.",
         "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.",
-        "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American does not know it; his mine sonar will see it and turn him. You know where he cannot pass.",
+        "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American is a Sturgeon: her ice sonar watches the canopy, not mines. To get out she will follow the deep channel, and the channel runs through the gap. You know where she will pass.",
         "Your boat is an Alfa standing in for a Pacific Fleet Victor III. Rules of engagement: peacetime. Weapons hold.",
         "Time available: 3 hours.",
         "Note: original, set against the Okhotsk bastions and the American boats in the Sea of Okhotsk in the 1970s and 1980s. Names and units are fictional."};

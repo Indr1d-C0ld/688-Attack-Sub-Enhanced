@@ -95,6 +95,7 @@ mare: si va piano, si misura, e si sceglie dove passare.
 ## 5. Per provarlo
 
 - **Libreria I03 «Acque basse, nervi tesi»** (il Baltico basso), **S06 «Petroliere»** (le mine), **I16 «Il bastione
-  bianco»** e **I17 «La soglia di Ekaterina»** (il ghiaccio dell'Okhotsk; nella I17 anche le PMR-2 sulla soglia).
+  bianco»** e **I17 «La soglia di Ekaterina»** (il ghiaccio dell'Okhotsk; nella I17 anche le PMR-2 sulla soglia, e lo
+  Sturgeon americano che non le vede: esce per il canale profondo, dal varco).
 - **Sandbox nel pack:** un 688 a 30 m e uno a 50 m sulla stessa rotta di 50 km, nell'Okhotsk a marzo. Conta gli urti
   della vela del primo e gli avvisi del secondo.

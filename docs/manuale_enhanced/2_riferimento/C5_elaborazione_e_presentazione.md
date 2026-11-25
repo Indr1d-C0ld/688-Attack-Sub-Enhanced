@@ -91,6 +91,27 @@ resta quello di prima. Senza l'argomento, `false`, lo spettro è quello di sempr
 dell'Enhanced lo passa in tutti e due i modi, perché è fisica e non un aiuto. Lo stesso argomento c'è su
 `spettro_verniero`, `spettro_continuo` e `righe_ricevute`, quindi anche la cuffia sente le righe che svaniscono.
 
+**La perdita dei raggi** (dal 19/11/2026). `spettro_fascio` e `righe_ricevute` prendono anche i campi dei raggi, uno per
+sorgente, come la cascata (§2.2): la perdita è quella che il sensore sta usando per quella sorgente. Senza campo resta il
+livello A, cioè il traffico oltre 30 km, i primi secondi e il paesaggio. Prima il LOFAR, il sonarista e l'analizzatore
+usavano sempre il livello A, che in acqua bassa sta molto sopra i raggi: un contatto solido mostrava poche righe o
+nessuna. Il LOFAR della stazione, le righe del sonarista (giocatore e IA) e l'analizzatore ora usano i raggi.
+
+**Una nave veloce copre le righe nel suo fascio** (misura del 24/11/2026, la figura del DEMON: una Perry a 25 nodi a
+2,6 km, in 32 m d'acqua, il 688 a 4,6 m). Coi raggi la perdita è 53 dB a tutte le frequenze fino a 400 Hz, contro gli 82
+del livello A: righe e continuo della Perry salgono insieme di 29 dB.
+- Col livello A le righe della Perry a 60-180 Hz stavano 15-19 dB sotto il rumore, e anche il suo continuo era sotto. Le
+  righe che si vedevano a 60, 120 e 180 Hz erano quelle del 688 stesso, la sua rete, che arrivano per lo scafo e non
+  dipendono dalla propagazione.
+- Coi raggi le righe della Perry salgono a 10-15 dB sopra il rumore, ma il suo continuo a 25 nodi riempie i bin fra 30 e
+  300 Hz a 22-36 dB. Righe della Perry e righe proprie gli stanno sopra di meno di 1 dB: lo schermo non le distingue, e
+  l'analizzatore, che vuole 3 dB sopra il fondo locale, non le conta. Restano le righe sotto i 20 Hz, dove il continuo
+  scende.
+
+Non è un nullo d'interferenza: i raggi del gioco sono incoerenti, e lo specchio di Lloyd colpirebbe di più le basse. È il
+mascheramento della sorgente forte nel fascio, come dal vero: da vicino una nave veloce si sente benissimo a banda larga,
+e copre le righe deboli, sue e del proprio battello.
+
 Il **verniero** (`spettro_verniero`) è lo zoom: 4 Hz attorno a una riga con bin di 0,01-0,02 Hz (50-100 s
 d'integrazione) e la risposta di Hann, così il picco si stima fra due bin (`misura_riga`).
 
@@ -113,16 +134,33 @@ no), entro un Doppler di ±1,2%. Poi conta le concordanze entro lo 0,3% relativo
 Con le variazioni (capitolo C4, 2.6) le righe dei giri si accettano entro il 3,5% (pesate 0,7), quelle sulla rete
 entro lo 0,6%; rete ed elica tengono preciso il fattore Doppler.
 
-**La scala NATO** (`classifica_righe`), sulla migliore ipotesi con almeno due righe concordi:
+**Le voci rette** (`voci_rette`, nel nucleo dal 19/11/2026). La confidenza del confronto è relativa alle voci e non dice
+niente: con righe a caso dà un nome sicuro. Una voce si nomina solo se le righe la reggono:
+- almeno 3 righe osservate spiegate;
+- almeno 2 righe diverse della voce;
+- almeno il 60% delle righe lette.
+
+Prima viene la voce che ne spiega di più. Per il sonarista e per l'ACINT contano solo i battelli: un siluro, un
+biologico, il ghiaccio o un vulcano non si nominano dalle righe.
+
+**La scala NATO** (`classifica_righe`, la stessa del sonarista e della stazione):
 
 | Passo | Condizione |
 |---|---|
-| CERTSUB | sottomarino con confidenza ≥ 0,8 e almeno 5 righe |
-| PROBSUB | sottomarino con confidenza ≥ 0,55 e almeno 3 righe |
-| POSSUB | un sottomarino meno sicuro, o senza classe |
-| NONSUB | la migliore ipotesi non è un sottomarino |
+| la classe | la prima voce retta, solo se ne spiega più della seconda |
+| NONSUB | nessuna delle prime due voci rette è un sottomarino |
+| POSSUB | una delle due è un sottomarino; o tutte e due, senza il riscontro del DEMON; o nessuna voce retta |
+| PROBSUB | tutte e due sottomarini, col riscontro del DEMON: un sottomarino a orecchio, o le pale della classe nominata |
+| CERTSUB | mai dall'acustica |
 
-È la scala del sonarista (§2.7) e di ACINT. La stazione ha regole sue (§2.6).
+Perché così, con le misure del 19/11/2026 (§7):
+- **Le righe da sole non dicono «sottomarino».** Una classe di sottomarino nominata dalle sole righe era giusta 30 volte
+  su 100: le reti a 50 Hz dei mercantili sovietici somigliano a quelle dei battelli. Col DEMON che conferma, PROBSUB è
+  giusto 14 volte su 19.
+- **Le pale contano quanto l'orecchio.** Un Charlie II a 5 pale che gira piano sembra una nave all'orecchio, ma le sue
+  5 pale sono le sue.
+- **CERTSUB vuole una conferma d'altro tipo:** la vista, il libretto (capitolo C9). La conferma dalle righe, provata,
+  aveva torto 2 volte su 2.
 
 **Le famiglie armoniche** (`famiglie_armoniche`): fondamentale ai minimi quadrati, multipli presenti, copertura, e un
 indizio: rete 50, 60 o 400 Hz, una famiglia della libreria, «elica (pala)» sotto i 30 Hz.
@@ -140,10 +178,13 @@ comando. Legge il confronto per rapporti (§2.5), con regole sue:
   delle righe lette. La scritta (`lettura_analisi`) è «PESCHERECCIO 5/5 RIGHE O ROMPIGHIACCI 4/5»: le prime due voci, con
   quante righe ciascuna spiega su quante lette. Altrimenti è «NESSUN NOME: 2 RIGHE NON BASTANO». Niente percentuale,
   niente fattore K;
-- **il passo** (`passo_da_voci`): PROBSUB se le due voci mostrate sono sottomarini (ssn, ssgn, ssbn, ssk), o se ce n'è una
-  sola ed è un sottomarino; POSSUB se lo è una delle due; altrimenti nessun passo e nessun rapporto. Sotto le soglie il
-  tracker resta com'era. La stazione non arriva a CERTSUB e non dice mai NONSUB: le righe di una nave nel fascio non
-  escludono un battello. Il sonarista ha la sua scala, che resta a parte e può ancora dire NONSUB (§2.7);
+- **le righe** (P3, dal 19/11/2026): l'analizzatore legge uno spettro del fascio senza le frange d'interferenza, integrato
+  come il LOFAR. Le frange facevano righe senza sorgente; il LOFAR a video le tiene;
+- **il passo** (`passo_da_voci`), dalle due voci mostrate: POSSUB se una è un sottomarino (ssn, ssgn, ssbn, ssk), o se lo
+  sono tutte e due senza il DEMON; PROBSUB se lo sono tutte e due col DEMON che conferma, a orecchio o con le pale della
+  voce in testa; altrimenti nessun passo e nessun rapporto. Sotto le soglie il tracker resta com'era. La stazione non
+  dice mai NONSUB: misurato il 19/11/2026, dove l'avrebbe detto il bersaglio era un sottomarino 23 volte su 123, più spesso
+  che a caso, perché il fascio largo presta le righe delle navi. E non dice mai CERTSUB, come il sonarista;
 - **la classe** (`classifica_dai_tracker`): a PROBSUB il contatto più vicino a quel rilevamento, entro 5°, è classificato
   con la prima voce.
 
@@ -158,26 +199,26 @@ rilevamento vero, SE, errore del sensore, righe, pale, se è un biologico) e tie
 1. un segnale sopra la soglia per il **ritardo** diventa una traccia nuova e un rapporto («nuovo contatto Sierra 1,
    rilevamento 045»);
 2. dopo il **tempo d'analisi** la traccia si classifica con le righe che l'operatore vede (quelle sopra la sua soglia
-   delle righe): la classe della libreria, o la seconda ipotesi con la probabilità d'errore. Con una riga sola non c'è
-   classe, e la natura (NONSUB o POSSUB) la votano le tre ipotesi migliori, pesate con la loro confidenza:
-   - votano solo i battelli, navi e sottomarini; un siluro, un'esca, un pesce, il ghiaccio o un vulcano no;
-   - il voto vale solo se i battelli pesano almeno 0,3 (`VOTO_MINIMO`, STIMA): NONSUB se i sottomarini pesano meno
-     della metà;
-   - sotto, decide il DEMON a orecchio (passo B), e senza DEMON resta POSSUB.
+   delle righe) e la scala del §2.5: la classe della voce retta, o la seconda ipotesi con la probabilità d'errore (la
+   seconda voce retta, o senza la seconda voce del confronto che spiega almeno una riga). Senza voci rette:
+   - un biologico è un biologico, NONSUB, salvo l'errore del profilo (punto 3);
+   - altrimenti la natura dal DEMON a orecchio, se si legge;
+   - altrimenti POSSUB senza classe: niente lo esclude.
 
-   Il perché: le armoniche di rete (50 e 60 Hz e multipli) stanno su una ventina di navi e una decina di sottomarini,
-   ognuno con pochi centesimi di confidenza. Prima del 03/11/2026 la sola riga a 250 Hz votava «nave» (mk46 0,08, agi
-   0,04, akula 0,04), e un Victor III vero a 3,7 km diventava NONSUB. Una riga a 60 Hz (le navi pesano 0,92) o a 100 Hz
-   (la nave da ricerca 0,86) resta invece NONSUB;
+   Fino al 18/11/2026 la natura senza classe la votavano le ipotesi del confronto, pesate con la loro confidenza
+   relativa: POSSUB e NONSUB avevano lo stesso 6-7% di sottomarini, e non dicevano niente;
 3. un biologico può diventare POSSUB;
 4. il rilevamento riferito ha un errore in più, `σ_extra`;
 5. senza segnale per la **tenuta** la traccia si perde («perso Sierra 1»); quando torna, «riacquisito»;
 6. due tracce che si incrociano (sotto 2°, finché non si separano oltre 5°) si scambiano con la probabilità di
    scambio: la traccia segue l'altra sorgente e il sonarista non lo sa;
-7. un **transitorio dello scafo** della sorgente (un portello che sbatte, un attrezzo che cade, una pompa: i sette di
+7. ogni 300 s una traccia classificata con righe viste si **rivaluta**, senza lo sbaglio voluto: in meglio sempre, e dal
+   19/11/2026 anche di natura o di classe quando le righe reggono una voce diversa. È il caso della traccia scambiata a un
+   incrocio (punto 6), che segue un'altra sorgente con la classificazione di prima;
+8. un **transitorio dello scafo** della sorgente (un portello che sbatte, un attrezzo che cade, una pompa: i sette di
    `missione_scafo`) dice «sottomarino» subito: una traccia che c'è, sotto PROBSUB, diventa PROBSUB («transitorio
    metallico su Sierra 3»); un contatto nuovo che nasce entro 60 s dal transitorio nasce POSSUB;
-8. un **falso contatto** del vetrino di Dio (F8; docs/28 §3.5) ha la firma di una classe, rovinata dalla sua fedeltà
+9. un **falso contatto** del vetrino di Dio (F8; docs/28 §3.5) ha la firma di una classe, rovinata dalla sua fedeltà
    (§2.11). Preso per vero, la classificazione è sbagliata. Il sonarista lo smaschera:
    - alla classificazione e a ogni rivalutazione (300 s), con probabilità (1 − fedeltà) × la sua capacità di
      smascherare i falsi. Il contatto diventa NONSUB «falso contatto», col rapporto «firma incoerente, probabile
@@ -448,7 +489,8 @@ solo dell'Enhanced.
   libreria, slot; le righe proprie con le tacche sul LOFAR, MASCH e «RIGA PROPRIA NUOVA»; il quadro SDR nel moderno,
   la consolle BQQ-5 nel 1989.
 - **Messaggi**: 342 analisi pronta, 343 analisi incerta; 370 tracker nuovo, 371 tracker perso, 372 POSSUB,
-  373 PROBSUB, 374 CERTSUB e 375 NONSUB (restano, ma la stazione non li manda più), 376 tracker pieni; 410 il sonarista riferisce un nuovo contatto.
+  373 PROBSUB, 374 CERTSUB e 375 NONSUB (restano nei dati, ma la stazione non li manda: per misura, §2.6), 376 tracker
+  pieni; 410 il sonarista riferisce un nuovo contatto, 411 lo classifica (NONSUB, POSSUB, PROBSUB; CERTSUB mai).
 - **Carta**: dal passivo il contatto è una X sul rilevamento, con lo specchio per la schiera; la posizione viene dalla
   TMA (capitolo C13).
 - **Debriefing**: le classificazioni giuste e sbagliate, gli scambi di traccia del sonarista (capitolo F1).
@@ -495,24 +537,48 @@ Prove:
   - Ogni classificazione è un evento `classificazione_ia` nel registro (classe creduta, giusta o no, confidenza).
 - MASCH vale solo per ANALIZZA della stazione: il sonarista ha la sua maschera, quella dell'esperienza, e MASCH non la
   cambia.
-- **ANALIZZA tace spesso, e un nome non è una certezza.** Misura del 07/11/2026 col binario: 145 corse, 2.731 letture con
-  righe. Allarme vuol dire POSSUB o PROBSUB.
+- **Quanto ha ragione il sonarista** (misura del 19/11/2026: 85 corse di 17 scene e missioni, semi 1-5, l'ultimo stato di
+  3.723 tracce del giocatore e dell'IA; script in `tools/re/prove/sonarista_b/`). «Sottomarino» è la verità della partita:
 
-  | Colonna | Allarme: sottomarini | Allarme: guerra | Allarme: civili | Nomi, veri | Col bersaglio fra i nomi |
+  | Livello detto | Tracce | È un sottomarino | Prima del 19/11 |
+  |---|---:|---:|---:|
+  | NONSUB | 1.075 | 5% | 6% |
+  | POSSUB senza classe | 827 | 6% | 7% (tutte le POSSUB) |
+  | POSSUB con una classe di sottomarino | 71 | 30% | |
+  | PROBSUB | 19 | 74% | 47% |
+  | CERTSUB | 0 | | 33% (2 su 6) |
+
+  - **POSSUB senza classe vuol dire «non lo so»:** è la frequenza dei sottomarini fra tutti i contatti. NONSUB vuol dire
+    che le righe, il DEMON o il suono dicono nave o biologico.
+  - **La classe giusta**, quando la dice: giocatore 67% sui sottomarini, 68% sulle navi da guerra, 56% sui civili, 93% sui
+    biologici; IA 34%, 44%, 53%, 85%. Prima del 19/11, sui civili, 12% e 29%. Il sonarista dell'IA ascolta più contatti,
+    più lontani e in scene più affollate.
+  - **La classe dei sottomarini si perde con la distanza:** giuste 11 su 14 entro 3 km, 10 su 18 fra 3 e 10, 4 su 23 fra
+    10 e 25, 0 su 4 oltre. Ora il sonarista nomina più sottomarini (59 contro 23), anche lontani: le giuste sono 25 contro
+    11, la percentuale scende.
+  - **Il Victor III non si riconosce dalle righe:** 0 classi giuste su 19. Le sue righe più forti sono la rete a 50 Hz
+    (50, 100, 150, 250), le stesse dei mercantili sovietici; la pompa a 36 Hz cade su un'armonica dei loro diesel (7,2 × 5).
+    7 dei 19 errori sono tracce scambiate a un incrocio. Una regola in più (una riga fuori rete per nominare) non cambiava
+    niente; resta un limite. Anche la natura: il Victor III è detto NONSUB 28 volte su 46 (prima 21 su 32), quasi sempre
+    nel traffico di SCENE5A e del convoglio S5, fra 8 e 28 km.
+  - **Gli scambi agli incroci** restano la prima fonte di errore nelle scene affollate (SCENE5A, il convoglio S5): una
+    traccia che segue un'altra sorgente tiene la classificazione di prima fino alla rivalutazione.
+- **Quanto ha ragione ANALIZZA** (stessa misura, 1.139 letture col fascio sul rilevamento vero di ogni unità entro 40 km
+  fuori dai baffles; «vero» se la voce è di una sorgente nel fascio, ±12°, paesaggio compreso):
+
+  | Bersaglio | Letture con righe | Un nome | Il bersaglio fra i nomi | Nome vero | Prima del 19/11: fra i nomi, vero |
   |---|---:|---:|---:|---:|---:|
-  | Scene | 6 su 72, 8,3% | 0 su 35 | 21 su 413, 5,1% | 69, 93% | 4 |
-  | Sfera in moto | 0 su 119 | 0 su 108 | 12 su 835, 1,4% | 62, 74% | 1 |
-  | TB-16 filata | 11 su 146, 7,5% | 0 su 116 | 7 su 887, 0,8% | 75, 80% | 17 |
+  | sottomarini | 131 | 30% | 2 su 39 | 56% | 1 su 31, 61% |
+  | navi da guerra | 136 | 6% | 3 su 8 | 6 su 8 | 0 su 9, 8 su 9 |
+  | civili | 748 | 19% | 58% | 77% | 14%, 69% |
+  | biologici | 114 | 22% | 0 su 25 | 36% | 0 su 11, 6 su 11 |
 
-  - **Il nome.** Il fascio è largo e le righe possono essere di un'altra sorgente vicina: il nome è spesso vero, ma il
-    bersaglio del fascio è fra i nomi molto più di rado.
-  - **Il silenzio.** La stazione tace spesso, anche quando un sottomarino c'è. Con la sfera in moto nessun allarme sui
-    sottomarini (prima di guardare le sole due voci mostrate 3 su 119, meno del 6% dei civili).
-  - **Chi dà l'allarme.** Sui sottomarini Alfa, Victor III e Akula nelle scene, il solo Alfa con la TB-16. Sulle navi, gli
-    allarmi con righe di un sottomarino vero fra le sorgenti sono 20 su 21 nelle scene (19 nella SCENE5A, l'Alfa vicinissimo),
-    0 su 12 con la sfera in moto, 3 su 7 con la TB-16.
-  - **I limiti della misura.** Letture a missione ferma, col fascio sul rilevamento vero (il caso migliore), scene scelte
-    a mano, senza un giocatore che manovra.
+  - **Il nome di un civile ora è quasi sempre il suo o di un vicino:** col LOFAR ai raggi e senza le frange il bersaglio è
+    fra i nomi 58 volte su 100, prima 14.
+  - **Un sottomarino nel fascio quasi mai dà il suo nome:** il fascio largo della sfera sotto i 300 Hz prende le righe più
+    forti delle navi vicine. Il passo POSSUB è uscito 10 volte (3 su un sottomarino), PROBSUB mai.
+  - **I limiti della misura:** letture a missione ferma, col fascio sul rilevamento vero (il caso migliore), scene scelte
+    a mano, senza un giocatore che manovra; la TB-16 filata non è in questa misura.
 - **In arrivo** (fase 4 delle interazioni fra IA): la classe creduta nel contatto. Finché non c'è, un falso POSSUB
   non diventa un bersaglio.
 

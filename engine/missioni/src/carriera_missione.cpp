@@ -46,11 +46,17 @@ std::pair<int, int> minaccia_calcolata(const Missione& m) {
     return {avversario, std::clamp(1 + punti / 5, 1, 5)};
 }
 
+bool missione_fallita(EsitoDettagliato::Categoria c) {
+    using C = EsitoDettagliato::Categoria;
+    return c != C::successo && c != C::successo_parziale && c != C::in_corso;
+}
+
 EsitoPerCarriera riassumi(const Missione& m, const OpzioniRiassunto& o) {
     const EsitoDettagliato x = m.esito_dettagliato();
     EsitoPerCarriera e;
     e.riuscita = x.riuscita;
     e.completezza = x.completezza;
+    e.missione_fallita = missione_fallita(x.categoria);
     e.classificazioni_giuste = x.classificazioni_giuste;
     e.classificazioni_errate = x.classificazioni_errate;
     e.anticipo_medio_s = x.anticipo_medio_s;

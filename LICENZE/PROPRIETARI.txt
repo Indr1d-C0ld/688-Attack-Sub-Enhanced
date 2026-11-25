@@ -1,7 +1,7 @@
 FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE
 ================================================
 
-64 file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John
+41 file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John
   W. Ratcliff). Sono qui solo per uso personale di chi possiede il gioco: non si ridistribuiscono.
 
 688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo
@@ -69,35 +69,10 @@ FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE
     data/motore/suoni_classici/torpramp.t
     data/motore/suoni_classici/whale2.t
 
-Ricavati dalle missioni del 1989: kit delle rapide, obiettivi delle 22 missioni, piano del comandante IA della sandbox
+Ricavati dalle missioni del 1989: kit delle missioni rapide
   autori: melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic
     Arts (1988-1989)
-  nota: Il kit e' estratto dal codice delle missioni convertite; gli obiettivi riassumono briefing e
-    condizioni di vittoria degli script; il piano della sandbox cita i briefing. Senza le missioni
-    originali non servono
+  nota: Estratto dal codice delle missioni convertite: stessi vincoli. Lo rifa' l'importatore
   file:
-    data/missioni/obiettivi/SCENE0A.lua
-    data/missioni/obiettivi/SCENE1A.lua
-    data/missioni/obiettivi/SCENE1B.lua
-    data/missioni/obiettivi/SCENE1C.lua
-    data/missioni/obiettivi/SCENE2A.lua
-    data/missioni/obiettivi/SCENE2B.lua
-    data/missioni/obiettivi/SCENE2C.lua
-    data/missioni/obiettivi/SCENE3B.lua
-    data/missioni/obiettivi/SCENE4A.lua
-    data/missioni/obiettivi/SCENE5A.lua
-    data/missioni/obiettivi/SCENE5B.lua
-    data/missioni/obiettivi/SCENE5C.lua
-    data/missioni/obiettivi/SCENE6A.lua
-    data/missioni/obiettivi/SCENE7A.lua
-    data/missioni/obiettivi/SCENE7B.lua
-    data/missioni/obiettivi/SCENE7C.lua
-    data/missioni/obiettivi/SCENE8A.lua
-    data/missioni/obiettivi/SCENE8B.lua
-    data/missioni/obiettivi/SCENE8C.lua
-    data/missioni/obiettivi/SCENE9A.lua
-    data/missioni/obiettivi/SCENE9B.lua
-    data/missioni/obiettivi/SCENE9C.lua
     data/motore/missioni_rapide/kit_urss.lua
     data/motore/missioni_rapide/kit_usa.lua
-    data/motore/sandbox_originali.toml

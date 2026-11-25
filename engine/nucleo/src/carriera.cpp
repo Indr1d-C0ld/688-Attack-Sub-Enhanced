@@ -729,7 +729,9 @@ EsitoCarriera Carriera::chiudi_missione(const ContestoMissione& c, const EsitoPe
             if (const Decorazione* x = regole_->decorazione(*d); x && !x->con.empty())   // l'Eroe con l'Ordine di Lenin
                 out.automatiche.push_back(conferisci(x->con, "", c, e, morte, false));
         }
-        if (!morte && out.punteggio.violazioni >= 0 && !out.punteggio.squalifica && e.morti == 0)
+        // la decorazione di reparto premia la missione riuscita: mai con l'esito di fallimento (difetto della release del
+        // 18/11/2026: SCENE2A fallita a 1800 s dava la Meritorious Unit Commendation coi punti delle altre voci)
+        if (!morte && !e.missione_fallita && out.punteggio.violazioni >= 0 && !out.punteggio.squalifica && e.morti == 0)
             if (const auto it = regole_->reparto.find(std::string(nome_marina(f_.marina))); it != regole_->reparto.end())
                 for (auto s = it->second.rbegin(); s != it->second.rend(); ++s) {
                     if (s->condizione == "guerra_speciale" && c.situazione != Situazione::guerra && !c.operazione_speciale) continue;

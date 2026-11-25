@@ -355,8 +355,11 @@ void disegna_reticolo(Tela& t, const Font& f, const VistaCarta& v, const Fondale
     }
 }
 
-// Note della carta d'epoca (ED, PA, acqua scolorita, profondita' minore riportata) e cartiglio dell'edizione
-void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fondale& fondo, bool urss, bool riga_carta) {
+// Note della carta d'epoca (ED, PA, acqua scolorita, profondita' minore riportata) e cartiglio dell'edizione.
+// `dentro`: con la mobilia, lo spazio dentro la cornice; una nota si disegna solo se punto e scritta ci stanno interi,
+// altrimenti finirebbe sulla banda dei minuti o sul margine bianco del foglio
+void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fondale& fondo, bool urss, bool riga_carta,
+                        const Rettangolo* dentro = nullptr) {
     const auto col = static_cast<std::uint8_t>(colori_carta::MAGENTA);
     for (const auto& a : fondo.annotazioni()) {
         const Vec2 q = v.a_tela(a.pos);
@@ -369,6 +372,11 @@ void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fonda
             case Annotazione::Tipo::profondita_minore: s = std::to_string(static_cast<int>(std::lround(a.profondita_m))) + " M"; break;
         }
         if (a.anno) s += " (" + std::to_string(a.anno) + ")";
+        if (dentro) {   // dal quadratino a sinistra alla fine della scritta con l'alone, a destra
+            const int x0 = static_cast<int>(q.x) - 1, x1 = static_cast<int>(q.x) + 4 + f.larghezza(s, 1) + 1;
+            const int y0 = static_cast<int>(q.y) - 4, y1 = static_cast<int>(q.y) - 3 + f.righe() + 1;
+            if (x0 < dentro->x || y0 < dentro->y || x1 >= dentro->x + dentro->w || y1 >= dentro->y + dentro->h) continue;
+        }
         t.rettangolo_pieno(static_cast<int>(q.x) - 1, static_cast<int>(q.y) - 1, 3, 3, col);
         simboli::scrivi(t, f, static_cast<int>(q.x) + 4, static_cast<int>(q.y) - 3, s, col, 1);   // con l'alone: sul blu scuro non si legge
     }
@@ -873,6 +881,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
     const bool mobilia = c.restyle && fondo && c.livelli.mobilia && c.livelli.fondale && c.stile != StileCarta::foglio && fondo->georeferenziato();
     if (c.restyle && fondo) {
         if (fondo->georeferenziato()) disegna_reticolo(t, f, v, *fondo, static_cast<std::uint8_t>(colori_carta::RETICOLO), !mobilia);
+        std::optional<Rettangolo> dentro_cornice;   // con la mobilia: dove possono stare le note della carta d'epoca
         if (mobilia) {
             MobiliaCarta mm;
             mm.cornice = mm.rosa = mm.scala = mm.cartiglio = true;
@@ -889,13 +898,14 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
             const Font* fm = c.urss ? font_isobate_urss : font_isobate_nato;
             const GeometriaCarta geo{v.x, v.y, v.w, v.h, v.centro, v.metri_per_pixel};
             SpazioMobilia sm = disegna_mobilia(t, geo, *fondo, fm ? *fm : f, mm);
+            dentro_cornice = sm.interno;
             t.imposta_ritaglio({v.x, v.y, v.w, v.h});
             if (c.livelli.meteo && g && m.meteo()) sm.occupati.push_back(legenda_meteo(t, fm ? *fm : f, sm.interno, *m.meteo(), g->pos));
             // i nomi di mari, stretti, isole, capi, citta' e basi (kit, Natural Earth e aggiunte): sotto zone e simboli
             if (c.livelli.toponimi)
                 disegna_toponimi(t, geo, toponimi_del_teatro(m.teatro()), fm ? *fm : f, {sm.interno, sm.occupati});
         }
-        if (fondo->carta_epoca()) disegna_note_carta(t, f, v, *fondo, c.urss, !mobilia);
+        if (fondo->carta_epoca()) disegna_note_carta(t, f, v, *fondo, c.urss, !mobilia, dentro_cornice ? &*dentro_cornice : nullptr);
     }
     // senza la mobilia (il foglio di plottaggio) la legenda del meteo sta sotto le due righe in alto
     if (c.restyle && !mobilia && c.livelli.meteo && m.meteo())

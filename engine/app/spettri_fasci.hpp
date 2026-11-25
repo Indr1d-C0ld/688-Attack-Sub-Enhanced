@@ -23,14 +23,16 @@ struct FascioChiesto {
 // Non piu' dei core, e non piu' dei fasci della riga: il fascio del LOFAR e i 4 vicini del colore
 inline int fili_per_gli_spettri() { return std::clamp(static_cast<int>(std::thread::hardware_concurrency()), 1, 5); }
 
-// Gli spettri nell'ordine di `fasci`, su `fili` fili al massimo, compreso chi chiama; con un filo solo, uno dopo l'altro
+// Gli spettri nell'ordine di `fasci`, su `fili` fili al massimo, compreso chi chiama; con un filo solo, uno dopo l'altro.
+// `campi`: i campi dei raggi per sorgente (SceneAcustica::campi), come la cascata
 inline std::vector<Spettro> spettri_dei_fasci(const std::vector<Sorgente>& sorgenti, const Ricevitore& r, const Ambiente& amb, const std::vector<FascioChiesto>& fasci,
-                                              double f_min, double f_max, double bin, int fili) {
+                                              double f_min, double f_max, double bin, int fili,
+                                              const std::vector<const CampoPerdita*>* campi = nullptr) {
     std::vector<Spettro> out(fasci.size());
     std::atomic<std::size_t> prossimo{0};
     const auto lavora = [&] {
         for (std::size_t i = prossimo.fetch_add(1); i < fasci.size(); i = prossimo.fetch_add(1))
-            out[i] = spettro_fascio(sorgenti, r, amb, fasci[i].rilevamento, f_min, f_max, bin, fasci[i].coerente);
+            out[i] = spettro_fascio(sorgenti, r, amb, fasci[i].rilevamento, f_min, f_max, bin, fasci[i].coerente, campi);
     };
     std::vector<std::future<void>> altri;   // prima di lavora: un'eccezione qui li aspetta nel distruttore
     try {

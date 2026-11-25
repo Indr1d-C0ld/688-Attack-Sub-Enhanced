@@ -18,22 +18,18 @@ constexpr int UDITO_PALE_SOTTOMARINO = 6;
 constexpr double UDITO_ASSE_SOTTOMARINO_HZ = 2.6, UDITO_ASSE_VELOCE_HZ = 1.8, UDITO_ASSE_MERCANTILE_HZ = 1.5;
 // la rivalutazione (il collaudo della libreria, 30/10/2026: un Alfa detto NONSUB a 76 s restava NONSUB per sempre, finche'
 // la traccia non si perdeva): ogni RIVALUTA_S una traccia classificata che ha righe viste si riguarda col classificatore,
-// senza lo sbaglio voluto (la seconda ipotesi: lo sbaglio e' del primo colpo d'occhio), e si accetta solo in meglio
+// senza lo sbaglio voluto (la seconda ipotesi: lo sbaglio e' del primo colpo d'occhio): in meglio, o di natura e di classe
+// quando le righe reggono una voce diversa (19/11/2026)
 constexpr double RIVALUTA_S = 300.0;      // STIMA
 constexpr double SCAFO_RECENTE_S = 60.0;   // STIMA: un transitorio di scafo vale per il contatto nuovo che nasce entro tanto
-// il voto della natura senza classe (una riga sola concorde): decide solo se le ipotesi dei battelli pesano almeno tanto
-// (STIMA). Le armoniche di rete (50, 60 Hz e multipli) stanno su venti navi e dieci sottomarini con pesi di pochi
-// centesimi: 250 Hz votava «nave» con mk46 0,08, agi 0,04, akula 0,04, e un Victor III vero a 3,7 km diventava NONSUB
-// (nota del runtime, 03/11/2026). Sotto la soglia decide il DEMON a orecchio, e senza DEMON resta POSSUB (§2.9)
-constexpr double VOTO_MINIMO = 0.3;
 
 bool di_sottomarino(const CatalogoAcustico* c, const std::string& classe) {
     const auto voce = c ? voce_libreria(*c, classe) : std::nullopt;
     return voce && (voce->tipo_unita == "ssn" || voce->tipo_unita == "ssgn" || voce->tipo_unita == "ssbn" || voce->tipo_unita == "ssk");
 }
 
-// una voce che e' un battello, nave o sottomarino: le sole che votano la natura di un contatto senza classe. Un siluro,
-// un'esca, un pesce, il ghiaccio o un vulcano non dicono se il contatto e' una nave
+// una voce che e' un battello, nave o sottomarino: la seconda ipotesi dello sbaglio voluto (un siluro, un'esca, un pesce, il
+// ghiaccio o un vulcano non lo sono)
 bool di_battello(const CatalogoAcustico* c, const std::string& classe) {
     const auto voce = c ? voce_libreria(*c, classe) : std::nullopt;
     if (!voce) return false;
@@ -47,6 +43,43 @@ bool migliore(const std::string& classe, Confidenza conf, const std::string& pri
     if (!prima.empty() && classe.empty()) return false;
     if (prima.empty() && !classe.empty()) return static_cast<int>(conf) >= static_cast<int>(conf_prima) || conf_prima == Confidenza::nonsub;
     return static_cast<int>(conf) > static_cast<int>(conf_prima);
+}
+
+// L'esame delle righe viste (19/11/2026, sonarista_b; prima la scala del confronto, relativa alle voci, dava un nome e un
+// livello anche con righe a caso: PROBSUB vero il 47% delle volte, CERTSUB il 33%, POSSUB e NONSUB con lo stesso 6-7% di
+// sottomarini). Le voci rette della stazione (voci_rette, solo battelli); la classe solo se la prima ne spiega piu' della
+// seconda; la natura dalle prime due: nessun sottomarino NONSUB, uno POSSUB. Le righe da sole non dicono «sottomarino»
+// (le reti a 50 Hz dei mercantili somigliano a quelle dei battelli sovietici: 3 classi di sottomarino giuste su 9):
+// PROBSUB solo col DEMON che conferma. Dall'acustica mai CERTSUB: «sottomarino certo» vuole una conferma d'altro tipo (la
+// vista, il libretto: missione_libretto), e la conferma a CERTSUB dalle righe aveva torto 2 volte su 2 (19/11/2026)
+struct Esame {
+    std::string classe, alternativa;
+    Confidenza conf = Confidenza::possub;
+    bool natura = false;   // le righe reggono almeno una voce
+};
+Esame esamina(const std::vector<RigaOsservata>& viste, std::optional<int> pale, const CatalogoAcustico* c, bool demon_sub) {
+    Esame e;
+    if (viste.empty() || !c) return e;
+    const auto confronti = confronta_rapporti(viste, *c, pale);
+    const auto rette = voci_rette(confronti, c);
+    if (rette.empty()) return e;
+    e.natura = true;
+    const std::size_t mostrate = std::min<std::size_t>(rette.size(), 2);
+    std::size_t sub = 0;
+    for (std::size_t i = 0; i < mostrate; ++i) sub += di_sottomarino(c, rette[i].c->id);
+    if (rette.size() == 1 || rette[0].spiegate > rette[1].spiegate) e.classe = rette[0].c->id;
+    // la seconda ipotesi per lo sbaglio voluto: la seconda voce retta, o senza la seconda voce del confronto che spiega
+    // almeno una riga (ProfiloSonarista::errore_classe e' la probabilita' di scegliere la seconda ipotesi della libreria)
+    if (rette.size() > 1) e.alternativa = rette[1].c->id;
+    else
+        for (const auto& x : confronti)
+            if (x.id != rette[0].c->id && !x.concordi.empty() && di_battello(c, x.id)) { e.alternativa = x.id; break; }
+    // il riscontro del DEMON: a orecchio un sottomarino, o le pale lette sono quelle della classe nominata (un Charlie II a
+    // 5 pale che gira piano sembra una nave all'orecchio, ma le sue 5 pale sono le sue)
+    if (pale && !e.classe.empty())
+        if (const auto v = voce_libreria(*c, e.classe); v && v->pale > 0 && v->pale == *pale) demon_sub = true;
+    e.conf = sub == 0 ? Confidenza::nonsub : sub < mostrate || !demon_sub ? Confidenza::possub : Confidenza::probsub;
+    return e;
 }
 
 double gauss(Casuale& caso) {
@@ -251,22 +284,20 @@ std::vector<RapportoSonar> Sonarista::passo(double t, const std::vector<AscoltoS
             // il classificatore sulle righe viste: la classe e la confidenza (con una riga sola niente classe, ma la natura
             // che le ipotesi migliori votano, pesate con la loro confidenza: la rete a 300 Hz sta sia sulle navi sia sui
             // sottomarini USA, una nave resta NONSUB se le navi pesano di piu')
-            const auto classifica = [&](Classificazione& k, std::string& classe, Confidenza& conf) {
-                if (catalogo_) k = classifica_righe(viste, a.pale, *catalogo_);
+            // l'esame delle righe; senza voci rette la natura dal DEMON a orecchio, un biologico dal suo suono
+            const auto classifica = [&](Esame& k, std::string& classe, Confidenza& conf) {
+                const ClassificazioneUdito orecchio = classifica_a_orecchio(a.demon);
+                k = esamina(viste, a.pale, catalogo_, orecchio.valida && orecchio.sottomarino);
                 classe = k.classe;
-                conf = k.confidenza;
-                if (classe.empty() && !k.ipotesi.empty() && !k.ipotesi.front().concordi.empty() && catalogo_) {
-                    double sub = 0.0, tot = 0.0;
-                    for (const auto& h : k.ipotesi) {
-                        if (h.concordi.empty() || !di_battello(catalogo_, h.id)) continue;
-                        sub += di_sottomarino(catalogo_, h.id) ? h.confidenza : 0.0;
-                        tot += h.confidenza;
-                    }
-                    if (tot >= VOTO_MINIMO) conf = sub < 0.5 * tot ? Confidenza::nonsub : Confidenza::possub;
-                    else if (const ClassificazioneUdito u = classifica_a_orecchio(a.demon); u.valida)
-                        conf = u.sottomarino ? Confidenza::possub : Confidenza::nonsub;
-                    else conf = Confidenza::possub;
+                conf = k.conf;
+                if (k.natura) return true;
+                if (a.biologico) { classe = "biologico"; conf = Confidenza::nonsub; return true; }
+                if (const ClassificazioneUdito u = classifica_a_orecchio(a.demon); u.valida) {
+                    conf = u.sottomarino ? Confidenza::possub : Confidenza::nonsub;
+                    return true;
                 }
+                conf = Confidenza::possub;   // niente lo esclude: POSSUB, possibile sottomarino (§2.9)
+                return true;
             };
             const auto nome_classe = [&](const std::string& classe, bool en) -> std::string {
                 if (classe.empty() || !catalogo_) return "";
@@ -275,14 +306,14 @@ std::vector<RapportoSonar> Sonarista::passo(double t, const std::vector<AscoltoS
             };
             if (x.stato == TracciaSonar::Stato::in_analisi && t - x.t_primo >= profilo_.ritardo_s + profilo_.analisi_s &&
                 (!viste.empty() || a.biologico)) {
-                Classificazione k;
-                std::string classe;
-                Confidenza conf = Confidenza::possub;
-                classifica(k, classe, conf);
+              Esame k;
+              std::string classe;
+              Confidenza conf = Confidenza::possub;
+              if (classifica(k, classe, conf)) {
                 bool errata = false;
-                if (k.ipotesi.size() > 1 && !classe.empty() && caso.uniforme() < profilo_.errore_classe) {
+                if (!k.alternativa.empty() && !classe.empty() && caso.uniforme() < profilo_.errore_classe) {
                     // la seconda ipotesi: classe sbagliata, con la sua natura
-                    classe = k.ipotesi[1].id;
+                    classe = k.alternativa;
                     conf = di_sottomarino(catalogo_, classe) ? Confidenza::possub : Confidenza::nonsub;
                     errata = true;
                 }
@@ -305,6 +336,7 @@ std::vector<RapportoSonar> Sonarista::passo(double t, const std::vector<AscoltoS
                     rapporto(RapportoSonar::Tipo::classificato, x,
                              "Sierra " + std::to_string(x.numero) + " classificato " + confidenza_it(conf) + nome_classe(classe, false) + ".",
                              "Sierra " + std::to_string(x.numero) + " classified " + confidenza_en(conf) + nome_classe(classe, true) + ".");
+              }
             }
             // il falso contatto preso per vero: a ogni rivalutazione si riprova a smascherarlo (anche senza righe nuove)
             else if (a.falso && x.stato == TracciaSonar::Stato::classificata && x.tipo != "falso contatto" &&
@@ -313,15 +345,20 @@ std::vector<RapportoSonar> Sonarista::passo(double t, const std::vector<AscoltoS
                 if (caso.uniforme() < (1.0 - std::clamp(a.fedelta, 0.0, 1.0)) * profilo_.smaschera_falsi)
                     smaschera(x, "firma incoerente", "inconsistent signature");
             }
-            // la rivalutazione: ogni RIVALUTA_S, con righe viste, solo in meglio (niente caso: la sequenza non cambia)
+            // la rivalutazione: ogni RIVALUTA_S, con righe viste (niente caso: la sequenza non cambia). In meglio sempre; con
+            // le righe che reggono una voce anche di natura o di classe diverse: una traccia scambiata a un incrocio segue
+            // un'altra sorgente, e l'operatore se ne accorge (19/11/2026: i mercantili detti «biologico» dopo uno scambio)
             else if (x.stato == TracciaSonar::Stato::classificata && !viste.empty() && !a.biologico &&
                      t - x.t_classificata >= RIVALUTA_S) {
                 x.t_classificata = t;
-                Classificazione k;
+                Esame k;
                 std::string classe;
                 Confidenza conf = Confidenza::possub;
-                classifica(k, classe, conf);
-                if (migliore(classe, conf, x.classe, x.confidenza)) {
+                // con le righe che reggono una voce si cambia anche in peggio o di natura (una traccia scambiata a un incrocio
+                // segue un'altra sorgente: l'operatore se ne accorge); senza, solo in meglio
+                if (classifica(k, classe, conf) && k.natura && x.tipo != "falso contatto" &&
+                    (migliore(classe, conf, x.classe, x.confidenza) || (conf == Confidenza::nonsub) != (x.confidenza == Confidenza::nonsub) ||
+                     (!classe.empty() && classe != x.classe))) {
                     x.classe = classe;
                     x.confidenza = conf;
                     x.tipo.clear();
