@@ -11,6 +11,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -137,6 +138,7 @@ private:
     std::vector<VetrinoPronto> vetrini_;     // i vetrini pronti della sandbox (data/missioni/prove/vetrini.toml)
     int prima_scenario() const { return 2 + static_cast<int>(vetrini_.size()); }   // le righe: nuova, originale, vetrini
     std::vector<std::string> esiti_import_;  // l'ultima importazione, una riga per pacchetto
+    std::set<std::size_t> importate_ok_;     // le righe di esiti_import_ dei pacchetti importati (in oro)
     int riga_editor_ = 0;                    // 0 «Nuova missione», 1 «Da una originale», poi i vetrini e gli scenari
     int riga_nav_proposta_ = -1;             // l'ultima riga per cui si e' proposta la navigazione di serie dello scenario
     int originale_ = 0;                      // la missione originale scelta per la riga 1 (indice in missioni_)

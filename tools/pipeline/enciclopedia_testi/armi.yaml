@@ -296,13 +296,13 @@ siluro.umgt1:
   uso_it: >-
     È la minaccia a distanza più seria: un Victor III o un Akula lo lancia col Vodopad da decine di chilometri, e il
     primo segno è il razzo, poi il tonfo del siluro col paracadute; fra l'ammaraggio e la testa attiva restano 20-40
-    secondi (STIMA). Va subito in moto: lancia un'esca, accelera via dal punto d'ammaraggio e cambia quota. Scende fino
-    a 550 metri, quindi la profondità da sola non basta.
+    secondi (STIMA). Bisogna muoversi subito: lanciare un'esca, allontanarsi in fretta dal punto d'ammaraggio e
+    cambiare quota. Il siluro scende fino a 550 metri, quindi la profondità da sola non basta.
   uso_en: >-
     It is the most serious stand-off threat: a Victor III or an Akula fires it with the Vodopad from tens of
     kilometres, and the first sign is the rocket, then the splash of the parachuted torpedo; between splashdown and
-    the active head there are 20-40 seconds (estimate). It starts running at once: fire a decoy, speed away from the
-    splash point and change depth. It dives to 550 metres, so depth alone is not enough.
+    the active head there are 20-40 seconds (estimate). Get moving at once: fire a decoy, speed away from the splash
+    point and change depth. The torpedo dives to 550 metres, so depth alone is not enough.
   fonti: ['dossier 17 §3.2, §6.7 e §8.3 [ART-Be12] [RW-UMGT1] [ART-Ka27]', 'dossier 01 §6.2-6.3 [NWRU] [WPRPK6]',
     'dossier 05 §0.1 punto 7, §3.1-3.2 [RWVodopad] [DSRM671]', 'siluri.toml (siluri.umgt1)']
 
@@ -468,18 +468,20 @@ missile.sea_lance:
 missile.vyuga:
   it: >-
     L'RPK-2 Vyuga (SS-N-15) è un missile antisommergibile sovietico lanciato dal tubo da 533 mm, l'equivalente del
-    SUBROC americano: esce dall'acqua, vola senza autoguida sul punto calcolato e vi fa cadere la carica. Entrò in
-    servizio nel 1969 o nel 1973 secondo le fonti, con una portata fra 10 e 45 km; il primo battello armato fu un
-    Pr.705, e lo portavano anche Victor, Akula, Oscar e Typhoon. Nel 1989 portava la testata nucleare (dossier 05), la
-    cui grande area d'effetto compensa la mancanza di guida; la versione con la carica di profondità convenzionale,
-    citata da una sola fonte, nel gioco è una semplificazione.
+    SUBROC americano: esce dall'acqua, vola senza autoguida sul punto calcolato e vi fa cadere la carica. Fu adottato
+    nel 1969 (le stime occidentali dicono 1973), con una portata fra 10 e 45 km; provato sul sottomarino diesel S-65,
+    ebbe come primi battelli il Pr.705 K-64 e i Victor I (Pr.671V), e lo portavano anche gli altri Victor, gli Akula,
+    gli Oscar e i Typhoon. Nel 1989 portava la testata nucleare (dossier 05), la cui grande area d'effetto compensa la
+    mancanza di guida; la versione con la carica di profondità convenzionale, citata da una sola fonte, nel gioco è
+    una semplificazione.
   en: >-
     The RPK-2 Vyuga (SS-N-15) is a Soviet anti-submarine missile fired from the 533 mm tube, the counterpart of the
     American SUBROC: it leaves the water, flies without homing to the computed point and drops its payload there. It
-    entered service in 1969 or 1973 depending on the source, with a range of 10 to 45 km; the first armed boat was a
-    Project 705, and Victor, Akula, Oscar and Typhoon also carried it. In 1989 it carried the nuclear warhead (dossier
-    05), whose large area of effect makes up for the lack of guidance; the conventional depth-charge version, given by
-    a single source, is a simplification in the game.
+    was adopted in 1969 (Western estimates say 1973), with a range of 10 to 45 km; tested on the diesel submarine
+    S-65, its first carriers were the Project 705 boat K-64 and the Victor Is (Project 671V), and the other Victors,
+    the Akulas, the Oscars and the Typhoons also carried it. In 1989 it carried the nuclear warhead (dossier 05),
+    whose large area of effect makes up for the lack of guidance; the conventional depth-charge version, given by a
+    single source, is a simplification in the game.
   uso_it: >-
     Non si carica: nel gioco è un'arma del computer e porta una carica di profondità convenzionale, una semplificazione
     del carico (dossier 14) al posto della testata nucleare vera; la usano soprattutto il
@@ -493,7 +495,8 @@ missile.vyuga:
     estimated position: you hear the launch and then the rocket. It has no homing head, so decoys are useless: what
     matters is getting quickly away from where the enemy thinks you are.
   fonti: ['dossier 14 §1.3 e §2.11 [WPVyuga]', 'dossier 05 §0.1 punto 7, §3.1-3.2 e §7.2 [RWVyuga]',
-    'dossier 01 §6.3 [WPRPK6]', 'carico.toml (armi.vyuga)']
+    'dossier 01 §6.3 [WPRPK6]', 'carico.toml (armi.vyuga)',
+          'ru.wikipedia «Vyuga (raketny kompleks)» (adottato il 4/8/1969); ot-a-do-ya.org RPK-2; russianships.info, progetto 671']
 
 missile.p700:
   it: >-
@@ -578,15 +581,15 @@ mina.pmr2:
   it: >-
     La PMR-2 (in Unione Sovietica PMK-1), del 1972 o 1973, è il successore della PMR-1: una mina-razzo antisom lunga
     7,83 metri, 533 mm di diametro e 1.850 kg, con una carica di 175 kg (la versione d'esportazione ne porta di più).
-    Si posa su fondali di 200-1.000 metri e resta a 200-400 metri di quota; quando sente un sottomarino fra 50 e 200
-    metri, in un settore di 160 gradi verso l'alto, gli lancia contro un razzo a 80-100 metri al secondo e l'attacco
-    dura al più 7 secondi. Il suo raggio, circa 200 metri, è il doppio di quello della PMR-1.
+    Si posa su fondali di 200-1.000 metri e resta a 200-400 metri di quota; quando sente un sottomarino che naviga fra
+    50 e 200 metri di quota, in un settore di 160 gradi verso l'alto, gli lancia contro un razzo a 80-100 metri al
+    secondo e l'attacco dura al più 7 secondi. Il suo raggio, circa 200 metri, è il doppio di quello della PMR-1.
   en: >-
     The PMR-2 (PMK-1 in the Soviet Union), from 1972 or 1973, is the successor of the PMR-1: an anti-submarine rocket
     mine 7.83 metres long, 533 mm in diameter and weighing 1,850 kg, with a 175 kg charge (the export version carries
     more). It is laid on seabeds of 200-1,000 metres and sits at 200-400 metres depth; when it hears a submarine
-    between 50 and 200 metres, in a 160-degree sector looking upward, it fires a rocket at 80-100 metres per second
-    and the attack lasts at most 7 seconds. Its radius, about 200 metres, is double that of the PMR-1.
+    running at a depth of 50 to 200 metres, in a 160-degree sector looking upward, it fires a rocket at 80-100 metres
+    per second and the attack lasts at most 7 seconds. Its radius, about 200 metres, is double that of the PMR-1.
   uso_it: >-
     È la mina predefinita dell'Alfa: si carica nei tubi (un posto) e si posa su fondali profondi, 200-1.000 metri. Dopo
     10 minuti si arma e attacca solo i sottomarini in immersione che passano sopra di lei entro circa 200 metri; le
@@ -597,7 +600,8 @@ mina.pmr2:
     After 10 minutes it arms and attacks only submerged submarines passing above it within about 200 metres; ships do
     not set it off. Lay it in the channels the enemy must pass through, away from friendly routes: once in the water it
     can no longer be controlled.
-  fonti: ['dossier 14 §2.12 [AMPMR2] [WFPMR2]', 'carico.toml (armi.pmr2, mine.pmr2, predefinite.urss)']
+  fonti: ['dossier 14 §2.12 [AMPMR2] [WFPMR2]', 'carico.toml (armi.pmr2, mine.pmr2, predefinite.urss)',
+          'forum.allmines.net (PMR-2: sottomarini a 50-200 m di quota)']
 
 mina.mdt:
   it: >-

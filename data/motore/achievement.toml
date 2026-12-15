@@ -44,7 +44,7 @@ nascosto = false
 
 [achievement.un_colpo]
 nome_it = "Un siluro, un bersaglio"
-nome_en = "One fish, one target"
+nome_en = "One fish, one hit"
 descrizione_it = "Tutti i lanci di una missione a segno"
 descrizione_en = "Every launch of a patrol on target"
 categoria = "tattico"
@@ -86,7 +86,7 @@ nascosto = false
 
 [achievement.completa]
 nome_it = "Missione compiuta"
-nome_en = "Mission accomplished"
+nome_en = "Mission complete"
 descrizione_it = "Tutti gli obiettivi contro un avversario regolare, veterano o d'elite"
 descrizione_en = "Every objective against a regular, veteran or elite opponent"
 categoria = "tattico"
@@ -310,7 +310,7 @@ nascosto = false
 
 [achievement.barents]
 nome_it = "Silenzio nel Barents"
-nome_en = "Silence in the Barents"
+nome_en = "Barents silence"
 descrizione_it = "Riuscita nel Barents senza ping ne' trasmissioni"
 descrizione_en = "Success in the Barents with no ping and no transmission"
 categoria = "storico"
@@ -702,7 +702,7 @@ nascosto = false
 
 [achievement.novita_acint]
 nome_it = "Per l'intelligence"
-nome_en = "For the intelligence"
+nome_en = "For intelligence"
 descrizione_it = "Righe nuove nel rapporto ACINT, non spiegate dalla libreria"
 descrizione_en = "New lines in the ACINT report, not explained by the library"
 categoria = "tecnico"
@@ -744,7 +744,7 @@ nascosto = false
 
 [achievement.fanali]
 nome_it = "Leggere i fanali"
-nome_en = "Reading the lights"
+nome_en = "Reading lights"
 descrizione_it = "Identificazioni visive giuste di notte coi soli fanali, oltre la portata della sagoma"
 descrizione_en = "Correct visual identifications at night from the lights alone, beyond silhouette range"
 categoria = "tecnico"
@@ -800,7 +800,7 @@ nascosto = false
 
 [achievement.cinquecento]
 nome_it = "Cinquecento iarde"
-nome_en = "Five hundred yards"
+nome_en = "500 yards"
 descrizione_it = "Cinque minuti entro 500 iarde da un sottomarino straniero, senza urto e senza essere scoperti"
 descrizione_en = "Five minutes within 500 yards of a foreign submarine, no collision, undetected"
 categoria = "nascosto"
@@ -870,7 +870,7 @@ nascosto = false
 
 [achievement.catalogo]
 nome_it = "Catalogo"
-nome_en = "Catalogue"
+nome_en = "Catalog"
 descrizione_it = "Classi diverse classificate giuste, in tutte le partite"
 descrizione_en = "Different classes correctly classified, across all patrols"
 categoria = "tecnico"

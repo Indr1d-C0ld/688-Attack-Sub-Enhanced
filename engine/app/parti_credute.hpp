@@ -4,6 +4,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include "nucleo/lingua.hpp"
 #include "nucleo/traccia_replay.hpp"
 
 namespace m688 {
@@ -16,7 +17,7 @@ struct CambioCreduto {
 };
 
 inline std::string nome_parte_creduta(int lato) {
-    return lato == 0x08 ? "NATO" : lato == 0x10 ? "PATTO" : lato == 0x18 ? "DEL LUOGO" : "NEUTRALE";
+    return lato == 0x08 ? "NATO" : lato == 0x10 ? tr("PATTO") : lato == 0x18 ? tr("DEL LUOGO") : tr("NEUTRALE");
 }
 
 // i cambi di parte applicati fino a `t`, per unita'; dell'ultimo, se un'unita' ne ha piu' d'uno. La traccia scrive il flag
@@ -62,10 +63,10 @@ inline int parte_creduta_da(const std::map<int, CambioCreduto>& cambi, int unita
 // la scritta per lo spettatore; vuota quando lo sanno tutte e due le parti
 inline std::string etichetta_creduta(const CambioCreduto& c) {
     if (c.sa_nato && c.sa_patto) return {};
-    const std::string base = "CREDUTA " + nome_parte_creduta(c.prima);
+    const std::string base = trf("CREDUTA {}", nome_parte_creduta(c.prima));
     // chi non lo sa e' la parte di prima, o nessuno e' informato: basta la parte creduta. Altrimenti si dice chi ci crede
     if ((!c.sa_nato && !c.sa_patto) || (c.prima == 0x08 && !c.sa_nato) || (c.prima == 0x10 && !c.sa_patto)) return base;
-    return base + (c.sa_nato ? " DAL PATTO" : " DALLA NATO");
+    return base + " " + (c.sa_nato ? tr("DAL PATTO") : tr("DALLA NATO"));
 }
 
 // la false flag: chi ha lanciato davvero -> la scritta, dal colpo (la parte colpita da' la colpa tutta insieme). Niente
@@ -81,7 +82,7 @@ inline std::map<int, std::string> colpe_credute(const Traccia& tr, double t) {
         if (creduta < 0 || s == tr.unita.end() || s->second.empty()) continue;
         const auto c = cambi.find(e.altra);
         if ((c != cambi.end() ? c->second.nuova : s->second.front().second.flag & 0x18) == creduta) m.erase(e.altra);
-        else m[e.altra] = "CREDUTA " + nome_parte_creduta(creduta);
+        else m[e.altra] = trf("CREDUTA {}", nome_parte_creduta(creduta));
     }
     return m;
 }

@@ -44,7 +44,7 @@ GRUPPI_EN = {
     'sottomarino': 'Submarines', 'nave': 'Surface ships', 'aereo': 'Aircraft', 'elicottero': 'Helicopters',
     'missile': 'Missiles', 'siluro': 'Torpedoes', 'mina': 'Mines', 'esca': 'Decoys and countermeasures',
     'boa': 'Sonobuoys', 'sonar': 'Sonars', 'radar': 'Radars', 'esm': 'ESM', 'periscopio': 'Periscopes',
-    'marcatore': 'Markers', 'bersaglio': 'Targets', 'teatro': 'Theatres', 'base': 'Bases', 'sistema': 'Onboard systems',
+    'marcatore': 'Markers', 'bersaglio': 'Targets', 'teatro': 'Theaters', 'base': 'Bases', 'sistema': 'Onboard systems',
 }
 ELICOTTERI = {'sh60b', 'sh60f', 'sh3h', 'ka25', 'ka27', 'sh2f', 'hkp4', 'lynx'}
 AEREI = {'p3c', 'il38', 'tu142', 's3a', 's3b', 'be12'}
@@ -175,6 +175,9 @@ class Cataloghi:
         self.basi, self.sistemi = Y('basi.yaml'), Y('sistemi_bordo.yaml')
         # valori storici dei dossier dove il gioco (classi.toml dell'originale, o il carico) usa altro
         self.reali = Y('enciclopedia_reali.yaml')
+        # la traduzione inglese della sessione C (14/12/2026): stessi file e chiavi, stesse 42 chiavi dei valori reali
+        self.reali_en = Y('enciclopedia_reali_en.yaml')
+        self.testi_en = carica_testi(radice, 'enciclopedia_testi_en')
 
     def nazione_classe(self, c):
         for naz, ins in NAZIONE_CLASSE.items():
@@ -245,7 +248,7 @@ def scheda_classe(K, c):
               v['larghezza_m'], 'm', f, conf, f'classi.toml [{c}] larghezza_m'),
          riga('velocita', 'Velocità massima', 'Maximum speed', v['velocita_max_nodi'], 'kn', f, conf, f'classi.toml [{c}] velocita_max_nodi')]
     if 'pescaggio_m' in v:
-        r.append(riga('pescaggio', 'Pescaggio', 'Draught', v['pescaggio_m'], 'm', f, conf, f'classi.toml [{c}] pescaggio_m'))
+        r.append(riga('pescaggio', 'Pescaggio', 'Draft', v['pescaggio_m'], 'm', f, conf, f'classi.toml [{c}] pescaggio_m'))
     fi = K.acustica['firme'].get(c)
     if fi:
         r.append(riga('pale', 'Eliche: pale', 'Propeller blades', fi['pale'], '', f'acustica.toml: {fi["fonte"]}', 'media',
@@ -256,8 +259,10 @@ def scheda_classe(K, c):
     pc = K.periscopi['classi'].get(c)
     if pc:
         nomi = ', '.join(K.periscopi['periscopi'][p]['nome'] for p in pc['periscopi'])
+        # in inglese i nomi delle voci dei periscopi della sessione C (latini), se ci sono (traduzione, 14/12/2026)
+        nomi_en = ', '.join(K.testi_en.get(f'periscopio.{p}', {}).get('nome') or K.periscopi['periscopi'][p]['nome'] for p in pc['periscopi'])
         r.append(riga('periscopi', 'Periscopi', 'Periscopes', nomi, '', f'periscopi.toml: {pc["fonte"]}', pc['conf'],
-                      f'periscopi.toml [classi.{c}] periscopi'))
+                      f'periscopi.toml [classi.{c}] periscopi', testo_it=nomi, testo_en=nomi_en))
         r.append(riga('quota_periscopica', 'Quota periscopica (chiglia)', 'Periscope depth (keel)', pc['quota_m'], 'm',
                       f'periscopi.toml: {pc["fonte"]}', 'STIMA' if 'quota_m' in pc['stime'] else pc['conf'],
                       f'periscopi.toml [classi.{c}] quota_m'))
@@ -432,7 +437,7 @@ def scheda_sonar(K, s):
         v = K.acustica['sensori'][se]
         f = f'acustica.toml: {v.get("nota", "")}'
         modo = {'passivo': ('passivo', 'passive'), 'attivo': ('attivo', 'active')}.get(v['modo'], (v['modo'], v['modo']))
-        r.append(riga(f'modo_{se}', f'Modo «{se}»', f'Mode «{se}»', modo[0], '', f, 'media', f'acustica.toml [sensori.{se}] modo',
+        r.append(riga(f'modo_{se}', f'Modo «{se}»', 'Mode', modo[0], '', f, 'media', f'acustica.toml [sensori.{se}] modo',
                       testo_en=modo[1]))
         if 'dimensione_m' in v:
             r.append(riga(f'antenna_{se}', 'Antenna', 'Array', v['dimensione_m'], 'm', f, 'media', f'acustica.toml [sensori.{se}] antenna, dimensione_m',
@@ -528,7 +533,50 @@ def scheda_teatro(K, t):
                  testo_en=f'{numero(gen["hs_media_m"], 1, "en")} / {numero(lug["hs_media_m"], 1, "en")} m'),
             riga('burrasche', 'Ore di burrasca ≥ Bft 8 a gennaio', 'Gale hours ≥ Bft 8 in January', gen['bft8_pct'], '%', fm, 'media',
                  f'meteo.toml [teatri.{t}.mesi.1] bft8_pct'),
-            riga('ghiaccio', 'Ghiaccio', 'Ice', me['ghiaccio'], '', 'meteo.toml (dossier 21 §3.1)', 'media', f'meteo.toml [teatri.{t}] ghiaccio')]
+            riga('ghiaccio', 'Ghiaccio', 'Ice', me['ghiaccio'], '', 'meteo.toml (dossier 21 §3.1)', 'media', f'meteo.toml [teatri.{t}] ghiaccio',
+                 testo_it=me['ghiaccio'], testo_en=GHIACCIO_EN.get(t, me['ghiaccio']))]
+
+
+# il ghiaccio dei teatri in inglese (meteo.toml ha solo l'italiano; testi della sessione C, 14/12/2026)
+GHIACCIO_EN = {
+    'baltico': 'only in hard winters (1985, 1986, 1987): floes and shore ice in February-March',
+    'barents': 'pack ice outside the box; only bays and fjords (Kola, Teriberka)',
+    'celtica': 'never', 'gibilterra': 'never', 'otranto': 'never',
+    'faroe': 'none in open water',
+    'kunashir': 'pack ice on the Okhotsk side from early February to mid-April, tongues through the passes',
+}
+# le didascalie delle foto del kit (extracted/navi/*/foto/fonti.json, campo «nave») in inglese, dove l'italiano non vale
+DIDASCALIE_EN = {
+    'Akula I (Progetto 971) non identificato': 'unidentified Akula I (Project 971)',
+    'Akula I non identificato, Baltico': 'unidentified Akula I, Baltic',
+    'Alfa (Progetto 705/705K) non identificato, Atlantico': 'unidentified Alfa (Project 705/705K), Atlantic',
+    'Alfa non identificato, Atlantico (stessa ripresa della precedente)': 'unidentified Alfa, Atlantic (same sequence as the previous one)',
+    'Atlantic Peace (BX 786, Bremerhaven), peschereccio a rampa poppiera del 1987 (IMO 8704999), 57 x 13 m; poi Harvest Atlantic Peace (Sudafrica)':
+        'Atlantic Peace (BX 786, Bremerhaven), 1987 stern trawler (IMO 8704999), 57 x 13 m; later Harvest Atlantic Peace (South Africa)',
+    "Chakra (K-43, Charlie I, Progetto 670), in prestito all'India, 26/8/1988": 'Chakra (K-43, Charlie I, Project 670), on loan to India, 8/26/1988',
+    'Charlie I sovietico non identificato, 18/9/1990': 'unidentified Soviet Charlie I, 9/18/1990',
+    "Del'fin (Progetto 1159, Marina sovietica), identificata da Commons dal numero 693 e dalla data":
+        "Del'fin (Project 1159, Soviet Navy), identified by Commons from pennant number 693 and the date",
+    'Foxtrot cubano (Progetto I641K), 1986': 'Cuban Foxtrot (Project I641K), 1986',
+    'Foxtrot libico (Progetto I641K), 1982': 'Libyan Foxtrot (Project I641K), 1982',
+    'Fregata cubana 356 (Progetto 1159T, ex SKR-471)': 'Cuban frigate 356 (Project 1159T, ex SKR-471)',
+    'K-186 Omsk (Oscar II, Progetto 949A), Mare di Bering, 5/9/1994': 'K-186 Omsk (Oscar II, Project 949A), Bering Sea, 9/5/1994',
+    'K-324 (Progetto 671RTM)': 'K-324 (Project 671RTM)',
+    'Kilo sovietico (non identificato)': 'Soviet Kilo (unidentified)',
+    'Metallurg Anosov (stesso tipo), 10 novembre 1962, crisi di Cuba': 'Metallurg Anosov (same type), November 10, 1962, Cuban Missile Crisis',
+    'Mirazh (Progetto 12341, Nanuchka III), Flotta del Mar Nero': 'Mirazh (Project 12341, Nanuchka III), Black Sea Fleet',
+    "Nikolayev (Kara), 1977, all'ancora": 'Nikolayev (Kara), 1977, at anchor',
+    'Nooh (902), Iran, Progetto 877EKM': 'Nooh (902), Iran, Project 877EKM',
+    'Oscar II della Flotta del Nord (attribuito a K-141 Kursk, contestato), 1994': 'Northern Fleet Oscar II (attributed to K-141 Kursk, disputed), 1994',
+    'Ravenstvo (tipo Leninskiy Komsomol, progetto 567), alla fonda': 'Ravenstvo (Leninskiy Komsomol type, Project 567), at anchor',
+    'Sea Isle City (ex Umm al Maradem), petroliera kuwaitiana battente bandiera USA':
+        'Sea Isle City (ex Umm al Maradem), Kuwaiti tanker reflagged under the US flag',
+    'Sturgeon non identificato, baia di Chesapeake, 26 febbraio 1992': 'unidentified Sturgeon, Chesapeake Bay, February 26, 1992',
+    'TK-202 (Progetto 941), 1985': 'TK-202 (Project 941), 1985',
+    'Typhoon non identificato, 1985': 'unidentified Typhoon, 1985',
+    'Victor III della Flotta del Nord (non identificato)': 'Northern Fleet Victor III (unidentified)',
+    'Vikhr (Progetto 1234, Nanuchka I), Flotta del Pacifico': 'Vikhr (Project 1234, Nanuchka I), Pacific Fleet',
+}
 
 
 # --- riferimenti incrociati ---
@@ -655,7 +703,8 @@ def immagini_e_crediti(K, vid, uscita_foto):
                 nome = f'{vid}_foto{k}'
                 digitalizza(f, os.path.join(uscita_foto, nome), radice)
                 imm.append(dict(tipo='foto', file=f'immagini/enciclopedia/{nome}.img', palette='palette/giorno.pal',
-                                didascalia_it=fo.get('nave', ''), didascalia_en=fo.get('nave', ''), licenza=fo.get('licenza', ''),
+                                didascalia_it=fo.get('nave', ''), didascalia_en=DIDASCALIE_EN.get(fo.get('nave', ''), fo.get('nave', '')),
+                                licenza=fo.get('licenza', ''),
                                 autore=fo.get('autore', '')))
                 gia = os.path.relpath(f, radice)
                 if not any(c.get('file') == gia for c in cred):   # la stessa foto degli sprite: un credito solo
@@ -764,6 +813,12 @@ def applica_reali(K, vid, scheda):
                  conf=confidenza(reale['conf']), dato=f'enciclopedia_reali.yaml [{ch if ch in K.classi else vid}] {chiave}')
         if reale.get('nota'): r['nota'] = reale['nota']
         if reale.get('gioco_it'): r.update(gioco_testo_it=reale['gioco_it'], gioco_testo_en=reale['gioco_en'])
+        # l'inglese della sessione C: fonte e nota tradotte, e i testi che nel file italiano erano solo italiani
+        en = (K.reali_en.get(ch if ch in K.classi else vid) or {}).get(chiave) or {}
+        if en.get('fonte'): r['fonte_en'] = en['fonte']
+        if en.get('nota'): r['nota_en'] = en['nota']
+        if 'valore' not in reale and en.get('testo_en'): r['testo_en'] = en['testo_en']
+        if reale.get('gioco_it') and en.get('gioco_en'): r['gioco_testo_en'] = en['gioco_en']
 
 
 # --- voci ---
@@ -787,13 +842,18 @@ def voce(K, vid, ind, testi, uscita_foto):
         assert r['fonte'] and r['conf'] in ('alta', 'media', 'bassa', 'STIMA'), (vid, r['campo'])
         if ha_cirillico(r['testo_it']): r['testo_lat'] = latino(r['testo_it'])
     imm, cred = immagini_e_crediti(K, vid, uscita_foto)
-    nome_en = ind[vid]['nome']
+    # l'inglese: dal file della sessione C (enciclopedia_testi_en) dove c'e', se no i campi en del file italiano
+    te = K.testi_en.get(vid, {})
+    nome_en = te.get('nome') or ind[vid]['nome']
     return dict(nome=ind[vid]['nome'], nome_en=nome_en, nome_lat=ind[vid].get('nome_lat', ''), categoria=cat, gruppo=GRUPPI[cat], gruppo_en=GRUPPI_EN[cat],
-                nazione=ind[vid]['nazione'], testo_it=' '.join(t['it'].split()), testo_en=' '.join(t['en'].split()),
-                uso_it=' '.join(t.get('uso_it', '').split()), uso_en=' '.join(t.get('uso_en', '').split()), fonti=t['fonti'],
+                nazione=ind[vid]['nazione'], testo_it=' '.join(t['it'].split()), testo_en=' '.join((te.get('en') or t['en']).split()),
+                uso_it=' '.join(t.get('uso_it', '').split()), uso_en=' '.join((te.get('uso_en') or t.get('uso_en', '')).split()), fonti=t['fonti'],
+                fonti_en=te.get('fonti') or t['fonti'],
                 scheda=scheda, riferimenti=riferimenti(K, vid, ind, testi), immagini=imm, crediti=cred,
                 armi_tipiche_altre=t.get('armi_tipiche', {}).get('altre', []),
-                armi_tipiche_fonte=t.get('armi_tipiche', {}).get('fonte', ''))
+                armi_tipiche_fonte=t.get('armi_tipiche', {}).get('fonte', ''),
+                armi_tipiche_altre_en=te.get('armi_tipiche', {}).get('altre') or t.get('armi_tipiche', {}).get('altre', []),
+                armi_tipiche_fonte_en=te.get('armi_tipiche', {}).get('fonte') or t.get('armi_tipiche', {}).get('fonte', ''))
 
 
 def _campo(k, v):
@@ -801,9 +861,11 @@ def _campo(k, v):
     return f'{k} = {valore(v)}'
 
 
-def carica_testi(radice):
-    """Tutti i file .yaml di tools/pipeline/enciclopedia_testi/ (uno per gruppo di voci): nessun id due volte"""
-    cartella = os.path.join(radice, 'tools', 'pipeline', 'enciclopedia_testi')
+def carica_testi(radice, nome='enciclopedia_testi'):
+    """Tutti i file .yaml di tools/pipeline/enciclopedia_testi/ (uno per gruppo di voci): nessun id due volte. Con
+    nome='enciclopedia_testi_en' quelli inglesi della sessione C (vuoto se la cartella non c'e')"""
+    cartella = os.path.join(radice, 'tools', 'pipeline', nome)
+    if not os.path.isdir(cartella): return {}
     testi = {}
     for f in sorted(os.listdir(cartella)):
         if not f.endswith('.yaml'): continue
@@ -829,8 +891,9 @@ def esporta_enciclopedia(radice):
     for vid in sorted(testi):
         v = voce(K, vid, ind, testi, uscita_foto)
         righe += [f'[voci."{vid}"]', *(_campo(k, v[k]) for k in ('nome', 'nome_en', 'nome_lat', 'categoria', 'gruppo', 'gruppo_en', 'nazione',
-                                                                  'testo_it', 'testo_en', 'uso_it', 'uso_en', 'fonti',
-                                                                  'armi_tipiche_altre', 'armi_tipiche_fonte')), '']
+                                                                  'testo_it', 'testo_en', 'uso_it', 'uso_en', 'fonti', 'fonti_en',
+                                                                  'armi_tipiche_altre', 'armi_tipiche_fonte',
+                                                                  'armi_tipiche_altre_en', 'armi_tipiche_fonte_en')), '']
         for sez in ('scheda', 'riferimenti', 'immagini', 'crediti'):
             for x in v[sez]:
                 righe += [f'[[voci."{vid}".{sez}]]', *(_campo(k, w) for k, w in x.items()), '']

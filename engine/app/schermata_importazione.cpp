@@ -7,6 +7,7 @@
 #include "grafica/lamiera.hpp"
 #include "importatore/vista.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -85,7 +86,7 @@ void SchermataImportazione::importa_da(const fs::path& origine) {
     filo_ = std::thread([l, origine, ricette, dest] {
         try {
             const auto copia = imp::apri_copia(origine);
-            if (!copia) throw std::runtime_error("NESSUNA COPIA DI 688 ATTACK SUB (GAME.EXE) IN " + origine.string());
+            if (!copia) throw std::runtime_error(std::string(tr("NESSUNA COPIA DI 688 ATTACK SUB (GAME.EXE) IN ")) + origine.string());
             const auto r = imp::carica_ricette(ricette);
             auto rap = imp::importa(*copia, r, dest, [l](int k, int n, const std::string& passo) {
                 std::lock_guard<std::mutex> g(l->m);
@@ -177,7 +178,7 @@ void SchermataImportazione::disegna(Tela& t, const Font& f) const {
     namespace la = lamiera;
     la::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_TELA}, 7);
     la::targa(t, f, LARGHEZZA_TELA / 2, 6, "688 ATTACK SUB");
-    const std::string titolo = "FILE DEL GIOCO ORIGINALE";
+    const std::string titolo = tr("FILE DEL GIOCO ORIGINALE");
     la::principale(t, f, LARGHEZZA_TELA / 2 - f.larghezza(titolo, 1) / 2, 38, titolo);
     la::pannello(t, PANNELLO, 8);
     const Rettangolo v{PANNELLO.x + 6, PANNELLO.y + 6, PANNELLO.w - 12, PANNELLO.h - 12};
@@ -193,18 +194,18 @@ void SchermataImportazione::disegna(Tela& t, const Font& f) const {
     switch (stato_) {
         case Stato::scelta: {
             if (primo_avvio_)
-                paragrafo("PER GIOCARE SERVONO ALCUNI FILE DEL 688 ATTACK SUB ORIGINALE (ELECTRONIC ARTS, 1989): FONT, COLORI, "
-                          "SCHERMATE, MISSIONI, MUSICA. IL GIOCO LI RICAVA DALLA TUA COPIA, UNA VOLTA SOLA, E LI TIENE NELLA TUA CASA.",
+                paragrafo(tr("PER GIOCARE SERVONO ALCUNI FILE DEL 688 ATTACK SUB ORIGINALE (ELECTRONIC ARTS, 1989): FONT, COLORI, "
+                             "SCHERMATE, MISSIONI, MUSICA. IL GIOCO LI RICAVA DALLA TUA COPIA, UNA VOLTA SOLA, E LI TIENE NELLA TUA CASA."),
                           colori::BIANCO);
             else
-                paragrafo("SI RIFANNO DALLA TUA COPIA DEL 1989 I FILE DELL'ORIGINALE. QUELLI GIA' IMPORTATI E UGUALI RESTANO COME SONO.",
+                paragrafo(tr("SI RIFANNO DALLA TUA COPIA DEL 1989 I FILE DELL'ORIGINALE. QUELLI GIA' IMPORTATI E UGUALI RESTANO COME SONO."),
                           colori::BIANCO);
-            paragrafo("SERVONO GAME.EXE, CALLS.EXE, TITLE.PAK, TITLE.PAL, DISK1.MLB E DISK2.MLB: LA CARTELLA DEL GIOCO, "
-                      "ANCHE DENTRO UN'ALTRA, O LO ZIP.", colori::GRIGIO);
+            paragrafo(tr("SERVONO GAME.EXE, CALLS.EXE, TITLE.PAK, TITLE.PAL, DISK1.MLB E DISK2.MLB: LA CARTELLA DEL GIOCO, "
+                         "ANCHE DENTRO UN'ALTRA, O LO ZIP."), colori::GRIGIO);
             if (copie_.empty()) {
-                paragrafo("NESSUNA COPIA TROVATA NELLA TUA CASA (ANCHE IN GAMES, DOSBOX E NEI DOWNLOAD) NE' NEI DISCHI COLLEGATI.", colori::GIALLO);
+                paragrafo(tr("NESSUNA COPIA TROVATA NELLA TUA CASA (ANCHE IN GAMES, DOSBOX E NEI DOWNLOAD) NE' NEI DISCHI COLLEGATI."), colori::GIALLO);
             } else {
-                f.scrivi(t, x, y, "COPIE TROVATE:", colori::GIALLO, 1);
+                f.scrivi(t, x, y, tr("COPIE TROVATE:"), colori::GIALLO, 1);
                 y += f.righe() + 6;
                 for (std::size_t i = 0; i < copie_.size() && i < 9; ++i) {
                     const bool s = static_cast<int>(i) == scelta_;
@@ -213,16 +214,16 @@ void SchermataImportazione::disegna(Tela& t, const Font& f) const {
                     y += f.righe() + 5;
                 }
             }
-            aiuto = "C SCEGLI LA CARTELLA, P SCRIVI IL PERCORSO, R CERCA DI NUOVO.";
-            tasti = {{"ESC  ESCI", ColoreLampada::rossa}};
-            if (!copie_.empty()) tasti.push_back({"INVIO  IMPORTA", ColoreLampada::verde});
+            aiuto = tr("C SCEGLI LA CARTELLA, P SCRIVI IL PERCORSO, R CERCA DI NUOVO.");
+            tasti = {{tr("ESC  ESCI"), ColoreLampada::rossa}};
+            if (!copie_.empty()) tasti.push_back({tr("INVIO  IMPORTA"), ColoreLampada::verde});
             break;
         }
         case Stato::percorso:
-            paragrafo("SCRIVI IL PERCORSO DELLA CARTELLA DEL GIOCO O DELLO ZIP:", colori::BIANCO);
+            paragrafo(tr("SCRIVI IL PERCORSO DELLA CARTELLA DEL GIOCO O DELLO ZIP:"), colori::BIANCO);
             f.scrivi(t, x, y, accorcia(f, percorso_ + "_", w), colori::GIALLO, 1);
-            aiuto = "INVIO IMPORTA DA QUESTO PERCORSO.";
-            tasti = {{"ESC  INDIETRO", ColoreLampada::rossa}, {"INVIO  IMPORTA", ColoreLampada::verde}};
+            aiuto = tr("INVIO IMPORTA DA QUESTO PERCORSO.");
+            tasti = {{tr("ESC  INDIETRO"), ColoreLampada::rossa}, {tr("INVIO  IMPORTA"), ColoreLampada::verde}};
             break;
         case Stato::in_corso: {
             int fatti, totale;
@@ -231,20 +232,20 @@ void SchermataImportazione::disegna(Tela& t, const Font& f) const {
                 std::lock_guard<std::mutex> g(lavoro_->m);
                 fatti = lavoro_->fatti; totale = lavoro_->totale; passo = lavoro_->passo;
             }
-            paragrafo("IMPORTAZIONE IN CORSO...", colori::BIANCO);
+            paragrafo(tr("IMPORTAZIONE IN CORSO..."), colori::BIANCO);
             paragrafo(maiuscolo(passo), colori::GIALLO);
             t.rettangolo_pieno(x, y, w, 10, colori::GRIGIO_SCURO);
             t.rettangolo_pieno(x, y, w * fatti / totale, 10, colori::VERDE_CHIARO);
-            aiuto = "QUALCHE SECONDO: LA MUSICA E' LA PARTE PIU' LUNGA.";
+            aiuto = tr("QUALCHE SECONDO: LA MUSICA E' LA PARTE PIU' LUNGA.");
             break;
         }
         case Stato::fatto: {
             std::lock_guard<std::mutex> g(lavoro_->m);
             const auto& r = *lavoro_->rapporto;
             const int ok = r.quanti(imp::Esito::installato) + r.quanti(imp::Esito::gia_presente);
-            paragrafo(r.completo() ? "IMPORTAZIONE COMPLETA." : "IMPORTAZIONE PARZIALE.", r.completo() ? colori::VERDE_CHIARO : colori::GIALLO);
-            paragrafo("FILE PRONTI: " + std::to_string(ok) + " SU " + std::to_string(r.voci.size()) + ".  VERSIONE: " +
-                          (r.versione.empty() ? std::string("NON RICONOSCIUTA") : maiuscolo(r.versione)) + ".",
+            paragrafo(r.completo() ? tr("IMPORTAZIONE COMPLETA.") : tr("IMPORTAZIONE PARZIALE."), r.completo() ? colori::VERDE_CHIARO : colori::GIALLO);
+            paragrafo(trf("FILE PRONTI: {} SU {}.  VERSIONE: {}.", ok, r.voci.size(),
+                          r.versione.empty() ? std::string(tr("NON RICONOSCIUTA")) : maiuscolo(r.versione)),
                       colori::BIANCO);
             int righe = 0;
             for (const auto& vv : r.voci) {
@@ -253,19 +254,19 @@ void SchermataImportazione::disegna(Tela& t, const Font& f) const {
                 f.scrivi(t, x, y, accorcia(f, maiuscolo(vv.percorso + ": " + vv.nota), w), colori::ROSSO, 1);
                 y += f.righe() + 3;
             }
-            paragrafo("I FILE STANNO IN " + maiuscolo(r.destinazione.string()) + ". SONO SOLO PER TE: NON DISTRIBUIRLI.", colori::GRIGIO);
-            aiuto = r.completo() ? "" : "LE PARTI MANCANTI SI SALTANO: IL RESTO DEL GIOCO FUNZIONA.";
-            tasti = {{"ESC  RIPROVA", ColoreLampada::ambra}};
+            paragrafo(trf("I FILE STANNO IN {}. SONO SOLO PER TE: NON DISTRIBUIRLI.", maiuscolo(r.destinazione.string())), colori::GRIGIO);
+            aiuto = r.completo() ? "" : tr("LE PARTI MANCANTI SI SALTANO: IL RESTO DEL GIOCO FUNZIONA.");
+            tasti = {{tr("ESC  RIPROVA"), ColoreLampada::ambra}};
             if (imp::stato_originale(ricette_.parent_path().parent_path(), destinazione_).giocabile())
-                tasti.push_back({"INVIO  GIOCA", ColoreLampada::verde});
+                tasti.push_back({tr("INVIO  GIOCA"), ColoreLampada::verde});
             else
-                aiuto = "MANCANO FILE INDISPENSABILI: PROVA CON UN'ALTRA COPIA DEL GIOCO.";
+                aiuto = tr("MANCANO FILE INDISPENSABILI: PROVA CON UN'ALTRA COPIA DEL GIOCO.");
             break;
         }
         case Stato::errore:
-            paragrafo("IMPORTAZIONE NON RIUSCITA:", colori::GIALLO);
+            paragrafo(tr("IMPORTAZIONE NON RIUSCITA:"), colori::GIALLO);
             paragrafo(maiuscolo(errore_), colori::ROSSO);
-            tasti = {{"INVIO  INDIETRO", ColoreLampada::ambra}};
+            tasti = {{tr("INVIO  INDIETRO"), ColoreLampada::ambra}};
             break;
     }
     la::piede(t, f, PIEDE_Y, aiuto, tasti, static_cast<int>(tasti.size()) - 1);

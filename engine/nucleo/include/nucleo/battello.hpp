@@ -154,7 +154,13 @@ struct EventoBattello {
     double intensita = 0.0;   // scosse: fattore d'urto efficace (luci che tremolano, vista che sobbalza)
     int sistema = -1;         // guasti e riparazioni
     int uomini = 0;           // caduti: quanti
-    std::string testo;
+    std::string testo;        // in italiano: resta cosi' nel dato (il registro della missione lo salva)
+    std::string testo_tr;     // lo stesso nella lingua del gioco (tr), per lo schermo
+};
+
+// Il testo di un evento: l'italiano del dato e quello da mostrare nella lingua del gioco
+struct TestiEvento {
+    std::string it, tr;
 };
 
 // Casse di compensazione sotto il neutro: l'acqua che si puo' espellere per alleggerire (m^3, STIMA)
@@ -258,10 +264,12 @@ public:
     void imposta_tempo(double t) { tempo_ = t; }   // orologio degli eventi (es. il tempo di missione alla creazione)
     // Un sistema rotto da fuori (la missione: il periscopio piegato dalla velocita', docs/14 P2): il guasto nel
     // rapporto, col testo della causa davanti
-    void guasto_sistema(Sistema s, double perdita, const std::string& testo);
+    void guasto_sistema(Sistema s, double perdita, const std::string& testo);   // testo: un letterale del catalogo
+    void guasto_sistema(Sistema s, double perdita, const TestiEvento& testo);
 
 private:
-    void evento(EventoBattello::Tipo t, int comp, const std::string& testo, double tnt = 0.0);
+    void evento(EventoBattello::Tipo t, int comp, const std::string& testo, double tnt = 0.0);   // un letterale del catalogo
+    void evento(EventoBattello::Tipo t, int comp, const TestiEvento& testo, double tnt = 0.0);
     double pressione_aria(const CompartimentoBattello& c) const;
     void danneggia(Sistema s, double perdita);
     void equipaggio(double h, double quota);

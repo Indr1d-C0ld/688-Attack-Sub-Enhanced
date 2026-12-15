@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <thread>
 
+#include "nucleo/lingua.hpp"
 #include "nucleo/traccia_replay.hpp"
 #include "replay_affiancati.hpp"
 #include "schermata_confronto.hpp"
@@ -62,10 +63,9 @@ std::optional<std::filesystem::path> gioca_esperimento(AnelloFinestra& w, Tela& 
         if (w.eventi().esci) chiusa = true;
         const int a = tracce_in(uscita / "A"), b = tracce_in(uscita / "B");
         tela.riempi(colori::NERO);
-        const std::string righe[] = {"ESPERIMENTO A/B: " + titolo,
-                                     "A SENZA INTERVENTI: " + std::to_string(a) + " SU " + std::to_string(semi) + "   B CON: " + std::to_string(b) +
-                                         " SU " + std::to_string(semi),
-                                     "OGNI PARTITA SI GIOCA SENZA FINESTRA, " + std::to_string(lavori) + " ALLA VOLTA. ATTENDERE."};
+        const std::string righe[] = {tr("ESPERIMENTO A/B: ") + titolo,
+                                     trf("A SENZA INTERVENTI: {} SU {}   B CON: {} SU {}", a, semi, b, semi),
+                                     trf("OGNI PARTITA SI GIOCA SENZA FINESTRA, {} ALLA VOLTA. ATTENDERE.", lavori)};
         for (int k = 0; k < 3; ++k)
             f.scrivi(tela, LARGHEZZA_TELA / 2 - f.larghezza(righe[k], 1) / 2, 190 + 18 * k, righe[k], k == 0 ? colori::GIALLO : colori::GRIGIO, 1);
         const int bw = 400, bx = (LARGHEZZA_TELA - bw) / 2;

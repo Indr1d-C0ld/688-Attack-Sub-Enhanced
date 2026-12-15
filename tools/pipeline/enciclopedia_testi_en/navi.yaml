@@ -1,0 +1,413 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «navi»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/navi.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+nave.kidd:
+  nome: 'Kidd (DDG-993)'
+  en: >-
+    The Kidd class guided-missile destroyers (DDG-993), 9,570 tons at full load, make 33 knots on four LM2500 gas
+    turbines and carry a heavy anti-air battery: two Mk 26 launchers for SM-2MR missiles and ASROC rockets, eight
+    Harpoons, two 127 mm guns and two Phalanx. Against submarines the key assets are the large SQS-53A bow sonar,
+    ASROC, the Mk 32 tubes for the Mk 46 lightweight torpedo and one SH-2F helicopter (LAMPS I). The SQR-19 towed
+    array was only evaluated in 1987: in 1989 the Kidds do not have it. Between 1988 and 1990 the New Threat Upgrade
+    brings the SPS-48E and SPS-49 radars. That they embarked the SH-60B is only an estimate in dossier 17.
+  uso_en: >-
+    In the game it has the SQS-53 sonar, passive and active at about 3.5 kHz, the most powerful of any ship (235 dB):
+    its ping can be heard from very far away and warns you that it is searching for you. Without a towed array
+    it hears poorly astern and when running fast; ASROC and the Mk 46 reach about ten kilometers, so it pays to attack
+    it from long range with the Mk 48. Two heavyweight torpedoes should be enough.
+  fonti:
+    - 'dossier 01 §4.1 and §8.2'
+    - 'dossier 04 §4 [FI-SQR19] [USNI87]'
+    - 'dossier 11 §1.1 [WPKIDD] [WPSPS48]'
+    - 'dossier 02 §1.5 [SQS53]'
+    - 'dossier 07 §6.4'
+    - 'acustica.toml (firme.kidd, suite.kidd, sensori.sqs53_attivo)'
+    - 'emettitori.toml (suite.kidd)'
+    - 'dossier 17 §2 (SH-60B on the DDG-993s: ESTIMATE)'
+  armi_tipiche:
+    voci: [siluro.mk46, missile.harpoon]
+    altre:
+      - 'ASROC (Mk 26)'
+      - 'SM-2MR'
+      - '2 × 127 mm Mk 45'
+      - '2 Phalanx'
+      - '1 SH-2F (LAMPS I)'
+    fonte: 'dossier 01 §4.1, §6.2-6.4'
+
+nave.spruance:
+  nome: 'Spruance (DD-963)'
+  en: >-
+    In 1989 the Spruance class destroyers (DD-963) are the ships that have taken the place of the old Forrest
+    Shermans, stricken in 1982-83. Almost 172 meters long, they make 32.5 knots on LM2500 gas turbines and carry the
+    Prairie-Masker system, which blows air around the hull and the propeller blades to damp the machinery lines. The
+    bow sonar is the SQS-53; from fiscal year 1987 two ships receive the SQR-19 towed array, tested in 1982 aboard
+    Moosbrugger, and the flight deck can take SH-60B helicopters. For air defense they have Sea Sparrow and the
+    SPS-40 radar.
+  uso_en: >-
+    In the game it is acoustically a twin of the Kidd: SQS-53 in passive and a 235 dB active mode that can be heard
+    far away. In sea state 5 it still holds 28 knots, but in heavy seas and above 18 knots its bow sonar becomes
+    almost useless. For an 8,000-ton ship one or two heavyweight torpedoes are needed.
+  fonti:
+    - 'dossier 01 §1 (anachronisms: Forrest Sherman)'
+    - 'dossier 09 §5.1 [Masker]'
+    - 'dossier 02 §1.5 [SQS53]'
+    - 'dossier 04 §4 and §7 [FI-SQR19]'
+    - 'dossier 17 §2.1'
+    - 'dossier 05 §4.1'
+    - 'dossier 11 §1.1 [WPSPS40] [WPSPRU]'
+    - 'dossier 21 §7.2'
+    - 'dossier 07 §3.3 and §6.4'
+    - 'classi.toml [spruance]'
+    - 'acustica.toml (firme.spruance, suite.spruance)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - 'Sea Sparrow (RIM-7M, Mk 29)'
+      - 'SH-60B LAMPS III with Mk 46 (embarkation estimated)'
+    fonte: 'dossier 05 §4.1; dossier 17 §2.1 (own armament not given in dossier 01)'
+
+nave.iowa:
+  nome: 'Iowa (BB-61)'
+  en: >-
+    The four Iowa class battleships were reactivated between 1982 and 1988 and modernized: 32 Tomahawks in eight
+    armored launchers, 16 Harpoons and four Phalanx were added to the nine 406 mm and twelve 127 mm guns. On 19 April
+    1989 an explosion wrecked Iowa's turret II. They have no sonar and no anti-submarine weapons; the four-compartment
+    underwater protection was designed for about 317 kg of TNT. In 1988 Wisconsin was the first ship to receive the
+    Phalanx Block 1.
+  uso_en: >-
+    It has no sonar: on its own it cannot hear you, but it always sails escorted. It is among the loudest ships in the
+    game (180 dB at full speed) and can be heard from very far away. Estimates call for 4-8 heavyweight torpedoes to
+    sink it, because its underwater protection is built to withstand charges of that size: prepare a salvo.
+  fonti:
+    - 'dossier 01 §1 and §4.1'
+    - 'dossier 05 §4.1 [NWPhal]'
+    - 'dossier 07 §6.2 [Navypedia] and §6.4'
+    - 'dossier 11 §1.1 [WPSPS49] [WPSPS67]'
+    - 'acustica.toml (firme.iowa)'
+    - 'emettitori.toml (suite.iowa)'
+  armi_tipiche:
+    voci: [missile.harpoon, missile.tlam_c]
+    altre:
+      - '9 × 406 mm'
+      - '12 × 127 mm'
+      - 'Tomahawk TASM'
+      - '4 Phalanx'
+    fonte: 'dossier 01 §4.1 and §6.4'
+
+nave.nimitz:
+  nome: 'Nimitz (CVN-68)'
+  en: >-
+    The Nimitz class nuclear carriers (CVN-68) are the US Navy's largest ships: over 330 meters, about 95,000 tons,
+    two A4W reactors on four shafts and more than 30 knots. They embark an air wing of 85-90 aircraft; for submarine
+    hunting what counts is a squadron of 8-10 S-3 Vikings, covering the middle and outer zones, and six SH-3H
+    helicopters with dipping sonar in the inner zone. In 1989 an Atlantic Fleet carrier may already have S-3Bs with
+    the APS-137 radar. The ship has no sonar and defends itself with Sea Sparrow and Phalanx.
+  uso_en: >-
+    The carrier cannot hear you, but its screen can: dipping-sonar helicopters out to 15-20 miles, escorts and S-3s on
+    sonobuoy fields farther out. Very loud, it can be heard from far away; estimates call for 3-6 heavyweight
+    torpedoes to sink it, so you must slip in quietly under the screen and fire a salvo.
+  fonti:
+    - 'dossier 01 §4.1 and §8.2'
+    - 'dossier 17 §1, §2.2, §2.5 [HARPCVW] and §5.3'
+    - 'dossier 07 §6.1 and §6.4'
+    - 'dossier 11 §1.1'
+    - 'acustica.toml (firme.nimitz)'
+    - 'emettitori.toml (suite.nimitz)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - 'Sea Sparrow (Mk 29)'
+      - '3-4 Phalanx'
+      - 'air wing: S-3 and SH-3H with Mk 46'
+    fonte: 'dossier 01 §4.1; dossier 17 §2.2 and §2.5'
+
+nave.sacramento:
+  nome: 'Sacramento (AOE-1)'
+  en: >-
+    The Sacramento class fast combat support ships (AOE-1) are large support vessels: 241 meters, about 53,600 tons at
+    full load, 100,000 hp steam turbines and 26 knots, with about 600 men. They embark two UH-46 helicopters. They
+    have no sonar; for defense they rely on Sea Sparrow and two Phalanx.
+  uso_en: >-
+    A big, slow and noisy ship (177 dB at full speed) with no sonar: an easy target once you get past the escort
+    screen, which, however, never leaves it alone.
+  fonti:
+    - 'dossier 01 §4.1 and §8.2'
+    - 'dossier 11 §1.1 [WPSAC]'
+    - 'acustica.toml (firme.sacramento)'
+    - 'classi.toml [sacramento]'
+  armi_tipiche:
+    voci: []
+    altre:
+      - 'Sea Sparrow'
+      - '2 Phalanx'
+    fonte: 'dossier 01 §4.1'
+
+nave.krivak2:
+  nome: 'Krivak II (Project 1135M)'
+  en: >-
+    The Project 1135M frigates (Krivak II to NATO) are anti-submarine ships of about 3,500 tons, driven by gas
+    turbines on two shafts to 32 knots. The main weapon is the quadruple launcher of the Metel system (SS-N-14), which
+    carries an AT-2U torpedo out to about 50 km; added to this are two RBU-6000 ASW rocket launchers, eight 533 mm
+    tubes, two 100 mm guns and mines. Under the bow is the Titan-2 sonar, astern the Vega variable-depth sonar,
+    lowered to 100 meters. They carry no helicopters.
+  uso_en: >-
+    A true hunter: bow sonar in passive and active mode (Titan-2, 228 dB) and the SS-N-14, which reaches you well
+    beyond the range of its RBU-6000s (about 5 km). With no helicopters it depends on its own sonar: approach slowly
+    and fire at it from long range; one heavyweight torpedo is enough for a ship of this size.
+  fonti:
+    - 'dossier 01 §4.2, §6.3, §6.5 and §7.3 [WPKrivak] [RWRBU6000]'
+    - 'dossier 11 §1.2 [RW1135]'
+    - 'dossier 07 §6.4'
+    - 'acustica.toml (firme.krivak2, suite.krivak2, sensori.titan2_attivo)'
+  armi_tipiche:
+    voci: [siluro.at2]
+    altre:
+      - 'SS-N-14 (Metel/Rastrub)'
+      - '2 RBU-6000'
+      - '2 quadruple 533 mm tube mounts'
+      - 'mines'
+      - '2 × 100 mm AK-100'
+    fonte: 'dossier 01 §4.2 and §6.2-6.3'
+
+nave.kara:
+  nome: 'Kara (Project 1134B)'
+  en: >-
+    The Project 1134B anti-submarine cruisers (Kara) displace almost 10,000 tons at full load and reach 34 knots on
+    gas turbines. Against submarines they field eight Metel missiles (SS-N-14) with the AT-2U torpedo, two RBU-6000
+    and two RBU-1000, ten 533 mm tubes loaded with 53-65K and SET-65 torpedoes, and one Ka-25PL helicopter. The
+    sensors are the Titan-2 hull sonar and the Vega variable-depth sonar; air defense relies on the Shtorm and Osa-M
+    systems.
+  uso_en: >-
+    Among Soviet ships it is the most complete threat: Titan-2 active sonar, long-range SS-N-14 missiles, RBUs inside
+    5 km and the helicopter. The 53-65K is a wake homer, useless against you when submerged, while the SET-65 hunts
+    you with its sonar. In sea state 5 it still holds 28 knots; it takes one or two heavyweight torpedoes.
+  fonti:
+    - 'dossier 01 §4.2, §6.1-6.3, §6.5 and §7.3 [WPKara]'
+    - 'dossier 11 §1.2 [RW1134B]'
+    - 'dossier 17 §3.1'
+    - 'dossier 07 §6.4'
+    - 'dossier 21 §7.2'
+    - 'acustica.toml (firme.kara, suite.kara)'
+  armi_tipiche:
+    voci: [siluro.at2, siluro.type53_65k, siluro.set65]
+    altre:
+      - 'SS-N-14 (Metel), 8 missiles'
+      - '2 RBU-6000'
+      - '2 RBU-1000'
+      - '2 quintuple 533 mm tube mounts'
+      - '1 Ka-25PL'
+    fonte: 'dossier 01 §4.2 and §6.1-6.3'
+
+nave.kirov:
+  nome: 'Kirov (Project 1144)'
+  en: >-
+    The Project 1144 nuclear-powered cruisers (Kirov) are giants of about 24,000 tons, 252 meters long and good for 32
+    knots. The main weapon is 20 P-700 Granit anti-ship missiles (SS-N-19), backed by 96 S-300F anti-air missiles, ten
+    533 mm tubes and three Ka-25 or Ka-27 helicopters. The three ships of 1989 are not identical: Kirov (1980) has the
+    SS-N-14 and RBUs, Frunze (1984) and Kalinin (1988) the Vodopad-NK (SS-N-16) and the Udav-1 anti-torpedo system.
+    The large Polinom hull sonar can listen in convergence zones.
+  uso_en: >-
+    The loudest Soviet ship in the game (177 dB at full speed): you will hear it before any other, together with its
+    escort. It has active sonar, stand-off anti-submarine weapons and three helicopters; the Granit threatens friendly
+    ships, not you submerged. No ship of this kind has ever been hit: for such a large ship prepare a salvo of
+    heavyweight torpedoes.
+  fonti:
+    - 'dossier 01 §1, §4.2-4.3, §6.3-6.4 and §7.3 [WPKirov]'
+    - 'dossier 05 §5.5 [WPRBU12000]'
+    - 'dossier 07 §6.3'
+    - 'dossier 17 §3.2'
+    - 'dossier 11 §1.2'
+    - 'acustica.toml (firme.kirov, suite.kirov)'
+  armi_tipiche:
+    voci: [missile.p700, siluro.at2, siluro.umgt1]
+    altre:
+      - '20 P-700 Granit (SS-N-19)'
+      - 'SS-N-14 Metel (Kirov)'
+      - 'SS-N-16 Vodopad-NK (Frunze, Kalinin)'
+      - 'RBU-6000 and 2 RBU-1000 (Kirov)'
+      - 'Udav-1 (Frunze, Kalinin)'
+      - '10 × 533 mm tubes'
+    fonte: 'dossier 01 §4.2-4.3 and §6.3; dossier 05 §5.5'
+
+nave.slava:
+  nome: 'Slava (Project 1164)'
+  en: >-
+    The Project 1164 guided-missile cruisers (Slava) are anti-ship vessels of about 11,500 tons at full load, 32 knots
+    on gas turbines. They carry 16 large P-500 Bazalt missiles (SS-N-12), with 64 S-300F anti-air missiles, a twin 130
+    mm gun, two RBU-6000, ten 533 mm tubes and one helicopter. In 1989 three are in service: Slava (1982), Ustinov
+    (1986) and Chervona Ukraina (1989). The sonar is the Titan-2T hull set with a variable-depth sonar.
+  uso_en: >-
+    It is armed mainly against ships: it has active sonar and RBUs, but no anti-submarine missiles. If it is escorting
+    a group, the threat to you comes from its helicopter and nearby ships; one or two heavyweight torpedoes are enough
+    for it.
+  fonti:
+    - 'dossier 01 §4.2, §6.4 and §7.3 [WPSlava]'
+    - 'dossier 11 §1.2 [WPSLAVA]'
+    - 'dossier 07 §6.4'
+    - 'acustica.toml (firme.slava, suite.slava)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '16 P-500 Bazalt (SS-N-12)'
+      - '2 RBU-6000'
+      - '2 quintuple 533 mm tube mounts'
+      - 'S-300F (SA-N-6)'
+    fonte: 'dossier 01 §4.2 and §6.4'
+
+nave.koni:
+  nome: 'Koni (Project 1159)'
+  en: >-
+    The Project 1159 frigates (Koni) were built for export: the Soviet Navy keeps only one, Delfin, used to train
+    foreign crews, while the others serve in the navies of East Germany, Bulgaria, Cuba, Libya, Algeria and
+    Yugoslavia. They are small ships, 1,900 tons and 27 knots with a mixed diesel and gas turbine plant on three
+    shafts. Against submarines they have only the Herkules hull sonar, two RBU-6000 and depth charges; they also carry
+    20 mines.
+  uso_en: >-
+    A modest threat: its weapons reach about 5 km, although in the game it has the same sonar as the other Soviet
+    ships, and its diesels give it away with low-frequency lines at 14 and 28 Hz. Stay beyond RBU range; a single
+    heavyweight torpedo breaks its back.
+  fonti:
+    - 'dossier 01 §1, §4.2, §6.5 and §7.3 [WPKoni]'
+    - 'dossier 07 §6.4'
+    - 'acustica.toml (firme.koni, suite.koni)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '2 RBU-6000'
+      - 'depth charges'
+      - '20 mines'
+      - 'SA-N-4 (Osa-M)'
+    fonte: 'dossier 01 §4.2 and §6.5'
+
+nave.nanuchka:
+  nome: 'Nanuchka I (Project 1234)'
+  en: >-
+    The small Project 1234 missile corvettes (Nanuchka I) displace just 660 tons but carry six P-120 Malakhit
+    anti-ship missiles (SS-N-9), with a range of 110-120 km. Three diesels totaling 30,000 hp drive them to 32-35
+    knots; for self-defense they have Osa-M and a twin 57 mm gun. They have no sonar and no anti-submarine weapons.
+    The Band Stand radar provides target designation for the SS-N-9s.
+  uso_en: >-
+    To you, submerged, it is harmless: in the game it has only passive listening and no anti-submarine weapon, but it
+    threatens friendly ships. On ESM it is recognized by its Peel Pair surface radar. In sea state 6 it seeks shelter
+    and slows down: that is the time to hit it, and one torpedo is enough.
+  fonti:
+    - 'dossier 01 §4.2 and §6.4 [WPNanu]'
+    - 'dossier 11 §1.2 and §2 [WPNAN]'
+    - 'dossier 21 §7.2'
+    - 'dossier 07 §6.4'
+    - 'acustica.toml (firme.nanuchka, suite.nanuchka)'
+    - 'emettitori.toml (suite.nanuchka)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '6 P-120 Malakhit (SS-N-9)'
+      - 'SA-N-4 (Osa-M)'
+      - '2 × 57 mm AK-257'
+    fonte: 'dossier 01 §4.2 and §6.4'
+
+nave.petroliera:
+  nome: 'Tanker (Sea Isle City, 1981)'
+  en: >-
+    The game's tanker is Sea Isle City, built in 1981 by Mitsubishi for the Kuwait Oil Tanker Company: a medium-size
+    crude carrier, almost 97,000 tons deadweight, with superstructure and machinery aft. In 1987 it was reflagged
+    under the US flag for Operation Earnest Will, and on 16 October of that year an Iranian Silkworm missile hit its
+    bridge. In the Gulf “Tanker War” (1980-88) tankers made up 61% of the ships attacked, but fewer than a quarter of
+    those hit were lost.
+  uso_en: >-
+    Unarmed and without sonar, it is the loudest ship in the game (up to 186 dB): its roar can mask a submarine
+    sailing close by. Loaded, it is very hard to sink (2-4 heavyweight torpedoes), because crude weighs almost as much
+    as water; in ballast, its vapor-filled tanks can explode.
+  fonti:
+    - 'extracted/navi/petroliera/RAPPORTO.md (classi.toml [petroliera])'
+    - 'dossier 07 §5.1-5.3 [CSIS] [Strauss]'
+    - 'dossier 07 §6.4'
+    - 'dossier 01 §4.4'
+    - 'acustica.toml (firme.petroliera)'
+
+nave.mercantile:
+  nome: 'Merchant ship (Ravenstvo, Leninskiy Komsomol type)'
+  en: >-
+    The game's merchant ship is Ravenstvo, a Soviet steam-turbine general cargo ship delivered by the Kherson yard in
+    1963 to the Black Sea Shipping Company of Odessa. It is one of the 25 ships of the Leninskiy Komsomol type
+    (Project 567, 1959-1968), the best-known series of Soviet merchant ships: it also included Cuban Missile Crisis
+    ships such as Metallurg Anosov. Three islands, six holds, twelve electric cranes and two 60-ton heavy derricks,
+    about 16,000 tons deadweight and 18 knots; in 1989 ships like this are still in service.
+  uso_en: >-
+    It has no anti-submarine weapons or sensors, and its always-on navigation radar fills the ESM with harmless
+    signals. Noisy (up to 183 dB), it can mask your approach; if it is a target, it takes one or two heavyweight
+    torpedoes.
+  fonti:
+    - 'extracted/navi/mercantile/RAPPORTO.md (classi.toml [mercantile])'
+    - 'dossier 01 §4.4'
+    - 'dossier 11 §1.3'
+    - 'dossier 07 §5.5 and §6.4'
+    - 'acustica.toml (firme.mercantile)'
+
+nave.cargo:
+  nome: 'Container ship (Cpl. Louis J. Hauge Jr., ex Estelle Maersk)'
+  en: >-
+    The game's container ship is Cpl. Louis J. Hauge Jr. (T-AK 3000), formerly Estelle Maersk: one of five container
+    and ro-ro ships built for Maersk by the Odense yard in 1979-80. From 1984 the Military Sealift Command charters
+    them as prepositioning ships, with civilian Maersk crews. Black hull, white superstructure aft with a helicopter
+    deck, three crane towers and containers on deck; 230 meters long, it makes 16.4 knots.
+  uso_en: >-
+    Unarmed and slow, it is very easy to hear (up to 183 dB) and its navigation radar is always on. The large vehicle
+    decks without bulkheads expose it to rapid flooding and capsizing: one or two heavyweight torpedoes should be
+    enough.
+  fonti:
+    - 'extracted/navi/cargo/RAPPORTO.md (classi.toml [cargo])'
+    - 'dossier 07 §5.5 and §6.4'
+    - 'dossier 11 §1.3'
+    - 'acustica.toml (firme.cargo)'
+
+nave.agi:
+  nome: 'Okean-class AGI (LINZA)'
+  en: >-
+    The game's intelligence collection ship is LINZA, a Soviet unit of the Okean class: side trawlers turned into spy
+    ships, with two masts loaded with antennas, a radar dome on the bridge and antenna wires strung between the masts.
+    About 51 meters long, 760 tons at full load, a single 540 hp diesel: it makes 11 or 12 knots. In September 1986
+    the US Navy photographed it shadowing NATO ships during exercise Northern Wedding.
+  uso_en: >-
+    It has no anti-submarine weapons, only shoulder-launched anti-aircraft missiles, but it listens: it follows
+    naval groups and exercises, intercepts radio and radar and reports. It moves slowly with its navigation radar on,
+    and when drifting you hear almost nothing but the generator. Under the rules of engagement it is a Soviet Navy
+    ship, not a fishing boat.
+  fonti:
+    - 'extracted/navi/agi/RAPPORTO.md (classi.toml [agi]; US Navy photo, 1986)'
+    - 'acustica.toml (firme.agi)'
+
+nave.peschereccio:
+  nome: 'Distant-water trawler (Atlantic Peace, 1987)'
+  en: >-
+    The game's deep-sea trawler is Atlantic Peace, a 1987 stern trawler: blue hull with a white band, high forecastle,
+    bridge forward and, aft, the gantry over the stern ramp down which the net goes into the sea. 57 meters long and
+    13 in beam, about 2,000 tons at full load, one diesel on a controllable-pitch propeller: 14 knots. Ships like this
+    fished in the Norwegian Sea and the Barents Sea, where the submarines patrolled.
+  uso_en: >-
+    It is a civilian ship, outside the rules of engagement. Between 2 and 5 knots it is at work: it tows the trawl at
+    nearly full power, with its warps vibrating and its winches running, and makes a lot of noise. The danger is the
+    net, hundreds of meters astern: in the 1980s British submarines snagged about fifteen, and in 1990 Antares sank
+    with four men. Keep clear of its wake.
+  fonti:
+    - 'extracted/navi/peschereccio/RAPPORTO.md (classi.toml [peschereccio]; CC0 photo, 2012)'
+    - 'dossier 16 §1.3 [WP-Antares]'
+    - 'acustica.toml (firme.peschereccio)'
+
+bersaglio.bqm74:
+  nome: 'BQM-74C Chukar (target drone)'
+  en: >-
+    The BQM-74C Chukar is the US Navy's radio-controlled target drone that in the 1980s simulated sea-skimming
+    anti-ship missiles. It is a small unmanned aircraft with a J400 turbojet in a pod under the fuselage: 3.87 meters
+    long with a 1.76-meter wingspan, it takes off with a rocket booster and is recovered by parachute. It has no
+    radar of its own, but can carry passive or active augmenters for its radar echo.
+  uso_en: >-
+    In the game it appears in the “Hit and Run” mission as a non-combatant target: it has no weapons or radar and
+    makes no noise, so the sonar cannot hear it. It is not a threat.
+  fonti:
+    - 'extracted/navi/bqm74/RAPPORTO.md (classi.toml [bqm74])'
+    - 'dossier 11 §1.6 [DSBQM74]'
+    - 'data/missioni/SCENE0A.lua'

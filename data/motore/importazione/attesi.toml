@@ -209,3 +209,8 @@ sha256 = "035693133518d9e9f85d419c0213298f6493a406ad81fa26d9e48aec9c2646ad"
 percorso = "motore/testi/messaggi_bordo.tsv"
 byte = 16292
 sha256 = "384df68625909fa8020428ca42f26c857d073136ab42d6b38552a3c128ad6b58"
+
+[[file]]
+percorso = "motore/testi/messaggi_bordo_en.tsv"
+byte = 14442
+sha256 = "128c028011ce8ad82e32f1d0cf4d62905fbabfb3187bd9bc4f500a3e1db4d731"

@@ -636,7 +636,7 @@ EMISSIONI = {
     'shelon_vds_attivo': dict(tipo='scafo', f_hz=10000, durata_s=0.1, fm=False, pri_s=10), # STIMA, come i calabili
     'bqq5_attivo': dict(tipo='scafo', f_hz=3500, durata_s=0.5, fm=False, pri_s=60),
     'sovietico_attivo': dict(tipo='scafo', f_hz=4500, durata_s=0.3, fm=False, pri_s=60),  # STIMA
-    'bqs15': dict(tipo='ricerca_hf', f_hz=25000, durata_s=0.01, fm=False, pri_s=2),        # «> 10 kHz»
+    'bqs15': dict(tipo='ricerca_hf', f_hz=25000, durata_s=0.01, fm=False, pri_s=8),        # «> 10 kHz»; una spazzata ogni 8 s (SPAZZATA_S, missione_bqs15.cpp)
     'ssq47b': dict(tipo='boa', f_hz=16000, durata_s=0.1, fm=False, pri_s=10),             # 13-19 kHz, CW ogni 10 s
     'ssq62b': dict(tipo='boa', f_hz=8000, durata_s=0.1, fm=True, pri_s=10),               # DICASS 6,5-9,5 kHz
     'rgb55a': dict(tipo='boa', f_hz=10000, durata_s=0.1, fm=False, pri_s=10),             # STIMA

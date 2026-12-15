@@ -36,7 +36,7 @@ L'imboccatura dell'Adriatico, larga una settantina di chilometri, fra le basi it
 
 ![Isole Fær Øer – Mar di Norvegia](../figure/unita/teatro.faroe_1.png)
 
-Il varco fra le Isole Fær Øer e il Mar di Norvegia, sulla dorsale che va dalla Groenlandia alla Scozia: di qui dovevano passare i sottomarini sovietici diretti nell'Atlantico, ed era il teatro principale della caccia della NATO. Il fondo alterna la piattaforma delle Fær Øer, sotto i 200 metri, a canali profondi come quello Fær Øer-Shetland e la soglia del Fær Øer Bank Channel a circa 840 metri. D'inverno è il mare più duro del gioco: onde medie di 4 metri, una burrasca circa ogni 6 giorni.
+Le acque delle Isole Fær Øer, fra l'Islanda e le Shetland, nel varco GIUK sulla dorsale che va dalla Groenlandia alla Scozia e separa il Mar di Norvegia dall'Atlantico: di qui dovevano passare i sottomarini sovietici diretti nell'Atlantico, ed era il teatro principale della caccia della NATO. Il fondo alterna la piattaforma delle Fær Øer, in genere a meno di 200 metri, a canali profondi come quello Fær Øer-Shetland e la soglia del Fær Øer Bank Channel a circa 840 metri. D'inverno è il mare più duro del gioco: onde medie di 4 metri, una burrasca circa ogni 6 giorni.
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|

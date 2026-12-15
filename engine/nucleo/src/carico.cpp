@@ -1,4 +1,5 @@
 #include "nucleo/carico.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cstdlib>
@@ -232,19 +233,28 @@ bool SalaSiluri::dichiarata(const SchedaArma& a) const {
     return deposito_proprio(a) > 0 || (a.da_famiglia && deposito_famiglia(a.famiglia) > 0);
 }
 
+// I motivi restano in italiano (si confrontano): sullo schermo passano da motivo_carico
 std::string SalaSiluri::motivo_negata(const SchedaArma& a) const {
-    if (a.nucleare) return "nucleare";
-    if (a.solo_ia) return "solo IA";
-    if (limiti_.tipi_negati.count(a.id) || limiti_.tipi_negati.count(a.famiglia)) return "negata dalla missione";
-    if (a.what_if && a.moderno && !moderno_) return "what-if";   // solo il modo moderno la consente
-    if (a.what_if && !a.moderno && !limiti_.what_if && !what_if_) return "what-if";
+    if (a.nucleare) return N_("nucleare");
+    if (a.solo_ia) return N_("solo IA");
+    if (limiti_.tipi_negati.count(a.id) || limiti_.tipi_negati.count(a.famiglia)) return N_("negata dalla missione");
+    if (a.what_if && a.moderno && !moderno_) return N_("what-if");   // solo il modo moderno la consente
+    if (a.what_if && !a.moderno && !limiti_.what_if && !what_if_) return N_("what-if");
     if (!a.what_if && (a.in_servizio_dal == 0 || a.in_servizio_dal > limiti_.anno))
-        return "in servizio dal " + std::to_string(a.in_servizio_dal);
+        return componi(N_("in servizio dal {}"), {std::to_string(a.in_servizio_dal)});
     if (a.what_if && a.in_servizio_dal > limiti_.anno)   // la MOSS esiste dal 1976: what-if solo il battello
-        return "in servizio dal " + std::to_string(a.in_servizio_dal);
-    if (a.ritirata_nel > 0 && limiti_.anno >= a.ritirata_nel) return "ritirata nel " + std::to_string(a.ritirata_nel);
-    if (!dichiarata(a)) return "non al deposito";
+        return componi(N_("in servizio dal {}"), {std::to_string(a.in_servizio_dal)});
+    if (a.ritirata_nel > 0 && limiti_.anno >= a.ritirata_nel) return componi(N_("ritirata nel {}"), {std::to_string(a.ritirata_nel)});
+    if (!dichiarata(a)) return N_("non al deposito");
     return {};
+}
+
+std::string motivo_carico(const std::string& motivo) {
+    for (const char* modello : {N_("in servizio dal {}"), N_("ritirata nel {}")}) {
+        const std::string prima = std::string(modello).substr(0, std::string(modello).size() - 2);
+        if (motivo.size() > prima.size() && motivo.rfind(prima, 0) == 0) return trf(modello, motivo.substr(prima.size()));
+    }
+    return tr(motivo);
 }
 
 ArmaDisponibile SalaSiluri::disponibile(const std::string& id) const {
@@ -336,51 +346,51 @@ void SalaSiluri::aggiorna_posizione_pozzi() {
 
 EsitoCarico SalaSiluri::metti(Posto p, const std::string& arma, int tubo) {
     const SchedaArma* a = catalogo_->arma(arma);
-    if (!a) return {false, "arma ignota"};
-    if (a->nazione != locale_->nazione) return {false, "arma di un'altra marina"};
+    if (!a) return {false, N_("arma ignota")};
+    if (a->nazione != locale_->nazione) return {false, N_("arma di un'altra marina")};
     const ArmaDisponibile d = disponibile(arma);
     if (d.negata) return {false, d.motivo};
-    if (d.rimaste() <= 0) return {false, "deposito esaurito"};
+    if (d.rimaste() <= 0) return {false, N_("deposito esaurito")};
     const bool esca = a->tipo == TipoArmaCarico::esca;
     switch (p) {
         case Posto::tubo: {
             const auto t = indici_tubi();
-            if (esca) return {false, "le esche hanno i loro lanciatori"};
-            if (tubo < 1 || tubo > static_cast<int>(t.size())) return {false, "tubo inesistente"};
+            if (esca) return {false, N_("le esche hanno i loro lanciatori")};
+            if (tubo < 1 || tubo > static_cast<int>(t.size())) return {false, N_("tubo inesistente")};
             auto& pos = carico_.posizioni[static_cast<std::size_t>(t[static_cast<std::size_t>(tubo - 1)])];
-            if (!pos.empty()) return {false, "tubo occupato"};
+            if (!pos.empty()) return {false, N_("tubo occupato")};
             pos = arma;
             return {true, {}};
         }
         case Posto::rastrelliera: {
-            if (esca) return {false, "le esche hanno la loro scorta"};
+            if (esca) return {false, N_("le esche hanno la loro scorta")};
             double usati = 0.0;
             for (const auto& [id, k] : carico_.rastrelliera) usati += k * scheda(id).posti;
-            if (usati + a->posti > std::max(0, locale_->rastrelliera - limiti_.ospiti) + 1e-9) return {false, "posti finiti"};
+            if (usati + a->posti > std::max(0, locale_->rastrelliera - limiti_.ospiti) + 1e-9) return {false, N_("posti finiti")};
             ++carico_.rastrelliera[arma];
             return {true, {}};
         }
         case Posto::pozzi:
-            if (indice_pozzi() < 0) return {false, "il battello non ha pozzi verticali"};
-            if (!a->pozzo_verticale) return {false, "non va nei pozzi"};
-            if (pozzi_usati() >= locale_->pozzi) return {false, "pozzi pieni"};
+            if (indice_pozzi() < 0) return {false, N_("il battello non ha pozzi verticali")};
+            if (!a->pozzo_verticale) return {false, N_("non va nei pozzi")};
+            if (pozzi_usati() >= locale_->pozzi) return {false, N_("pozzi pieni")};
             ++carico_.pozzi[arma];
             aggiorna_posizione_pozzi();
             return {true, {}};
         case Posto::esche:
-            if (!esca) return {false, "non e' un'esca"};
-            if (esche_caricate() >= locale_->esche) return {false, "scorta delle esche piena"};
+            if (!esca) return {false, N_("non e' un'esca")};
+            if (esche_caricate() >= locale_->esche) return {false, N_("scorta delle esche piena")};
             ++carico_.esche[arma];
             aggiorna_posizione_pozzi();
             return {true, {}};
     }
-    return {false, "posto sconosciuto"};
+    return {false, N_("posto sconosciuto")};
 }
 
 EsitoCarico SalaSiluri::togli(Posto p, const std::string& arma, int tubo) {
     const auto togli_da = [&](std::map<std::string, int>& m) -> EsitoCarico {
         const auto it = m.find(arma);
-        if (it == m.end() || it->second <= 0) return {false, "arma assente"};
+        if (it == m.end() || it->second <= 0) return {false, N_("arma assente")};
         if (--it->second == 0) m.erase(it);
         aggiorna_posizione_pozzi();
         return {true, {}};
@@ -388,9 +398,9 @@ EsitoCarico SalaSiluri::togli(Posto p, const std::string& arma, int tubo) {
     switch (p) {
         case Posto::tubo: {
             const auto t = indici_tubi();
-            if (tubo < 1 || tubo > static_cast<int>(t.size())) return {false, "tubo inesistente"};
+            if (tubo < 1 || tubo > static_cast<int>(t.size())) return {false, N_("tubo inesistente")};
             auto& pos = carico_.posizioni[static_cast<std::size_t>(t[static_cast<std::size_t>(tubo - 1)])];
-            if (pos.empty() || (!arma.empty() && pos != arma)) return {false, "arma assente"};
+            if (pos.empty() || (!arma.empty() && pos != arma)) return {false, N_("arma assente")};
             pos.clear();
             return {true, {}};
         }
@@ -398,7 +408,7 @@ EsitoCarico SalaSiluri::togli(Posto p, const std::string& arma, int tubo) {
         case Posto::pozzi: return togli_da(carico_.pozzi);
         case Posto::esche: return togli_da(carico_.esche);
     }
-    return {false, "posto sconosciuto"};
+    return {false, N_("posto sconosciuto")};
 }
 
 void SalaSiluri::svuota() {
@@ -504,24 +514,24 @@ void SalaSiluri::carico_iniziale() {
 std::vector<std::string> SalaSiluri::avvisi() const {
     std::vector<std::string> out;
     const int vuoti = locale_->tubi - pronti_nei_tubi();
-    if (vuoti > 0) out.push_back("tubi vuoti: " + std::to_string(vuoti));
+    if (vuoti > 0) out.push_back(trf("tubi vuoti: {}", vuoti));   // gli avvisi vanno solo sullo schermo: gia' tradotti
     if (const int liberi = static_cast<int>(posti_liberi() - vuoti + 1e-9); liberi > 0)
-        out.push_back("posti liberi in rastrelliera: " + std::to_string(liberi));
+        out.push_back(trf("posti liberi in rastrelliera: {}", liberi));
     if (indice_pozzi() >= 0 && pozzi_usati() < locale_->pozzi)
-        out.push_back("pozzi liberi: " + std::to_string(locale_->pozzi - pozzi_usati()));
-    if (esche_caricate() < locale_->esche) out.push_back("esche: " + std::to_string(esche_caricate()) + " su " + std::to_string(locale_->esche));
+        out.push_back(trf("pozzi liberi: {}", locale_->pozzi - pozzi_usati()));
+    if (esche_caricate() < locale_->esche) out.push_back(trf("esche: {} su {}", esche_caricate(), locale_->esche));
     bool mine = false, what_if = false;
     for (const auto& [id, a] : catalogo_->armi)
         if (caricate(id) > 0) {
             mine = mine || a.tipo == TipoArmaCarico::mina;
             what_if = what_if || a.what_if;
         }
-    if (limiti_.tipo_missione == "minamento" && !mine) out.push_back("nessuna mina per il minamento");
-    if (what_if) out.push_back("armi what-if a bordo");
+    if (limiti_.tipo_missione == "minamento" && !mine) out.push_back(tr("nessuna mina per il minamento"));
+    if (what_if) out.push_back(tr("armi what-if a bordo"));
     for (const auto& [id, n] : limiti_.deposito)
         if (const SchedaArma* a = catalogo_->arma(id); a && a->id == a->famiglia && n > 0 && !motivo_negata(*a).empty()
                                                        && motivo_negata(*a) != "non al deposito")
-            out.push_back(a->nome + ": " + motivo_negata(*a));
+            out.push_back(a->nome + ": " + motivo_carico(motivo_negata(*a)));
     return out;
 }
 

@@ -20,7 +20,7 @@ Il briefing mostra il meteo previsto. Le missioni dell'editor e le rapide posson
 
 ![Il mare a forza 2, 5 e 7 al periscopio](../figure/mare_2_5_7.png)
 
-*Lo stesso mare al Type 2 a 1,5 ingrandimenti: a forza 2 con 0,8 m d'onda, a forza 5 con 3 m, a forza 7 con 7 m e la
+*Lo stesso mare al Type 2 a 1,5 ingrandimenti: a forza 2 con 0,5 m d'altezza significativa, a forza 5 con 3 m, a forza 7 con 7 m e la
 visibilità a 6 km (`anteprima_periscopio mare_2`, `mare_5`, `mare_7`).*
 
 Lo stato del mare va da 0 (calma) a 9, sulla scala Douglas, dall'altezza significativa delle onde. Il vento si misura

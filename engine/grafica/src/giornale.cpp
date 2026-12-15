@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -175,7 +176,7 @@ void disegna_giornale(Tela& t, const Font& f, Rettangolo r, Marina m, std::strin
         const Rettangolo foto{mx, y, fw, static_cast<int>(fw * (ncol == 3 ? 0.5 : 0.3))};
         foto_retino(t, foto, seme);
         int yc = foto.y + foto.h + 3;
-        f.scrivi(t, mx, yc, "IL BATTELLO IN UNA FOTO D'ARCHIVIO", static_cast<std::uint8_t>(NERO + 2), 1);
+        f.scrivi(t, mx, yc, tr("IL BATTELLO IN UNA FOTO D'ARCHIVIO"), static_cast<std::uint8_t>(NERO + 2), 1);
         yc += f.altezza_riga(1) + 2;
         const int passo = f.altezza_riga(1) - 2, fondo = r.y + r.h - 8;
         auto righe = a_capo(f, maiuscolo(testo), colonna, 1);
@@ -197,7 +198,7 @@ void disegna_giornale(Tela& t, const Font& f, Rettangolo r, Marina m, std::strin
             if (yy > fondo - 30) continue;
             const int xx = mx + c * (colonna + 6);
             filetto(t, xx, xx + colonna, yy + 3, 1);
-            const char* rubrica = c == 0 ? "DAL CONGRESSO" : c == 1 ? "BORSA DI NEW YORK" : "MERCATI";
+            const char* rubrica = c == 0 ? tr("DAL CONGRESSO") : c == 1 ? tr("BORSA DI NEW YORK") : tr("MERCATI");
             f.scrivi(t, xx, yy + 7, rubrica, static_cast<std::uint8_t>(NERO + 1), 1);
             righe_finte(t, {xx, yy + 19, colonna, fondo - (yy + 19)}, seme + static_cast<std::uint32_t>(c));
         }

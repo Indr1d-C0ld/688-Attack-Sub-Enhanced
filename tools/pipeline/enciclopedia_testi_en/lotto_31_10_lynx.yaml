@@ -1,0 +1,62 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «lotto_31_10_lynx»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/lotto_31_10_lynx.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+elicottero.lynx:
+  nome: 'Lynx HAS.3'
+  en: >-
+    The Westland Lynx HAS.2 and HAS.3 is the Royal Navy's frigate helicopter of the 1980s: the Type 22s carry two. It
+    takes over the Wasp's role under the MATCH concept: the ship detects the submarine with its sonar and directs the
+    helicopter, which carries the weapon to the spot. British Lynxes have neither dipping sonar nor sonobuoys; they
+    have the Seaspray radar in the nose, the magnetometer to pinpoint the contact before the attack and, from
+    the HAS.3 on, the “Orange Crop” ESM. Against submarines they carry two torpedoes, Mk 46 or Stingray, or two depth
+    charges; against ships, four Sea Skua missiles. In 1989 the Royal Navy has just under eighty, many of them HAS.2s
+    converted to HAS.3 standard with Gem 42 engines.
+  uso_en: >-
+    It does not search for you on its own: it waits for its frigate's contact, flies over it and searches for you
+    with the magnetometer in low passes; then it drops the Stingray. On ESM its Seaspray shows as an I-band helicopter
+    radar, switched on at intervals like the SH-60B's: if you hear it, the Lynx is airborne and the Type 22 already
+    has you. Below the layer and far from the ship the MAD will not find you: the danger is staying close and shallow.
+    Speed and endurance figures for the HAS.3 are not published: the game uses a 125-knot cruise, an estimate.
+  fonti:
+    - 'dossier 38 §1, §2 and §4 [Wikipedia Westland Lynx] [Navy Lookout] [Revell HAS.3 kit sheet]'
+    - 'extracted/navi/lynx/RAPPORTO.md'
+    - 'classi.toml [lynx]'
+    - 'emettitori.toml (radar.seaspray, intermittente.lynx)'
+
+radar.seaspray:
+  nome: 'Seaspray Mk 1'
+  en: >-
+    The Seaspray is the radar the Lynx carries in its nose: a surface search radar in I/J band, designed to find small
+    targets on the sea, such as fast attack craft, and to guide Sea Skua missiles against them. It is the sensor that
+    turns the Lynx into a small flying warship against light units, and it also watches the surface during the
+    submarine hunt.
+  uso_en: >-
+    On ESM it sounds like an I-band helicopter radar, with a recognizable signature, switched on in cycles. It is
+    built for small targets: in the game it sees the periscope head at about 7 km in sea state 2 and at under 3 km in
+    sea state 4, the snorkel out to about 18 km (estimates, a little below the SH-60B's APS-124). If you hear it,
+    lower the periscope and the snorkel mast: it means a Lynx from a Type 22 is airborne.
+  fonti:
+    - 'dossier 38 §2 [Wikipedia Westland Lynx] [Seaspray]'
+    - 'emettitori.toml (radar.seaspray: ranges ESTIMATE)'
+
+siluro.stingray:
+  nome: 'Sting Ray Mod 0'
+  en: >-
+    The Stingray (Sting Ray) Mod 0 is the British lightweight torpedo that entered service in 1983; the first rounds
+    were rushed out for the Falklands in 1982. It is 324 mm in calibre, 2.6 m long and weighs 267 kg, with a 45 kg
+    Torpex shaped charge meant to pierce the double hulls of Soviet submarines. The sources give it 45 knots, a range
+    of 8-11 km and a depth capability down to 800 m; after launch it searches actively and then homes on its own,
+    actively and passively. It is dropped by helicopters and patrol aircraft; it reached the ships' STWS tubes (the
+    Mk 2, since the Mk 1 is built for the Mk 46) only later, perhaps after 1989.
+  uso_en: >-
+    In the game it comes from the Lynx, two per sortie. It goes down to 800 meters against the Mk 46's 450, at the
+    same 45 knots: depth will not save you, and you will not outrun it. Its active ping can be heard: when you hear
+    it, launch the decoy and change depth and course together. The shaped charge is powerful but small, and the damage
+    model does not yet treat it differently from an ordinary charge.
+  fonti:
+    - 'dossier 38 §3 and §4 [seaforces] [Naval Technology] [Navy Lookout] [UK Defence Journal] [Wikipedia Sting Ray]'
+    - 'siluri.toml [siluri.stingray]'

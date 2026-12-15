@@ -166,6 +166,28 @@ Byte messaggi_bordo(const Byte& img, const std::filesystem::path& ricetta) {
     return da_testo(out);
 }
 
+// testi/messaggi_bordo_en.tsv: l'inglese del 1989 dalla copia del giocatore (controllato con l'impronta), quello del
+// motore dalla ricetta (tools/importatore/prepara_ricette.py, ricetta_messaggi_en)
+Byte messaggi_bordo_en(const Byte& img, const std::filesystem::path& ricetta) {
+    std::ifstream f(ricetta);
+    if (!f) throw std::runtime_error("manca la ricetta " + ricetta.string());
+    std::string riga, out;
+    while (std::getline(f, riga)) {
+        if (riga.empty() || riga[0] == '#') continue;
+        const auto c = campi(riga);
+        if (c.size() != 4) throw std::runtime_error("ricetta dei messaggi inglesi: riga di " + std::to_string(c.size()) + " campi");
+        if (c[2].empty()) {
+            out += c[0] + "\t" + c[1] + "\n";
+            continue;
+        }
+        const std::string en = inglese(img, c[2]);
+        if (impronta_testo(en) != c[3])
+            throw std::runtime_error("messaggio " + c[0] + ": l'inglese di GAME.EXE (" + c[2] + ") non e' quello atteso");
+        out += c[0] + "\t" + en + "\n";
+    }
+    return da_testo(out);
+}
+
 }  // namespace
 
 Byte immagine_game_exe(const CopiaOriginale& c) { return immagine_exe(c["GAME.EXE"]); }
@@ -212,7 +234,11 @@ Prodotti produci_campioni(const CopiaOriginale& c, const Ricette&) {
 }
 
 Prodotti produci_messaggi(const CopiaOriginale& c, const Ricette& r) {
-    return {{"motore/testi/messaggi_bordo.tsv", messaggi_bordo(immagine_game_exe(c), r.cartella / "messaggi_bordo.ricetta.tsv")}};
+    const Byte img = immagine_game_exe(c);
+    Prodotti p{{"motore/testi/messaggi_bordo.tsv", messaggi_bordo(img, r.cartella / "messaggi_bordo.ricetta.tsv")}};
+    if (std::filesystem::exists(r.cartella / "messaggi_bordo_en.ricetta.tsv"))   // la traduzione inglese (14/12/2026)
+        p["motore/testi/messaggi_bordo_en.tsv"] = messaggi_bordo_en(img, r.cartella / "messaggi_bordo_en.ricetta.tsv");
+    return p;
 }
 
 }  // namespace m688::importatore

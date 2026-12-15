@@ -18,6 +18,7 @@
 #include "grafica/lamiera.hpp"
 #include "grafica/quadro.hpp"
 #include "grafica/tela.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688::ripetitori {
 
@@ -44,7 +45,7 @@ struct RigaOrdinato {
 };
 struct DatiManovra {
     quadro::ProfiloQuota profilo;
-    std::string titolo = "PROFILO DI QUOTA, ULTIMI 10 MIN";
+    std::string titolo = tr("PROFILO DI QUOTA, ULTIMI 10 MIN");
     bool alfa = false;                     // le testate traslitterate dei pulti dell'Alfa (kit, 31/10/2026)
     std::vector<RigaOrdinato> righe;       // ROTTA, VELOCITA', QUOTA, TIMONE, PIANI, MACCHINA, ZAVORRA
     std::string chiglia;                   // «83 M, IN SALITA»

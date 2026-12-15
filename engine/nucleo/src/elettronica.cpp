@@ -1,4 +1,5 @@
 #include "nucleo/elettronica.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -26,12 +27,12 @@ RuoloRadar ruolo_da_nome(const std::string& s) {
 
 const char* nome_ruolo(RuoloRadar r) {
     switch (r) {
-        case RuoloRadar::navigazione: return "di navigazione";
-        case RuoloRadar::superficie: return "di superficie";
-        case RuoloRadar::ricerca_aerea: return "di ricerca aerea";
-        case RuoloRadar::asw_aereo: return "antisommergibile d'aereo";
-        case RuoloRadar::tiro: return "di tiro";
-        case RuoloRadar::testa_missile: return "di testa di missile";
+        case RuoloRadar::navigazione: return N_("di navigazione");
+        case RuoloRadar::superficie: return N_("di superficie");
+        case RuoloRadar::ricerca_aerea: return N_("di ricerca aerea");
+        case RuoloRadar::asw_aereo: return N_("antisommergibile d'aereo");
+        case RuoloRadar::tiro: return N_("di tiro");
+        case RuoloRadar::testa_missile: return N_("di testa di missile");
     }
     return "";
 }
@@ -302,10 +303,10 @@ bool Emcon::emette(const Radar& r) const {
 
 const char* nome_rischio(Rischio r) {
     switch (r) {
-        case Rischio::sicuro: return "SICURO";
-        case Rischio::attenzione: return "ATTENZIONE";
-        case Rischio::probabile: return "CONTRO-SCOPERTA PROBABILE";
-        case Rischio::scoperto: return "SCOPERTO";
+        case Rischio::sicuro: return tr("SICURO");   // solo per lo schermo
+        case Rischio::attenzione: return tr("ATTENZIONE");
+        case Rischio::probabile: return tr("CONTRO-SCOPERTA PROBABILE");
+        case Rischio::scoperto: return tr("SCOPERTO");
     }
     return "";
 }
@@ -378,8 +379,8 @@ void EsmBattello::avanza(double t, double dt, Vec2 pos, double quota_m, bool alb
                             if (id != r.id && !r.gruppo.empty() && altro.gruppo == r.gruppo) { i.identita = altro.nome; break; }
                 }
             }
-            if (!i.identificato) i.identita = std::string("radar ") + nome_ruolo(r.ruolo) + " in banda " + r.banda;
-            if (i.passaggi < 2) i.identita = std::string("radar in banda ") + r.banda;
+            if (!i.identificato) i.identita = trf("radar {} in banda {}", m688::tr(nome_ruolo(r.ruolo)), r.banda);   // solo per lo schermo
+            if (i.passaggi < 2) i.identita = trf("radar in banda {}", r.banda);
             // rischio di contro-scoperta
             if (e.puntato_su_di_noi) {
                 i.rischio = Rischio::scoperto;

@@ -423,7 +423,7 @@ La PMR-1 «Kal'mar» è una mina-razzo antisommergibile sovietica in servizio da
 
 ![PMR-2](../figure/unita/mina.pmr2_0.png)
 
-La PMR-2 (in Unione Sovietica PMK-1), del 1972 o 1973, è il successore della PMR-1: una mina-razzo antisom lunga 7,83 metri, 533 mm di diametro e 1.850 kg, con una carica di 175 kg (la versione d'esportazione ne porta di più). Si posa su fondali di 200-1.000 metri e resta a 200-400 metri di quota; quando sente un sottomarino fra 50 e 200 metri, in un settore di 160 gradi verso l'alto, gli lancia contro un razzo a 80-100 metri al secondo e l'attacco dura al più 7 secondi. Il suo raggio, circa 200 metri, è il doppio di quello della PMR-1.
+La PMR-2 (in Unione Sovietica PMK-1), del 1972 o 1973, è il successore della PMR-1: una mina-razzo antisom lunga 7,83 metri, 533 mm di diametro e 1.850 kg, con una carica di 175 kg (la versione d'esportazione ne porta di più). Si posa su fondali di 200-1.000 metri e resta a 200-400 metri di quota; quando sente un sottomarino che naviga fra 50 e 200 metri di quota, in un settore di 160 gradi verso l'alto, gli lancia contro un razzo a 80-100 metri al secondo e l'attacco dura al più 7 secondi. Il suo raggio, circa 200 metri, è il doppio di quello della PMR-1.
 
 **In partita.** È la mina predefinita dell'Alfa: si carica nei tubi (un posto) e si posa su fondali profondi, 200-1.000 metri. Dopo 10 minuti si arma e attacca solo i sottomarini in immersione che passano sopra di lei entro circa 200 metri; le navi non la fanno scattare. Va posata nei canali dove il nemico deve passare, lontano dalle rotte amiche: una volta in acqua non si comanda più.
 
@@ -440,7 +440,7 @@ La PMR-2 (in Unione Sovietica PMK-1), del 1972 o 1973, è il successore della PM
 
 **Portata da:** Alfa (Progetto 705).
 
-**Fonti:** dossier 14 §2.12 [AMPMR2] [WFPMR2]; carico.toml (armi.pmr2, mine.pmr2, predefinite.urss).
+**Fonti:** dossier 14 §2.12 [AMPMR2] [WFPMR2]; carico.toml (armi.pmr2, mine.pmr2, predefinite.urss); forum.allmines.net (PMR-2: sottomarini a 50-200 m di quota).
 
 ### RPK-2 Vyuga (SS-N-15)
 
@@ -448,7 +448,7 @@ La PMR-2 (in Unione Sovietica PMK-1), del 1972 o 1973, è il successore della PM
 
 ![RPK-2 Vyuga (SS-N-15)](../figure/unita/missile.vyuga_0.png)
 
-L'RPK-2 Vyuga (SS-N-15) è un missile antisommergibile sovietico lanciato dal tubo da 533 mm, l'equivalente del SUBROC americano: esce dall'acqua, vola senza autoguida sul punto calcolato e vi fa cadere la carica. Entrò in servizio nel 1969 o nel 1973 secondo le fonti, con una portata fra 10 e 45 km; il primo battello armato fu un Pr.705, e lo portavano anche Victor, Akula, Oscar e Typhoon. Nel 1989 portava la testata nucleare (dossier 05), la cui grande area d'effetto compensa la mancanza di guida; la versione con la carica di profondità convenzionale, citata da una sola fonte, nel gioco è una semplificazione.
+L'RPK-2 Vyuga (SS-N-15) è un missile antisommergibile sovietico lanciato dal tubo da 533 mm, l'equivalente del SUBROC americano: esce dall'acqua, vola senza autoguida sul punto calcolato e vi fa cadere la carica. Fu adottato nel 1969 (le stime occidentali dicono 1973), con una portata fra 10 e 45 km; provato sul sottomarino diesel S-65, ebbe come primi battelli il Pr.705 K-64 e i Victor I (Pr.671V), e lo portavano anche gli altri Victor, gli Akula, gli Oscar e i Typhoon. Nel 1989 portava la testata nucleare (dossier 05), la cui grande area d'effetto compensa la mancanza di guida; la versione con la carica di profondità convenzionale, citata da una sola fonte, nel gioco è una semplificazione.
 
 **In partita.** Non si carica: nel gioco è un'arma del computer e porta una carica di profondità convenzionale, una semplificazione del carico (dossier 14) al posto della testata nucleare vera; la usano soprattutto il Victor III e, solo come variante, l'Alfa. Il battello nemico la lancia da 50-60 metri di quota contro la posizione stimata del 688: si sente il lancio e poi il razzo. Non ha testa, quindi le esche non servono: conta solo allontanarsi in fretta dal punto in cui il nemico ti crede.
 
@@ -464,7 +464,7 @@ L'RPK-2 Vyuga (SS-N-15) è un missile antisommergibile sovietico lanciato dal tu
 
 **Portata da (tipica):** Akula I (Progetto 971), Typhoon (Progetto 941), Victor I (Progetto 671), Victor III (Progetto 671RTM).
 
-**Fonti:** dossier 14 §1.3 e §2.11 [WPVyuga]; dossier 05 §0.1 punto 7, §3.1-3.2 e §7.2 [RWVyuga]; dossier 01 §6.3 [WPRPK6]; carico.toml (armi.vyuga).
+**Fonti:** dossier 14 §1.3 e §2.11 [WPVyuga]; dossier 05 §0.1 punto 7, §3.1-3.2 e §7.2 [RWVyuga]; dossier 01 §6.3 [WPRPK6]; carico.toml (armi.vyuga); ru.wikipedia «Vyuga (raketny kompleks)» (adottato il 4/8/1969); ot-a-do-ya.org RPK-2; russianships.info, progetto 671.
 
 ### SAET-60M
 
@@ -633,7 +633,7 @@ Il Mk 24 Tigerfish è il siluro pesante britannico dei sottomarini della Royal N
 
 Il Tp 42 è il siluro leggero svedese da 400 mm, del 1975, prodotto dalla FFV. Il Tp 422 è la versione per gli elicotteri antisom, che lo sganciano senza paracadute. Le sue prestazioni non sono mai state pubblicate: velocità, portata, testata e testa acustica restano ignote nelle fonti aperte. Nella marina svedese lo porta l'elicottero Hkp 4, il Vertol 107 in versione navale, che ne imbarca due e cerca i sottomarini col sonar a immersione HS-73.
 
-**In partita.** Nel gioco lo sgancia l'Hkp 4, che non posa boe: prima cala l'HS-73 sul datum e pinga attorno ai 10 kHz, e quel ping è l'allarme. Le cifre sono tutte stime: corre a 30 nodi per 10 km o a 20 nodi per 20 km, non è filoguidato, aggancia entro 500 m in attivo e 800 m in passivo con una testa che guarda 40 gradi per lato, e non segue oltre i 200 metri; non lo si sgancia dove il fondale è sotto i 15 metri. La difesa: esca, virata stretta e tutta forza, perché a 32 nodi il 688 è più veloce del siluro; dove il fondale lo permette, scendere sotto i 200 metri. La testata è piccola, 45 kg, quasi quanto quella del Mk 46.
+**In partita.** Nel gioco lo sgancia l'Hkp 4, che non posa boe: prima cala l'HS-73 sul datum e pinga attorno ai 10 kHz, e quel ping è l'allarme. Le cifre sono tutte stime: corre a 30 nodi per 10 km o a 20 nodi per 20 km, non è filoguidato, aggancia entro 500 m in attivo e 800 m in passivo con una testa che guarda 40 gradi per lato, e non segue oltre i 200 metri; non lo si sgancia dove il fondale è sotto i 15 metri. La difesa: esca, virata stretta e tutta forza, perché a 32 nodi il 688 è più veloce del siluro; dove il fondale lo permette, scendere sotto i 200 metri. Il peso della testata non è pubblicato: nel gioco è di 45 kg (STIMA), come quella del Mk 46 (44 kg).
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|
@@ -646,7 +646,7 @@ Il Tp 42 è il siluro leggero svedese da 400 mm, del 1975, prodotto dalla FFV. I
 
 **Portata da:** Hkp 4 (Vertol 107).
 
-**Fonti:** dossier 35 §5 [Jane's, in sintesi] [Military Periscope]; dossier 35 §1-2 [AEROSEUM-HKP4] [AVROSYS-HKP4]; siluri.toml (siluri.tp42); asw_aereo.toml (mezzi.hkp4).
+**Fonti:** dossier 35 §5 [Jane's, in sintesi] [Military Periscope]; dossier 35 §1-2 [AEROSEUM-HKP4] [AVROSYS-HKP4]; siluri.toml (siluri.tp42); asw_aereo.toml (mezzi.hkp4); dossier 01 §6.2 (Mk 46: testata di 44 kg) [FASMk46].
 
 ### UGM-109B Tomahawk TASM
 
@@ -736,7 +736,7 @@ L'UGM-84 Sub-Harpoon è il missile antinave dei sottomarini d'attacco americani 
 
 L'UMGT-1 «Orlan» è il siluro leggero sovietico da 400 mm del 1981, con la testa attiva e passiva: corre a 41 nodi per 8 km e scende fino a 500-550 metri, con una testata di circa 60 kg. Lo sgancia l'elicottero Ka-27, ed è anche il carico del missile antisom Vodopad (SS-N-16), lanciato dai tubi di Victor III, Akula e Oscar fino a 50 km. Entra in acqua a 60-65 metri al secondo con il motore già acceso, scende a 40-50 metri e comincia a girare a sinistra.
 
-**In partita.** È la minaccia a distanza più seria: un Victor III o un Akula lo lancia col Vodopad da decine di chilometri, e il primo segno è il razzo, poi il tonfo del siluro col paracadute; fra l'ammaraggio e la testa attiva restano 20-40 secondi (STIMA). Va subito in moto: lancia un'esca, accelera via dal punto d'ammaraggio e cambia quota. Scende fino a 550 metri, quindi la profondità da sola non basta.
+**In partita.** È la minaccia a distanza più seria: un Victor III o un Akula lo lancia col Vodopad da decine di chilometri, e il primo segno è il razzo, poi il tonfo del siluro col paracadute; fra l'ammaraggio e la testa attiva restano 20-40 secondi (STIMA). Bisogna muoversi subito: lanciare un'esca, allontanarsi in fretta dal punto d'ammaraggio e cambiare quota. Il siluro scende fino a 550 metri, quindi la profondità da sola non basta.
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|

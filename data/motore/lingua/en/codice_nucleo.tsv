@@ -1,0 +1,341 @@
+# codice_nucleo: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+rete	mains
+pompa	pump
+turbina	turbine
+riduttore	reduction gear
+ausiliario	auxiliary
+diesel	diesel
+elica	propeller
+biologico	biological
+geofisico	geophysical
+industriale	industrial
+rete {} Hz x{}	mains {} Hz x{}
+ (da {} kn)	 (from {} kn)
+ (fino a {} kn)	 (up to {} kn)
+continuo	continuous
+una volta	once
+ogni {}-{} s	every {}-{} s
+{} eventi all'ora, a caso	{} events per hour, at random
+ogni {}-{} s in serie di {} min con pause di {} s	every {}-{} s in bursts of {} min with {} s pauses
+, a gruppi di {}-{} a {}-{} s	, in groups of {}-{} at {}-{} s
+elica a {} pale: pala = {} x giri/60	{}-blade propeller: blade rate = {} x rpm/60
+passo variabile: l'asse gira a {} giri al minuto a ogni velocita', asse e pala fissi	controllable pitch: the shaft turns at {} rpm at any speed, shaft and blade rates fixed
+diesel in presa diretta: accensioni a {} volte l'asse, {} volte la pala a ogni velocita'	direct-drive diesel: firing rate {} times shaft rate, {} times blade rate at any speed
+righe deboli che salgono coi giri, in volte la frequenza d'asse: 	weak lines that rise with rpm, in multiples of shaft rate: 
+bassa	low
+tonale {} Hz	tonal {} Hz
+famiglia {} Hz x{}	family {} Hz x{}
+sweep {}-{} Hz	sweep {}-{} Hz
+ogni nave e' diversa: pale {}-{}, rete a 50 o 60 Hz, giri e cilindri propri; le righe sono di una nave tipica	every ship is different: {}-{} blades, 50 or 60 Hz mains, its own rpm and cylinders; the lines are those of a typical ship
+rete 60 Hz	60 Hz mains
+rete 50 Hz	50 Hz mains
+rete 400 Hz	400 Hz mains
+elica (pala)	propeller (blade)
+ignota	unknown
+calcolatore del sonar	sonar computer
+schiera	array
+periscopio	periscope
+sonar di tiro	targeting sonar
+motori	engines
+antenna	antenna
+idroplani	planes
+timone	rudder
+propulsione	propulsion
+aria ad alta pressione	high-pressure air
+pompe	pumps
+sonar di prua	bow sonar
+navigatore inerziale	inertial navigator
+acqua dalla canna del periscopio nel compartimento {}	water through the periscope well in compartment {}
+guasto: {} al {}%	casualty: {} at {}%
+scossa (fattore d'urto {})	shock (shock factor {})
+SCRAM del reattore: motore d'emergenza	reactor SCRAM: answering bells on the EPM
+rottura dello scafo resistente	pressure hull breached
+esplodono i missili nei contenitori fra i due scafi ({} kg)	the missiles in the canisters between the hulls explode ({} kg)
+collisione: urto su {} ({} MJ)	collision: {} struck ({} MJ)
+incendio nel compartimento {}	fire in compartment {}
+una tubolatura dell'aria ad alta pressione alimenta l'incendio nel compartimento {}	a high-pressure air line is feeding the fire in compartment {}
+esplosione nel compartimento {} ({} kg)	explosion in compartment {} ({} kg)
+l'esplosione sfonda la paratia fra {} e {}	the explosion blows out the bulkhead between {} and {}
+cloro dalle batterie allagate nel compartimento {}	chlorine from the flooded battery in compartment {}
+il propellente liquido di un missile reagisce nel silo, compartimento {}	missile liquid propellant reacting in the silo, compartment {}
+incendio spento nel compartimento {}	fire out in compartment {}
+compartimento {} isolato	compartment {} isolated
+sgombero del compartimento {}: porte chiuse fra un minuto	evacuating compartment {}: hatches shut in one minute
+compartimento {} isolato, {} uomini dentro	compartment {} isolated, {} men inside
+compartimento {} riaperto	compartment {} reopened
+perduti i {} uomini chiusi nel compartimento {}	lost the {} men sealed in compartment {}
+falla tamponata nel compartimento {}	leak plugged in compartment {}
+SCRAM del reattore: incendio nel compartimento {}, motore d'emergenza	reactor SCRAM: fire in compartment {}, answering bells on the EPM
+SCRAM del reattore: acqua nel compartimento {}, motore d'emergenza	reactor SCRAM: flooding in compartment {}, answering bells on the EPM
+batteria di riserva perduta nel compartimento {}	reserve battery lost in compartment {}
+reattore fermo e batteria scarica: niente energia, motore e pompe fermi	reactor shut down and battery dead: no power, propulsion and pumps stopped
+reattore di nuovo critico: propulsione ripristinata	reactor critical again: propulsion restored
+acqua nel compartimento {}	flooding in compartment {}
+riparato: {} al {}%	repaired: {} at {}%
+allagamento nel compartimento {}	flooding in compartment {}
+cassa zavorra {} squarciata	main ballast tank {} ruptured
+esaurimento d'emergenza delle casse zavorra	emergency main ballast tank blow
+collasso dello scafo resistente a {} m	pressure hull collapse at {} m
+implosione del compartimento {}	compartment {} implodes
+cede la paratia fra {} e {}	bulkhead fails between {} and {}
+aria delle bombole esaurita	HP air banks exhausted
+nucleare	nuclear
+solo IA	AI only
+negata dalla missione	denied by the mission
+what-if	what-if
+in servizio dal {}	in service from {}
+ritirata nel {}	retired in {}
+non al deposito	not in depot
+arma ignota	unknown weapon
+arma di un'altra marina	another navy's weapon
+deposito esaurito	depot exhausted
+le esche hanno i loro lanciatori	decoys have their own launchers
+tubo inesistente	no such tube
+tubo occupato	tube occupied
+le esche hanno la loro scorta	decoys have their own stowage
+posti finiti	no slots left
+il battello non ha pozzi verticali	the boat has no VLS tubes
+non va nei pozzi	does not fit the VLS
+pozzi pieni	VLS full
+non e' un'esca	not a decoy
+scorta delle esche piena	decoy stowage full
+posto sconosciuto	unknown position
+arma assente	weapon not there
+tubi vuoti: {}	empty tubes: {}
+posti liberi in rastrelliera: {}	free rack spaces: {}
+pozzi liberi: {}	free VLS tubes: {}
+esche: {} su {}	decoys: {} of {}
+nessuna mina per il minamento	no mines for minelaying
+armi what-if a bordo	what-if weapons aboard
+unita' neutrale colpita	neutral unit hit
+battello perso per colpa	boat lost through negligence
+battello perso per fatalita'	boat lost by misadventure
+danno al reattore	reactor damage
+fuoco senza ordine	weapons fired without orders
+richiamato dalla missione	recalled from the mission
+incidente diplomatico nelle acque territoriali	diplomatic incident in territorial waters
+esiti mediocri ripetuti	repeated mediocre results
+prua	bow
+duomo	sonar dome
+fianco	side
+dorso	upper hull
+chiglia	keel
+vela	sail
+alberi	masts
+poppa	stern
+eliche	screws
+timoni	control surfaces
+sovrastrutture	superstructure
+INDIETRO	BACK
+TUTTA	FULL
+IND. TUTTA	BK FULL
+IND. 2/3	BK 2/3
+IND. 1/3	BK 1/3
+AV. 1/3	AH 1/3
+AV. 2/3	AH 2/3
+STANDARD	STANDARD
+MASSIMA	FLANK
+assente	absent
+giusta	correct
+della famiglia	same family
+solo la categoria	category only
+sbagliata	wrong
+manca	missing
+posizione	position
+rotta	course
+quota	depth
+velocita'	speed
+stato	state
+compare	appears
+evento	event
+di navigazione	navigation
+di superficie	surface search
+di ricerca aerea	air search
+antisommergibile d'aereo	airborne ASW
+di tiro	fire control
+di testa di missile	missile seeker
+SICURO	SAFE
+ATTENZIONE	CAUTION
+CONTRO-SCOPERTA PROBABILE	PROBABLE COUNTER-DETECTION
+SCOPERTO	DETECTED
+radar {} in banda {}	{} radar, {} band
+radar in banda {}	radar, {} band
+sonar di piattaforma	platform sonar
+sonar a immersione	dipping sonar
+boa attiva	active sonobuoy
+testa d'arma	weapon seeker
+sonar ad alta frequenza	high-frequency sonar
+ignoto	unknown
+nessuno	none
+SILURO IN ACQUA	TORPEDO IN THE WATER
+SILURO IN ACQUISIZIONE	TORPEDO ACQUIRING
+esce dal gioco; in una scelta la annulla	quits the game; in a choice, cancels it
+conferma la scelta in corso	confirms the current choice
+scelta: zona successiva; Armi dell'Enhanced: campo successivo	choice: next hotspot; Enhanced weapons: next field
+scelta: zona precedente	choice: previous hotspot
+periscopio: 1,5x o 6x	periscope: 1.5x or 6x
+periscopio: 6x; carta: zoom in avanti	periscope: 6x; chart: zoom in
+carta: zoom all'indietro	chart: zoom out
+raddoppia la compressione del tempo	doubles the time compression
+dimezza la compressione del tempo	halves the time compression
+diagnosi: classe, distanza e AOB veri	diagnostics: true class, range and AOB
+salva la schermata in BMP	saves the screen as BMP
+uscita a schermo: nitida, sharp bilinear, sharp bilinear col CRT (E9 §2.1)	screen output: crisp, sharp bilinear, sharp bilinear with CRT (E9 §2.1)
+stazione Radio (archivio dei messaggi; nell'Enhanced la sala radio)	Radio station (message archive; in the Enhanced the radio room)
+stazione Stato (quadro danni)	Status station (damage control board)
+stazione Manovra	Ship Control station
+stazione Periscopio (Enhanced: i periscopi veri)	Periscope station (Enhanced: the real periscopes)
+stazione Navigazione (carta)	Navigation station (chart)
+stazione Armi	Weapons station
+stazione Sonar	Sonar station
+Centrale: stato rapido e menu (nel classico ferma il tempo)	Conn: quick status and menu (in the classic, stops time)
+pausa (Enhanced; nel classico ferma il tempo anche la Centrale)	pause (Enhanced; in the classic, the Conn also stops time)
+tubo 1	tube 1
+tubo 5 (primo ausiliario)	tube 5 (first auxiliary)
+tubo 7 (missili)	tube 7 (missiles)
+tubo 2 (pannello Armi della Fase 3)	tube 2 (Phase 3 weapons panel)
+tubo 3	tube 3
+tubo 4	tube 4
+tubo 6	tube 6
+pulsante 1 della stazione	station button 1
+pulsante 2	button 2
+pulsante 3	button 3
+pulsante 4	button 4
+pulsante 5	button 5
+pulsante 6	button 6
+pulsante 7	button 7
+pulsante 8	button 8
+pulsante 9	button 9
+lancio dal tubo selezionato	fires the selected tube
+TARGET: scelta del bersaglio	TARGET: target selection
+siluro filoguidato successivo	next wire-guided torpedo
+classico: CERCA; Enhanced: testa attiva	classic: SEARCH; Enhanced: active seeker
+classico: DETONATE; Enhanced: spegnimento	classic: DETONATE; Enhanced: shutdown
+carta: nuovo punto di rotta	chart: new waypoint
+carta: cancella l'ultimo punto	chart: deletes the last waypoint
+carta: proiezione a N minuti	chart: N-minute projection
+carta: sfondo senza fondale (Enhanced: stile della carta)	chart: background without bathymetry (Enhanced: chart style)
+carta: strumento MATE della TMA	chart: MATE tool of the TMA
+siluro via filo: rotta -10 gradi	wire-guided torpedo: course -10 degrees
+siluro via filo: rotta +10 gradi	wire-guided torpedo: course +10 degrees
+siluro: taglia il filo	torpedo: cuts the wire
+Armi dell'Enhanced: arma successiva della rastrelliera nel tubo scelto	Enhanced weapons: next weapon from the rack into the selected tube
+il Museo dal menu; in missione la scheda dell'enciclopedia (Enhanced)	the Museum from the menu; in a mission the encyclopedia entry (Enhanced)
+carta: minuti -1; Armi dell'Enhanced: valore precedente	chart: minutes -1; Enhanced weapons: previous value
+carta: minuti +1; Armi dell'Enhanced: valore successivo	chart: minutes +1; Enhanced weapons: next value
+telegrafo avanti di una posizione	engine order telegraph one step ahead
+telegrafo indietro di una posizione	engine order telegraph one step astern
+timone uno scatto a sinistra	rudder one step left
+timone uno scatto a dritta	rudder one step right
+timone al centro	rudder amidships
+barra di immersione su (Enhanced: quota -15 m)	dive planes up (Enhanced: depth -15 m)
+barra di immersione giu' (Enhanced: quota +15 m)	dive planes down (Enhanced: depth +15 m)
+barra a zero: tiene la quota	planes to zero: holds depth
+pilota automatico	autopilot
+periscopio su o giu'	periscope up or down
+antenna su o giu'	antenna up or down
+periscopio: distanza del bersaglio dall'altezza dell'albero	periscope: target range from the mast height
+quota periscopica	periscope depth
+150 piedi	150 feet
+emersione d'emergenza	emergency surface
+Enhanced: posarsi sul fondo	Enhanced: bottom the boat
+Enhanced: immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency deep, ahead full to safe depth
+Alfa: Boksit, modo della rotta (manuale, automatico, programma)	Alfa: Boksit, course mode (manual, automatic, program)
+Alfa: Boksit, modo della quota (manuale, automatico, programma)	Alfa: Boksit, depth mode (manual, automatic, program)
+Alfa: Boksit, il programma dai punti di rotta della carta	Alfa: Boksit, the program from the chart waypoints
+Alfa: Tan, assetto automatico inserito o disinserito	Alfa: Tan, automatic trim on or off
+Alfa: ПОКС, apre gli sfoghi delle casse principali	Alfa: ПОКС, opens the main ballast tank vents
+Alfa: ПОКС, imbarca mezzo metro cubo nelle casse d'assetto	Alfa: ПОКС, floods half a cubic meter into the trim tanks
+Alfa: ПОКС, espelle mezzo metro cubo dalle casse d'assetto	Alfa: ПОКС, pumps half a cubic meter out of the trim tanks
+Alfa: Akkord, designa il bersaglio corrente in uno slot libero	Alfa: Akkord, designates the current target in a free slot
+Alfa: Akkord, sceglie il bersaglio 1	Alfa: Akkord, selects target 1
+Alfa: Akkord, sceglie il bersaglio 2	Alfa: Akkord, selects target 2
+Alfa: Akkord, sceglie il bersaglio 3	Alfa: Akkord, selects target 3
+688: BQS-15, il sonar per le mine acceso o spento	688: BQS-15, the mine-avoidance sonar on or off
+Enhanced: il radar del battello, emerso o con l'albero su a quota periscopica	Enhanced: the boat's radar, surfaced or with the mast up at periscope depth
+carta, navigazione realistica: il menu dei punti nave (Transit, Omega, stelle...)	chart, realistic navigation: the fix menu (Transit, Omega, stars...)
+la schermata dei comandi, da ogni stazione	the commands screen, from any station
+classico: suoni spenti o accesi, come Ctrl-Q nel 1989 (Ctrl+N: senza campioni)	classic: sound off or on, like Ctrl-Q in 1989 (Ctrl+N: without samples)
+Enhanced: il registro dei messaggi di bordo, da ogni stazione	Enhanced: the shipboard message log, from any station
+Enhanced: la pagina dell'intercettazione del sonar (WLR-9), da ogni stazione	Enhanced: the sonar intercept page (WLR-9), from any station
+Enhanced: la pagina del quadro del fondale alla Navigazione (ecoscandaglio, sezione di prua, ritorni), da ogni stazione	Enhanced: the bottom picture page at Navigation (fathometer, bow section, returns), from any station
+Enhanced: il libretto di riconoscimento accanto alla vista del Periscopio, da ogni stazione (Tab sfoglia, Invio identifica il bersaglio, [ ] l'altezza d'albero a mano, Z X l'AOB)	Enhanced: the recognition book beside the Periscope view, from any station (Tab pages, Enter identifies the target, [ ] mast height by hand, Z X the AOB)
+Enhanced, libretto aperto: l'angolo sulla prora impostato va alla TMA, a periscopio alzato	Enhanced, recognition book open: the set angle on the bow goes to the TMA, with the periscope raised
+carta: DIRECT, il siluro filoguidato scelto verso un punto	chart: DIRECT, the selected wire-guided torpedo toward a point
+Enhanced: silenzio a bordo (ricariche piu' lente e senza rumore)	Enhanced: rig for ultra-quiet (slower, silent reloads)
+carta dell'Enhanced: evento con l'ora sulla posizione del battello	Enhanced chart: timed event at the boat's position
+carta dell'Enhanced: aggancia l'estremo del righello al battello o al contatto piu' vicino	Enhanced chart: snaps the ruler end to the boat or to the nearest contact
+carta dell'Enhanced: regolo di Ekelund	Enhanced chart: Ekelund ranging
+carta dell'Enhanced: pulisce il lucido (tratti, linee, eventi, datum)	Enhanced chart: clears the overlay (strokes, lines, events, datum)
+Tasti di 688 Attack Sub - Enhanced (melchior688 --tasti FILE). Per ogni comando un tasto o un elenco;	Keys of 688 Attack Sub - Enhanced (melchior688 --tasti FILE). For each command one key or a list;
+"" toglie il comando. Nomi: lettere e cifre come sono, F1-F12, Tastierino 0-9 + - . Invio,	"" removes the command. Names: letters and digits as they are, F1-F12, Tastierino 0-9 + - . Invio (keypad),
+Su Giu Sinistra Destra, Pag Su, Pag Giu, Invio, Esc, Tab, Spazio, con Ctrl+ e Maiusc+ davanti.	Su Giu Sinistra Destra (arrows), Pag Su, Pag Giu, Invio, Esc, Tab, Spazio, with Ctrl+ and Maiusc+ (Shift) in front.
+BERSAGLIO FUORI PORTATA	TARGET OUT OF RANGE
+BERSAGLIO TROPPO VICINO	TARGET TOO CLOSE
+QUOTA DI LANCIO TROPPO PROFONDA	LAUNCH DEPTH TOO DEEP
+DISTANZA IGNOTA: SOLO BOL	RANGE UNKNOWN: BOL ONLY
+VELOCITA' DI LANCIO ALTA	LAUNCH SPEED HIGH
+QUOTA DI LANCIO TROPPO BASSA	LAUNCH DEPTH TOO SHALLOW
+MARE OLTRE IL LIMITE DEL SEEKER	SEA STATE BEYOND SEEKER LIMIT
+DATO DEL BERSAGLIO VECCHIO	TARGET DATA STALE
+NEUTRALI NELL'AREA DI RICERCA	NEUTRALS IN SEARCH AREA
+ROTTA DEL BERSAGLIO IGNOTA	TARGET COURSE UNKNOWN
+AMICI NELL'AREA DI RICERCA	FRIENDLIES IN SEARCH AREA
+spento	off
+accensione	power-up
+allineamento	alignment
+pronto	ready
+salita	climb
+boost	boost
+crociera	cruise
+ricerca	search
+inseguimento	homing
+terminale	terminal
+impatto	impact
+esaurito	run out
+guasto	failed
+RIPIANIFICA	REPLAN
+NON VALIDA	INVALID
+FUORI FINESTRA	OUT OF WINDOW
+troppo pochi punti	too few points
+punti tutti allo stesso istante	all points at the same instant
+CPA non osservato: distanza e velocita' non si separano	CPA not observed: range and speed cannot be separated
+soluzione fuori misura	solution out of bounds
+distanza del CPA troppo incerta	CPA range too uncertain
+manovra nella finestra: il moto relativo non e' rettilineo	maneuver in the window: relative motion not straight
+frequenza a riposo sconosciuta	rest frequency unknown
+rateo di rilevamento troppo piccolo	bearing rate too small
+la frequenza non scende abbastanza	frequency not falling enough
+stima troppo incerta	estimate too uncertain
+generata dal tipo civile {} ({})	generated from civilian type {} ({})
+Type 2 (attacco)	Type 2 (attack)
+contatto	contact
+situazione	situation
+conferma	confirmation
+richiesta	request
+previsione	forecast
+sottomarini	submarines
+navi	ships
+mercantili	merchants
+neutrali	neutrals
+aerei	aircraft
+libero	free
+stretto	tight
+trattenuto	hold
+corsa	run
+verifica	verify
+riacquisizione	reacquire
+esploso	detonated
+falso contatto	false contact
+non finita	not finished
+{} MIN A {} KN	{} MIN AT {} KN
+SEGNO	MARK
+TRANSITORIO	TRANSIENT
+AVVISTAMENTO	SIGHTING
+DATUM	DATUM
+AMICO	FRIEND
+SUBACQUEO	SUBSURFACE
+SUPERFICIE	SURFACE
+AEREO	AIR	dominio
+CROCE	CROSS

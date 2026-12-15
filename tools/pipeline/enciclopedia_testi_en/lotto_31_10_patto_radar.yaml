@@ -1,0 +1,314 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «lotto_31_10_patto_radar»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/lotto_31_10_patto_radar.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+nave.udaloy:
+  nome: 'Udaloy (Project 1155)'
+  en: >-
+    The Project 1155 “Fregat” large anti-submarine ships (Udaloy to NATO) are 163.5 meters long and displace 7,620
+    tons at full load; two COGAG sets, with cruise and boost turbines on two shafts, drive them to 30 knots. The main
+    sensor is the MGK-355 “Polinom” sonar: the large “Horse Jaw” bow dome, at low frequency, and the “Horse Tail”
+    variable-depth sonar. Against submarines they carry two quadruple Rastrub launchers (SS-N-14) beside the bridge,
+    two RBU-6000s, two quadruple 533 mm tube mounts and two Ka-27 helicopters in two side-by-side hangars; the guns
+    are two 100 mm AK-100s and four AK-630s. Doctrine places them in the middle zone of the bastion defense, together
+    with Krivaks, Il-38s and Ka-27s.
+  uso_en: >-
+    In the game it listens with the bow Polinom and with the “Horse Tail”, which the ship lowers about 30 meters below
+    the layer, down to 200 meters: against it the thermal layer gives little protection. Its 3.5 kHz ping is strong
+    (232 dB, just below the SQS-53). It fires the SET-65 from its tubes out to about 8 km; beyond that, within 60 km
+    and up to sea state 5, it launches a Ka-27. On the ESM it announces itself with the Top Plate, which in the game
+    only it carries. It is noisy when running (172 dB at 30 knots), but at 5 knots it drops to 145 dB; for a ship of
+    this size plan on one or two heavyweight torpedoes.
+  fonti:
+    - 'dossier 31 §4 (ru.wikipedia, Project 1155)'
+    - 'dossier 33 §1-3'
+    - 'dossier 36 §3'
+    - 'dossier 17 §3.2 [RW-Ka27]'
+    - 'dossier 03 §C4 (9-10)'
+    - 'dossier 01 §6.1-6.3 (SET-65, AT-2U and Metel)'
+    - 'dossier 05 §4.2 [WPKinz]'
+    - 'dossier 07 §6.4'
+    - 'extracted/navi/udaloy/RAPPORTO.md'
+    - 'libretto.toml [udaloy]'
+    - 'acustica.toml (firme.udaloy, suite.udaloy, sensori.polinom, polinom_attivo, polinom_vds, polinom_vds_attivo)'
+    - 'emettitori.toml (suite.udaloy)'
+    - 'classi.toml [udaloy]'
+    - 'engine/missioni/src/missione_antisom_navi.cpp (tubes and helicopter, ESTIMATE)'
+  armi_tipiche:
+    voci: [siluro.at2, siluro.set65]
+    altre:
+      - '2 × 4 SS-N-14 (Rastrub)'
+      - '2 RBU-6000'
+      - '2 quadruple 533 mm tube mounts'
+      - '2 × 100 mm AK-100'
+      - '4 AK-630'
+      - 'Kinzhal (SA-N-9), operational from 1989 on a few ships'
+      - '2 Ka-27'
+    fonte: 'libretto.toml [udaloy]; dossier 36 §3; dossier 17 §3.2; dossier 05 §4.2; docs/18_interazioni_ia.md (tubes)'
+
+nave.grisha3:
+  nome: 'Grisha III (Project 1124M)'
+  en: >-
+    The Project 1124M “Al'batros” anti-submarine corvettes (Grisha III to NATO) are small: 71.1 meters and 1,120 tons
+    at full load. They have three shafts, two diesels on the wing shafts and a gas turbine on the center one: 32 knots
+    with everything, 16 on diesels alone. Under the bow is the “Platina” sonar (“Bull Nose”), with a range of about 15
+    km, and the “Shelon” dipping sonar (“Elk Tail”) is used with the ship stopped. The armament includes two
+    RBU-6000s forward, four 533 mm tubes, the SA-N-4 surface-to-air missile, a twin 57 mm AK-725 and an AK-630.
+    Doctrine assigns them to coastal waters and to the inner belt of the bastion defense.
+  uso_en: >-
+    In the game it has the standard Soviet ship passive sonar, a 3.5 kHz active set like the Titan-2 (228 dB) and the
+    Shelon: when it stops it lowers it down to 150 meters, below the layer, and listens or pings at 10 kHz. It hunts
+    by sprint and drift: stopped or drifting, then ten minutes of running; it hears worst during the sprint. It fires
+    no torpedoes and attacks with RBU salvoes, which reach about 5 km: stay farther out than that. For a ship this
+    small one heavyweight torpedo is enough.
+  fonti:
+    - 'dossier 31 §5 (ru.wikipedia, Project 1124)'
+    - 'dossier 33 §1-3'
+    - 'dossier 36 §3'
+    - 'dossier 03 §C4 (9-10)'
+    - 'dossier 01 §6.5 [RWRBU6000]'
+    - 'dossier 07 §6.4'
+    - 'extracted/navi/grisha3/RAPPORTO.md'
+    - 'libretto.toml [grisha3]'
+    - 'acustica.toml (firme.grisha3, suite.grisha3, sensori.titan2_attivo, shelon_vds, shelon_vds_attivo)'
+    - 'emettitori.toml (suite.grisha3)'
+    - 'classi.toml [grisha3]'
+    - 'engine/missioni/src/missione.cpp (salve_asw_classe)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '2 RBU-6000'
+      - '4 × 533 mm tubes'
+      - 'SA-N-4 (Osa-M)'
+      - '1 twin 57 mm AK-725'
+      - '1 AK-630'
+    fonte: 'dossier 36 §3; libretto.toml [grisha3]; extracted/navi/grisha3/RAPPORTO.md'
+
+nave.ugra:
+  nome: 'Ugra (Project 1886)'
+  en: >-
+    The Project 1886 ships (Ugra to NATO) are floating bases for the submarines of the squadrons (eskadras); in the
+    Mediterranean they work with the 5th Eskadra. They have a long merchant-style hull, 141.4 meters by 17.7, with a
+    large crane amidships, a round funnel and about 9,650 tons at full load. For defense they carry four twin 57 mm
+    mounts, two forward and two aft. The dimensions come from secondary sources and should be taken as an estimate.
+  uso_en: >-
+    In the game it is big and slow, 17 knots at most, with a single passive bow sonar; it never gives chase. It is
+    easy to hear (168 dB at full speed), with the diesel lines and the 50 Hz electrical supply of Soviet ships. At
+    anchor with a submarine alongside, as in the mission “The Anchorage”, the danger is the guard ships, not the
+    tender itself. On the ESM it shows the Soviet ships' radars, including the fire-control set of its guns.
+  fonti:
+    - 'extracted/navi/ugra/RAPPORTO.md'
+    - 'docs/17_libreria_missioni.md (LIB-S15)'
+    - 'libretto.toml [ugra]'
+    - 'acustica.toml (firme.ugra, suite.ugra)'
+    - 'emettitori.toml (suite.ugra)'
+    - 'classi.toml [ugra]'
+    - 'engine/missioni/src/missione_reazioni.cpp (auxiliaries do not shadow)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '4 twin 57 mm'
+    fonte: 'extracted/navi/ugra/RAPPORTO.md; libretto.toml [ugra]'
+
+radar.top_plate:
+  nome: 'Top Plate (Fregat-M)'
+  en: >-
+    Top Plate is the NATO reporting name for the MR-710/750 “Fregat-M/MA” three-dimensional air search radar, of the
+    same family as the Top Steer (MR-700 “Fregat”). It works in D/E band, with the antenna turning once every 5 or 10
+    seconds (12 or 6 rpm) and a range of 150-300 km against aircraft. In 1989 it is on the newest Soviet units: on
+    Frunze and Kalinin it sits on the after mast, and the game fits it to the Udaloys, in D band around 1.5 GHz, with
+    one sweep every 5 seconds and the antenna at 35 meters.
+  uso_en: >-
+    On the ESM the signature is unique: one pass every 5 seconds in D band means an Udaloy, which keeps it on from the
+    start like every Soviet ship on search. Rarely, the receiver mistakes it for the other D-band radar, the
+    Type 967/968 or the DRBV 22. Below 2 GHz the WLR-8 intercepts a little less reliably, but with the antenna at 35
+    meters you hear it out to about 20 miles. Against the periscope it sees little, one mile in a calm sea and nothing
+    in sea state 4, a snorkel at 4 miles: what sees you is the ship's navigation radar and its Polinom sonar.
+  fonti:
+    - 'dossier 11 §1.2 [WPSLAVA] [RTTOP], §2, §3.4, §6.1 and §6.3'
+    - 'dossier 01 §7.4'
+    - 'extracted/navi/kirov/RAPPORTO.md (Frunze and Kalinin)'
+    - 'emettitori.toml (radar.top_plate, suite.udaloy, esm.wlr8)'
+
+radar.spy1a:
+  nome: 'AN/SPY-1A'
+  en: >-
+    The AN/SPY-1A is the radar of the Aegis system on the Ticonderoga-class cruisers: fifteen were in service at the
+    end of 1989, but only the first twelve (CG-47 to CG-58) had it, because from CG-59 Princeton on the ships have the
+    SPY-1B. It has no rotating antenna: four fixed octagonal panels, two on the forward deckhouse and two on the after
+    one above the hangar. On board it works with the SPS-49 air search radar, the SPS-55 surface radar and the SPQ-9.
+    In the game it is in E band, around 2.5 GHz, with the panels at 20 meters; the 1989 game did not have the SPY-1,
+    which arrives with the Enhanced.
+  uso_en: >-
+    On the ESM the game renders it as one pass per second: a unique signature, although by mistake it can be taken for
+    the SPS-48 or the Head Net-C in the same band. NATO ships start with only their navigation radar, so if you hear
+    it the group knows it has been detected or is on alert. You hear it out to about 16 miles. If you play the Alfa it
+    is also a threat: it sees a periscope at about 2 miles in a calm sea and half a mile in sea state 4, a snorkel at
+    6, and with one pass per second even a 10-second exposure gives it ten chances.
+  fonti:
+    - 'dossier 32 §2'
+    - 'dossier 11 §1.1 (note), §3.2, §5.3, §6.2 and §6.3'
+    - 'extracted/navi/ticonderoga/RAPPORTO.md'
+    - 'libretto.toml [ticonderoga]'
+    - 'tools/pipeline/emettitori.py (fits of work lots 1 and 2)'
+    - 'emettitori.toml (radar.spy1a, suite.ticonderoga)'
+    - 'Wikipedia EN “Ticonderoga-class cruiser”; FAS “AN/SPY-1” (accessed December 14, 2026)'
+
+radar.tipo967:
+  nome: 'Type 967/968'
+  en: >-
+    The Type 967/968 is the surveillance radar of the Royal Navy's Type 22 frigates, on top of the forward tower; the
+    same ship carries the two Type 910s, forward and aft, and the Sea Wolf missiles. Both series of the class carry
+    it, Batch 1 and Batch 2. In the game it is an air search radar in D band, around 1.5 GHz, with one sweep every 2
+    seconds and the antenna at 22 meters.
+  uso_en: >-
+    On the ESM it is a unique D-band signature, one pass every 2 seconds, rarely mistaken for the Top Plate or the
+    DRBV 22. The WLR-8 hears it out to about 17 miles; the Alfa's Bukhta, which starts at 2 GHz, does not hear it at
+    all, which is a problem, because against a periscope it reaches about a mile and a half in a calm sea, half a mile
+    in sea state 4, and it sees a snorkel at 5. As on other NATO ships, it comes on when the group knows it has been
+    detected.
+  fonti:
+    - 'dossier 32 §4'
+    - 'dossier 11 §3.2, §6.2 and §6.3'
+    - 'extracted/navi/type22/RAPPORTO.md'
+    - 'extracted/navi/type22b2/RAPPORTO.md'
+    - 'libretto.toml [type22] [type22b2]'
+    - 'tools/pipeline/emettitori.py (fits of work lots 1 and 2)'
+    - 'emettitori.toml (radar.tipo967, suite.type22, suite.type22b2, esm.bukhta)'
+
+radar.tipo1006:
+  nome: 'Type 1006'
+  en: >-
+    The Type 1006 is a Kelvin Hughes I-band navigation and surface search radar. In the game the Type 22 frigates
+    carry it, with the antenna at 20 meters and one sweep every 2.5 seconds, and it is the radar the ship keeps on
+    even in quiet transit. The recognition book also lists it on the Trafalgar submarines, which in the game
+    however use the BPS-15 model.
+  uso_en: >-
+    On the ESM it blends in with the other I-band navigation radars, civilian and Soviet included, and the receiver
+    sometimes shows only the generic class. You hear it out to about 15 miles. If you play the Alfa it is the Type
+    22's most dangerous radar: it sees a periscope at about 4 miles in a calm sea, one and a half in sea state 4, a
+    snorkel at 9. When the bearing matches a British frigate, keep your exposures short.
+  fonti:
+    - 'dossier 11 §1.5, §2, §6.1 and §6.3'
+    - 'libretto.toml [type22] [trafalgar]'
+    - 'tools/pipeline/emettitori.py (fits of work lots 1 and 2)'
+    - 'emettitori.toml (radar.tipo1006, suite.type22)'
+
+radar.sea_giraffe:
+  nome: 'Sea Giraffe 50HC'
+  en: >-
+    The Sea Giraffe 50HC is the search radar of the Swedish Stockholm-class corvettes, Stockholm and Malmö of 1985,
+    which pair it with a navigation radar and the 9LV200 fire-control director. In the 1980s it sits on top of a
+    slender mast; the enclosed tower will come with the 2000-2002 modernization. In the game it is an air search radar
+    in G band, around 5 GHz, with one sweep every second and a half and the antenna at 22 meters.
+  uso_en: >-
+    On the ESM it is a unique signature that means a Swedish corvette: the American SPS-10/67 is also in G band, but
+    it turns much more slowly. You hear it out to about 17 miles. It turns fast and sees a periscope at about 2 miles
+    in a calm sea, half a mile in sea state 4, a snorkel at 6: near a Stockholm hunting with its VDS, raise the
+    periscope seldom and briefly.
+  fonti:
+    - 'dossier 35 §1 and §2'
+    - 'dossier 11 §6.1 and §6.3'
+    - 'extracted/navi/stockholm/RAPPORTO.md'
+    - 'libretto.toml [stockholm]'
+    - 'tools/pipeline/emettitori.py (Stockholm fit)'
+    - 'emettitori.toml (radar.sea_giraffe, suite.stockholm)'
+
+radar.sps43:
+  nome: 'AN/SPS-43A'
+  en: >-
+    The AN/SPS-43A is an air search radar in B band, the long-range search band of the SPS-40. In the game it is
+    carried by the carrier Kitty Hawk as she was in March 1984, together with the three-dimensional SPS-48C and the
+    SPS-10 surface radar. The antenna turns once every 6 seconds, about 30 meters above the sea. Like the other
+    long-wave radars it is built for distant aircraft, not for small objects on the water.
+  uso_en: >-
+    It does not see a periscope, and a snorkel only at a couple of miles: for you it is mostly a telltale. On the ESM
+    the B-band signature is unique, but the receiver can mistake it for the SPS-40; you hear it out to about 19 miles,
+    and it means the carrier group has given up radar silence. The Alfa's Bukhta hears nothing below 2 GHz: for a
+    Soviet boat this radar does not exist.
+  fonti:
+    - 'dossier 11 §0.1, §3.2, §6.1 and §6.3'
+    - 'dossier 35 §1'
+    - 'extracted/navi/kitty_hawk/RAPPORTO.md (LIB-S17, March 1984)'
+    - 'libretto.toml [kitty_hawk]'
+    - 'tools/pipeline/emettitori.py (Kitty Hawk fit in 1984)'
+    - 'emettitori.toml (radar.sps43, suite.kitty_hawk, esm.bukhta)'
+
+radar.terma:
+  nome: 'Terma (navigation radar)'
+  en: >-
+    The Terma is the navigation radar of the Swedish Näcken submarines (A14), three boats of 1980-81, on top of the
+    mast. It works in I band, with one sweep every 3 seconds and the antenna about 7 meters above the water. It is
+    used for navigation and for a quick look at the surface: in the game it sees ships out to about 10 miles.
+  uso_en: >-
+    In the game an AI submarine starts in radar silence and switches it on only if the mission calls for it: hearing
+    it is rare. On the ESM it blends in with the other I-band navigation radars, and with the antenna so low you only
+    hear it out to about 10 miles; a bearing where there is no ship suggests a boat at periscope depth. It does not
+    see your periscope head, but it sees ships and a surfaced boat.
+  fonti:
+    - 'dossier 35 §1'
+    - 'dossier 11 §3.4 and §6.3'
+    - 'extracted/navi/nacken/RAPPORTO.md'
+    - 'libretto.toml [nacken]'
+    - 'tools/pipeline/emettitori.py (Näcken fit)'
+    - 'emettitori.toml (radar.terma, suite.nacken)'
+
+radar.calypso:
+  nome: 'Calypso II (DRUA 33)'
+  en: >-
+    The Calypso II (DRUA 33) is the navigation radar of the Bundesmarine's Type 206A submarines, and in the game the
+    whole Type 206 class carries it, the small Baltic boats: in 1989 there are eighteen, and three have already
+    completed conversion to the 206A version. It works in I band, with one sweep every 3 seconds and the antenna about
+    7 meters above the water. In the game it sees ships out to about 10 miles.
+  uso_en: >-
+    Like the other AI submarine radars it stays off unless the mission switches it on. On the ESM it is an I-band
+    navigation signature like many others, heard only out to about 10 miles; if the bearing leads to no ship, there is
+    probably a boat at periscope depth. It does not see the periscope head, but it does see a surfaced boat.
+  fonti:
+    - 'dossier 32 §5'
+    - 'dossier 11 §3.4 and §6.3'
+    - 'tools/pipeline/emettitori.py (Type 206A fit)'
+    - 'emettitori.toml (radar.calypso, suite.type206)'
+    - 'libretto.toml [type206]'
+
+radar.drbv22:
+  nome: 'DRBV 22'
+  en: >-
+    The DRBV 22 is the air search radar of the Norwegian Oslo frigates, five ships of 1966-67 built to a design
+    derived from the American Dealey class. It sits on the forward superstructure, alongside a Decca navigation radar
+    and the Mk 91 fire-control director. In the game it works in D band, around 1.5 GHz, with one sweep every 4
+    seconds and the antenna at 30 meters.
+  uso_en: >-
+    On the ESM it is a unique D-band signature, one pass every 4 seconds, rarely mistaken for the Top Plate or the
+    Type 967/968. The WLR-8 hears it out to about 19 miles; the Alfa's Bukhta does not, because it lies below 2 GHz.
+    Against the periscope it sees one mile in a calm sea and nothing in sea state 4, a snorkel at 4 miles: to see you
+    the Oslo needs its navigation radar, and to hit you its sonar and the Terne III.
+  fonti:
+    - 'dossier 35 §1'
+    - 'dossier 11 §6.1 and §6.3'
+    - 'extracted/navi/oslo/RAPPORTO.md'
+    - 'libretto.toml [oslo]'
+    - 'tools/pipeline/emettitori.py (Oslo fit)'
+    - 'emettitori.toml (radar.drbv22, suite.oslo, esm.bukhta)'
+
+esm.dr2000:
+  nome: 'DR-2000U'
+  en: >-
+    The DR-2000U is the Thomson-CSF ESM receiver of the Bundesmarine's Type 206A submarines, fitted together with the
+    SARIE. Its performance is not public: the game estimates it halfway between the American WLR-8 and the Soviet
+    Bukhta. It covers 2 to 18 GHz, with an intercept probability of 0.8 per pass and a bearing error of about 6
+    degrees in I/J band and 10 in E-H; the antenna is 1.5 meters above the water. In the game every Type 206 uses it.
+  uso_en: >-
+    It is the ESM of an AI boat: it works only when the 206 has its periscope head or mast up, and on hostile radars
+    it gives a bearing-only contact. If you play the Alfa and the 206 is on the other side, it hears your Snoop
+    farther away than your radar can see it: use it sparingly. Like the Bukhta it is deaf below 2 GHz, so it does not
+    hear the B, C and D-band air search radars.
+  fonti:
+    - 'dossier 32 §5'
+    - 'dossier 11 §4.2, §4.3 and §6.3'
+    - 'tools/pipeline/emettitori.py (Type 206A: DR-2000U with SARIE, Seaforces and Los Barcos de Eugenio; performance ESTIMATE)'
+    - 'emettitori.toml (esm.dr2000, esm_di)'
+    - 'engine/missioni/src/missione.cpp (AI ESM)'

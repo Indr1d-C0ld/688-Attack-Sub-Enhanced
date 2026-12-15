@@ -19,6 +19,7 @@ extern "C" {
 #include "lualib.h"
 }
 
+#include "nucleo/lingua.hpp"
 #include "nucleo/luci_navigazione.hpp"
 #include "nucleo/battello.hpp"
 #include "nucleo/classi.hpp"
@@ -49,7 +50,7 @@ std::string intero(int x) { return std::to_string(x); }
 
 KitScenario leggi_kit(const std::string& percorso) {
     std::ifstream f(percorso, std::ios::binary);
-    if (!f) throw std::runtime_error("impossibile aprire " + percorso);
+    if (!f) throw std::runtime_error(trf("impossibile aprire {}", percorso));
     KitScenario k;
     std::string* sezione = nullptr;
     for (std::string r; std::getline(f, r);) {
@@ -494,7 +495,7 @@ int lato(const ScenarioMissione& s) { return s.alfa ? URSS : USA; }
 
 const ModelloClassico& modello_di(const UnitaScenario& u, const DatiScenario& d) {
     const auto it = d.modelli.find(u.giocatore ? "giocatore_" + u.classe : u.classe);
-    if (it == d.modelli.end()) throw std::invalid_argument("manca il modello classico di " + u.classe);
+    if (it == d.modelli.end()) throw std::invalid_argument(trf("manca il modello classico di {}", u.classe));
     return it->second;
 }
 
@@ -586,7 +587,7 @@ double primo_controllo(const RegolaScenario& r) {
 std::string condizione_lua(const ScenarioMissione& s, const CondizioneScenario& c) {
     using T = CondizioneScenario::Tipo;
     const auto zona = [&](const std::string& id) {
-        if (!zona_di(s, id)) throw std::invalid_argument("regola: zona sconosciuta " + id);
+        if (!zona_di(s, id)) throw std::invalid_argument(trf("regola: zona sconosciuta {}", id));
         return "m688.in_cerchio(u, table.unpack(ZONE[" + stringa(id) + "]))";   // la zona si puo' spostare
     };
     switch (c.tipo) {
@@ -604,7 +605,7 @@ std::string condizione_lua(const ScenarioMissione& s, const CondizioneScenario& 
         }
         case T::regola_scattata: {
             const int m = indice_regola(s, c.regola);
-            if (m < 0) throw std::invalid_argument("regola: regola sconosciuta " + c.regola);
+            if (m < 0) throw std::invalid_argument(trf("regola: regola sconosciuta {}", c.regola));
             return "m688.variabile_uguale(u, " + intero(VAR_REGOLE + m) + ", 1)";
         }
         case T::giocatore_sotto_nodi: return "m688.velocita_sotto(u, " + num(c.valore, 2) + ")";
@@ -770,7 +771,7 @@ std::string meteo_lua(const MeteoFissoScenario& m) {
 std::string corpo_azione_lua(const ScenarioMissione& s, const DatiScenario& d, const AzioneScenario& a, int& su) {
     using T = AzioneScenario::Tipo;
     const auto seleziona = [&](int id) {
-        if (!unita_di(s, id)) throw std::invalid_argument("regola: unita' sconosciuta " + intero(id));
+        if (!unita_di(s, id)) throw std::invalid_argument(trf("regola: unita' sconosciuta {}", intero(id)));
         su = id;
         return "    m688.seleziona(u, " + intero(id) + ")\n";
     };
@@ -825,7 +826,7 @@ std::string corpo_azione_lua(const ScenarioMissione& s, const DatiScenario& d, c
         case T::allarme: return "    m688.variabile(u, 11, 1)\n";
         case T::sposta_zona: {
             const ZonaScenario* z = zona_di(s, a.zona);
-            if (!z) throw std::invalid_argument("regola: zona sconosciuta " + a.zona);
+            if (!z) throw std::invalid_argument(trf("regola: zona sconosciuta {}", a.zona));
             return "    ZONE[" + stringa(a.zona) + "] = { " + num(a.punto.x) + ", " + num(a.punto.y) + ", " + num(z->cerchio.r) + " }\n";
         }
         case T::radio: return "    m688.radio(u, " + stringa(a.zona) + ")\n";
@@ -834,18 +835,18 @@ std::string corpo_azione_lua(const ScenarioMissione& s, const DatiScenario& d, c
                    intero(a.codice > 0 ? a.codice : 60) + ")\n";
         case T::avaria: return seleziona(a.unita) + "    m688.avaria(u" + (a.valore == 0 ? std::string(", false") : std::string()) + ")\n";
         case T::rimorchia:
-            if (!unita_di(s, a.bersaglio)) throw std::invalid_argument("regola: unita' sconosciuta " + intero(a.bersaglio));
+            if (!unita_di(s, a.bersaglio)) throw std::invalid_argument(trf("regola: unita' sconosciuta {}", intero(a.bersaglio)));
             return seleziona(a.unita) + "    m688.rimorchia(u, " + intero(a.bersaglio) + ", " + num(a.velocita > 0.0 ? a.velocita : 6.0, 1) +
                    ", " + intero(a.valore > 0 ? a.valore : 300) + ")\n";
         case T::molla_rimorchio: return seleziona(a.unita) + "    m688.molla_rimorchio(u)\n";
         case T::esercitazione: return seleziona(a.unita) + "    m688.esercitazione(u" + (a.valore == 0 ? std::string(", false") : std::string()) + ")\n";
         case T::attacca_unita:
-            if (!unita_di(s, a.bersaglio)) throw std::invalid_argument("regola: unita' sconosciuta " + intero(a.bersaglio));
+            if (!unita_di(s, a.bersaglio)) throw std::invalid_argument(trf("regola: unita' sconosciuta {}", intero(a.bersaglio)));
             return seleziona(a.unita) + "    m688.attacca_unita(u, " + intero(a.bersaglio) + (a.valore != 0 ? std::string(", true") : std::string()) + ")\n";
         case T::lancia_missile: {
             const auto g = std::find_if(s.unita.begin(), s.unita.end(), [](const UnitaScenario& v) { return v.giocatore; });
             const int b = a.bersaglio >= 0 ? a.bersaglio : g != s.unita.end() ? g->id : 0;
-            if (!unita_di(s, b)) throw std::invalid_argument("regola: unita' sconosciuta " + intero(b));
+            if (!unita_di(s, b)) throw std::invalid_argument(trf("regola: unita' sconosciuta {}", intero(b)));
             std::string t = seleziona(a.unita) + "    m688.bersaglio(u, " + intero(b) + ")\n    m688.salva_modello(u)\n";
             for (int i = 0; i < std::max(1, a.valore); ++i) t += "    m688.lancio_missile(u)\n";
             return t;
@@ -1602,7 +1603,8 @@ std::string comportamenti_rapide(int versione) {
 }  // namespace
 
 std::string scrivi_missione_lua(const ScenarioMissione& sc, const DatiScenario& d) {
-    if (sc.unita.empty() || !sc.unita[0].giocatore) throw std::invalid_argument("scenario senza il giocatore come prima unita'");
+    using testo_lua::num;   // il numero del file Lua, non quello di nucleo/lingua (stessa firma)
+    if (sc.unita.empty() || !sc.unita[0].giocatore) throw std::invalid_argument(tr("scenario senza il giocatore come prima unita'"));
     const int lato_ = lato(sc), ostile_ = 1 - lato_;
     const bool v1 = sc.libreria == 1;
     const int par = std::clamp(sc.paranoia, 0, 3), dif = std::clamp(sc.difficolta, 1, 5);
@@ -1902,7 +1904,7 @@ std::optional<ScenarioMissione> leggi_scenario(const std::string& testo) {
     if (!l.tabella(m, "editor")) return std::nullopt;
     const int e = lua_gettop(L);
     if (l.intero(e, "formato_editor") > FORMATO_EDITOR)
-        throw std::runtime_error("scenario: formato dell'editor " + std::to_string(l.intero(e, "formato_editor")) + ", piu' nuovo di questo gioco");
+        throw std::runtime_error(trf("scenario: formato dell'editor {}, piu' nuovo di questo gioco", std::to_string(l.intero(e, "formato_editor"))));
     if (!l.tabella(e, "scenario")) return std::nullopt;
     return leggi_tabella(l, lua_gettop(L));
 }
@@ -1912,7 +1914,7 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
     std::vector<std::string> n;
     const auto leggi = [](const std::filesystem::path& p) {
         std::ifstream f(p, std::ios::binary);
-        if (!f) throw std::runtime_error("impossibile aprire " + p.string());
+        if (!f) throw std::runtime_error(trf("impossibile aprire {}", p.string()));
         return std::string{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     };
     const DatiScenario d = carica_dati_scenario(dati);
@@ -1941,7 +1943,7 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
     s.libreria = 2;
     s.esito_fine = d.esito_fine;
     s.esito_tempo = d.esito_tempo;
-    if (l.stringa(t, "lato") == "due_giocatori") n.push_back("missione per due giocatori: si gioca col 688");
+    if (l.stringa(t, "lato") == "due_giocatori") n.push_back(tr("missione per due giocatori: si gioca col 688"));
     // carico: dotazione nell'ordine delle famiglie, tubi come nell'originale
     if (l.tabella(t, "dotazione")) {
         for (const char* arma : {"mk48", "type53", "harpoon", "tomahawk", "sea_lance", "esca"})
@@ -1963,7 +1965,7 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
         ++numero;
         if (const double p = l.numero(v, "probabilita"); p > meglio) { meglio = p; scelta = numero; }
     });
-    if (numero > 1) n.push_back("variante " + std::to_string(scelta) + " di " + std::to_string(numero) + ", la piu' probabile");
+    if (numero > 1) n.push_back(trf("variante {} di {}, la piu' probabile", std::to_string(scelta), std::to_string(numero)));
     int k = 0;
     std::vector<UnitaScenario> unita;
     l.elenco(t, "varianti", [&](int v) {
@@ -1985,7 +1987,7 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
             u.non_combattente = (u.flag & 0x40) != 0;
             const bool categoria = u.categoria == "sottomarino" || u.categoria == "nave" || u.categoria == "aereo";
             if (!categoria || (u.flag & 0x80) || !d.modelli.count(u.giocatore ? "giocatore_" + u.classe : u.classe)) {
-                n.push_back("unita' " + std::to_string(u.id) + " (" + u.classe + ") lasciata fuori: senza modello per l'editor");
+                n.push_back(trf("unita' {} ({}) lasciata fuori: senza modello per l'editor", std::to_string(u.id), u.classe));
                 return;
             }
             if (u.giocatore) {
@@ -2009,7 +2011,7 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
     for (std::size_t i = 1; i < unita.size(); ++i)
         if (unita[i].giocatore) {
             unita[i].giocatore = false;
-            n.push_back("secondo giocatore (unita' " + std::to_string(unita[i].id) + ") diventato un'unita' dell'IA");
+            n.push_back(trf("secondo giocatore (unita' {}) diventato un'unita' dell'IA", std::to_string(unita[i].id)));
             if (unita[i].categoria == "sottomarino") unita[i].comportamento = "R_sottomarino";
         }
     if (unita.empty() || !unita[0].giocatore) throw std::runtime_error(id + ": nessun battello del giocatore");
@@ -2030,13 +2032,13 @@ ScenarioMissione scenario_da_originale(const std::string& cartella, const std::s
             x.id = lo.stringa(i, "id");
             x.tipo = lo.stringa(i, "tipo");
             if (!TIPI.count(x.tipo)) {
-                n.push_back("obiettivo «" + x.id + "» lasciato fuori: dipende dagli script originali");
+                n.push_back(trf("obiettivo «{}» lasciato fuori: dipende dagli script originali", x.id));
                 return;
             }
             for (const int u : lo.interi(i, "unita"))
                 if (ids.count(u)) x.unita.push_back(u);
             if ((x.tipo == "affondare" || x.tipo == "proteggere" || x.tipo == "scoprire") && x.unita.empty()) {
-                n.push_back("obiettivo «" + x.id + "» lasciato fuori: le sue unita' non sono in questa variante");
+                n.push_back(trf("obiettivo «{}» lasciato fuori: le sue unita' non sono in questa variante", x.id));
                 return;
             }
             x.minimo = lo.intero(i, "minimo", -1);
@@ -2105,14 +2107,14 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
     };
     // missione
     if (s.situazione != "pace" && s.situazione != "crisi" && s.situazione != "guerra")
-        avviso(G::errore, "situazione", "situazione sconosciuta: " + s.situazione);
+        avviso(G::errore, "situazione", trf("situazione sconosciuta: {}", s.situazione));
     if (s.situazione_luogo)
         for (const std::string* x : {&s.situazione_luogo->usa, &s.situazione_luogo->urss})
-            if (*x != "pace" && *x != "crisi" && *x != "guerra") avviso(G::errore, "situazione_luogo", "situazione col luogo sconosciuta: " + *x);
-    if (s.paranoia < 0 || s.paranoia > 3) avviso(G::errore, "paranoia", "paranoia fuori da 0-3");
-    if (s.difficolta < 1 || s.difficolta > 5) avviso(G::errore, "difficolta", "difficolta' fuori da 1-5");
-    if (s.durata_s < 600.0) avviso(G::attenzione, "durata", "la missione dura meno di 10 minuti");
-    if (s.carico.tubi.empty()) avviso(G::errore, "tubi", "nessun tubo di lancio");
+            if (*x != "pace" && *x != "crisi" && *x != "guerra") avviso(G::errore, "situazione_luogo", trf("situazione col luogo sconosciuta: {}", *x));
+    if (s.paranoia < 0 || s.paranoia > 3) avviso(G::errore, "paranoia", tr("paranoia fuori da 0-3"));
+    if (s.difficolta < 1 || s.difficolta > 5) avviso(G::errore, "difficolta", tr("difficolta' fuori da 1-5"));
+    if (s.durata_s < 600.0) avviso(G::attenzione, "durata", tr("la missione dura meno di 10 minuti"));
+    if (s.carico.tubi.empty()) avviso(G::errore, "tubi", tr("nessun tubo di lancio"));
     // unita'
     int giocatori = 0;
     std::set<int> ids;
@@ -2120,19 +2122,19 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
         const auto& u = s.unita[i];
         if (u.giocatore) {
             ++giocatori;
-            if (i != 0) avviso(G::errore, "giocatore_non_primo", "il battello del giocatore deve essere la prima unita'", u.id);
+            if (i != 0) avviso(G::errore, "giocatore_non_primo", tr("il battello del giocatore deve essere la prima unita'"), u.id);
         }
-        if (!ids.insert(u.id).second) avviso(G::errore, "id_doppio", "due unita' con l'id " + std::to_string(u.id), u.id);
+        if (!ids.insert(u.id).second) avviso(G::errore, "id_doppio", trf("due unita' con l'id {}", std::to_string(u.id)), u.id);
         if (!d.modelli.count(u.giocatore ? "giocatore_" + u.classe : u.classe))
-            avviso(G::errore, "classe", "classe senza modello del livello classico: " + u.classe, u.id);
+            avviso(G::errore, "classe", trf("classe senza modello del livello classico: {}", u.classe), u.id);
         if (u.categoria != "sottomarino" && u.categoria != "nave" && u.categoria != "aereo")
-            avviso(G::errore, "categoria", "categoria sconosciuta: " + u.categoria, u.id);
+            avviso(G::errore, "categoria", trf("categoria sconosciuta: {}", u.categoria), u.id);
         if (u.comportamento != "" && u.comportamento != "R_nave" && u.comportamento != "R_sottomarino" && u.comportamento != "R_aereo" &&
             !((u.comportamento == "R_pedina" || u.comportamento == "R_pedina_vicino") && s.libreria == 2))
-            avviso(G::errore, "comportamento", "comportamento sconosciuto: " + u.comportamento, u.id);
+            avviso(G::errore, "comportamento", trf("comportamento sconosciuto: {}", u.comportamento), u.id);
         if (u.categoria != "aereo") {
             if (!in_carta(u.pos) || f.profondita(u.pos) < minima(u))
-                avviso(G::errore, "terra", u.classe + " " + std::to_string(u.id) + " sulla terra o in acqua troppo bassa", u.id);
+                avviso(G::errore, "terra", trf("{} {} sulla terra o in acqua troppo bassa", u.classe, std::to_string(u.id)), u.id);
             Vec2 a = u.pos;
             for (const auto& p : u.punti) {
                 const double l = distanza(a, p);
@@ -2144,126 +2146,126 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
                     libera = in_carta(q) && f.profondita(q) >= minima(u);
                 }
                 if (!libera) {
-                    avviso(G::attenzione, "rotta_su_terra", "la rotta di " + u.classe + " " + std::to_string(u.id) + " passa sulla terra o nel bassofondo", u.id);
+                    avviso(G::attenzione, "rotta_su_terra", trf("la rotta di {} {} passa sulla terra o nel bassofondo", u.classe, std::to_string(u.id)), u.id);
                     break;
                 }
                 a = p;
             }
         }
         if (!u.entra_con.empty() && indice_regola(s, u.entra_con) < 0)
-            avviso(G::errore, "riserva", "unita' di riserva con una regola sconosciuta: " + u.entra_con, u.id);
-        if (u.giocatore && !u.entra_con.empty()) avviso(G::errore, "riserva", "il giocatore non puo' essere di riserva", u.id);
+            avviso(G::errore, "riserva", trf("unita' di riserva con una regola sconosciuta: {}", u.entra_con), u.id);
+        if (u.giocatore && !u.entra_con.empty()) avviso(G::errore, "riserva", tr("il giocatore non puo' essere di riserva"), u.id);
         if (!u.stato.empty() && u.stato != "avaria" && u.stato != "incagliata" && u.stato != "relitto")
-            avviso(G::errore, "stato", "stato sconosciuto: " + u.stato + " (avaria, incagliata o relitto)", u.id);
-        if (!u.stato.empty() && u.giocatore) avviso(G::errore, "stato", "il battello del giocatore non parte in avaria", u.id);
+            avviso(G::errore, "stato", trf("stato sconosciuto: {} (avaria, incagliata o relitto)", u.stato), u.id);
+        if (!u.stato.empty() && u.giocatore) avviso(G::errore, "stato", tr("il battello del giocatore non parte in avaria"), u.id);
         if (!u.emcon.empty() && u.emcon != "silenzio" && u.emcon != "navigazione" && u.emcon != "ricerca" && u.emcon != "intermittente" &&
             u.emcon != "ingaggio")
-            avviso(G::errore, "emcon", "EMCON sconosciuto: " + u.emcon + " (silenzio, navigazione, ricerca, intermittente, ingaggio)", u.id);
+            avviso(G::errore, "emcon", trf("EMCON sconosciuto: {} (silenzio, navigazione, ricerca, intermittente, ingaggio)", u.emcon), u.id);
         if (!u.luci.empty()) {   // le luci di navigazione (docs/27)
             bool ok = false;
             luci::stato_da_nome(u.luci, &ok);
-            if (!ok) avviso(G::errore, "luci", "luci sconosciute: " + u.luci + " (moto, fonda, pesca, manovra_limitata, non_governa, spente)", u.id);
+            if (!ok) avviso(G::errore, "luci", trf("luci sconosciute: {} (moto, fonda, pesca, manovra_limitata, non_governa, spente)", u.luci), u.id);
         }
         if (!u.cisterne.empty() && u.cisterne != "zavorra" && u.cisterne != "zavorra_inerte")
-            avviso(G::errore, "cisterne", "cisterne sconosciute: " + u.cisterne + " (zavorra, zavorra_inerte; vuoto: cariche)", u.id);
+            avviso(G::errore, "cisterne", trf("cisterne sconosciute: {} (zavorra, zavorra_inerte; vuoto: cariche)", u.cisterne), u.id);
         else if (!u.cisterne.empty() && !u.classe.starts_with("petroliera"))
-            avviso(G::attenzione, "cisterne", "le cisterne contano solo per le petroliere", u.id);
+            avviso(G::attenzione, "cisterne", tr("le cisterne contano solo per le petroliere"), u.id);
         if (!u.giocatore && u.id == 1 && s.libreria == 2)   // missione.cpp: gli id 0 e 1 sono i due giocatori dell'originale
-            avviso(G::attenzione, "id_1", "l'id 1 e' del secondo giocatore dell'originale: meglio partire da 2", u.id);
+            avviso(G::attenzione, "id_1", tr("l'id 1 e' del secondo giocatore dell'originale: meglio partire da 2"), u.id);
     }
-    if (giocatori == 0) avviso(G::errore, "senza_giocatore", "nessun battello del giocatore");
-    if (giocatori > 1) avviso(G::errore, "giocatori", "piu' di un battello del giocatore");
+    if (giocatori == 0) avviso(G::errore, "senza_giocatore", tr("nessun battello del giocatore"));
+    if (giocatori > 1) avviso(G::errore, "giocatori", tr("piu' di un battello del giocatore"));
     if (!s.unita.empty() && s.unita[0].giocatore && s.unita[0].classe != (s.alfa ? "alfa" : "los_angeles"))
-        avviso(G::attenzione, "classe_giocatore", "il battello del giocatore non e' della parte scelta");
+        avviso(G::attenzione, "classe_giocatore", tr("il battello del giocatore non e' della parte scelta"));
     // obiettivi
     static const std::set<std::string> TIPI = {"affondare", "proteggere", "raggiungere", "scoprire", "non_essere_scoperto",
                                                "sopravvivere", "variabile", "esito", "minare", "contatto", "foto", "zona_inviolata",
                                                "colpire", "tlam", "scatola", "identificare", "telemetro", "rotta_stimata"};
     for (const auto& o : s.obiettivi) {
-        if (!TIPI.count(o.tipo)) avviso(G::errore, "obiettivo_tipo", "obiettivo di tipo sconosciuto: " + o.tipo, -1, o.id);
+        if (!TIPI.count(o.tipo)) avviso(G::errore, "obiettivo_tipo", trf("obiettivo di tipo sconosciuto: {}", o.tipo), -1, o.id);
         if (o.tipo == "scatola" && !o.massima.empty() && o.massima != "piccola" && o.massima != "media" && o.massima != "grande")
-            avviso(G::errore, "obiettivo_scatola", "l'obiettivo " + o.id + " ha una taglia sconosciuta: " + o.massima, -1, o.id);
+            avviso(G::errore, "obiettivo_scatola", trf("l'obiettivo {} ha una taglia sconosciuta: {}", o.id, o.massima), -1, o.id);
         if (o.tipo == "tlam" && !o.missione.empty() &&
             std::none_of(s.tlam.begin(), s.tlam.end(), [&](const TlamScenario& x) { return x.id == o.missione; }))
-            avviso(G::errore, "obiettivo_tlam", "l'obiettivo " + o.id + " nomina la missione TLAM " + o.missione + " che non e' in libreria", -1, o.id);
+            avviso(G::errore, "obiettivo_tlam", trf("l'obiettivo {} nomina la missione TLAM {} che non e' in libreria", o.id, o.missione), -1, o.id);
         for (const int id : o.unita)
-            if (!ids.count(id)) avviso(G::errore, "obiettivo_unita", "l'obiettivo " + o.id + " nomina l'unita' " + std::to_string(id) + " che non c'e'", -1, o.id);
+            if (!ids.count(id)) avviso(G::errore, "obiettivo_unita", trf("l'obiettivo {} nomina l'unita' {} che non c'e'", o.id, std::to_string(id)), -1, o.id);
         if ((o.tipo == "affondare" || o.tipo == "proteggere" || o.tipo == "scoprire" || o.tipo == "contatto" || o.tipo == "foto" ||
              o.tipo == "colpire" || o.tipo == "identificare") &&
             o.unita.empty())
-            avviso(G::errore, "obiettivo_senza_unita", "l'obiettivo " + o.id + " non ha unita'", -1, o.id);
+            avviso(G::errore, "obiettivo_senza_unita", trf("l'obiettivo {} non ha unita'", o.id), -1, o.id);
         if (o.tipo == "raggiungere" && !o.cerchio && (o.unita.empty() || o.distanza_m <= 0.0))   // una zona, o un'unita' in moto
-            avviso(G::errore, "obiettivo_senza_zona", "l'obiettivo " + o.id + " non ha la zona ne' l'unita' con la distanza", -1, o.id);
-        if (o.tipo == "zona_inviolata" && !o.cerchio) avviso(G::errore, "obiettivo_senza_zona", "l'obiettivo " + o.id + " non ha la zona", -1, o.id);
+            avviso(G::errore, "obiettivo_senza_zona", trf("l'obiettivo {} non ha la zona ne' l'unita' con la distanza", o.id), -1, o.id);
+        if (o.tipo == "zona_inviolata" && !o.cerchio) avviso(G::errore, "obiettivo_senza_zona", trf("l'obiettivo {} non ha la zona", o.id), -1, o.id);
         if (o.tipo == "zona_inviolata" && !o.parte.empty() && o.parte != "ostile" && o.parte != "amica" && o.parte != "neutrale")
-            avviso(G::errore, "obiettivo_parte", "l'obiettivo " + o.id + " ha una parte sconosciuta: " + o.parte, -1, o.id);
-        if (o.tipo == "contatto" && o.minuti <= 0.0) avviso(G::errore, "obiettivo_minuti", "l'obiettivo " + o.id + " non dice quanti minuti", -1, o.id);
+            avviso(G::errore, "obiettivo_parte", trf("l'obiettivo {} ha una parte sconosciuta: {}", o.id, o.parte), -1, o.id);
+        if (o.tipo == "contatto" && o.minuti <= 0.0) avviso(G::errore, "obiettivo_minuti", trf("l'obiettivo {} non dice quanti minuti", o.id), -1, o.id);
         // il telemetro e la rotta stimata (docs/25, I13 e I14): l'errore massimo, relativo per la distanza, in gradi per la rotta
         if ((o.tipo == "telemetro" || o.tipo == "rotta_stimata") && o.errore <= 0.0)
-            avviso(G::errore, "obiettivo_errore", "l'obiettivo " + o.id + " non dice l'errore massimo", -1, o.id);
+            avviso(G::errore, "obiettivo_errore", trf("l'obiettivo {} non dice l'errore massimo", o.id), -1, o.id);
         if (o.tipo == "telemetro" && o.errore >= 1.0)
-            avviso(G::attenzione, "obiettivo_errore", "l'obiettivo " + o.id + ": l'errore del telemetro e' una frazione (0,1 = 10%)", -1, o.id);
+            avviso(G::attenzione, "obiettivo_errore", trf("l'obiettivo {}: l'errore del telemetro e' una frazione (0,1 = 10%)", o.id), -1, o.id);
         if (o.tipo == "rotta_stimata" && o.errore > 90.0)
-            avviso(G::attenzione, "obiettivo_errore", "l'obiettivo " + o.id + ": l'errore sulla rotta oltre 90 gradi non distingue niente", -1, o.id);
+            avviso(G::attenzione, "obiettivo_errore", trf("l'obiettivo {}: l'errore sulla rotta oltre 90 gradi non distingue niente", o.id), -1, o.id);
         if ((o.tipo == "identificare" || o.tipo == "telemetro" || o.tipo == "rotta_stimata") && o.minimo == 0)
-            avviso(G::attenzione, "obiettivo_minimo", "l'obiettivo " + o.id + " ha minimo 0: e' gia' raggiunto", -1, o.id);
-        if (o.tipo == "variabile" && o.indice < 0) avviso(G::errore, "obiettivo_variabile", "l'obiettivo " + o.id + " non dice quale variabile", -1, o.id);
+            avviso(G::attenzione, "obiettivo_minimo", trf("l'obiettivo {} ha minimo 0: e' gia' raggiunto", o.id), -1, o.id);
+        if (o.tipo == "variabile" && o.indice < 0) avviso(G::errore, "obiettivo_variabile", trf("l'obiettivo {} non dice quale variabile", o.id), -1, o.id);
         if (o.cerchio && !in_carta({o.cerchio->x, o.cerchio->y}))
-            avviso(G::attenzione, "obiettivo_fuori", "la zona dell'obiettivo " + o.id + " e' fuori dalla carta", -1, o.id);
+            avviso(G::attenzione, "obiettivo_fuori", trf("la zona dell'obiettivo {} e' fuori dalla carta", o.id), -1, o.id);
         if (o.tipo == "minare" && o.cerchio && f.profondita({o.cerchio->x, o.cerchio->y}) < 15.0)
-            avviso(G::attenzione, "mine_fondale", "il campo minato " + o.id + " e' in acqua troppo bassa per le mine", -1, o.id);
+            avviso(G::attenzione, "mine_fondale", trf("il campo minato {} e' in acqua troppo bassa per le mine", o.id), -1, o.id);
     }
     // aerei
     for (const auto& a : s.aerei_asw) {
         const UnitaScenario* u = unita_di(s, a.unita);
-        if (!u || u->categoria != "aereo") avviso(G::errore, "aereo", "la voce ASW " + std::to_string(a.unita) + " non e' un aereo", a.unita);
-        if (a.base_unita >= 0 && !unita_di(s, a.base_unita)) avviso(G::errore, "aereo_base", "nave madre sconosciuta", a.unita);
-        if (a.base_unita < 0 && !a.base) avviso(G::attenzione, "aereo_base", "aereo ASW senza base: parte dalla sua posizione", a.unita);
+        if (!u || u->categoria != "aereo") avviso(G::errore, "aereo", trf("la voce ASW {} non e' un aereo", std::to_string(a.unita)), a.unita);
+        if (a.base_unita >= 0 && !unita_di(s, a.base_unita)) avviso(G::errore, "aereo_base", tr("nave madre sconosciuta"), a.unita);
+        if (a.base_unita < 0 && !a.base) avviso(G::attenzione, "aereo_base", tr("aereo ASW senza base: parte dalla sua posizione"), a.unita);
     }
     // zone e regole
     std::set<std::string> zone;
     for (const auto& z : s.zone) {
-        if (!zone.insert(z.id).second) avviso(G::errore, "zona_doppia", "due zone con l'id " + z.id, -1, z.id);
-        if (!in_carta({z.cerchio.x, z.cerchio.y})) avviso(G::attenzione, "zona_fuori", "la zona " + z.id + " e' fuori dalla carta", -1, z.id);
+        if (!zone.insert(z.id).second) avviso(G::errore, "zona_doppia", trf("due zone con l'id {}", z.id), -1, z.id);
+        if (!in_carta({z.cerchio.x, z.cerchio.y})) avviso(G::attenzione, "zona_fuori", trf("la zona {} e' fuori dalla carta", z.id), -1, z.id);
         if (!z.radio.empty() && z.radio != "azione" && z.radio != "libera_asw" && z.radio != "protetta")
-            avviso(G::errore, "zona_radio", "la zona " + z.id + " ha un tipo radio sconosciuto: " + z.radio + " (azione, libera_asw, protetta)", -1, z.id);
-        if (!z.radio.empty() && !s.radio) avviso(G::attenzione, "zona_radio", "la zona " + z.id + " e' della radio, ma la missione non ha la radio", -1, z.id);
+            avviso(G::errore, "zona_radio", trf("la zona {} ha un tipo radio sconosciuto: {} (azione, libera_asw, protetta)", z.id, z.radio), -1, z.id);
+        if (!z.radio.empty() && !s.radio) avviso(G::attenzione, "zona_radio", trf("la zona {} e' della radio, ma la missione non ha la radio", z.id), -1, z.id);
     }
     std::set<std::string> regole;
     for (const auto& r : s.regole) {
-        if (!regole.insert(r.id).second) avviso(G::errore, "regola_doppia", "due regole con l'id " + r.id, -1, r.id);
-        if (r.allora.empty()) avviso(G::attenzione, "regola_vuota", "la regola " + r.id + " non fa niente", -1, r.id);
+        if (!regole.insert(r.id).second) avviso(G::errore, "regola_doppia", trf("due regole con l'id {}", r.id), -1, r.id);
+        if (r.allora.empty()) avviso(G::attenzione, "regola_vuota", trf("la regola {} non fa niente", r.id), -1, r.id);
         std::set<int> soggetti;   // le unita' di cui la regola guarda la posizione: una sola (la regola gira su di lei)
         for (const auto& c : r.quando) {
             using T = CondizioneScenario::Tipo;
             if ((c.tipo == T::giocatore_in_zona || c.tipo == T::giocatore_fuori_zona || c.tipo == T::unita_in_zona) && !zona_di(s, c.zona))
-                avviso(G::errore, "regola_zona", "la regola " + r.id + " usa la zona sconosciuta " + c.zona, -1, r.id);
+                avviso(G::errore, "regola_zona", trf("la regola {} usa la zona sconosciuta {}", r.id, c.zona), -1, r.id);
             if ((c.tipo == T::unita_colpita || c.tipo == T::unita_fuori || c.tipo == T::unita_in_zona || c.tipo == T::contatto_su ||
                  c.tipo == T::vicino_al_cavo || c.tipo == T::unita_in_superficie || c.tipo == T::unita_in_avaria ||
                  c.tipo == T::unita_rimorchiata ||
                  c.tipo == T::senza_contatto_su || c.tipo == T::ping_vicino || c.tipo == T::unita_vede || c.tipo == T::unita_non_vede ||
                  c.tipo == T::unita_classifica || c.tipo == T::giocatore_vicino_a || (c.tipo == T::ostile_ha_lanciato && c.unita >= 0)) &&
                 !ids.count(c.unita))
-                avviso(G::errore, "regola_unita", "la regola " + r.id + " usa l'unita' sconosciuta " + std::to_string(c.unita), -1, r.id);
+                avviso(G::errore, "regola_unita", trf("la regola {} usa l'unita' sconosciuta {}", r.id, std::to_string(c.unita)), -1, r.id);
             if ((c.tipo == T::unita_vede || c.tipo == T::unita_non_vede || c.tipo == T::unita_classifica) && c.bersaglio >= 0 &&
                 !ids.count(c.bersaglio))
-                avviso(G::errore, "regola_unita", "la regola " + r.id + " osserva l'unita' sconosciuta " + std::to_string(c.bersaglio), -1, r.id);
+                avviso(G::errore, "regola_unita", trf("la regola {} osserva l'unita' sconosciuta {}", r.id, std::to_string(c.bersaglio)), -1, r.id);
             if (c.tipo == T::variabile && c.confronto != "=" && c.confronto != ">" && c.confronto != "<")   // lo scrittore li farebbe «=»
-                avviso(G::errore, "regola_confronto", "la regola " + r.id + " usa il confronto sconosciuto " + c.confronto + " (=, >, <)", -1, r.id);
+                avviso(G::errore, "regola_confronto", trf("la regola {} usa il confronto sconosciuto {} (=, >, <)", r.id, c.confronto), -1, r.id);
             if (c.tipo == T::giocatore_ha_trasmesso && !c.trasmissione.empty() && c.trasmissione != "contatto" && c.trasmissione != "attacco" &&
                 c.trasmissione != "situazione" && c.trasmissione != "conferma" && c.trasmissione != "richiesta" && c.trasmissione != "previsione")
-                avviso(G::errore, "regola_trasmissione", "la regola " + r.id + " aspetta la trasmissione sconosciuta " + c.trasmissione, -1, r.id);
+                avviso(G::errore, "regola_trasmissione", trf("la regola {} aspetta la trasmissione sconosciuta {}", r.id, c.trasmissione), -1, r.id);
             if (c.tipo == T::evento) {
                 bool noto = false;
                 for (int e = 0; e < static_cast<int>(TipoEvento::numero); ++e) noto = noto || c.evento == nome_evento(static_cast<TipoEvento>(e));
-                if (!noto) avviso(G::errore, "regola_evento", "la regola " + r.id + " aspetta l'evento sconosciuto " + c.evento, -1, r.id);
+                if (!noto) avviso(G::errore, "regola_evento", trf("la regola {} aspetta l'evento sconosciuto {}", r.id, c.evento), -1, r.id);
             }
             if (c.tipo == T::regola_scattata && indice_regola(s, c.regola) < 0)
-                avviso(G::errore, "regola_regola", "la regola " + r.id + " aspetta la regola sconosciuta " + c.regola, -1, r.id);
+                avviso(G::errore, "regola_regola", trf("la regola {} aspetta la regola sconosciuta {}", r.id, c.regola), -1, r.id);
             if (c.tipo == T::unita_in_zona) soggetti.insert(c.unita);
             if (c.tipo == T::obiettivo_compiuto &&
                 std::none_of(s.obiettivi.begin(), s.obiettivi.end(), [&](const ObiettivoScenario& o) { return o.id == c.obiettivo; }))
-                avviso(G::errore, "regola_obiettivo", "la regola " + r.id + " aspetta l'obiettivo sconosciuto " + c.obiettivo, -1, r.id);
+                avviso(G::errore, "regola_obiettivo", trf("la regola {} aspetta l'obiettivo sconosciuto {}", r.id, c.obiettivo), -1, r.id);
             // le condizioni sul giocatore: la regola deve girare su di lui
             if ((c.tipo == T::giocatore_in_zona || c.tipo == T::giocatore_fuori_zona || c.tipo == T::giocatore_sotto_nodi ||
                  c.tipo == T::giocatore_a_quota || c.tipo == T::giocatore_in_superficie || c.tipo == T::giocatore_alberi_alzati ||
@@ -2272,49 +2274,49 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
                 soggetti.insert(s.unita[0].id);
         }
         if (soggetti.size() > 1)
-            avviso(G::errore, "regola_soggetti", "la regola " + r.id + " guarda unita' diverse (zone o stato del giocatore): dividila in due", -1, r.id);
+            avviso(G::errore, "regola_soggetti", trf("la regola {} guarda unita' diverse (zone o stato del giocatore): dividila in due", r.id), -1, r.id);
         for (const auto& a : r.allora) {
             using T = AzioneScenario::Tipo;
             if ((a.tipo == T::comportamento || a.tipo == T::vai_a || a.tipo == T::entra || a.tipo == T::posa_mina || a.tipo == T::avaria ||
                  a.tipo == T::rimorchia || a.tipo == T::molla_rimorchio || a.tipo == T::esercitazione || a.tipo == T::attacca_unita ||
                  a.tipo == T::lancia_missile || a.tipo == T::quota || a.tipo == T::rumore || a.tipo == T::togli) &&
                 !ids.count(a.unita))
-                avviso(G::errore, "regola_unita", "la regola " + r.id + " muove l'unita' sconosciuta " + std::to_string(a.unita), -1, r.id);
+                avviso(G::errore, "regola_unita", trf("la regola {} muove l'unita' sconosciuta {}", r.id, std::to_string(a.unita)), -1, r.id);
             if (a.tipo == T::salvati && (a.indice <= 0 || a.valore < 0 || a.valore > a.indice))
-                avviso(G::errore, "regola_salvati", "la regola " + r.id + " salva " + std::to_string(a.valore) + " uomini su " +
-                                                        std::to_string(a.indice) + " (0 <= salvati <= in acqua, in acqua > 0)", -1, r.id);
+                avviso(G::errore, "regola_salvati", trf("la regola {} salva {} uomini su {} (0 <= salvati <= in acqua, in acqua > 0)", r.id, std::to_string(a.valore),
+                                                        std::to_string(a.indice)), -1, r.id);
             if (a.tipo == T::attacca_unita && (!ids.count(a.bersaglio) || a.bersaglio == a.unita))
-                avviso(G::errore, "regola_attacco", "la regola " + r.id + " fa attaccare un'unita' sconosciuta o se stessa", -1, r.id);
+                avviso(G::errore, "regola_attacco", trf("la regola {} fa attaccare un'unita' sconosciuta o se stessa", r.id), -1, r.id);
             if (a.tipo == T::lancia_missile && ((a.bersaglio >= 0 && !ids.count(a.bersaglio)) || a.bersaglio == a.unita))
-                avviso(G::errore, "regola_attacco", "la regola " + r.id + " fa tirare un missile su un'unita' sconosciuta o su se stessa", -1, r.id);
+                avviso(G::errore, "regola_attacco", trf("la regola {} fa tirare un missile su un'unita' sconosciuta o su se stessa", r.id), -1, r.id);
             if (a.tipo == T::comanda_mine &&
                 std::none_of(s.mine.begin(), s.mine.end(), [&](const MinaScenario& mn) { return mn.comandata && (a.zona.empty() || mn.gruppo == a.zona); }))
-                avviso(G::errore, "regola_mine", "la regola " + r.id + " comanda mine che non ci sono (gruppo «" + a.zona + "»)", -1, r.id);
+                avviso(G::errore, "regola_mine", trf("la regola {} comanda mine che non ci sono (gruppo «{}»)", r.id, a.zona), -1, r.id);
             if (a.tipo == T::rimorchia && (!ids.count(a.bersaglio) || a.bersaglio == a.unita))
-                avviso(G::errore, "regola_rimorchio", "la regola " + r.id + " rimorchia un'unita' sconosciuta o se stessa", -1, r.id);
+                avviso(G::errore, "regola_rimorchio", trf("la regola {} rimorchia un'unita' sconosciuta o se stessa", r.id), -1, r.id);
             if (a.tipo == T::entra)
                 if (const UnitaScenario* u = unita_di(s, a.unita); u && u->entra_con.empty())
-                    avviso(G::attenzione, "regola_entra", "la regola " + r.id + " fa entrare l'unita' " + std::to_string(a.unita) + ", che non e' di riserva", -1, r.id);
+                    avviso(G::attenzione, "regola_entra", trf("la regola {} fa entrare l'unita' {}, che non e' di riserva", r.id, std::to_string(a.unita)), -1, r.id);
             if (a.tipo == T::sposta_zona && !zona_di(s, a.zona))
-                avviso(G::errore, "regola_zona", "la regola " + r.id + " sposta la zona sconosciuta " + a.zona, -1, r.id);
+                avviso(G::errore, "regola_zona", trf("la regola {} sposta la zona sconosciuta {}", r.id, a.zona), -1, r.id);
             if ((a.tipo == T::comportamento) && (a.comportamento == "R_pedina" || a.comportamento == "R_pedina_vicino") && s.libreria != 2)
-                avviso(G::errore, "comportamento", "il pedinamento c'e' solo nella libreria 2", -1, r.id);
+                avviso(G::errore, "comportamento", tr("il pedinamento c'e' solo nella libreria 2"), -1, r.id);
             if (a.tipo == T::fine && (a.codice < 30 || a.codice > 99))
-                avviso(G::errore, "regola_esito", "gli esiti delle regole vanno da 30 a 99", -1, r.id);
+                avviso(G::errore, "regola_esito", tr("gli esiti delle regole vanno da 30 a 99"), -1, r.id);
             if (a.tipo == T::radio && (!s.radio || std::none_of(s.radio->messaggi.begin(), s.radio->messaggi.end(),
                                                                  [&](const MessaggioScenario& m) { return m.id == a.zona; })))
-                avviso(G::errore, "regola_radio", "la regola " + r.id + " manda il messaggio radio sconosciuto " + a.zona, -1, r.id);
+                avviso(G::errore, "regola_radio", trf("la regola {} manda il messaggio radio sconosciuto {}", r.id, a.zona), -1, r.id);
             if (a.tipo == T::situazione && !a.fra_a.empty()) {
                 const auto parte = [](const std::string& p) { return p == "usa" || p == "urss" || p == "luogo"; };
                 if (!parte(a.fra_a) || !parte(a.fra_b) || a.fra_a == a.fra_b)
-                    avviso(G::errore, "regola_situazione", "la regola " + r.id + " cambia la situazione fra parti sconosciute o uguali", -1, r.id);
+                    avviso(G::errore, "regola_situazione", trf("la regola {} cambia la situazione fra parti sconosciute o uguali", r.id), -1, r.id);
             }
             if (a.tipo == T::situazione && a.comportamento != "pace" && a.comportamento != "crisi" && a.comportamento != "guerra")
-                avviso(G::errore, "regola_situazione", "la regola " + r.id + " cambia la situazione in " + a.comportamento, -1, r.id);
+                avviso(G::errore, "regola_situazione", trf("la regola {} cambia la situazione in {}", r.id, a.comportamento), -1, r.id);
             if (a.tipo == T::messaggio && a.testo[IT].empty() && (a.codice < 0 || a.codice >= 100))
-                avviso(G::errore, "regola_messaggio", "i messaggi di bordo vanno da 0 a 99", -1, r.id);
+                avviso(G::errore, "regola_messaggio", tr("i messaggi di bordo vanno da 0 a 99"), -1, r.id);
             if (a.tipo == T::variabile && (a.indice < 0 || a.indice > 99))
-                avviso(G::errore, "regola_variabile", "le variabili dell'autore vanno da 0 a 99", -1, r.id);
+                avviso(G::errore, "regola_variabile", tr("le variabili dell'autore vanno da 0 a 99"), -1, r.id);
         }
     }
     for (const auto& u : s.unita)
@@ -2323,33 +2325,33 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
             for (const auto& r : s.regole)
                 if (r.id == u.entra_con)
                     for (const auto& a : r.allora) entra = entra || (a.tipo == AzioneScenario::Tipo::entra && a.unita == u.id);
-            if (!entra) avviso(G::attenzione, "riserva_senza_ingresso", "la regola " + u.entra_con + " non fa entrare l'unita' " + std::to_string(u.id), u.id);
+            if (!entra) avviso(G::attenzione, "riserva_senza_ingresso", trf("la regola {} non fa entrare l'unita' {}", u.entra_con, std::to_string(u.id)), u.id);
         }
     // campo minato gia' posato: i tipi di carico.toml, in acqua sulla carta (le profondita' del tipo le controlla il motore)
     static const std::set<std::string> MINE = {"mk67", "mk60", "pmr1", "pmr2", "mdt"};
     for (const auto& mn : s.mine) {
-        if (!MINE.count(mn.tipo)) avviso(G::errore, "mina_tipo", "mina di tipo sconosciuto: " + mn.tipo);
-        if (!in_carta(mn.pos) || f.profondita(mn.pos) <= 0.0) avviso(G::errore, "mina_terra", "una mina " + mn.tipo + " e' sulla terra o fuori dalla carta");
+        if (!MINE.count(mn.tipo)) avviso(G::errore, "mina_tipo", trf("mina di tipo sconosciuto: {}", mn.tipo));
+        if (!in_carta(mn.pos) || f.profondita(mn.pos) <= 0.0) avviso(G::errore, "mina_terra", trf("una mina {} e' sulla terra o fuori dalla carta", mn.tipo));
     }
     // danni iniziali: i sistemi di nucleo/battello (le chiavi di sistema_da_chiave), efficienze fra 0 e 1, compartimenti nominati
     if (s.danni_iniziali) {
         const auto& di = *s.danni_iniziali;
         for (const auto& [k, eff] : di.sistemi) {
             if (!sistema_da_chiave(k))
-                avviso(G::errore, "danni_sistema", "danni iniziali: sistema sconosciuto " + k);
-            if (eff < 0.0 || eff > 1.0) avviso(G::errore, "danni_efficienza", "danni iniziali: l'efficienza di " + k + " va da 0 a 1");
+                avviso(G::errore, "danni_sistema", trf("danni iniziali: sistema sconosciuto {}", k));
+            if (eff < 0.0 || eff > 1.0) avviso(G::errore, "danni_efficienza", trf("danni iniziali: l'efficienza di {} va da 0 a 1", k));
         }
         for (const auto* voci : {&di.acqua, &di.falle, &di.incendi})
             for (const auto& x : *voci)
-                if (x.compartimento.empty() || x.quanto <= 0.0) avviso(G::errore, "danni_compartimento", "danni iniziali: una voce senza compartimento o quantita'");
-        if (di.urto && (di.urto->tnt_kg <= 0.0 || di.urto->distanza_m <= 0.0)) avviso(G::errore, "danni_urto", "danni iniziali: l'urto vuole carica e distanza");
+                if (x.compartimento.empty() || x.quanto <= 0.0) avviso(G::errore, "danni_compartimento", tr("danni iniziali: una voce senza compartimento o quantita'"));
+        if (di.urto && (di.urto->tnt_kg <= 0.0 || di.urto->distanza_m <= 0.0)) avviso(G::errore, "danni_urto", tr("danni iniziali: l'urto vuole carica e distanza"));
     }
     for (const auto& u : s.unita) {
         if (!u.sonar_speciale) continue;
         const auto& x = *u.sonar_speciale;
-        if (x.sl_db <= 0.0 || x.frequenza_hz <= 0.0) avviso(G::errore, "sonar_speciale", "sonar speciale senza livello o frequenza", u.id);
+        if (x.sl_db <= 0.0 || x.frequenza_hz <= 0.0) avviso(G::errore, "sonar_speciale", tr("sonar speciale senza livello o frequenza"), u.id);
         if (!x.antenna.empty() && x.antenna != "sfera" && x.antenna != "lineare" && x.antenna != "scafo")
-            avviso(G::errore, "sonar_speciale", "antenna del sonar speciale sconosciuta: " + x.antenna + " (sfera, lineare o scafo)", u.id);
+            avviso(G::errore, "sonar_speciale", trf("antenna del sonar speciale sconosciuta: {} (sfera, lineare o scafo)", x.antenna), u.id);
     }
     // radio (R3 ed E6): id unici, precedenze e ROE con i nomi della sala radio, riferimenti ad altri messaggi
     if (s.radio) {
@@ -2358,26 +2360,26 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
         static const std::set<std::string> STATI = {"libero", "stretto", "trattenuto"};
         const auto roe_valide = [&](const RoeScenario& r, const std::string& rif) {
             for (const auto& [k, x] : r)
-                if (!CATEGORIE.count(k) || !STATI.count(x)) avviso(G::errore, "radio_roe", "regola d'ingaggio sconosciuta: " + k + " = " + x, -1, rif);
+                if (!CATEGORIE.count(k) || !STATI.count(x)) avviso(G::errore, "radio_roe", trf("regola d'ingaggio sconosciuta: {} = {}", k, x), -1, rif);
         };
         roe_valide(s.radio->roe, "radio");
         std::set<std::string> id_radio;
         for (const auto& m : s.radio->messaggi)
-            if (!id_radio.insert(m.id).second) avviso(G::errore, "radio_id", "due messaggi radio con l'id " + m.id, -1, m.id);
+            if (!id_radio.insert(m.id).second) avviso(G::errore, "radio_id", trf("due messaggi radio con l'id {}", m.id), -1, m.id);
         for (const auto& m : s.radio->messaggi) {
-            if (m.id.empty()) avviso(G::errore, "radio_id", "un messaggio radio senza id");
-            if (!PRECEDENZE.count(m.precedenza)) avviso(G::errore, "radio_precedenza", "precedenza sconosciuta: " + m.precedenza, -1, m.id);
+            if (m.id.empty()) avviso(G::errore, "radio_id", tr("un messaggio radio senza id"));
+            if (!PRECEDENZE.count(m.precedenza)) avviso(G::errore, "radio_precedenza", trf("precedenza sconosciuta: {}", m.precedenza), -1, m.id);
             roe_valide(m.roe, m.id);
             for (const std::string* x : {&m.se_ricevuto, &m.annulla})
-                if (!x->empty() && !id_radio.count(*x)) avviso(G::errore, "radio_riferimento", "il messaggio " + m.id + " nomina il messaggio sconosciuto " + *x, -1, m.id);
+                if (!x->empty() && !id_radio.count(*x)) avviso(G::errore, "radio_riferimento", trf("il messaggio {} nomina il messaggio sconosciuto {}", m.id, *x), -1, m.id);
             for (const int id : m.se_unita_colpita)
-                if (!unita_di(s, id)) avviso(G::errore, "radio_unita", "il messaggio " + m.id + " aspetta l'unita' sconosciuta " + std::to_string(id), -1, m.id);
-            if (m.testo[IT].empty()) avviso(G::attenzione, "radio_testo", "il messaggio " + m.id + " non ha testo", -1, m.id);
+                if (!unita_di(s, id)) avviso(G::errore, "radio_unita", trf("il messaggio {} aspetta l'unita' sconosciuta {}", m.id, std::to_string(id)), -1, m.id);
+            if (m.testo[IT].empty()) avviso(G::attenzione, "radio_testo", trf("il messaggio {} non ha testo", m.id), -1, m.id);
             for (const auto* elenco : {&m.zone_aggiungi, &m.zone_togli})
                 for (const auto& id : *elenco) {
                     const ZonaScenario* z = zona_di(s, id);
                     if (!z || z->radio.empty())
-                        avviso(G::errore, "radio_zona", "il messaggio " + m.id + " nomina la zona " + id + ", che non c'e' o non e' della radio", -1, m.id);
+                        avviso(G::errore, "radio_zona", trf("il messaggio {} nomina la zona {}, che non c'e' o non e' della radio", m.id, id), -1, m.id);
                 }
         }
     }
@@ -2392,8 +2394,8 @@ std::vector<AvvisoScenario> verifica(const ScenarioMissione& s, const Fondale& f
                     return x.tipo == AzioneScenario::Tipo::fine && x.codice == a.codice;
                 });
                 if (prima.testo != a.testo || prima.categoria != a.categoria)
-                    avviso(G::errore, "regola_esito_testo", "la regola " + r.id + " usa l'esito " + std::to_string(a.codice) + " della regola " +
-                                                              it->second->id + " con un altro testo: si vedrebbe quello di " + it->second->id, -1, r.id);
+                    avviso(G::errore, "regola_esito_testo", trf("la regola {} usa l'esito {} della regola {} con un altro testo: si vedrebbe quello di {}", r.id, std::to_string(a.codice),
+                                                              it->second->id, it->second->id), -1, r.id);
             }
     }
     return v;

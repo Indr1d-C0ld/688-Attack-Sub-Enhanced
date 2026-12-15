@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/lingua.hpp"
 #include "../app/carta.hpp"
 #include "../app/replay.hpp"
 #include "../app/segni_ambiente.hpp"
@@ -773,6 +774,12 @@ TEST_CASE("scheda dello spettatore: solo nel vetrino; senza il mese la scheda e 
 
 // Due istantanee da guardare, alle Faroe in febbraio col mare vero: si salvano solo con M688_ISTANTANEE
 TEST_CASE("scheda dello spettatore: istantanea alle Faroe" * doctest::skip(std::getenv("M688_ISTANTANEE") == nullptr)) {
+    // M688_LINGUA=en: la stessa istantanea in inglese, per il manuale (traduzione, 14/12/2026)
+    const bool in_inglese = std::getenv("M688_LINGUA") && std::string(std::getenv("M688_LINGUA")) == "en";
+    if (in_inglese) {
+        imposta_lingua(Lingua::en);
+        carica_catalogo(M688_DATI "/lingua/en");
+    }
     const auto fondo = std::make_shared<const Fondale>(Fondale::carica(M688_DATI "/teatri/faroe.fdl"));
     const Vec2 mare = in_mare(*fondo, {0.0, 0.0}, 600.0), altro = in_mare(*fondo, {mare.x + 12000.0, mare.y + 8000.0}, 600.0);
     Vetrino v(scena("faroe", "1989-02-15", -1.0, 150.0, 4.0, mare, altro, 2));

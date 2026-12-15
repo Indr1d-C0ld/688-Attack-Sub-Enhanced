@@ -1,4 +1,5 @@
 #include "missioni/danni_sottomarini.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -229,7 +230,7 @@ void DanniSottomarini::danni_iniziali(const Missione& m) {
     for (const auto& [nome, eff] : D.sistemi)
         if (const auto s = sistema_da_chiave(nome)) {   // le chiavi dei sistemi: nucleo/battello.hpp
             const double perdita = b.sistema(*s).efficienza - eff;
-            if (perdita > 0.0) b.guasto_sistema(*s, perdita, "danni della missione");
+            if (perdita > 0.0) b.guasto_sistema(*s, perdita, N_("danni della missione"));
         }
     for (const auto& x : D.acqua) if (const int c = compartimento(x.compartimento); c >= 0) b.imbarca(c, x.valore);
     for (const auto& x : D.falle) if (const int c = compartimento(x.compartimento); c >= 0) b.aggiungi_falla(c, x.valore);
@@ -283,10 +284,10 @@ void DanniSottomarini::collisione(const Missione& m, const Urto& u, const EsitoU
 
 const char* nome_guasto_testa(GuastoTesta g) {
     switch (g) {
-        case GuastoTesta::intatta: return "intatta";
-        case GuastoTesta::degradata: return "degradata";
-        case GuastoTesta::bloccata: return "bloccata";
-        case GuastoTesta::cieca: return "cieca";
+        case GuastoTesta::intatta: return N_("intatta");
+        case GuastoTesta::degradata: return N_("degradata");
+        case GuastoTesta::bloccata: return N_("bloccata");
+        case GuastoTesta::cieca: return N_("cieca");
     }
     return "?";
 }
@@ -336,8 +337,9 @@ void DanniSottomarini::colpo_artiglieria(const Missione& m, const ImpattoArtigli
             t.tempo = i.tempo_impatto_s;
             if (ricerca) a.esm = false;   // l'ESM nella testa del Type 18 (dossier 20)
             if (b) {
-                const std::string testo = std::string("colpo d'artiglieria sul periscopio ") + (ricerca ? "di ricerca" : "d'attacco") +
-                                          ", testa " + nome_guasto_testa(t.guasto);
+                const char* modello = ricerca ? N_("colpo d'artiglieria sul periscopio di ricerca, testa {}")
+                                              : N_("colpo d'artiglieria sul periscopio d'attacco, testa {}");
+                const TestiEvento testo{componi(modello, {nome_guasto_testa(t.guasto)}), trf(modello, tr(nome_guasto_testa(t.guasto)))};
                 b->guasto_sistema(Sistema::periscopio, g == GuastoTesta::degradata ? 0.2 : 0.5, testo);
             }
             break;
@@ -348,7 +350,7 @@ void DanniSottomarini::colpo_artiglieria(const Missione& m, const ImpattoArtigli
         case ParteEsposta::albero_radio:
             if (diretto || caso_.uniforme() < f) {
                 a.radio = false;
-                if (b) b->guasto_sistema(Sistema::antenna, 1.0, "colpo d'artiglieria sull'antenna radio");
+                if (b) b->guasto_sistema(Sistema::antenna, 1.0, N_("colpo d'artiglieria sull'antenna radio"));
             }
             break;
         case ParteEsposta::radar:
@@ -366,7 +368,7 @@ void DanniSottomarini::colpo_artiglieria(const Missione& m, const ImpattoArtigli
             const double p_falla = k * caso_.uniforme(0.05, 0.15) * f, x_falla = caso_.uniforme();
             if (piani && x_timoni < p_timoni) {
                 a.timoni_falsatorre_bloccati = true;
-                if (b) b->guasto_sistema(Sistema::idroplani, 1.0, "colpo d'artiglieria: timoni della falsatorre bloccati");
+                if (b) b->guasto_sistema(Sistema::idroplani, 1.0, N_("colpo d'artiglieria: timoni della falsatorre bloccati"));
             }
             if (b && x_falla < p_falla)
                 b->aggiungi_falla(b->compartimento_di(Sistema::periscopio), caso_.uniforme(0.001, 0.004));   // infiltrazione

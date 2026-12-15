@@ -1,4 +1,5 @@
 #include "nucleo/strumenti_carta.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -43,13 +44,18 @@ std::string testo_misura(const Misura& m, double velocita_kn, bool anni_89, int 
     const double nm = (anni_89 ? distanza_1989(m.distanza_m, scala) : m.distanza_m) / MIGLIO;
     const double ril = anni_89 ? rilevamento_1989(m.rilevamento) : m.rilevamento;
     char b[96];
-    if (m.tempo_s > 0.0 && velocita_kn > 0.0)
-        std::snprintf(b, sizeof b, "%03.0f°  %.1f NM  %.0f MIN A %.0f KN", ril, nm, std::round(m.tempo_s / 60.0), velocita_kn);
-    else std::snprintf(b, sizeof b, anni_89 ? "%03.0f°  %.1f NM" : "%05.1f°  %.2f NM", ril, nm);
+    std::string tempo;
+    if (m.tempo_s > 0.0 && velocita_kn > 0.0) {
+        std::snprintf(b, sizeof b, "%03.0f°  %.1f NM  ", ril, nm);
+        char mi[16], kn[16];
+        std::snprintf(mi, sizeof mi, "%.0f", std::round(m.tempo_s / 60.0));
+        std::snprintf(kn, sizeof kn, "%.0f", velocita_kn);
+        tempo = trf("{} MIN A {} KN", mi, kn);
+    } else std::snprintf(b, sizeof b, anni_89 ? "%03.0f°  %.1f NM" : "%05.1f°  %.2f NM", ril, nm);
     std::string s = b;
     for (auto& ch : s)
         if (ch == '.') ch = ',';   // la virgola dei decimali, come nel resto dell'interfaccia
-    return s;
+    return decimali(s) + tempo;   // in inglese il punto
 }
 
 bool dentro_poligono(const std::vector<Vec2>& v, Vec2 p) {
@@ -63,12 +69,12 @@ double raggio_datum(double eta_s, double velocita_max_m_s) { return std::max(0.0
 
 const char* nome_evento(Evento::Tipo t) {
     switch (t) {
-        case Evento::Tipo::segno: return "SEGNO";
-        case Evento::Tipo::transitorio: return "TRANSITORIO";
-        case Evento::Tipo::avvistamento: return "AVVISTAMENTO";
-        case Evento::Tipo::lancio: return "LANCIO";
-        case Evento::Tipo::datum: return "DATUM";
-        case Evento::Tipo::nota: return "NOTA";
+        case Evento::Tipo::segno: return N_("SEGNO");
+        case Evento::Tipo::transitorio: return N_("TRANSITORIO");
+        case Evento::Tipo::avvistamento: return N_("AVVISTAMENTO");
+        case Evento::Tipo::lancio: return N_("LANCIO");
+        case Evento::Tipo::datum: return N_("DATUM");
+        case Evento::Tipo::nota: return N_("NOTA");
     }
     return "";
 }
@@ -131,23 +137,23 @@ std::vector<LineaRilevamento> LucidoCarta::linee_di(const std::string& fonte) co
     return v;
 }
 
-const char* nome_affiliazione(Segno::Affiliazione a) {
+const char* nome_affiliazione(Segno::Affiliazione a) {   // solo per lo schermo: gia' tradotto
     switch (a) {
-        case Segno::Affiliazione::ostile: return "OSTILE";
-        case Segno::Affiliazione::ignoto: return "IGNOTO";
-        case Segno::Affiliazione::amico: return "AMICO";
-        case Segno::Affiliazione::neutrale: return "NEUTRALE";
+        case Segno::Affiliazione::ostile: return tr("OSTILE");
+        case Segno::Affiliazione::ignoto: return tr("IGNOTO");
+        case Segno::Affiliazione::amico: return tr("AMICO");
+        case Segno::Affiliazione::neutrale: return tr("NEUTRALE");
     }
     return "";
 }
 
-const char* nome_dominio(Segno::Dominio d) {
+const char* nome_dominio(Segno::Dominio d) {   // solo per lo schermo: gia' tradotto
     switch (d) {
-        case Segno::Dominio::subacqueo: return "SUBACQUEO";
-        case Segno::Dominio::superficie: return "SUPERFICIE";
-        case Segno::Dominio::aereo: return "AEREO";
-        case Segno::Dominio::nota: return "NOTA";
-        case Segno::Dominio::croce: return "CROCE";
+        case Segno::Dominio::subacqueo: return tr("SUBACQUEO");
+        case Segno::Dominio::superficie: return tr("SUPERFICIE");
+        case Segno::Dominio::aereo: return trc("dominio", "AEREO");
+        case Segno::Dominio::nota: return tr("NOTA");
+        case Segno::Dominio::croce: return tr("CROCE");
     }
     return "";
 }

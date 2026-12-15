@@ -9,6 +9,9 @@ file che l'importatore porta con se' e che non contengono opere EA:
                               GAME.EXE e impronta (primi 10 caratteri dello SHA-1) dei byte dell'inglese. Le traduzioni
                               italiane viaggiano come patch legata al testo del giocatore (decisione D1 del 18/11/2026);
                               le righe proprie del motore hanno fonte e impronta vuote.
+  messaggi_bordo_en.ricetta.tsv  le righe di testi/messaggi_bordo_en.tsv: codice, testo inglese proprio del motore
+                              (vuoto per quelli del 1989), fonte in GAME.EXE e impronta: l'inglese del 1989 lo legge
+                              l'importatore dalla copia del giocatore (traduzione inglese, 14/12/2026)
   versioni.toml               le impronte dei sei file letti, per ogni versione del gioco provata
   posa_scene.toml             posa delle carte SURF sui teatri e griglie dei teatri (convertitore degli scenari)
   scene_traduzioni.tsv        traduzioni italiane dei paragrafi di ordini ed esiti, per id dell'inglese (D1)
@@ -79,6 +82,25 @@ def ricetta_messaggi(radice, img):
     for k, t, f in righe:
         assert '\t' not in t and '\n' not in t
         out.append(f'{k}\t{t}\t{f}\t{impronta(inglese(img, f)) if f else ""}')
+    return '\n'.join(out) + '\n'
+
+
+def ricetta_messaggi_en(radice, img):
+    """testi/messaggi_bordo_en.tsv: per i messaggi del 1989 solo fonte e impronta (l'inglese lo legge l'importatore dalla
+    copia del giocatore), per quelli del motore il testo inglese del progetto"""
+    import esporta_motore as E
+    righe = E.righe_testi_en()
+    attuale = open(f'{radice}/data/motore/testi/messaggi_bordo_en.tsv', encoding='utf-8').read()
+    assert attuale == ''.join(f'{k}\t{t}\n' for k, t, _ in righe), 'messaggi_bordo_en.tsv non aggiornato: esporta_motore.py'
+    out = ['# Ricetta di testi/messaggi_bordo_en.tsv (tools/importatore/prepara_ricette.py: non modificare a mano).',
+           '# codice TAB testo del motore (vuoto per quelli del 1989) TAB fonte in GAME.EXE TAB SHA-1[:10] dell\'inglese']
+    for k, t, f in righe:
+        if f:
+            assert inglese(img, f).decode('latin-1') == t, f'messaggio {k}: l\'inglese non e\' quello di GAME.EXE'
+            out.append(f'{k}\t\t{f}\t{impronta(inglese(img, f))}')
+        else:
+            assert '\t' not in t and '\n' not in t
+            out.append(f'{k}\t{t}\t\t')
     return '\n'.join(out) + '\n'
 
 
@@ -175,15 +197,19 @@ if __name__ == '__main__':
     uscita = sys.argv[sys.argv.index('--uscita') + 1] if '--uscita' in sys.argv else f'{radice}/data/motore/importazione'
     os.makedirs(uscita, exist_ok=True)
     file = originali(radice)
-    assert len(file) == 64, len(file)
+    # 41 (obiettivi e piano della sandbox sono «nostro» dal 18/11/2026) e, dal 14/12/2026, messaggi_bordo_en.tsv e classico.tsv
+    assert len(file) == 43, len(file)
     # i 23 file scritti dal progetto (obiettivi e piano della sandbox) vanno nel pacchetto base (D2 del 18/11/2026):
     # l'importatore rifa' gli altri 41
-    file = [f for f in file if not f.startswith('data/missioni/obiettivi/') and f != 'data/motore/sandbox_originali.toml']
-    assert len(file) == 41, len(file)
+    # e classico.tsv (l'interfaccia dei .CLS del 1989 in inglese) non la rifa': il pacchetto base ne fa a meno
+    file = [f for f in file if not f.startswith('data/missioni/obiettivi/') and f != 'data/motore/sandbox_originali.toml'
+            and f != 'data/motore/lingua/en/classico.tsv']
+    assert len(file) == 42, len(file)
     img = immagine_exe(radice)
     open(f'{uscita}/attesi.toml', 'w').write(attesi(radice, file))
     open(f'{uscita}/versioni.toml', 'w').write(versioni(radice))
     open(f'{uscita}/posa_scene.toml', 'w').write(posa_scene(radice))
     open(f'{uscita}/scene_traduzioni.tsv', 'w').write(traduzioni_scene(radice))
     open(f'{uscita}/messaggi_bordo.ricetta.tsv', 'w').write(ricetta_messaggi(radice, img))
-    print(f'{uscita}: attesi.toml ({len(file)} file), messaggi_bordo.ricetta.tsv')
+    open(f'{uscita}/messaggi_bordo_en.ricetta.tsv', 'w').write(ricetta_messaggi_en(radice, img))
+    print(f'{uscita}: attesi.toml ({len(file)} file), messaggi_bordo.ricetta.tsv, messaggi_bordo_en.ricetta.tsv')

@@ -15,6 +15,7 @@
 #include "nucleo/geometria.hpp"
 #include "nucleo/strumenti_carta.hpp"
 #include "nucleo/testi.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -447,7 +448,7 @@ void Partita::avanza(double dt) {
     interazioni_ia(mis);
     for (; avvisi_sonarista_visti_ < mis.avvisi_sonarista().size(); ++avvisi_sonarista_visti_) {   // il sonarista dell'equipaggio
         const auto& a = mis.avvisi_sonarista()[avvisi_sonarista_visti_];
-        avvisi_testo_.emplace_back(a.tempo, a.testo_it);
+        avvisi_testo_.emplace_back(a.tempo, bil(a.testo_it, a.testo_en));   // nella lingua del gioco
     }
     if (ds_)   // piuma di periscopio e antenna dei sottomarini dell'IA a quota periscopica (E2, docs/10 §10.15)
         for (const auto& [id, u] : mis.unita())
@@ -502,7 +503,7 @@ std::vector<const std::vector<Messaggio>*> Partita::liste_messaggi() const {
 std::string Partita::ultimo_messaggio() const {
     if (mis_->esito()) {   // prima riga del rapporto ("CODICE: 1-5-ACP"); il testo intero va nel debriefing
         const std::string t = mis_->testo_esito(*mis_->esito());
-        return "Missione conclusa  " + (t.empty() ? "esito " + std::to_string(*mis_->esito()) : t.substr(0, t.find('\n')));
+        return tr("Missione conclusa  ") + (t.empty() ? trf("esito {}", *mis_->esito()) : t.substr(0, t.find('\n')));
     }
     // l'ultimo con un testo fra i messaggi degli script e quelli del motore (codici 200+)
     const Messaggio* ultimo = nullptr;

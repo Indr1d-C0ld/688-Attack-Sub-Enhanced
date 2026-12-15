@@ -187,7 +187,7 @@ Fermarla del tutto renderebbe impossibile un lungo avvicinamento silenzioso dopo
 - un missile in un tubo da siluri ha le regole del tubo 7 dell'originale; il TLAM-C vuole la quota periscopica;
 - le mine si lanciano dal tubo come le altre armi, ma non contano fra le armi in acqua: la posa e il campo minato sono
   nel capitolo D4;
-- l'esca mobile si ricarica, si arma («esca pronta») e si lancia come un siluro, e conta fra le armi in acqua;
+- l'esca mobile si ricarica, si arma (messaggio 15, «Esca acustica pronta al lancio.») e si lancia come un siluro, e conta fra le armi in acqua;
 - le esche dei lanciatori hanno i loro lanciatori e restano come nel classico.
 
 ### 2.5 Nella missione

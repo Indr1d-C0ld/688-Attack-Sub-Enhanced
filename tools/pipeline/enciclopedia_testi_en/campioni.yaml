@@ -1,0 +1,193 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «campioni»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/campioni.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+sottomarino.los_angeles:
+  nome: 'Los Angeles (SSN-688, Flight I)'
+  en: >-
+    The most numerous nuclear-powered attack submarine of the Cold War US Navy: the first boat was commissioned in
+    1976. Built to escort carrier groups and to hunt Soviet submarines, it combines an S6G reactor, a BQQ-5 sonar
+    sphere with over a thousand hydrophones and a TB-16 towed array. Its four tubes fire Mk 48 torpedoes, Harpoon and
+    Tomahawk missiles, and mines. In 1989 it was the player's boat: capable of over 30 knots, but quiet only below 8
+    knots; the Flight I boats, with their fairwater planes, could not surface through the ice.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688] [WP688]'
+    - 'dossier 14 §1.2'
+    - 'dossier 20 §2.1'
+
+sottomarino.alfa:
+  nome: 'Alfa (Project 705)'
+  en: >-
+    Project 705 “Lira” was the fastest attack submarine of the Cold War: a titanium hull and a lead-bismuth-cooled
+    reactor, 41 knots in service. Thanks to automation, just over thirty men were enough, all officers and warrant
+    officers. The West believed it could dive to 600-900 meters; Russian sources give an operating depth of 320-350
+    meters and a maximum of 400, but that fear drove the Mk 48 ADCAP torpedo program. It accelerated and turned
+    exceptionally well but was very noisy at high speed; in 1989 almost all the boats were laid up.
+  fonti:
+    - 'dossier 01 §2.4 [DS705] [WPAlfa] [GS705]'
+    - 'dossier 20 §4.4'
+
+nave.perry:
+  nome: 'Oliver Hazard Perry (FFG-7)'
+  en: >-
+    The Oliver Hazard Perry class (FFG-7) frigates were built in large numbers as low-cost escorts for convoys and
+    amphibious groups: two LM2500 gas turbines on a single shaft, 29 knots. They carry the medium-frequency SQS-56
+    hull sonar and, on the LAMPS III ships, the SQR-19 towed array and two SH-60B helicopters, which are their most
+    dangerous anti-submarine weapon. Their own weapons are the Mk 13 launcher (SM-1 and Harpoon missiles), the 76 mm
+    gun and the Mk 32 tubes for Mk 46 lightweight torpedoes.
+  fonti:
+    - 'dossier 01 §4.1 (table of US ships)'
+    - 'dossier 17 §2.1-2.2 (LAMPS III)'
+
+aereo.p3c:
+  nome: 'P-3C Orion'
+  en: >-
+    The maritime patrol aircraft of the US Navy and its allies, derived from the Electra airliner. In 1989 it flies in
+    the Update II and III versions, with the APS-115 radar, the ASQ-81 magnetometer in the tail and up to 87
+    sonobuoys. A mission lasts about 9 hours, up to 13 with one engine shut down; 500 miles out it stays on station
+    for about 5 hours. In the GIUK gap, together with the submarines, it kept Soviet boats under watch with continuous
+    4-hour shifts on station.
+  fonti:
+    - 'dossier 17 §2.4 [FASP3] [HARP3] [AGC13H] [HOLLER]'
+    - 'dossier 11 §1.4 [WPAPS]'
+
+elicottero.ka27:
+  nome: 'Ka-27PL Helix-A'
+  en: >-
+    The Soviet Navy's shipborne anti-submarine helicopter from 1981, with Kamov's typical coaxial rotors: no tail
+    rotor, hence a minimal footprint on deck. The “Osminog” system includes the VGS-3 dipping sonar, which can be
+    lowered to 150 meters, 36 sonobuoys, the Initsiativa radar and a towed magnetometer. In a 1977 trial the sonar
+    detected a diesel submarine at 8 km in passive listening; its active ping, however, was rarely used, because it
+    gave the helicopter away.
+  fonti:
+    - 'dossier 17 §3.2 [ART-Ka27] [RW-Ka27]'
+
+siluro.mk48:
+  nome: 'Mk 48 Mod 4'
+  en: >-
+    The US Navy's 533 mm heavyweight torpedo: the Mk 48 entered service in 1972, and the Mod 4, the 1989 version, was
+    developed to catch fast, deep-diving submarines like the Alfa. It is wire-guided from the boat and then seeks the
+    target on its own with its active or passive seeker. Official figures said only “over 28 knots, over 5 miles”:
+    published estimates give 55 knots and 38 km, or 50 km at 40 knots. The 293 kg warhead detonates by proximity
+    under the keel.
+  uso_en: >-
+    It is fired from the Weapons station, from a loaded, flooded tube with the muzzle door open. Before launch you set
+    course, seeker mode (active, passive or both), speed (high: 55 knots and 38 km; low: 40 knots and 50 km),
+    run-to-enable distance (RTE), ceiling and search pattern, and the anti-circular run. While the wire holds (up to
+    30 km from the torpedo, 3 km from the boat) you can correct its course; once the wire is cut the torpedo runs on
+    its own. It dives to about 760 meters.
+  fonti:
+    - 'dossier 14 §2.1 [WPMk48]'
+    - 'dossier 01 §6.1'
+    - 'siluri.toml (tools/pipeline/siluri.py)'
+
+mina.mk67:
+  nome: 'Mk 67 SLMM'
+  en: >-
+    The US Navy's submarine-launched mobile mine (SLMM), in service since the 1980s: a modified Mk 37 torpedo serves
+    as the vehicle. It leaves the tube, runs about 13 km along the set course and settles on the bottom, so the boat
+    can mine a harbor or a strait without closing in. The warhead is 150 kg; it is about 4 meters long and weighs
+    750-800 kg.
+  uso_en: >-
+    It is loaded into the tubes like a torpedo (the “mining” load configuration) and launched with a course and a
+    laying distance. After arming (10 minutes) it lies on the bottom, between 10 and 100 meters, and detonates by
+    influence when ships or submarines pass within about 60 meters (radius ESTIMATE). It can no longer be commanded:
+    lay it where the enemy will pass, away from friendly routes.
+  fonti:
+    - 'dossier 14 §2.6 [WPSLMM] [FASMk67]'
+    - 'carico.toml (mine.mk67)'
+
+esca.adc_mk2:
+  nome: 'ADC Mk 2'
+  en: >-
+    The 3-inch expendable acoustic countermeasure of US submarines in 1989, launched from the internal signal ejector.
+    In the water it hangs vertically at a preset depth and, with a motor and ducted propellers, mimics the boat's
+    noise to lure the enemy torpedo while the submarine moves away. The 6-inch external launchers and the more
+    powerful jammers probably arrived after 1989.
+  uso_en: >-
+    Fire it from the two ejectors (the 688 carries 6 decoys) when an enemy torpedo is in the water. It stays at about
+    60 meters and makes noise for about 10 minutes, louder than the boat: a torpedo that has not yet rejected it will
+    chase it. It works best if the boat then immediately changes course and depth and slows down to go quiet.
+  fonti:
+    - 'dossier 05 §0.1 item 6 and §5.1 [GOVT] [ADC]'
+    - 'siluri.toml (esche.adc_mk2)'
+    - 'carico.toml (locali.los_angeles)'
+
+boa.ssq53b:
+  nome: 'AN/SSQ-53B (DIFAR)'
+  en: >-
+    The passive directional (DIFAR) sonobuoy most used by American anti-submarine aircraft, in production since 1969.
+    After splashdown it lowers a hydrophone to a selected depth and radios to the aircraft both the sound and its
+    direction of arrival, with a bearing error measured at sea of 5-9 degrees. It is laid in patterns, dozens at a
+    time: a P-3C hunting a SOSUS contact carries 40-50.
+  fonti:
+    - 'dossier 17 §4.1 [HOLLER] [AAD-DIFAR]'
+    - 'dossier 17 §2.4 and §6.2'
+
+sonar.bqq5:
+  nome: 'AN/BQQ-5'
+  en: >-
+    The 688's integrated sonar system: a 4.6-meter bow sphere (BQS-13) with over a thousand hydrophones, a conformal
+    hull array and the towed array. In passive mode it listens at low frequency and, with LOFAR analysis, recognizes
+    a boat's machinery lines; in active mode it transmits medium-frequency pings, but they give away whoever uses
+    them. Above 20-25 knots flow noise deafens it, and there is a blind sector astern.
+  uso_en: >-
+    At the Sonar station you choose the mode: the sphere in passive with the broadband waterfall and LOFAR for the
+    lines, the towed array for long-range listening, active for a range in a single ping. To hear well, go slow: at
+    5-8 knots self-noise is at its lowest. Contacts in the stern sector can be found only by changing course.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688] [WP688]'
+    - 'acustica.toml (sensori.bqq5_sfera, bqq5_attivo)'
+
+radar.aps115:
+  nome: 'AN/APS-115'
+  en: >-
+    The P-3C Orion's search radar in 1989: two antennas, in the nose and the tail, give 360-degree X-band coverage. It
+    derives from the APS-80 of the first Orions and sees a large ship beyond a hundred miles; against a raised
+    periscope the range drops sharply, and in heavy seas it almost vanishes. The APS-137 successor reached the Orions
+    only in the 1990s.
+  fonti:
+    - 'dossier 11 §1.4 [WPAPS] [RTAPS] [APL97]'
+    - 'dossier 11 §6.4'
+    - 'emettitori.toml (radar.aps115)'
+
+periscopio.type18:
+  nome: 'Type 18 (search)'
+  en: >-
+    The search periscope of the 688 and Sturgeon classes, built by Kollmorgen from 1975: a large head with three
+    magnifications (1.5, 6 and 12×), low-light mode, TV and photo cameras, and ESM antennas to listen for radars while
+    raised. For that very reason it is more exposed than the Type 2 attack periscope: a larger radar cross-section and
+    a bigger feather. In 1989 its TV was almost certainly black and white.
+  uso_en: >-
+    At the Periscope station select the Type 18 and raise it (8 seconds). Magnifications cycle through 1.5, 6 and 12×;
+    at night switch to low light; the photo key puts the image in the mission log. Keep it up briefly and slow: above
+    6 knots the feather shows and the image shakes; beyond 15 knots it risks damage.
+  fonti:
+    - 'dossier 20 §2.1 [PAT] [K18] [NSL2] [NOVA-P] and §8.1'
+    - 'periscopi.toml (periscopi.type18)'
+
+marcatore.mk25:
+  nome: 'Mk 25 (smoke and flame)'
+  en: >-
+    The marine location marker of American anti-submarine aircraft: once in the water it lights a yellow flame and
+    white smoke that last 10-20 minutes. It marks the point of a contact or an attack, so the crew can find the
+    position again by eye. It is not dropped from a hovering helicopter.
+  fonti:
+    - 'dossier 17 §4.3 [AUS-MK25]'
+    - 'asw_aereo.toml (marcatori.mk25)'
+
+teatro.faroe:
+  nome: 'Faroe Islands – Norwegian Sea'
+  en: >-
+    The waters of the Faroe Islands, between Iceland and the Shetlands, in the GIUK gap on the ridge running from
+    Greenland to Scotland that divides the Norwegian Sea from the Atlantic: Soviet submarines heading into the
+    Atlantic had to pass here, and it was NATO's main theater for the submarine hunt. The seabed alternates the Faroe
+    shelf, generally shallower than 200 meters, with deep channels such as the Faroe-Shetland Channel and the Faroe
+    Bank Channel sill at about 840 meters. In winter it is the roughest sea in the game: a mean wave height of 4
+    meters and a gale about every 6 days.
+  fonti:
+    - 'dossier 03 §A1'
+    - 'dossier 21 §3.1 (note A §2.1, ERA5)'

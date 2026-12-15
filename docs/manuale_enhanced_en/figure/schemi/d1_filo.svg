@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='440' viewBox='0 0 760 440' font-family='DejaVu Sans, Helvetica, Arial, sans-serif' role='img' aria-label='La geometria del filo: i due rocchetti dal punto di lancio e i limiti del battello'>
+<title>Wire geometry: the two spools from the launch point and the boat's limits</title>
+<rect width='760' height='440' fill='#fcfcfb'/>
+<text x='36.0' y='26.0' font-size='16' fill='#0b0b0b' text-anchor='start' font-weight='bold'>The torpedo guidance wire</text>
+<text x='36.0' y='46.0' font-size='12' fill='#52514e' text-anchor='start'>Two spools: the torpedo pays out its own as it runs, the boat pays out its own as it moves after launch.</text>
+<circle cx='110' cy='340' r='5' fill='#0b0b0b'/>
+<text x='102.0' y='360.0' font-size='11' fill='#0b0b0b' text-anchor='start'>the launch point</text>
+<path d='M110.0,340.0 L640.0,120.0' fill='none' stroke='#2a78d6' stroke-width='2' stroke-linejoin='round'/>
+<path d='M651.4,114.9 L648.5,118.3 L637.4,123.0 L635.9,119.3 L646.9,114.6 Z' fill='#2a78d6' stroke='#0b0b0b'/>
+<text x='634.0' y='104.0' font-size='11' fill='#0b0b0b' text-anchor='end'>the torpedo</text>
+<text x='389.0' y='252.0' font-size='12' fill='#2a78d6' text-anchor='start'>torpedo spool: 30 km, 18 minutes at 55 knots</text>
+<path d='M110.0,340.0 L215.0,230.0' fill='none' stroke='#eb6834' stroke-width='2' stroke-linejoin='round'/>
+<path d='M228.0,216.6 L225.7,223.4 L212.1,237.4 L207.8,233.3 L221.4,219.2 Z' fill='#52514e' stroke='#0b0b0b'/>
+<text x='205.0' y='218.0' font-size='11' fill='#0b0b0b' text-anchor='end'>the boat</text>
+<text x='153.0' y='270.0' font-size='12' fill='#eb6834' text-anchor='end'>boat spool:</text>
+<text x='153.0' y='286.0' font-size='12' fill='#eb6834' text-anchor='end'>3 km</text>
+<text x='350.0' y='282.0' font-size='12' fill='#52514e' text-anchor='start'>The wire breaks if:</text>
+<text x='350.0' y='300.0' font-size='12' fill='#0b0b0b' text-anchor='start'>- the boat goes over 12 knots;</text>
+<text x='350.0' y='318.0' font-size='12' fill='#0b0b0b' text-anchor='start'>- turns faster than 2° per second for over 5 s;</text>
+<text x='350.0' y='336.0' font-size='12' fill='#0b0b0b' text-anchor='start'>- a spool runs out;</text>
+<text x='350.0' y='354.0' font-size='12' fill='#0b0b0b' text-anchor='start'>- the boat is lost.</text>
+<text x='350.0' y='372.0' font-size='12' fill='#0b0b0b' text-anchor='start'>At 80% of a spool the wire is “at risk.”</text>
+<text x='350.0' y='390.0' font-size='12' fill='#0b0b0b' text-anchor='start'>The boat spool lasts 8 minutes at 12 knots, 16 at 6:</text>
+<text x='350.0' y='408.0' font-size='12' fill='#0b0b0b' text-anchor='start'>with a wire out, the real limit is the boat's speed.</text>
+</svg>

@@ -15,6 +15,7 @@
 #include "missioni/achievement_missione.hpp"
 #include "nucleo/albo.hpp"
 #include "nucleo/albo_onore.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -26,6 +27,23 @@ constexpr int PIEDE_Y = 428;   // il piede di cerimonia (grafica/cornici), come 
 std::string maiuscolo(std::string s) {
     for (auto& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
+}
+
+// gli id della carriera che si mostrano (voce_carriera), con gli spazi al posto di '_': le chiavi del catalogo
+[[maybe_unused]] constexpr const char* VOCI_CARRIERA[] = {
+    N_("corte marziale"), N_("rimozione"), N_("degradazione"), N_("malus"), N_("inchiesta"), N_("congedo"), N_("richiamo"),
+    N_("biasimo"), N_("trasferimento"), N_("seconda possibilita"), N_("bloccato"), N_("anticipata"), N_("non selezionato"),
+    N_("selezionato"), N_("servizio"), N_("pensione"), N_("rimosso"), N_("trasferito"), N_("morto"), N_("in corso"),
+    N_("successo"), N_("successo parziale"), N_("fallimento"), N_("battello perso"), N_("richiamato"), N_("fuoco amico")};
+
+// la situazione della missione, come nome_situazione
+std::string situazione(Situazione s) {
+    switch (s) {
+        case Situazione::pace: return tr("pace");
+        case Situazione::crisi: return tr("crisi");
+        case Situazione::guerra: return tr("guerra");
+    }
+    return std::string(nome_situazione(s));
 }
 
 // Paragrafo a capo sulle parole; restituisce la y dopo l'ultima riga (si ferma a y_max)
@@ -82,29 +100,17 @@ std::string punti(double v) {
     return b;
 }
 
-std::string decimale(double v) {   // 381,5: la somma esatta, che le voci arrotondate non danno
-    char b[24];
-    std::snprintf(b, sizeof b, "%.1f", v);
-    std::string s = b;
-    std::replace(s.begin(), s.end(), '.', ',');
-    return s;
-}
+std::string decimale(double v) { return num(v, 1); }   // 381,5: la somma esatta, che le voci arrotondate non danno
 
-std::string per(double v) {   // 1,30
-    char b[24];
-    std::snprintf(b, sizeof b, "%.2f", v);
-    std::string s = b;
-    std::replace(s.begin(), s.end(), '.', ',');
-    return s;
-}
+std::string per(double v) { return num(v, 2); }   // 1,30
 
 // «1989-10» -> «OTTOBRE 1989»
 std::string data_estesa_(const std::string& d) {
-    static constexpr const char* MESI[] = {"GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO",
-                                           "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"};
+    static constexpr const char* MESI[] = {N_("GENNAIO"), N_("FEBBRAIO"), N_("MARZO"), N_("APRILE"), N_("MAGGIO"), N_("GIUGNO"),
+                                           N_("LUGLIO"), N_("AGOSTO"), N_("SETTEMBRE"), N_("OTTOBRE"), N_("NOVEMBRE"), N_("DICEMBRE")};
     if (d.size() < 7) return d;
     const int m = std::atoi(d.substr(5, 2).c_str());
-    return m >= 1 && m <= 12 ? std::string(MESI[m - 1]) + " " + d.substr(0, 4) : d;
+    return m >= 1 && m <= 12 ? std::string(tr(MESI[m - 1])) + " " + d.substr(0, 4) : d;
 }
 
 std::string unisci(const std::vector<std::string>& v) {
@@ -116,6 +122,30 @@ std::string unisci(const std::vector<std::string>& v) {
 }  // namespace
 
 std::string data_estesa(const std::string& d) { return data_estesa_(d); }
+
+std::string nome_grado_lingua(const Grado& g, Marina m) { return m == Marina::usn ? bil(g.nome_it, g.nome) : tr(g.nome_it); }
+
+std::string incarico_lingua(const RegoleCarriera& r, Marina m, const std::string& incarico) {
+    if (inglese())
+        if (const auto it = r.fasi.find(std::string(nome_marina(m))); it != r.fasi.end())
+            for (const Fase& fa : it->second)
+                if (fa.incarico == incarico && !fa.incarico_en.empty()) return fa.incarico_en;
+    return incarico;
+}
+
+std::string voce_carriera(std::string id) {
+    std::replace(id.begin(), id.end(), '_', ' ');
+    return tr(id);
+}
+
+std::string motivo_provvedimento(const std::string& motivo) {
+    if (!inglese()) return motivo;
+    const std::string coda = " sospesa)";   // carriera: motivo + " (" + tipo + " sospesa)"
+    if (const auto p = motivo.rfind(" ("); p != std::string::npos && motivo.size() > p + 2 + coda.size() &&
+                                           motivo.compare(motivo.size() - coda.size(), coda.size(), coda) == 0)
+        return trf("{} ({} sospesa)", tr(motivo.substr(0, p)), voce_carriera(motivo.substr(p + 2, motivo.size() - p - 2 - coda.size())));
+    return tr(motivo);
+}
 
 ParametriRitratto ritratto_comandante(const RegoleCarriera& r, const Fascicolo& f) {
     ParametriRitratto p;
@@ -135,7 +165,7 @@ ParametriRitratto ritratto_comandante(const RegoleCarriera& r, const Fascicolo& 
 
 std::string nome_grado_comandante(const RegoleCarriera& r, const Fascicolo& f) {
     const Grado* g = r.grado(f.marina, f.grado);
-    return g ? maiuscolo(g->nome_it) : maiuscolo(f.grado);
+    return g ? maiuscolo(nome_grado_lingua(*g, f.marina)) : maiuscolo(f.grado);
 }
 
 Fascicolo fascicolo_comandante(const RegoleCarriera& r, Marina m) {
@@ -183,7 +213,8 @@ void achievement_e_onore(const Partita& p, const RegoleCarriera& r, MissioneChiu
                 if (x.id == s.id) return;
             const DefAchievement* d = cat.cerca(s.id);
             if (!d) return;
-            c.riconoscimenti.push_back({s.id, d->icona, d->categoria, d->nome_it, d->descrizione_it, s.livello, s.prima, globale});
+            c.riconoscimenti.push_back({s.id, d->icona, d->categoria, bil(d->nome_it, d->nome_en), bil(d->descrizione_it, d->descrizione_en),
+                                         s.livello, s.prima, globale});
         };
         for (const auto& s : c.achievement.comandante) aggiungi(s, false);
         for (const auto& s : c.achievement.globali) aggiungi(s, true);
@@ -269,7 +300,7 @@ SchermateEsito::Uscita SchermateEsito::comandi(const Comandi& c) {
 
 std::string SchermateEsito::nome_grado(const Fascicolo& f) const {
     const Grado* g = r_.grado(f.marina, f.grado);
-    return g ? maiuscolo(g->nome_it) : maiuscolo(f.grado);
+    return g ? maiuscolo(nome_grado_lingua(*g, f.marina)) : maiuscolo(f.grado);
 }
 
 ParametriRitratto SchermateEsito::ritratto(const Fascicolo& f) const {
@@ -318,15 +349,14 @@ void SchermateEsito::componi(Tela& t, const Font& f) const {
         case Tipo::provvedimento: disegna_provvedimento(t, f); break;
     }
     // il piede comune della cerimonia (scelta dell'utente del 29/10/2026), come l'albo: la pagina e i due tasti d'ottone
-    static constexpr const char* NOMI[] = {"IL RAPPORTO DI PATTUGLIA", "IL GIORNALE", "I RICONOSCIMENTI", "LA DECORAZIONE",
-                                           "LA PROMOZIONE", "IL PROVVEDIMENTO", "IN MEMORIA"};   // nell'ordine di Tipo
-    std::string aiuto = "PAGINA " + std::to_string(pagina_ + 1) + " DI " + std::to_string(pagine()) + ": " +
-                        NOMI[static_cast<int>(p.tipo)];
+    static constexpr const char* NOMI[] = {N_("IL RAPPORTO DI PATTUGLIA"), N_("IL GIORNALE"), N_("I RICONOSCIMENTI"), N_("LA DECORAZIONE"),
+                                           N_("LA PROMOZIONE"), N_("IL PROVVEDIMENTO"), N_("IN MEMORIA")};   // nell'ordine di Tipo
+    std::string aiuto = trf("PAGINA {} DI {}: {}", pagina_ + 1, pagine(), tr(NOMI[static_cast<int>(p.tipo)]));
     if (p.tipo == Tipo::riconoscimenti && static_cast<int>(c_.riconoscimenti.size()) > RICONOSCIMENTI_PER_PAGINA)
-        aiuto += " " + std::to_string(p.da / RICONOSCIMENTI_PER_PAGINA + 1) + " DI " +
-                 std::to_string((static_cast<int>(c_.riconoscimenti.size()) + RICONOSCIMENTI_PER_PAGINA - 1) / RICONOSCIMENTI_PER_PAGINA);
+        aiuto += trf(" {} DI {}", p.da / RICONOSCIMENTI_PER_PAGINA + 1,
+                     (static_cast<int>(c_.riconoscimenti.size()) + RICONOSCIMENTI_PER_PAGINA - 1) / RICONOSCIMENTI_PER_PAGINA);
     piede_cerimonia(t, f, PIEDE_Y, aiuto,
-                    {{pagina_ == 0 ? "ESC  DEBRIEFING" : "ESC  INDIETRO"}, {pagina_ + 1 < pagine() ? "INVIO  CONTINUA" : "INVIO  FINE"}}, 1);
+                    {{pagina_ == 0 ? "ESC  DEBRIEFING" : tr("ESC  INDIETRO")}, {pagina_ + 1 < pagine() ? tr("INVIO  CONTINUA") : tr("INVIO  FINE")}}, 1);
 }
 
 void SchermateEsito::disegna_esito(Tela& t, const Font& f) const {
@@ -338,43 +368,40 @@ void SchermateEsito::disegna_esito(Tela& t, const Font& f) const {
     carta(t, foglio, 7);
     const int x0 = foglio.x + 24, x1 = foglio.x + foglio.w - 24;
     f.scrivi(t, x0, foglio.y + 14, usn ? "PATROL REPORT" : "DONESENIE O POKHODE", inchiostro, 2);
-    f.scrivi(t, x0, foglio.y + 34, usn ? "RAPPORTO DI PATTUGLIA" : "RAPPORTO DI CAMPAGNA", tenue, 1);
+    if (!usn || !inglese())   // in inglese il titolo della US Navy basta
+        f.scrivi(t, x0, foglio.y + 34, usn ? tr("RAPPORTO DI PATTUGLIA") : tr("RAPPORTO DI CAMPAGNA"), tenue, 1);
     timbro(t, f, x1 - 60, foglio.y + 26, usn ? "CONFIDENTIAL" : "CEKPETHO", -8, 2, 3);
     char riga[200];
     int y = foglio.y + 52;
-    std::snprintf(riga, sizeof riga, "MISSIONE: %s", maiuscolo(c_.titolo).c_str());
-    f.scrivi(t, x0, y, riga, inchiostro, 1);
+    f.scrivi(t, x0, y, trf("MISSIONE: {}", maiuscolo(c_.titolo)).substr(0, sizeof riga - 1), inchiostro, 1);
     y += 12;
-    std::snprintf(riga, sizeof riga, "COMANDANTE: %s %s", nome_grado(c_.prima).c_str(), maiuscolo(c_.prima.nome).c_str());
-    f.scrivi(t, x0, y, riga, inchiostro, 1);
+    f.scrivi(t, x0, y, trf("COMANDANTE: {} {}", nome_grado(c_.prima), maiuscolo(c_.prima.nome)).substr(0, sizeof riga - 1), inchiostro, 1);
     y += 12;
-    y = paragrafo(t, f, x0, y, x1 - x0, "BATTELLO: " + maiuscolo(c_.contesto.battello), inchiostro);
-    std::snprintf(riga, sizeof riga, "DATA DI SERVIZIO: %s   SITUAZIONE: %s", data_estesa_(c_.prima.data).c_str(),
-                  maiuscolo(std::string(nome_situazione(c_.contesto.situazione))).c_str());
-    f.scrivi(t, x0, y, riga, inchiostro, 1);
+    y = paragrafo(t, f, x0, y, x1 - x0, trf("BATTELLO: {}", maiuscolo(c_.contesto.battello)), inchiostro);
+    f.scrivi(t, x0, y, trf("DATA DI SERVIZIO: {}   SITUAZIONE: {}", data_estesa_(c_.prima.data), maiuscolo(situazione(c_.contesto.situazione)))
+                           .substr(0, sizeof riga - 1), inchiostro, 1);
     y += 16;
 
     // la frase d'esito (quella dell'originale per le sue missioni)
     using C = EsitoDettagliato::Categoria;
     const C cat = c_.dettaglio.categoria;
-    std::string nome = nome_categoria_esito(cat);
-    std::replace(nome.begin(), nome.end(), '_', ' ');
-    f.scrivi(t, x0, y, "ESITO: " + maiuscolo(nome), cat == C::successo ? inchiostro : rosso, 1);
+    const std::string nome = voce_carriera(nome_categoria_esito(cat));
+    f.scrivi(t, x0, y, trf("ESITO: {}", maiuscolo(nome)), cat == C::successo ? inchiostro : rosso, 1);
     y += 12;
     if (!c_.dettaglio.testo_it.empty()) y = paragrafo(t, f, x0, y, x1 - x0, c_.dettaglio.testo_it, tenue, y + 6 * 11);
     // il motivo piu' evidente del fallimento (da Falcon 3.0)
     std::string motivo;
-    if (c_.dettaglio.battello_perso) motivo = "battello perduto";
-    else if (c_.dettaglio.amici_colpiti > 0) motivo = "unita' amica colpita";
-    else if (c_.dettaglio.neutrali_colpiti > 0) motivo = "neutrale colpito";
-    else if (c_.dettaglio.fuoco_senza_ordine > 0) motivo = "armi usate senza autorizzazione";
+    if (c_.dettaglio.battello_perso) motivo = tr("battello perduto");
+    else if (c_.dettaglio.amici_colpiti > 0) motivo = tr("unita' amica colpita");
+    else if (c_.dettaglio.neutrali_colpiti > 0) motivo = tr("neutrale colpito");
+    else if (c_.dettaglio.fuoco_senza_ordine > 0) motivo = tr("armi usate senza autorizzazione");
     else if (cat != C::successo)
         for (const auto& o : c_.dettaglio.obiettivi)
             if (o.primario && o.stato == Obiettivo::Stato::fallito) {
-                motivo = "obiettivo primario non raggiunto: " + o.testo_it;
+                motivo = trf("obiettivo primario non raggiunto: {}", bil(o.testo_it, o.testo_en));
                 break;
             }
-    if (!motivo.empty()) y = paragrafo(t, f, x0, y, x1 - x0, maiuscolo("motivo: " + motivo), rosso);
+    if (!motivo.empty()) y = paragrafo(t, f, x0, y, x1 - x0, maiuscolo(trf("motivo: {}", motivo)), rosso);
     y += 6;
 
     // le voci del punteggio (dossier 13 §2.3.1)
@@ -387,35 +414,35 @@ void SchermateEsito::disegna_esito(Tela& t, const Font& f) const {
         f.scrivi(t, xp - f.larghezza(s, 1), y, s, v < 0 ? rosso : inchiostro, 1);
         y += 11;
     };
-    voce("R", "RIUSCITA", pt.riuscita);
-    voce("C", "COMPLETEZZA, CLASSIFICAZIONI E RAPPORTI", pt.completezza);
-    voce("S", "DISCREZIONE", pt.discrezione);
-    voce("O", "ORDINI E SERIE RADIO", pt.ordini);
-    voce("E", "EFFICIENZA DELLE ARMI E DEL CARICO", pt.efficienza);
-    voce("D", "DANNI, FERITI E ARMI PERSE", pt.danni);
-    voce("V", "VIOLAZIONI", pt.violazioni);
+    voce(trc("sigla", "R"), tr("RIUSCITA"), pt.riuscita);
+    voce(trc("sigla", "C"), tr("COMPLETEZZA, CLASSIFICAZIONI E RAPPORTI"), pt.completezza);
+    voce(trc("sigla", "S"), tr("DISCREZIONE"), pt.discrezione);
+    voce(trc("sigla", "O"), tr("ORDINI E SERIE RADIO"), pt.ordini);
+    voce(trc("sigla", "E"), tr("EFFICIENZA DELLE ARMI E DEL CARICO"), pt.efficienza);
+    voce(trc("sigla", "D"), tr("DANNI, FERITI E ARMI PERSE"), pt.danni);
+    voce(trc("sigla", "V"), tr("VIOLAZIONI"), pt.violazioni);
     t.linea_orizzontale(x0 + 20, xp, y, tenue);
     y += 4;
     const double somma = pt.riuscita + pt.completezza + pt.discrezione + pt.ordini + pt.efficienza + pt.danni + pt.violazioni;
     {   // la somma esatta: le voci sopra sono arrotondate all'unita'
         const std::string s = (somma > 0.0 ? "+" : "") + decimale(somma);
-        f.scrivi(t, x0 + 20, y, "SOMMA", inchiostro, 1);
+        f.scrivi(t, x0 + 20, y, tr("SOMMA"), inchiostro, 1);
         f.scrivi(t, xp - f.larghezza(s, 1), y, s, somma < 0 ? rosso : inchiostro, 1);
         y += 11;
     }
     // la catena del moltiplicatore, fattore per fattore fino al totale, e gli aiuti accesi col loro peso: il giocatore
     // vede quanto costa ogni aiuto
-    static constexpr const char* AVVERSARI[] = {"IMPREPARATO", "REGOLARE", "VETERANO", "ELITE"};
+    static constexpr const char* AVVERSARI[] = {N_("IMPREPARATO"), N_("REGOLARE"), N_("VETERANO"), "ELITE"};
     const int avv = std::clamp(std::min(c_.contesto.avversario, c_.contesto.avversario_calcolato), 0, 3);
-    const std::string catena = decimale(somma) + " X SITUAZIONE " + per(pt.m_situazione) + " (" +
-                               maiuscolo(std::string(nome_situazione(c_.contesto.situazione))) + ") X AVVERSARIO " +
-                               per(pt.m_avversario) + " (" + AVVERSARI[avv] + ") X REALISMO " + per(pt.m_realismo) +
-                               " X PERICOLO " + per(1.0 + pt.pericolo) + " = " + punti(pt.totale).substr(pt.totale >= 0.5 ? 1 : 0);
+    const std::string catena = decimale(somma) + tr(" X SITUAZIONE ") + per(pt.m_situazione) + " (" +
+                               maiuscolo(situazione(c_.contesto.situazione)) + tr(") X AVVERSARIO ") +
+                               per(pt.m_avversario) + " (" + tr(AVVERSARI[avv]) + tr(") X REALISMO ") + per(pt.m_realismo) +
+                               tr(" X PERICOLO ") + per(1.0 + pt.pericolo) + " = " + punti(pt.totale).substr(pt.totale >= 0.5 ? 1 : 0);
     y = paragrafo(t, f, x0 + 20, y, x1 - x0 - 20, catena, tenue);
     std::string aiuti;
-    for (const AiutoPartita& a : c_.aiuti) aiuti += (aiuti.empty() ? "" : ", ") + a.nome + " -" + per(a.peso);
-    if (!aiuti.empty() && pt.m_realismo <= 0.5 + 1e-9) aiuti += " (AL MINIMO 0,50)";
-    y = paragrafo(t, f, x0 + 20, y, x1 - x0 - 20, aiuti.empty() ? "REALISMO PIENO: NESSUN AIUTO ACCESO" : "AIUTI: " + aiuti, tenue);
+    for (const AiutoPartita& a : c_.aiuti) aiuti += (aiuti.empty() ? "" : ", ") + tr(a.nome) + " -" + per(a.peso);
+    if (!aiuti.empty() && pt.m_realismo <= 0.5 + 1e-9) aiuti += tr(" (AL MINIMO 0,50)");
+    y = paragrafo(t, f, x0 + 20, y, x1 - x0 - 20, aiuti.empty() ? std::string(tr("REALISMO PIENO: NESSUN AIUTO ACCESO")) : trf("AIUTI: {}", aiuti), tenue);
 
     // il totale in un riquadro, e il giudizio
     const int ty = y + 6;
@@ -423,40 +450,38 @@ void SchermateEsito::disegna_esito(Tela& t, const Font& f) const {
     t.linea_orizzontale(x0, x0 + 160, ty + 30, inchiostro);
     t.linea_verticale(x0, ty, ty + 30, inchiostro);
     t.linea_verticale(x0 + 160, ty, ty + 30, inchiostro);
-    f.scrivi(t, x0 + 8, ty + 4, "TOTALE P", tenue, 1);
+    f.scrivi(t, x0 + 8, ty + 4, tr("TOTALE P"), tenue, 1);
     std::snprintf(riga, sizeof riga, "%.0f", pt.totale);
     f.scrivi(t, x0 + 152 - f.larghezza(riga, 2), ty + 10, riga, inchiostro, 2);
-    if (pt.squalifica) timbro(t, f, x0 + 80, ty + 15, "SQUALIFICA", 10, 2, 11);
+    if (pt.squalifica) timbro(t, f, x0 + 80, ty + 15, tr("SQUALIFICA"), 10, 2, 11);
     int gy = ty;
     std::string peso;
-    if (!c_.esito.contata) peso = "LA MISSIONE NON CONTA PER LA CARRIERA";
+    if (!c_.esito.contata) peso = tr("LA MISSIONE NON CONTA PER LA CARRIERA");
     else if (c_.esito.peso < 1.0) {
-        std::snprintf(riga, sizeof riga, "MISSIONE RIPETUTA: VALE %s, %.0f PUNTI", per(c_.esito.peso).c_str(), c_.esito.punti);
-        peso = riga;
+        std::snprintf(riga, sizeof riga, "%.0f", c_.esito.punti);
+        peso = trf("MISSIONE RIPETUTA: VALE {}, {} PUNTI", per(c_.esito.peso), riga);
     }
-    gy = paragrafo(t, f, x0 + 176, gy, x1 - x0 - 176, maiuscolo(pt.giudizio_it), inchiostro);
+    gy = paragrafo(t, f, x0 + 176, gy, x1 - x0 - 176, maiuscolo(bil(pt.giudizio_it, pt.giudizio_en)), inchiostro);
     if (!peso.empty()) gy = paragrafo(t, f, x0 + 176, gy, x1 - x0 - 176, peso, tenue);
     y = std::max(ty + 38, gy + 4);
 
     // equipaggio e decorazioni automatiche
-    std::string equipaggio = c_.dettaglio.battello_perso ? (c_.dettaglio.equipaggio_salvo ? "BATTELLO PERDUTO, EQUIPAGGIO SALVO"
-                                                                                          : "BATTELLO PERDUTO CON L'EQUIPAGGIO")
-                                                         : "EQUIPAGGIO: ";
+    std::string equipaggio = c_.dettaglio.battello_perso ? (c_.dettaglio.equipaggio_salvo ? tr("BATTELLO PERDUTO, EQUIPAGGIO SALVO")
+                                                                                          : tr("BATTELLO PERDUTO CON L'EQUIPAGGIO"))
+                                                         : tr("EQUIPAGGIO: ");
     if (!c_.dettaglio.battello_perso) {
-        if (c_.dettaglio.feriti == 0 && c_.dettaglio.morti == 0) equipaggio += "NESSUNA PERDITA";
+        if (c_.dettaglio.feriti == 0 && c_.dettaglio.morti == 0) equipaggio += tr("NESSUNA PERDITA");
         else
-            equipaggio += std::to_string(c_.dettaglio.feriti) + " FERITI, " + std::to_string(c_.dettaglio.morti) + " CADUTI" +
-                          (c_.dettaglio.stimati ? " (STIMA)" : "");
+            equipaggio += trf("{} FERITI, {} CADUTI", c_.dettaglio.feriti, c_.dettaglio.morti) + (c_.dettaglio.stimati ? tr(" (STIMA)") : "");
     }
     y = paragrafo(t, f, x0, y, x1 - x0, equipaggio, inchiostro);
     std::string aut;
     for (const auto& k : c_.esito.automatiche)
-        if (const Decorazione* d = r_.decorazione(k.decorazione)) aut += (aut.empty() ? "" : ", ") + maiuscolo(d->nome_it);
-    if (!aut.empty()) y = paragrafo(t, f, x0, y, x1 - x0, "ANCHE: " + aut, tenue, foglio.y + foglio.h - 14);
+        if (const Decorazione* d = r_.decorazione(k.decorazione)) aut += (aut.empty() ? "" : ", ") + maiuscolo(bil(d->nome_it, d->nome));
+    if (!aut.empty()) y = paragrafo(t, f, x0, y, x1 - x0, trf("ANCHE: {}", aut), tenue, foglio.y + foglio.h - 14);
     if (c_.esito.commissione) {
-        std::string e = c_.esito.commissione->esito;
-        std::replace(e.begin(), e.end(), '_', ' ');
-        paragrafo(t, f, x0, y, x1 - x0, "COMMISSIONE DI SELEZIONE: " + maiuscolo(e), tenue, foglio.y + foglio.h - 14);
+        const std::string e = voce_carriera(c_.esito.commissione->esito);
+        paragrafo(t, f, x0, y, x1 - x0, trf("COMMISSIONE DI SELEZIONE: {}", maiuscolo(e)), tenue, foglio.y + foglio.h - 14);
     }
 }
 
@@ -467,13 +492,13 @@ void SchermateEsito::disegna_cerimonia(Tela& t, const Font& f, const Conferiment
     tenda(t);
     std::string chi;
     if (const auto it = r_.formule.find(k.decorazione); it != r_.formule.end()) chi = it->second.first;
-    const char* sotto = !usn       ? (reparto ? "AL SOMMERGIBILE E AL SUO EQUIPAGGIO" : "DECRETO DEL PRESIDIUM DEL SOVIET SUPREMO DELL'URSS")
-                        : reparto ? "IL SEGRETARIO DELLA MARINA, AL BATTELLO E AL SUO EQUIPAGGIO"
-                        : chi == "alta" ? "IL PRESIDENTE DEGLI STATI UNITI HA IL PIACERE DI CONFERIRE"
-                                        : "IL SEGRETARIO DELLA MARINA HA IL PIACERE DI CONFERIRE";
-    std::string titolo = maiuscolo(d ? d->nome_it : k.decorazione);
+    const char* sotto = !usn       ? (reparto ? tr("AL SOMMERGIBILE E AL SUO EQUIPAGGIO") : tr("DECRETO DEL PRESIDIUM DEL SOVIET SUPREMO DELL'URSS"))
+                        : reparto ? tr("IL SEGRETARIO DELLA MARINA, AL BATTELLO E AL SUO EQUIPAGGIO")
+                        : chi == "alta" ? tr("IL PRESIDENTE DEGLI STATI UNITI HA IL PIACERE DI CONFERIRE")
+                                        : tr("IL SEGRETARIO DELLA MARINA HA IL PIACERE DI CONFERIRE");
+    std::string titolo = maiuscolo(d ? bil(d->nome_it, d->nome) : k.decorazione);
     if (k.numero > 1) titolo += " (" + std::to_string(k.numero) + ")";
-    if (k.postuma) titolo += " - ALLA MEMORIA";
+    if (k.postuma) titolo += tr(" - ALLA MEMORIA");
     intestazione(t, f, {0, 0, 640, 38}, titolo, sotto, marina_, false);
     cornice(t, {18, 50, 252, 326}, usn ? StileCornice::oro : StileCornice::rossa, 8);
     if (reparto) {   // l'equipaggio schierato davanti alla vela, con i feriti e i vuoti dei caduti
@@ -496,7 +521,7 @@ void SchermateEsito::disegna_cerimonia(Tela& t, const Font& f, const Conferiment
             t.pixel(x, y, static_cast<std::uint8_t>(VELLUTO + retina(2.0 + 3.5 * (1.0 - std::hypot(x - 375.0, y - 140.0) / 120.0) +
                                                                         0.6 * caso(x, y, 9), x, y, 7)));
     tav_.disegna_medaglia(t, {astuccio.x + 14, astuccio.y + 14, astuccio.w - 28, astuccio.h - 28}, k.decorazione);
-    f.scrivi(t, 470, 60, "NASTRINO", static_cast<std::uint8_t>(ORO + 6), 1);
+    f.scrivi(t, 470, 60, tr("NASTRINO"), static_cast<std::uint8_t>(ORO + 6), 1);
     tav_.disegna_nastrino(t, 470, 76, 70, 20, VoceBarretta{k.decorazione, k.dispositivo, k.numero});
     paragrafo(t, f, 470, 106, 160, nome_grado(c_.dopo), ORO + 6);
     f.scrivi(t, 470, 130, maiuscolo(c_.dopo.nome), 15, 1);
@@ -504,7 +529,8 @@ void SchermateEsito::disegna_cerimonia(Tela& t, const Font& f, const Conferiment
     f.scrivi(t, 470, 180, data_estesa_(k.data), static_cast<std::uint8_t>(BIANCO + 1), 1);
     const Rettangolo foglio{290, 256, 336, 168};
     carta(t, foglio, 7);
-    const std::string mot = k.motivazione_it.empty() ? "Per il servizio reso durante la missione." : unisci(k.motivazione_it);
+    const auto& motivazione = inglese() && !k.motivazione_en.empty() ? k.motivazione_en : k.motivazione_it;
+    const std::string mot = motivazione.empty() ? std::string(tr("Per il servizio reso durante la missione.")) : unisci(motivazione);
     paragrafo(t, f, foglio.x + 12, foglio.y + 12, foglio.w - 24, mot, NERO + 1, foglio.y + foglio.h - 16);
     timbro(t, f, foglio.x + foglio.w - 70, foglio.y + foglio.h - 28, usn ? "CLASSIFIED" : "CEKPETHO", -12, 2, 5);
 }
@@ -512,8 +538,8 @@ void SchermateEsito::disegna_cerimonia(Tela& t, const Font& f, const Conferiment
 void SchermateEsito::disegna_promozione(Tela& t, const Font& f) const {
     const bool usn = marina_ == Marina::usn;
     tenda(t);
-    intestazione(t, f, {0, 0, 640, 38}, "PROMOZIONE",
-                 usn ? "IL SEGRETARIO DELLA MARINA" : "ORDINE DEL MINISTRO DELLA DIFESA DELL'URSS", marina_, false);
+    intestazione(t, f, {0, 0, 640, 38}, tr("PROMOZIONE"),
+                 usn ? tr("IL SEGRETARIO DELLA MARINA") : tr("ORDINE DEL MINISTRO DELLA DIFESA DELL'URSS"), marina_, false);
     cornice(t, {18, 50, 252, 326}, usn ? StileCornice::oro : StileCornice::rossa, 8);
     disegna_ritratto(t, {26, 58, 236, 310}, ritratto(c_.dopo), &tav_);
     const ParametriRitratto prima = ritratto(c_.prima), dopo = ritratto(c_.dopo);
@@ -526,9 +552,8 @@ void SchermateEsito::disegna_promozione(Tela& t, const Font& f) const {
     paragrafo(t, f, 470, 162, 150, nome_grado(c_.dopo), ORO + 7);
     const Rettangolo foglio{300, 220, 320, 120};
     carta(t, foglio, 13);
-    std::string testo = maiuscolo(c_.dopo.nome) + " e' promosso " + nome_grado(c_.dopo) + " con decorrenza " +
-                        data_estesa_(c_.dopo.data) + ".";
-    if (c_.esito.commissione && c_.esito.commissione->esito == "anticipata") testo += " Promozione anticipata, sotto zona.";
+    std::string testo = trf("{} e' promosso {} con decorrenza {}.", maiuscolo(c_.dopo.nome), nome_grado(c_.dopo), data_estesa_(c_.dopo.data));
+    if (c_.esito.commissione && c_.esito.commissione->esito == "anticipata") testo += tr(" Promozione anticipata, sotto zona.");
     paragrafo(t, f, foglio.x + 12, foglio.y + 12, foglio.w - 24, testo, NERO + 1);
     timbro(t, f, foglio.x + foglio.w - 60, foglio.y + foglio.h - 24, usn ? "APPROVED" : "UTVERZHDAYU", 6, 2, 9);
 }
@@ -549,24 +574,23 @@ void SchermateEsito::disegna_memoria(Tela& t, const Font& f) const {
     const Rettangolo foglio{300, 60, 320, 300};
     carta(t, foglio, 29);
     const std::string testo =
-        (usn ? "Il comandante " + c_.prima.nome + ", " + nome_grado(c_.prima) + ", e gli uomini dell'equipaggio del " +
-                   c_.contesto.battello + " sono caduti in servizio nella zona di " + c_.contesto.teatro + ", " +
-                   data_estesa_(c_.dopo.data) + ".\nLa Marina degli Stati Uniti ne onora la memoria."
-             : "Il comandante " + c_.prima.nome + ", " + nome_grado(c_.prima) + ", e l'equipaggio del sommergibile " +
-                   c_.contesto.battello + " sono caduti nell'adempimento del dovere militare nella zona di " +
-                   c_.contesto.teatro + ", " + data_estesa_(c_.dopo.data) + ".\nGloria eterna agli eroi.");
+        usn ? trf("Il comandante {}, {}, e gli uomini dell'equipaggio del {} sono caduti in servizio nella zona di {}, {}.\n"
+                  "La Marina degli Stati Uniti ne onora la memoria.",
+                  c_.prima.nome, nome_grado(c_.prima), c_.contesto.battello, c_.contesto.teatro, data_estesa_(c_.dopo.data))
+            : trf("Il comandante {}, {}, e l'equipaggio del sommergibile {} sono caduti nell'adempimento del dovere militare nella "
+                  "zona di {}, {}.\nGloria eterna agli eroi.",
+                  c_.prima.nome, nome_grado(c_.prima), c_.contesto.battello, c_.contesto.teatro, data_estesa_(c_.dopo.data));
     paragrafo(t, f, foglio.x + 16, foglio.y + 20, foglio.w - 32, maiuscolo(testo), NERO + 1, foglio.y + foglio.h - 60);
-    std::string servizio = "MISSIONI: " + std::to_string(c_.dopo.missioni.size()) + "   DECORAZIONI: " +
-                           std::to_string(c_.dopo.decorazioni.size());
+    std::string servizio = trf("MISSIONI: {}   DECORAZIONI: {}", c_.dopo.missioni.size(), c_.dopo.decorazioni.size());
     f.scrivi(t, foglio.x + 16, foglio.y + foglio.h - 40, servizio, static_cast<std::uint8_t>(NERO + 2), 1);
 }
 
 // Nuovi riconoscimenti (achievement, roadmap 15): dopo l'esito e prima delle cerimonie, sei per pagina, ognuno col
 // medaglione del kit al livello raggiunto, il nome, il passaggio di livello e la condizione
 void SchermateEsito::disegna_riconoscimenti(Tela& t, const Font& f, int da) const {
-    static constexpr const char* LIVELLI[] = {"", "BRONZO", "ARGENTO", "ORO"};
+    static constexpr const char* LIVELLI[] = {"", N_("BRONZO"), N_("ARGENTO"), N_("ORO")};
     tenda(t);
-    intestazione(t, f, {0, 0, 640, 38}, "NUOVI RICONOSCIMENTI",
+    intestazione(t, f, {0, 0, 640, 38}, tr("NUOVI RICONOSCIMENTI"),
                  marina_ == Marina::usn ? "ACHIEVEMENTS" : "DOSTIZHENIYA", marina_, false);
     const int n = std::min<int>(RICONOSCIMENTI_PER_PAGINA, static_cast<int>(c_.riconoscimenti.size()) - da);
     for (int i = 0; i < n; ++i) {
@@ -577,9 +601,9 @@ void SchermateEsito::disegna_riconoscimenti(Tela& t, const Font& f, int da) cons
                            TavolozzaMedaglione::cerimonia, r.categoria);
         const int x = riga.x + 66;
         f.scrivi(t, x, riga.y + 7, maiuscolo(r.nome), static_cast<std::uint8_t>(NERO + 1), 2);
-        std::string livello = r.prima ? std::string(LIVELLI[std::clamp(r.prima, 0, 3)]) + " -> " + LIVELLI[std::clamp(r.livello, 0, 3)]
-                                      : std::string(LIVELLI[std::clamp(r.livello, 0, 3)]);
-        if (r.solo_globale) livello += "   (FUORI CARRIERA)";
+        std::string livello = r.prima ? std::string(tr(LIVELLI[std::clamp(r.prima, 0, 3)])) + " -> " + tr(LIVELLI[std::clamp(r.livello, 0, 3)])
+                                      : std::string(tr(LIVELLI[std::clamp(r.livello, 0, 3)]));
+        if (r.solo_globale) livello += tr("   (FUORI CARRIERA)");
         f.scrivi(t, riga.x + riga.w - 12 - f.larghezza(livello, 1), riga.y + 10, livello, static_cast<std::uint8_t>(ORO + 2), 1);
         paragrafo(t, f, x, riga.y + 30, riga.w - 78, maiuscolo(r.descrizione), NERO + 3, riga.y + 44);
     }
@@ -597,34 +621,33 @@ void SchermateEsito::disegna_giornale_esito(Tela& t, const Font& f) const {
     const std::string teatro = c_.contesto.teatro, battello = c_.contesto.battello;
     std::string titolo, testo;
     if (d.battello_perso && usn) {
-        titolo = d.equipaggio_salvo ? "SALVATO L'EQUIPAGGIO DEL SOTTOMARINO " + maiuscolo(battello)
-                                    : "LA MARINA: \"SOTTOMARINO IN RITARDO\"";
+        titolo = d.equipaggio_salvo ? trf("SALVATO L'EQUIPAGGIO DEL SOTTOMARINO {}", maiuscolo(battello))
+                                    : std::string(tr("LA MARINA: \"SOTTOMARINO IN RITARDO\""));
         testo = d.equipaggio_salvo
-                    ? "Il comando delle forze subacquee dell'Atlantico ha confermato la perdita del sottomarino d'attacco " +
-                          battello + " nella zona di " + teatro + ". L'equipaggio e' stato recuperato. La Marina ha "
-                          "aperto un'inchiesta e non rilascia altre dichiarazioni."
-                    : "Il comando delle forze subacquee dell'Atlantico ha comunicato che il sottomarino d'attacco " + battello +
-                          " non ha trasmesso il rapporto previsto e viene considerato in ritardo. Navi e aerei da "
-                          "pattugliamento sono impegnati nelle ricerche nella zona di " + teatro + ".";
+                    ? trf("Il comando delle forze subacquee dell'Atlantico ha confermato la perdita del sottomarino d'attacco {} nella "
+                          "zona di {}. L'equipaggio e' stato recuperato. La Marina ha aperto un'inchiesta e non rilascia altre "
+                          "dichiarazioni.", battello, teatro)
+                    : trf("Il comando delle forze subacquee dell'Atlantico ha comunicato che il sottomarino d'attacco {} non ha "
+                          "trasmesso il rapporto previsto e viene considerato in ritardo. Navi e aerei da pattugliamento sono "
+                          "impegnati nelle ricerche nella zona di {}.", battello, teatro);
     } else if (d.battello_perso) {
         titolo = "SOOBSHCHENIE TASS";
-        testo = "Durante la navigazione nella zona di " + teatro + " a bordo di un sommergibile sovietico a propulsione "
-                "nucleare si e' verificato un incidente. Sono state prese misure per l'assistenza all'equipaggio. Non c'e' "
-                "alcun pericolo di contaminazione dell'ambiente. Una commissione governativa ne studia le cause.";
+        testo = trf("Durante la navigazione nella zona di {} a bordo di un sommergibile sovietico a propulsione nucleare si e' "
+                    "verificato un incidente. Sono state prese misure per l'assistenza all'equipaggio. Non c'e' alcun pericolo di "
+                    "contaminazione dell'ambiente. Una commissione governativa ne studia le cause.", teatro);
     } else if (usn) {
         const bool amico = d.amici_colpiti > 0 && d.neutrali_colpiti == 0;
-        titolo = amico ? "INCIDENTE IN MARE: COLPITA UNA NAVE ALLEATA" : "PROTESTA DIPLOMATICA PER UNA NAVE COLPITA";
-        testo = amico ? "Una nave dell'Alleanza e' stata colpita durante operazioni nella zona di " + teatro +
-                            ". Il Pentagono parla di un tragico errore e annuncia un'inchiesta. La Marina non commenta "
-                            "le operazioni dei sottomarini."
-                      : "Il governo interessato ha convocato l'ambasciatore degli Stati Uniti dopo l'attacco a una nave "
-                        "in acque internazionali nella zona di " + teatro + ". Fonti della Marina non confermano la "
-                        "presenza di sottomarini americani nell'area. Il Congresso chiede chiarimenti.";
+        titolo = amico ? tr("INCIDENTE IN MARE: COLPITA UNA NAVE ALLEATA") : tr("PROTESTA DIPLOMATICA PER UNA NAVE COLPITA");
+        testo = amico ? trf("Una nave dell'Alleanza e' stata colpita durante operazioni nella zona di {}. Il Pentagono parla di un "
+                            "tragico errore e annuncia un'inchiesta. La Marina non commenta le operazioni dei sottomarini.", teatro)
+                      : trf("Il governo interessato ha convocato l'ambasciatore degli Stati Uniti dopo l'attacco a una nave in acque "
+                            "internazionali nella zona di {}. Fonti della Marina non confermano la presenza di sottomarini americani "
+                            "nell'area. Il Congresso chiede chiarimenti.", teatro);
     } else {
         titolo = "SOOBSHCHENIE TASS";
-        testo = "Sono prive di ogni fondamento le notizie diffuse dalla stampa occidentale su un presunto incidente nella "
-                "zona di " + teatro + " che coinvolgerebbe un sommergibile sovietico. Si tratta di una nuova provocazione "
-                "dei circoli militaristi della NATO.";
+        testo = trf("Sono prive di ogni fondamento le notizie diffuse dalla stampa occidentale su un presunto incidente nella zona "
+                    "di {} che coinvolgerebbe un sommergibile sovietico. Si tratta di una nuova provocazione dei circoli militaristi "
+                    "della NATO.", teatro);
     }
     scrivania(t);
     const Rettangolo r = usn ? Rettangolo{120, 10, 400, 414} : Rettangolo{170, 10, 300, 414};
@@ -637,19 +660,18 @@ void SchermateEsito::disegna_provvedimento(Tela& t, const Font& f) const {
     scrivania(t);
     const Rettangolo foglio{90, 30, 460, 380};
     carta(t, foglio, 21);
-    std::string tipo = pv.tipo;
-    std::replace(tipo.begin(), tipo.end(), '_', ' ');
+    const std::string tipo = voce_carriera(pv.tipo);
     f.scrivi(t, foglio.x + 24, foglio.y + 20, usn ? "COMMANDER SUBMARINE FORCE" : "KOMANDUYUSHCHIY FLOTOM",
              static_cast<std::uint8_t>(NERO + 1), 2);
-    f.scrivi(t, foglio.x + 24, foglio.y + 44, "PROVVEDIMENTO: " + maiuscolo(tipo), static_cast<std::uint8_t>(TIMBRO + 2), 1);
+    f.scrivi(t, foglio.x + 24, foglio.y + 44, trf("PROVVEDIMENTO: {}", maiuscolo(tipo)), static_cast<std::uint8_t>(TIMBRO + 2), 1);
     int y = foglio.y + 64;
     y = paragrafo(t, f, foglio.x + 24, y, foglio.w - 48,
-                  "Al comandante " + c_.prima.nome + ", " + nome_grado(c_.prima) + ", " + c_.contesto.battello + ".", NERO + 1);
+                  trf("Al comandante {}, {}, {}.", c_.prima.nome, nome_grado(c_.prima), c_.contesto.battello), NERO + 1);
     y += 8;
-    y = paragrafo(t, f, foglio.x + 24, y, foglio.w - 48, pv.motivo.empty() ? std::string("Vedi il rapporto di pattuglia.") : pv.motivo,
+    y = paragrafo(t, f, foglio.x + 24, y, foglio.w - 48, pv.motivo.empty() ? std::string(tr("Vedi il rapporto di pattuglia.")) : motivo_provvedimento(pv.motivo),
                   NERO + 1);
     if (!c_.esito.stato.empty() && c_.esito.stato != "servizio")
-        paragrafo(t, f, foglio.x + 24, y + 8, foglio.w - 48, "STATO: " + maiuscolo(c_.esito.stato), TIMBRO + 2);
+        paragrafo(t, f, foglio.x + 24, y + 8, foglio.w - 48, trf("STATO: {}", maiuscolo(voce_carriera(c_.esito.stato))), TIMBRO + 2);
     timbro(t, f, foglio.x + foglio.w - 90, foglio.y + foglio.h - 50, usn ? "CONFIDENTIAL" : "CEKPETHO", -10, 2, 17);
 }
 

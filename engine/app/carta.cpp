@@ -12,6 +12,7 @@
 
 #include "grafica/palette.hpp"
 #include "grafica/strati_meteo.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/meteo.hpp"
 
 namespace m688 {
@@ -230,7 +231,7 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
         }
         if (c.anelli >= 2) {
             cerchio(t, v, g->pos, 7.5 * MIGLIO, matita(1), 2);
-            scrivi(v.a_tela({g->pos.x, g->pos.y - 7.5 * MIGLIO}) + Vec2{3, 2}, "FILO 7,5 NM", matita(1));
+            scrivi(v.a_tela({g->pos.x, g->pos.y - 7.5 * MIGLIO}) + Vec2{3, 2}, tr("FILO 7,5 NM"), matita(1));
         }
     }
     // linee di rilevamento: dalla posizione del battello all'istante della misura, 40 nm, con l'ora in fondo
@@ -241,7 +242,7 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
         const bool vecchia = !c.anni_89 && ora - l.tempo > 600.0;   // nel moderno le linee oltre i 10 minuti sbiadiscono
         linea(t, a, b, vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(l.colore));
         const Vec2 q{a.x + 60.0 * std::sin(r), a.y - 60.0 * std::cos(r)};
-        scrivi(q + Vec2{2, -3}, l.fonte + " " + ora_hhmm(c.ora_inizio_s, l.tempo), vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(l.colore));
+        scrivi(q + Vec2{2, -3}, tr(l.fonte) + " " + ora_hhmm(c.ora_inizio_s, l.tempo), vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(l.colore));
     }
     // tratti fissati col righello
     for (const auto& tr : c.lucido.tratti()) {
@@ -264,7 +265,7 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
         linea(t, q + Vec2{-4, 3}, q + Vec2{4, 3}, matita(1));
         linea(t, q + Vec2{4, 3}, q + Vec2{0, -5}, matita(1));
         std::string s = "E" + std::to_string(e.numero) + " " + ora_hhmm(c.ora_inizio_s, e.tempo);
-        if (e.tipo != Evento::Tipo::segno) s += " " + std::string(nome_evento(e.tipo));
+        if (e.tipo != Evento::Tipo::segno) s += " " + std::string(tr(nome_evento(e.tipo)));
         scrivi(q + Vec2{6, -3}, s, matita(1));
     }
     // CPA/TCPA sul bersaglio con la traccia solida (rotta e velocita' stimate della barra)
@@ -282,11 +283,11 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
             const double nm = (c.anni_89 ? distanza_1989(k.distanza_m, c.scala()) : k.distanza_m) / MIGLIO;
             char riga[96];
             if (k.tempo_s > 0.0)
-                std::snprintf(riga, sizeof riga, "CPA %.1f NM  TCPA %.0f MIN  RIL. %03.0f°", nm, k.tempo_s / 60.0, k.rilevamento);
-            else std::snprintf(riga, sizeof riga, "CPA PASSATO");
+                std::snprintf(riga, sizeof riga, "CPA %.1f NM  TCPA %.0f MIN  %s %03.0f°", nm, k.tempo_s / 60.0, tr("RIL."), k.rilevamento);
+            else std::snprintf(riga, sizeof riga, "%s", tr("CPA PASSATO"));
             f.scrivi(t, v.x + 8, v.y + v.h - 24, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
         } else {
-            f.scrivi(t, v.x + 8, v.y + v.h - 24, "CPA: SERVE LA TRACCIA DEL BERSAGLIO", static_cast<std::uint8_t>(EVIDENZA), 1);
+            f.scrivi(t, v.x + 8, v.y + v.h - 24, tr("CPA: SERVE LA TRACCIA DEL BERSAGLIO"), static_cast<std::uint8_t>(EVIDENZA), 1);
         }
     }
     // righello: estremo A (sul battello o libero) e B; nel moderno anche il cerchio del VRM attorno ad A
@@ -368,7 +369,7 @@ void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fonda
         switch (a.tipo) {
             case Annotazione::Tipo::ed: s = "ED"; break;
             case Annotazione::Tipo::pa: s = "PA"; break;
-            case Annotazione::Tipo::acqua_scolorita: s = "ACQUA SCOL."; break;
+            case Annotazione::Tipo::acqua_scolorita: s = tr("ACQUA SCOL."); break;
             case Annotazione::Tipo::profondita_minore: s = std::to_string(static_cast<int>(std::lround(a.profondita_m))) + " M"; break;
         }
         if (a.anno) s += " (" + std::to_string(a.anno) + ")";
@@ -382,7 +383,7 @@ void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fonda
     }
     if (!riga_carta) return;   // con la mobilia l'edizione e il tratteggio stanno nel cartiglio (la carta grande)
     char riga[80];
-    std::snprintf(riga, sizeof riga, "CARTA %s ED. %d - ZONE TRATTEGGIATE NON RILEVATE", urss ? "VMF" : "NATO", fondo.edizione());
+    std::snprintf(riga, sizeof riga, "%s", trf("CARTA {} ED. {} - ZONE TRATTEGGIATE NON RILEVATE", urss ? "VMF" : "NATO", fondo.edizione()).c_str());
     f.scrivi(t, v.x + v.w - 8 - f.larghezza(riga, 1), v.y + 18, riga, col, 1);   // sotto la riga dell'ingrandimento
 }
 
@@ -435,7 +436,7 @@ void disegna_zona(Tela& t, const Font& f, const VistaCarta& v, const ZonaUtente&
     for (int y = static_cast<int>(q.y - r); y <= static_cast<int>(q.y + r); ++y)
         for (int x = static_cast<int>(q.x - r); x <= static_cast<int>(q.x + r); ++x)
             if ((x + y) % 8 == 0 && (x - q.x) * (x - q.x) + (y - q.y) * (y - q.y) <= r * r) t.pixel(x, y, col);
-    f.scrivi(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y - r) - 10, "ZONA", col, 1);
+    f.scrivi(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y - r) - 10, tr("ZONA"), col, 1);
 }
 
 // Zone dello spazio d'acqua ricevute dalla radio (R2): l'area d'azione in verde acqua, la zona libera ASW in rosso a
@@ -464,10 +465,10 @@ void disegna_zona_radio(Tela& t, const Font& f, const VistaCarta& v, const Missi
         cerchio(t, v, *z.centro, z.raggio_m, col, tratto ? 3 : 1);
         etichetta = v.a_tela({z.centro->x, z.centro->y + z.raggio_m});
     }
-    static constexpr const char* NOMI[] = {"AZIONE", "LIBERA ASW", "PROTETTA", "PROTETTA MOBILE"};
-    std::string s = std::string(NOMI[static_cast<int>(z.zona.tipo)]) + " " + z.zona.id;
+    static constexpr const char* NOMI[] = {N_("AZIONE"), N_("LIBERA ASW"), N_("PROTETTA"), N_("PROTETTA MOBILE")};
+    std::string s = std::string(tr(NOMI[static_cast<int>(z.zona.tipo)])) + " " + z.zona.id;
     if (z.zona.serie) s += " (" + std::to_string(z.zona.serie) + ")";
-    if (z.zona.dubbia) s += " DUBBIA";   // da un messaggio che non si autentica
+    if (z.zona.dubbia) s += " " + std::string(tr("DUBBIA"));   // da un messaggio che non si autentica
     f.scrivi(t, static_cast<int>(etichetta.x) + 3, static_cast<int>(etichetta.y) - 10, s, col, 1);
 }
 
@@ -477,7 +478,7 @@ void disegna_ekelund(Tela& t, const Font& f, const VistaCarta& v, const CartaGio
     const auto linee = c.lucido.linee_di(c.ekelund.fonte);
     char riga[128];
     if (linee.size() < 2) {
-        std::snprintf(riga, sizeof riga, "EKELUND %s: SERVONO ALMENO DUE LINEE DI RILEVAMENTO (5)", c.ekelund.fonte.c_str());
+        std::snprintf(riga, sizeof riga, "%s", trf("EKELUND {}: SERVONO ALMENO DUE LINEE DI RILEVAMENTO (5)", c.ekelund.fonte).c_str());
         f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
         return;
     }
@@ -489,8 +490,9 @@ void disegna_ekelund(Tela& t, const Font& f, const VistaCarta& v, const CartaGio
         const Vec2 q = v.a_tela(e.tacche[i]);
         linea(t, {q.x - perp.x * 4, q.y + perp.y * 4}, {q.x + perp.x * 4, q.y - perp.y * 4}, col);
     }
-    std::snprintf(riga, sizeof riga, "EKELUND %s  ROTTA %03.0f°  %.1f KN  DIST. %.1f NM  SCARTO %.1f°  (INVIO AL MATE)", c.ekelund.fonte.c_str(),
-                  normalizza_360(c.ekelund.rotta), c.ekelund.velocita_kn, c.ekelund.distanza_m / MIGLIO, e.scarto_gradi);
+    std::snprintf(riga, sizeof riga, "EKELUND %s  %s %03.0f°  %.1f KN  %s %.1f NM  %s %.1f°  %s", c.ekelund.fonte.c_str(), tr("ROTTA"),
+                  normalizza_360(c.ekelund.rotta), c.ekelund.velocita_kn, tr("DIST."), c.ekelund.distanza_m / MIGLIO, tr("SCARTO"),
+                  e.scarto_gradi, tr("(INVIO AL MATE)"));
     f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, col, 1);
 }
 
@@ -504,13 +506,13 @@ void disegna_tempo_rilevamento(Tela& t, const Font& f, const VistaCarta& v, cons
     t.linea_orizzontale(px, px + pw - 1, py + ph - 1, bordo);
     t.linea_verticale(px, py, py + ph - 1, bordo);
     t.linea_verticale(px + pw - 1, py, py + ph - 1, bordo);
-    f.scrivi(t, px + 4, py + 3, "TEMPO-RILEVAMENTO", bordo, 1);
+    f.scrivi(t, px + 4, py + 3, tr("TEMPO-RILEVAMENTO"), bordo, 1);
     constexpr double FINESTRA = 20.0 * 60.0;
     std::vector<std::string> fonti;
     for (const auto& l : c.lucido.linee())
         if (ora - l.tempo <= FINESTRA && std::find(fonti.begin(), fonti.end(), l.fonte) == fonti.end()) fonti.push_back(l.fonte);
     if (fonti.empty()) {
-        f.scrivi(t, px + 4, py + 16, "NESSUNA LINEA (5)", bordo, 1);
+        f.scrivi(t, px + 4, py + 16, tr("NESSUNA LINEA (5)"), bordo, 1);
         return;
     }
     // scala dei rilevamenti: attorno all'ultima linea, quanto basta a contenere tutte
@@ -531,7 +533,7 @@ void disegna_tempo_rilevamento(Tela& t, const Font& f, const VistaCarta& v, cons
     for (int k = 0; k <= 4; ++k) {   // tacche ogni 5 minuti
         const int y = y0 + k * h / 4;
         t.linea_orizzontale(x0, x0 + 3, y, bordo);
-        f.scrivi(t, x0 + 5, y - 3, k ? "-" + std::to_string(k * 5) + "'" : "ORA", bordo, 1);
+        f.scrivi(t, x0 + 5, y - 3, k ? "-" + std::to_string(k * 5) + "'" : tr("ORA"), bordo, 1);
     }
     int riga_testo = 0;
     for (std::size_t i = 0; i < fonti.size(); ++i) {
@@ -598,9 +600,9 @@ void disegna_mine(Tela& t, const Font& f, const VistaCarta& v, const Missione& m
         }
         std::string tipo = x.tipo;
         for (auto& ch : tipo) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
-        if (nota) tipo += " NOTA";
-        else if (x.stato == Mina::Stato::armandosi) tipo += " ARMA " + ora_hhmm(ora_inizio_s, x.armata_t);
-        if (!nota && x.stato == Mina::Stato::inerte) tipo += " INERTE";
+        if (nota) tipo += " " + std::string(tr("NOTA"));
+        else if (x.stato == Mina::Stato::armandosi) tipo += " " + trf("ARMA {}", ora_hhmm(ora_inizio_s, x.armata_t));
+        if (!nota && x.stato == Mina::Stato::inerte) tipo += " " + std::string(tr("INERTE"));
         scritta(cx + 9, cy - 3, tipo, col);
     }
     // le mine nemiche viste dal BQS-15 (runtime, S06): alla posizione stimata, in rosso chiaro, ormeggiata o sul fondo
@@ -618,7 +620,7 @@ void disegna_mine(Tela& t, const Font& f, const VistaCarta& v, const Missione& m
             for (int k = 4; k <= 6; ++k)
                 t.pixel(cx + o, cy + o - k, c), t.pixel(cx + o, cy + o + k, c), t.pixel(cx + o - k, cy + o, c), t.pixel(cx + o + k, cy + o, c);
         }
-        const std::string scritta_mina = std::string("MINA ") + (s.ormeggiata ? "ORM. " : "FONDO ") + ora_hhmm(ora_inizio_s, s.scoperta_t);
+        const std::string scritta_mina = std::string(tr("MINA")) + " " + (s.ormeggiata ? tr("ORM.") : tr("FONDO")) + " " + ora_hhmm(ora_inizio_s, s.scoperta_t);
         f.scrivi(t, cx + 10, cy - 2, scritta_mina, colori::NERO, 1);
         f.scrivi(t, cx + 9, cy - 3, scritta_mina, COLORE_MINA, 1);
     }
@@ -726,14 +728,14 @@ Rettangolo legenda_meteo(Tela& t, const Font& f, Rettangolo r, const Meteo& mete
     const auto nero = static_cast<std::uint8_t>(colori_carta::MATITA), bianco = static_cast<std::uint8_t>(colori_carta::MATITA + 5);
     const StatoMeteo st = meteo.in(battello);
     char r1[48], r2[48];
-    std::snprintf(r1, sizeof r1, "VENTO %03.0f / %.0f KN", st.vento_da_gradi, st.vento_m_s * 1.943844);
-    std::snprintf(r2, sizeof r2, "MARE %d (DOUGLAS)", st.stato_mare());
+    std::snprintf(r1, sizeof r1, "%s %03.0f / %.0f KN", tr("VENTO"), st.vento_da_gradi, st.vento_m_s * 1.943844);
+    std::snprintf(r2, sizeof r2, "%s %d (DOUGLAS)", tr("MARE"), st.stato_mare());
     const int passo = f.righe() + 3, lw = 104, lh = 3 * passo + 6;
     const Rettangolo l{r.x + r.w - lw - 6, r.y + 6, lw, lh};
     t.rettangolo_pieno(l.x, l.y, l.w, l.h, bianco);
     t.linea_orizzontale(l.x, l.x + l.w - 1, l.y, nero), t.linea_orizzontale(l.x, l.x + l.w - 1, l.y + l.h - 1, nero);
     t.linea_verticale(l.x, l.y, l.y + l.h - 1, nero), t.linea_verticale(l.x + l.w - 1, l.y, l.y + l.h - 1, nero);
-    f.scrivi(t, l.x + 4, l.y + 4, "METEO, BOLLETTINO", nero, 1);
+    f.scrivi(t, l.x + 4, l.y + 4, tr("METEO, BOLLETTINO"), nero, 1);
     f.scrivi(t, l.x + 4, l.y + 4 + passo, r1, nero, 1);
     f.scrivi(t, l.x + 4, l.y + 4 + 2 * passo, r2, nero, 1);
     return l;
@@ -932,18 +934,18 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         if (c.segni.tipo == 5) {
             disegna_zona(t, f, v, {c.segni.cursore, c.segni.raggio_zona_m, true});
             char e[32];
-            std::snprintf(e, sizeof e, "ZONA %.1f NM", c.segni.raggio_zona_m / MIGLIO);
+            std::snprintf(e, sizeof e, "%s %.1f NM", tr("ZONA"), c.segni.raggio_zona_m / MIGLIO);
             tipo = e;
         } else {
             Segno sg;
             sg.affiliazione = c.segni.affiliazione;
             sg.dominio = static_cast<Segno::Dominio>(c.segni.tipo);
             disegna_simbolo(t, f, q, sg, c.anni_89, c.stile == StileCarta::vga);
-            tipo = std::string(nome_affiliazione(c.segni.affiliazione)) + " " + nome_dominio(sg.dominio);
+            tipo = std::string(tr(nome_affiliazione(c.segni.affiliazione))) + " " + tr(nome_dominio(sg.dominio));
         }
-        const std::string aiuto = c.segni.scrivendo ? "SCRIVI LA NOTA, INVIO CHIUDE" :
-                                  "SEGNO " + tipo + "   TAB AFFILIAZIONE  " + tasti_valore() + " TIPO  INVIO METTE  K TOGLIE" +
-                                      (c.segni.tipo == 5 ? "  MAIUSC+SU/GIU RAGGIO" : "");
+        const std::string aiuto = c.segni.scrivendo ? std::string(tr("SCRIVI LA NOTA, INVIO CHIUDE")) :
+                                  trf("SEGNO {}   TAB AFFILIAZIONE  {} TIPO  INVIO METTE  K TOGLIE", tipo, tasti_valore()) +
+                                      (c.segni.tipo == 5 ? "  " + std::string(tr("MAIUSC+SU/GIU RAGGIO")) : std::string());
         f.scrivi(t, v.x + 8, v.y + v.h - 36, aiuto, static_cast<std::uint8_t>(colori_carta::EVIDENZA), 1);
     }
     if (!c.livelli.battello) {
@@ -977,18 +979,20 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         f.scrivi(t, v.x + 8, v.y + v.h - 12, riga, colori::BIANCO, 1);
     }
     char riga[128];
-    std::snprintf(riga, sizeof riga, "INGRANDIMENTO: %d   PROIEZIONE %02d MIN%s", c.fattore(), c.minuti(), c.proiezione ? "" : " (SPENTA)");
+    const std::string spenta = " " + std::string(tr("(SPENTA)"));
+    std::snprintf(riga, sizeof riga, "%s %d   %s %02d MIN%s", tr("INGRANDIMENTO:"), c.fattore(), tr("PROIEZIONE"), c.minuti(),
+                  c.proiezione ? "" : spenta.c_str());
     // la carta grande (con la mobilia): ingrandimento e proiezione stanno nel pannello; resta solo l'errore di posizione
     if (mobilia) riga[0] = '\0';
     if (ellisse) {   // il raggio del 95% e il punto nave in corso
         std::string r = riga;
         char x[64];
-        std::snprintf(x, sizeof x, "   POSIZIONE +-%.1f NM", ellisse->maggiore_m / MIGLIO);
+        std::snprintf(x, sizeof x, "   %s +-%.1f NM", tr("POSIZIONE"), ellisse->maggiore_m / MIGLIO);
         r += x;
         if (const auto pn = m.punto_nave_in_corso(); pn && pn->in_corso) {
             std::string tipo = pn->tipo;
             for (auto& ch : tipo) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch == '_' ? ' ' : ch)));
-            if (pn->attesa_s > 0.0) std::snprintf(x, sizeof x, "   %s FRA %.0f MIN", tipo.c_str(), std::ceil(pn->attesa_s / 60.0));
+            if (pn->attesa_s > 0.0) std::snprintf(x, sizeof x, "   %s %s %.0f MIN", tipo.c_str(), tr("FRA"), std::ceil(pn->attesa_s / 60.0));
             else std::snprintf(x, sizeof x, "   %s %.0f S", tipo.c_str(), std::ceil(pn->rimasto_s));
             r += x;
         }

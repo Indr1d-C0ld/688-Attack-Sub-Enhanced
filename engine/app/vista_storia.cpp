@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include "grafica/palette.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -192,15 +193,15 @@ void VistaStoria::disegna(Tela& t, const Font& f, Rettangolo r, const StoriaCasc
 
     // la riga del tempo, in alto
     char b[48];
-    std::snprintf(b, sizeof b, "1 RIGA = %.0f S", p);
-    std::string riga = diretta ? std::string("DIRETTA  ") + b : std::string("STORIA  ") + b + "  " +
+    std::snprintf(b, sizeof b, "%s %.0f S", tr("1 RIGA ="), p);
+    std::string riga = diretta ? std::string(tr("DIRETTA")) + "  " + b : std::string(tr("STORIA")) + "  " + b + "  " +
                                      (st.ora_utc_s >= 0.0 ? ora_del_giorno(st.ora_utc_s - cursore_s_) + "  " : std::string()) +
                                      relativo(cursore_s_);
-    if (comparsa_t_) riga += "  COMPARSA " + relativo(ora - *comparsa_t_);
+    if (comparsa_t_) riga += "  " + trf("COMPARSA {}", relativo(ora - *comparsa_t_));
     f.scrivi(t, r.x + 2, r.y + 1, riga, static_cast<std::uint8_t>(diretta ? testo : colori::GIALLO), 1);
     if (!diretta) {
-        const int wa = f.larghezza("ADESSO", 1);
-        f.scrivi(t, r.x + r.w - 3 - wa, r.y + 1, "ADESSO", colori::GRIGIO, 1);
+        const int wa = f.larghezza(tr("ADESSO"), 1);
+        f.scrivi(t, r.x + r.w - 3 - wa, r.y + 1, tr("ADESSO"), colori::GRIGIO, 1);
         area(r.x + r.w - 5 - wa, r.y, wa + 4, ALTO_TESTO, "storia_adesso");
     }
     t.imposta_ritaglio(prima);

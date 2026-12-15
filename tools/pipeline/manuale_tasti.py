@@ -26,6 +26,9 @@ import sys
 import tomllib
 
 RADICE = pathlib.Path(__file__).resolve().parents[2]
+if str(RADICE / 'tools' / 'lingua') not in sys.path:
+    sys.path.insert(1, str(RADICE / 'tools' / 'lingua'))
+from catalogo import T, inglese  # noqa: E402
 TABELLA = RADICE / 'tools' / 'pipeline' / 'tasti_schermate.toml'
 FINESTRA_HPP = RADICE / 'engine' / 'piattaforma' / 'include' / 'piattaforma' / 'finestra.hpp'
 FINESTRA_CPP = RADICE / 'engine' / 'piattaforma' / 'src' / 'finestra.cpp'
@@ -33,11 +36,31 @@ APP = RADICE / 'engine' / 'app'
 
 # i campi che non sono tasti: la finestra chiusa, il puntatore e il trascinamento (si scrivono col clic)
 NON_TASTI = {'esci', 'mouse', 'premuto', 'rilascio'}
-# i campi che la finestra riempie da sé, senza un comando
+# i campi che la finestra riempie da sé, senza un comando. I valori sono in italiano (T all'importazione, prima che
+# manuale.py scelga la lingua: serve allo strumento del catalogo per raccogliere le chiavi); le tabelle del manuale li
+# traducono quando li scrivono (scrivi_tasti), la schermata del gioco (schermata_comandi) li prende in italiano
 CAMPI_FISSI = {
-    'su_giu': '`Su`, `Giu`', 'ruota': '`Sinistra`, `Destra`', 'veloce': '`Maiusc` tenuto', 'cancella': '`Backspace`',
-    'testo': 'la tastiera (si scrive)', 'clic': 'clic', 'clic_destro': 'clic destro', 'lettere': 'le lettere',
+    'su_giu': T('`Su`, `Giu`'), 'ruota': T('`Sinistra`, `Destra`'), 'veloce': T('`Maiusc` tenuto'),
+    'cancella': T('`Backspace`'), 'testo': T('la tastiera (si scrive)'), 'clic': T('clic'), 'clic_destro': T('clic destro'),
+    'lettere': T('le lettere'),
 }
+
+
+# i nomi dei tasti sono quelli del file dei tasti e di finestra.cpp (nome_tasto), in italiano; nel manuale inglese i
+# nomi della tastiera americana. Valori in T(...) per lo strumento del catalogo, tradotti quando si usano
+PAROLE_TASTI = {'Tastierino': T('Tastierino', contesto='tasto'), 'Invio': T('Invio', contesto='tasto'),
+                'Maiusc': T('Maiusc', contesto='tasto'), 'Spazio': T('Spazio', contesto='tasto'),
+                'Pag Su': T('Pag Su', contesto='tasto'), 'Pag Giu': T('Pag Giu', contesto='tasto'),
+                'Su': T('Su', contesto='tasto'), 'Giu': T('Giu', contesto='tasto'),
+                'Sinistra': T('Sinistra', contesto='tasto'), 'Destra': T('Destra', contesto='tasto')}
+_PAROLA_TASTO = re.compile(r'(?<![\w])(' + '|'.join(sorted(PAROLE_TASTI, key=len, reverse=True)) + r')(?![\w])')
+
+
+def nome_tasto(t):
+    """Il nome di un tasto per il lettore: com'e' in italiano, coi nomi inglesi in inglese (Maiusc+Tab -> Shift+Tab)"""
+    if not inglese():
+        return t
+    return _PAROLA_TASTO.sub(lambda m: T(PAROLE_TASTI[m[1]], contesto='tasto'), t)
 
 
 def campi_comandi():
@@ -137,19 +160,19 @@ def scrivi_tasti(voci, dei_campi, predefiniti):
     for v in voci:
         tipo, nome = v.split(':', 1)
         if tipo == 'fisso':
-            pezzi.append(nome)
+            pezzi.append(T(nome))
         elif tipo == 'lettera':
             pezzi.append(f'`{nome}`')
         elif tipo == 'pulsanti':   # pulsanti:1-8, i tasti dei pulsanti della stazione dal primo all'ultimo
             a, b = (predefiniti.get(f'pulsante_{n}', ['?'])[0] for n in nome.split('-'))
-            pezzi.append(f'`{a}`-`{b}`')
+            pezzi.append(f'`{nome_tasto(a)}`-`{nome_tasto(b)}`')
         elif tipo == 'comando':
-            pezzi.append(', '.join(f'`{t}`' for t in predefiniti.get(nome, [])) or '(nessun tasto)')
+            pezzi.append(', '.join(f'`{nome_tasto(t)}`' for t in predefiniti.get(nome, [])) or T('(nessun tasto)'))
         elif tipo == 'campo' and nome in CAMPI_FISSI:
-            pezzi.append(CAMPI_FISSI[nome])
+            pezzi.append(T(CAMPI_FISSI[nome]))
         elif tipo == 'campo':
             tasti = [t for c in dei_campi.get(nome, []) for t in predefiniti.get(c, [])]
-            pezzi.append(', '.join(f'`{t}`' for t in tasti) or '(nessun tasto)')
+            pezzi.append(', '.join(f'`{nome_tasto(t)}`' for t in tasti) or T('(nessun tasto)'))
         else:
             raise ValueError(f'voce sconosciuta: {v}')
     return ', '.join(pezzi)
@@ -160,13 +183,14 @@ def carica():
 
 
 def tasti_schermate(dati):
-    """Le tabelle per schermata dell'appendice A"""
+    """Le tabelle per schermata dell'appendice A. In inglese titoli, note, gruppi e spiegazioni dal catalogo (chiave: il
+    testo di tasti_schermate.toml)"""
     dei_campi, predefiniti = comandi_dei_campi(), tasti_predefiniti()
     out = []
     for n, s in enumerate(carica(), start=2):   # A.1 e' la tabella dei comandi (manuale.py, tasti)
-        out.append(f"### A.{n} {s['titolo']}\n")
+        out.append(f"### A.{n} {T(s['titolo'])}\n")
         if s.get('nota'):
-            out.append(s['nota'].strip() + '\n')
+            out.append(T(s['nota'].strip()) + '\n')
         gruppo = None
         for r in s['tasto']:
             if r.get('gruppo', '') != gruppo:
@@ -174,9 +198,9 @@ def tasti_schermate(dati):
                     out.append('')
                 gruppo = r.get('gruppo', '')
                 if gruppo:
-                    out.append(f'**{gruppo}**\n')
-                out += ['| Tasti | Che cosa fa |', '|---|---|']
-            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {r['cosa'].strip()} |")
+                    out.append(f'**{T(gruppo)}**\n')
+                out += [T('| Tasti | Che cosa fa |'), '|---|---|']
+            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {T(r['cosa'].strip())} |")
         out.append('')
     return '\n'.join(out)
 

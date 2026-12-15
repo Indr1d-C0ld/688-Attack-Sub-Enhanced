@@ -4435,7 +4435,7 @@ tipo = "ricerca_hf"
 f_hz = 25000.0
 durata_s = 0.01
 fm = false
-pri_s = 2.0
+pri_s = 8.0
 
 [emissioni.ssq47b]
 tipo = "boa"

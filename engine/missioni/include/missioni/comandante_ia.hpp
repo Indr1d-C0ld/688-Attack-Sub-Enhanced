@@ -71,7 +71,9 @@ struct StatoComandante {
     int gambe = 0;
     std::string motivo;      // perche' e' in questa fase (per lo spettatore)
 };
-const char* nome_fase_comandante(StatoComandante::Fase f);
+const char* nome_fase_comandante(StatoComandante::Fase f);   // in italiano (chiave del registro): sullo schermo con tr()
+// Il motivo (italiano nel dato e nel registro) nella lingua del gioco, per lo schermo: anche quelli composti
+std::string testo_motivo_comandante(const std::string& motivo);
 
 class ComandanteIa {
 public:

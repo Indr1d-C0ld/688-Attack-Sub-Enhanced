@@ -28,7 +28,7 @@ keflavik:
   lat: 63.98
   lon: -22.61
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "63,98°N 22,61°W (Islanda sud-occidentale, fuori dalla carta del teatro)", testo_en: "63.98°N 22.61°W (south-west Iceland, outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "63,98°N 22,61°W (Islanda sud-occidentale, fuori dalla carta del teatro)", testo_en: "63.98°N 22.61°W (south-west Iceland, outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: sosus, nome_it: Ascolto SOSUS, nome_en: SOSUS listening, testo_it: "stazione NAVFAC del SOSUS attiva dal 1966", testo_en: "SOSUS NAVFAC station active from 1966", fonte: "dossier 03 §A1", conf: alta}
     - {campo: pattugliatori, nome_it: Pattugliatori, nome_en: Patrol aircraft, testo_it: "uno squadrone VP di P-3 a rotazione, con base madre a Brunswick (Maine); per esempio il VP-11 dal novembre 1988", testo_en: "a rotating VP squadron of P-3s, home-based at Brunswick (Maine); for example VP-11 from November 1988", fonte: "dossier 17 §5.1 [WPVP11]", conf: media}
     - {campo: tempo_in_zona, nome_it: Tempo in zona dal varco, nome_en: Time on station in the gap, testo_it: "varco Islanda-Faroe a 250-400 nm: circa 6-7 ore in zona per un P-3", testo_en: "Iceland-Faroe gap 250-400 nm away: about 6-7 hours on station for a P-3", fonte: "dossier 17 §5.1 [CALC]", conf: media}
@@ -45,7 +45,7 @@ kinloss:
   lat: 57.65
   lon: -3.56
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "57,65°N 3,56°W (Scozia nord-orientale, fuori dalla carta del teatro)", testo_en: "57.65°N 3.56°W (north-east Scotland, outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "57,65°N 3,56°W (Scozia nord-orientale, fuori dalla carta del teatro)", testo_en: "57.65°N 3.56°W (north-east Scotland, outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: pattugliatori, nome_it: Pattugliatori, nome_en: Patrol aircraft, testo_it: "Nimrod della RAF, anello della catena di scoperta del varco GIUK", testo_en: "RAF Nimrods, a link in the GIUK gap detection chain", fonte: "dossier 03 §A1 (Cote, The Third Battle)", conf: alta}
     - {campo: piattaforma_celtica, nome_it: Anche a sud, nome_en: Also southwards, testo_it: "i suoi Nimrod coprono anche i Western Approaches, insieme a quelli di St Mawgan", testo_en: "its Nimrods also cover the Western Approaches, together with those from St Mawgan", fonte: "dossier 03 §A6", conf: media}
   fonte: 'dossier 03 §A1, §A6'
@@ -66,7 +66,7 @@ severomorsk:
     - {campo: comando, nome_it: Ruolo, nome_en: Role, testo_it: "sede del comando della Flotta del Nord", testo_en: "headquarters of the Northern Fleet", fonte: "dossier 03 §A2 (Polmar & Moore 2004)", conf: alta}
     - {campo: aerei, nome_it: Aerei ASW, nome_en: ASW aircraft, testo_it: "Il-38 del 24° reggimento all'aeroporto di Severomorsk-1", testo_en: "Il-38s of the 24th regiment at the Severomorsk-1 airfield", fonte: "dossier 17 §3.4 [RW-Il38]", conf: alta}
     - {campo: zevs, nome_it: Trasmettitore ELF, nome_en: ELF transmitter, testo_it: "presso Severomorsk-3 il trasmettitore ZEVS a 82 Hz, ricevibile anche a 100-160 m di quota", testo_en: "near Severomorsk-3 the 82 Hz ZEVS transmitter, receivable even at 100-160 m depth", fonte: "dossier 08 §6.1 [WPZEVS] [RUCOM]", conf: media}
-    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 3 «Sub Ops»: l'Alfa protegge gli approcci del porto prima del rientro a Severomorsk", testo_en: "mission 3 «Sub Ops»: the Alfa guards the port approaches before returning to Severomorsk", fonte: "dossier 03 §0 (manuale, cap. 3)", conf: alta}
+    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 3 «Sub Ops»: l'Alfa protegge gli approcci del porto prima del rientro a Severomorsk", testo_en: "mission 3 “Sub Ops”: the Alfa guards the port approaches before returning to Severomorsk", fonte: "dossier 03 §0 (manuale, cap. 3)", conf: alta}
   fonte: 'dossier 03 §A2'
   conf: alta
 
@@ -79,7 +79,7 @@ polyarny:
   lat: 69.20
   lon: 33.45
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "69,20°N 33,45°E, sulla sponda ovest della baia di Kola, verso l'imboccatura", testo_en: "69.20°N 33.45°E, on the west shore of the Kola Gulf, towards the entrance", fonte: "STIMA: coordinate non nei dossier (la heightmap conferma solo che il porto e' sulla costa)", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "69,20°N 33,45°E, sulla sponda ovest della baia di Kola, verso l'imboccatura", testo_en: "69.20°N 33.45°E, on the west shore of the Kola Gulf, toward the entrance", fonte: "STIMA: coordinate non nei dossier (la heightmap conferma solo che il porto e' sulla costa)", conf: STIMA}
     - {campo: traffico, nome_it: Traffico, nome_en: Traffic, testo_it: "uno dei porti da cui viene l'intenso traffico militare sovietico degli approcci di Kola", testo_en: "one of the ports feeding the heavy Soviet military traffic of the Kola approaches", fonte: "dossier 03 §A2", conf: media}
     - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 3: l'Alfa cerca intrusi lungo la costa di Poljarnyj", testo_en: "mission 3: the Alfa searches for intruders along the Polyarny coast", fonte: "data/missioni/SCENE3B.lua (testo del briefing); dossier 10 radio §5.4", conf: alta}
   fonte: 'dossier 03 §A2'
@@ -96,7 +96,7 @@ gadzhievo:
   dati:
     - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "69,25°N 33,33°E, in una baia laterale a ovest dell'imboccatura di Kola", testo_en: "69.25°N 33.33°E, in a side bay west of the Kola entrance", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base dei sottomarini lanciamissili balistici (SSBN) della Flotta del Nord", testo_en: "base of the Northern Fleet's ballistic missile submarines (SSBNs)", fonte: "dossier 03 §A2 (Polmar & Moore 2004)", conf: alta}
-    - {campo: bastione, nome_it: Bastione, nome_en: Bastion, testo_it: "i suoi SSBN pattugliano il Barents, il «bastione» difeso con aerei, navi e SSN", testo_en: "its SSBNs patrol the Barents, the «bastion» defended by aircraft, ships and SSNs", fonte: "dossier 03 §A2 (CIA 2017); dossier 17 §5.6", conf: alta}
+    - {campo: bastione, nome_it: Bastione, nome_en: Bastion, testo_it: "i suoi SSBN pattugliano il Barents, il «bastione» difeso con aerei, navi e SSN", testo_en: "its SSBNs patrol the Barents, the “bastion” defended by aircraft, ships and SSNs", fonte: "dossier 03 §A2 (CIA 2017); dossier 17 §5.6", conf: alta}
   fonte: 'dossier 03 §A2'
   conf: alta
 
@@ -124,7 +124,7 @@ gremikha:
   lat: 68.07
   lon: 39.47
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "68,07°N 39,47°E, sulla costa orientale della penisola di Kola (fuori dalla carta del teatro)", testo_en: "68.07°N 39.47°E, on the eastern coast of the Kola Peninsula (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "68,07°N 39,47°E, sulla costa orientale della penisola di Kola (fuori dalla carta del teatro)", testo_en: "68.07°N 39.47°E, on the eastern coast of the Kola Peninsula (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base di SSBN della Flotta del Nord", testo_en: "Northern Fleet SSBN base", fonte: "dossier 03 §A2 (Polmar & Moore 2004)", conf: alta}
   fonte: 'dossier 03 §A2'
   conf: alta
@@ -203,7 +203,7 @@ taranto:
   lat: 40.47
   lon: 17.23
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "40,47°N 17,23°E, sul bordo occidentale della carta del teatro", testo_en: "40.47°N 17.23°E, on the western edge of the theatre chart", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "40,47°N 17,23°E, sul bordo occidentale della carta del teatro", testo_en: "40.47°N 17.23°E, on the western edge of the theater chart", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base della Marina Militare italiana", testo_en: "Italian Navy base", fonte: "dossier 03 §A4", conf: alta}
   fonte: 'dossier 03 §A4'
   conf: alta
@@ -234,7 +234,7 @@ tivat:
   dati:
     - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "42,43°N 18,70°E, nelle Bocche di Cattaro", testo_en: "42.43°N 18.70°E, in the Bay of Kotor", fonte: "dossier 03 §A4", conf: media}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base della marina jugoslava, paese non allineato", testo_en: "Yugoslav navy base, a non-aligned country", fonte: "dossier 03 §A4", conf: alta}
-    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 6 «Goulash»: destinazione dei sei mercantili scortati (nel manuale «Trivat»); il blocco sovietico e' finzione", testo_en: "mission 6 «Goulash»: destination of the six escorted merchantmen (spelled «Trivat» in the manual); the Soviet blockade is fiction", fonte: "dossier 03 §0, §A4", conf: alta}
+    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 6 «Goulash»: destinazione dei sei mercantili scortati (nel manuale «Trivat»); il blocco sovietico e' finzione", testo_en: "mission 6 “Goulash”: destination of the six escorted merchantmen (spelled “Trivat” in the manual); the Soviet blockade is fiction", fonte: "dossier 03 §0, §A4", conf: alta}
   fonte: 'dossier 03 §A4'
   conf: alta
 
@@ -264,8 +264,8 @@ vladivostok:
   lat: 43.11
   lon: 131.88
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "43,11°N 131,88°E, sul Mar del Giappone (molto lontano dalla carta del teatro)", testo_en: "43.11°N 131.88°E, on the Sea of Japan (far from the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
-    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 7 «Cat Walk»: l'SSBN da proteggere o da cacciare e' uscito da Vladivostok", testo_en: "mission 7 «Cat Walk»: the SSBN to protect or hunt has sailed from Vladivostok", fonte: "dossier 03 §0", conf: alta}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "43,11°N 131,88°E, sul Mar del Giappone (molto lontano dalla carta del teatro)", testo_en: "43.11°N 131.88°E, on the Sea of Japan (far from the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: missione, nome_it: Nel gioco, nome_en: In the game, testo_it: "missione 7 «Cat Walk»: l'SSBN da proteggere o da cacciare e' uscito da Vladivostok", testo_en: "mission 7 “Cat Walk”: the SSBN to protect or hunt has sailed from Vladivostok", fonte: "dossier 03 §0", conf: alta}
     - {campo: errore, nome_it: Errore del manuale, nome_en: Manual error, testo_it: "dal Mar del Giappone si esce da La Pérouse, Tsugaru o Tsushima; gli stretti di Kunashir portano invece dall'Okhotsk al Pacifico", testo_en: "the Sea of Japan is left through La Pérouse, Tsugaru or Tsushima; the Kunashir straits lead instead from the Okhotsk to the Pacific", fonte: "dossier 03 §0 (errori storico-geografici, punto 1)", conf: alta}
   fonte: 'dossier 03 §0'
   conf: alta
@@ -279,7 +279,7 @@ rybachiy:
   lat: 52.92
   lon: 158.49
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "52,92°N 158,49°E, nella baia di Avača (molto lontano dalla carta del teatro)", testo_en: "52.92°N 158.49°E, in Avacha Bay (far from the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "52,92°N 158,49°E, nella baia di Avača (molto lontano dalla carta del teatro)", testo_en: "52.92°N 158.49°E, in Avacha Bay (far from the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base dei Delta della Flotta del Pacifico, che pattugliano il bastione dell'Okhotsk", testo_en: "base of the Pacific Fleet Deltas that patrol the Okhotsk bastion", fonte: "dossier 03 §A5 (CIA 2017)", conf: alta}
   fonte: 'dossier 03 §A5'
   conf: alta
@@ -293,8 +293,8 @@ wakkanai:
   lat: 45.41
   lon: 141.67
   dati:
-    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "radar giapponese che sorvegliava lo stretto di Sōya, all'uscita dell'Okhotsk verso il Mar del Giappone", testo_en: "Japanese radar watching the Sōya Strait, the Okhotsk's exit towards the Sea of Japan", fonte: "dossier 03 §A5", conf: media}
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "punta settentrionale dell'Hokkaido, fuori dal riquadro del teatro", testo_en: "northern tip of Hokkaido, outside the theatre box", fonte: "coordinate STIMA", conf: STIMA}
+    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "radar giapponese che sorvegliava lo stretto di Sōya, all'uscita dell'Okhotsk verso il Mar del Giappone", testo_en: "Japanese radar watching the Sōya Strait, the Okhotsk's exit toward the Sea of Japan", fonte: "dossier 03 §A5", conf: media}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "punta settentrionale dell'Hokkaido, fuori dal riquadro del teatro", testo_en: "northern tip of Hokkaido, outside the theater box", fonte: "coordinate STIMA", conf: STIMA}
   fonte: 'dossier 03 §A5'
   conf: media
 
@@ -307,8 +307,8 @@ hachinohe:
   lat: 40.55
   lon: 141.47
   dati:
-    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base dei P-3 giapponesi che pattugliavano lo stretto di Sōya", testo_en: "base of the Japanese P-3s patrolling the Sōya Strait", fonte: "dossier 03 §A5", conf: media}
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "Honshu settentrionale, fuori dal riquadro del teatro", testo_en: "northern Honshu, outside the theatre box", fonte: "coordinate STIMA", conf: STIMA}
+    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base dei P-3C giapponesi presso lo stretto di Tsugaru; sorvegliavano Tsugaru e Sōya", testo_en: "base of the Japanese P-3Cs near the Tsugaru Strait; they watched the Tsugaru and Sōya straits", fonte: "dossier 03 §A5", conf: media}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "Honshu settentrionale, fuori dal riquadro del teatro", testo_en: "northern Honshu, outside the theater box", fonte: "coordinate STIMA", conf: STIMA}
   fonte: 'dossier 03 §A5'
   conf: media
 
@@ -321,8 +321,8 @@ misawa:
   lat: 40.70
   lon: 141.37
   dati:
-    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base da cui partivano i P-3 di sorveglianza dello stretto di Sōya", testo_en: "base of the P-3s watching the Sōya Strait", fonte: "dossier 03 §A5", conf: media}
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "Honshu settentrionale, fuori dal riquadro del teatro", testo_en: "northern Honshu, outside the theatre box", fonte: "coordinate STIMA", conf: STIMA}
+    - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base degli squadroni P-3 della US Navy presso lo stretto di Tsugaru; sorvegliavano Tsugaru e Sōya", testo_en: "base of the US Navy P-3 squadrons near the Tsugaru Strait; they watched the Tsugaru and Sōya straits", fonte: "dossier 03 §A5", conf: media}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "Honshu settentrionale, fuori dal riquadro del teatro", testo_en: "northern Honshu, outside the theater box", fonte: "coordinate STIMA", conf: STIMA}
   fonte: 'dossier 03 §A5'
   conf: media
 
@@ -337,7 +337,7 @@ ile_longue:
   lat: 48.31
   lon: -4.51
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "48,31°N 4,51°W, nella rada di Brest (fuori dalla carta del teatro)", testo_en: "48.31°N 4.51°W, in the Brest roadstead (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "48,31°N 4,51°W, nella rada di Brest (fuori dalla carta del teatro)", testo_en: "48.31°N 4.51°W, in the Brest roadstead (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base degli SSBN francesi, le cui uscite erano sorvegliate da SSN sovietici", testo_en: "base of the French SSBNs, whose sorties were watched by Soviet SSNs", fonte: "dossier 03 §A6", conf: media}
   fonte: 'dossier 03 §A6'
   conf: media
@@ -351,7 +351,7 @@ brawdy:
   lat: 51.88
   lon: -5.12
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "51,88°N 5,12°W, nel Galles sud-occidentale (fuori dalla carta del teatro)", testo_en: "51.88°N 5.12°W, in south-west Wales (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "51,88°N 5,12°W, nel Galles sud-occidentale (fuori dalla carta del teatro)", testo_en: "51.88°N 5.12°W, in south-west Wales (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: sosus, nome_it: Ascolto SOSUS, nome_en: SOSUS listening, testo_it: "stazione NAVFAC del SOSUS, attiva circa dal 1974 al 1995", testo_en: "SOSUS NAVFAC station, active roughly from 1974 to 1995", fonte: "dossier 03 §A6 (globalsecurity)", conf: media}
   fonte: 'dossier 03 §A6'
   conf: alta
@@ -365,7 +365,7 @@ st_mawgan:
   lat: 50.44
   lon: -5.00
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "50,44°N 5,00°W, in Cornovaglia (fuori dalla carta del teatro)", testo_en: "50.44°N 5.00°W, in Cornwall (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "50,44°N 5,00°W, in Cornovaglia (fuori dalla carta del teatro)", testo_en: "50.44°N 5.00°W, in Cornwall (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: pattugliatori, nome_it: Pattugliatori, nome_en: Patrol aircraft, testo_it: "Nimrod della RAF sui Western Approaches", testo_en: "RAF Nimrods over the Western Approaches", fonte: "dossier 03 §A6", conf: media}
   fonte: 'dossier 03 §A6'
   conf: media
@@ -379,7 +379,7 @@ lann_bihoue:
   lat: 47.76
   lon: -3.44
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "47,76°N 3,44°W, in Bretagna meridionale (fuori dalla carta del teatro)", testo_en: "47.76°N 3.44°W, in southern Brittany (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "47,76°N 3,44°W, in Bretagna meridionale (fuori dalla carta del teatro)", testo_en: "47.76°N 3.44°W, in southern Brittany (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: pattugliatori, nome_it: Pattugliatori, nome_en: Patrol aircraft, testo_it: "Atlantic della marina francese sulla piattaforma celtica, accanto ai Nimrod britannici", testo_en: "French navy Atlantics over the Celtic shelf, alongside the British Nimrods", fonte: "dossier 03 §A6", conf: media}
   fonte: 'dossier 03 §A6'
   conf: media
@@ -395,7 +395,7 @@ baltijsk:
   lat: 54.65
   lon: 19.90
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,65°N 19,90°E, all'ingresso della laguna della Vistola (fuori dalla carta del teatro)", testo_en: "54.65°N 19.90°E, at the entrance of the Vistula Lagoon (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,65°N 19,90°E, all'ingresso della laguna della Vistola (fuori dalla carta del teatro)", testo_en: "54.65°N 19.90°E, at the entrance of the Vistula Lagoon (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base principale della Flotta del Baltico sovietica", testo_en: "main base of the Soviet Baltic Fleet", fonte: "dossier 03 §A7", conf: alta}
   fonte: 'dossier 03 §A7'
   conf: alta
@@ -453,7 +453,7 @@ gdynia:
   lat: 54.53
   lon: 18.55
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,53°N 18,55°E, nel golfo di Danzica (fuori dalla carta del teatro)", testo_en: "54.53°N 18.55°E, in the Gulf of Gdańsk (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,53°N 18,55°E, nel golfo di Danzica (fuori dalla carta del teatro)", testo_en: "54.53°N 18.55°E, in the Gulf of Gdańsk (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base della marina polacca, nel Patto di Varsavia", testo_en: "Polish navy base, in the Warsaw Pact", fonte: "dossier 03 §A7", conf: alta}
   fonte: 'dossier 03 §A7'
   conf: alta
@@ -482,7 +482,7 @@ eckernforde:
   lat: 54.47
   lon: 9.84
   dati:
-    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,47°N 9,84°E, a nord-ovest di Kiel (fuori dalla carta del teatro)", testo_en: "54.47°N 9.84°E, north-west of Kiel (outside the theatre chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
+    - {campo: posizione, nome_it: Posizione, nome_en: Position, testo_it: "54,47°N 9,84°E, a nord-ovest di Kiel (fuori dalla carta del teatro)", testo_en: "54.47°N 9.84°E, north-west of Kiel (outside the theater chart)", fonte: "STIMA: coordinate non nei dossier", conf: STIMA}
     - {campo: ruolo, nome_it: Ruolo, nome_en: Role, testo_it: "base degli U-Boot tedeschi Type 205 e 206", testo_en: "base of the German Type 205 and 206 U-boats", fonte: "dossier 03 §A7", conf: alta}
   fonte: 'dossier 03 §A7'
   conf: alta

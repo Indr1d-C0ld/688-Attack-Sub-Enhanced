@@ -19,6 +19,7 @@
 //         (una classe sola a 1,5 km, Type 2 6x: il foglio di controllo dei modelli, tools/navi/foglio_controllo.py)
 // ANTEPRIMA_TEMPI stampa il costo del disegno.
 
+#include <filesystem>
 #include <algorithm>
 #include <cmath>
 #include <chrono>
@@ -27,6 +28,7 @@
 #include <optional>
 #include <string>
 
+#include "nucleo/lingua.hpp"
 #include "grafica/effetti.hpp"
 #include "grafica/oculare.hpp"
 #include "grafica/periscopio.hpp"
@@ -78,6 +80,11 @@ int main(int argc, char** argv) {
         return 1;
     }
     const std::string dati = argv[1], cosa = argv[2], uscita = argv[3];
+    // la lingua delle figure del manuale (traduzione inglese): M688_LINGUA=en carica il catalogo dei dati
+    if (const char* l = std::getenv("M688_LINGUA"); l && std::string(l) == "en") {
+        m688::imposta_lingua(m688::Lingua::en);
+        m688::carica_catalogo(std::filesystem::path(dati) / "lingua" / "en");
+    }
     const auto ris = carica_risorse(dati);
     Periscopio per(ris.font, ris.classi, ris.sprite);
     per.usa_modelli(ris.modelli, rampa_grigi(ris.giorno));
@@ -488,7 +495,7 @@ int main(int argc, char** argv) {
         m.aggiungi(nave(1, c.c_str(), 0.0, 1500.0, 250.0));
         v.rilevamento = 0.0;
         v.oculare = modello("type2", 1);
-        titolo = "TYPE 2 6X, 1,5 KM: " + c;
+        titolo = std::string(m688::tr("TYPE 2 6X, 1,5 KM: ")) + c;
     } else {
         std::fprintf(stderr, "cosa sconosciuta: %s\n", cosa.c_str());
         return 1;
@@ -509,7 +516,7 @@ int main(int argc, char** argv) {
         if (std::getenv("ANTEPRIMA_TEMPI"))   // il costo del disegno della vista, per le prove di velocita'
             std::fprintf(stderr, "disegno: %.1f ms\n", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
     }
-    ris.font.scrivi(t, 16, ALTEZZA_VISTA + 20, titolo, colori::BIANCO, 1);
+    ris.font.scrivi(t, 16, ALTEZZA_VISTA + 20, m688::tr(titolo), colori::BIANCO, 1);   // M688_LINGUA=en: in inglese
     t.salva_bmp(uscita, pal);
     return 0;
 }

@@ -249,7 +249,8 @@ Per il contesto di La Pérouse/Sōya serve una mappa separata: 44.5–46.5°N, 1
 - Nel 1978 l'URSS rimilitarizzò le Curili meridionali con una divisione e missili antinave e contraerei. **[M]**
 - **Ivy Bells:** il pod d'intercettazione del cavo sottomarino nell'Okhotsk, posato dall'USS Halibut nel 1971 e tradito da R. Pelton (venduto nel 1980, recuperato dai sovietici nel 1981). **[A]** (Sontag & Drew 1998, capp. 8–9)
 - Abbattimento del KAL 007 (1983) presso Sakhalin: contesto di tensione. **[A]**
-- Lo stretto di Sōya era sorvegliato dal Giappone (radar di Wakkanai, P-3 da Hachinohe e Misawa). **[M]**
+- Lo stretto di Sōya era sorvegliato dal Giappone (radar di Wakkanai); i P-3 di Hachinohe (giapponesi) e Misawa
+(US Navy), presso lo stretto di Tsugaru, sorvegliavano Tsugaru e Sōya (corretto il 14/12/2026). **[M]**
 
 ### A6. Margine della Piattaforma Celtica (Western Approaches)
 

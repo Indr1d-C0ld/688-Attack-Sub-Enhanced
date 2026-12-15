@@ -13,6 +13,7 @@
 #include <cmath>
 
 #include "missioni/missione.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/battello.hpp"
 
 namespace m688 {
@@ -73,14 +74,14 @@ void Missione::passo_fondo(double dt) {
         const double v = std::fabs(u.velocita);
         if (s.tipo == TipoFondo::roccia && v > STRISCIA_KN && caso.uniforme() < 0.05 + 0.05 * v) {
             const Sistema sis = caso.uniforme() < 0.5 ? Sistema::timone : Sistema::sonar_prua;
-            guasti_.push_back({id, static_cast<int>(sis), PERDITA_ROCCE, sis == Sistema::timone ? "Timone danneggiato dalle rocce" : "Cupola del sonar danneggiata dalle rocce"});
+            guasti_.push_back({id, static_cast<int>(sis), PERDITA_ROCCE, sis == Sistema::timone ? N_("Timone danneggiato dalle rocce") : N_("Cupola del sonar danneggiata dalle rocce")});
             u.integrita = std::max(1, u.integrita - std::max(1, static_cast<int>(std::lround(DANNO_ROCCE * u.integrita_max))));
             if (u.giocatore && !f.avvisato_rocce) messaggio_di_bordo(id, MSG_ROCCE);
             f.avvisato_rocce = true;
         }
         if (s.tipo == TipoFondo::fango && !s.prese_intasate && s.posato_s > PRESE_DOPO_S && caso.uniforme() < P_PRESE_MINUTO) {
             s.prese_intasate = true;
-            guasti_.push_back({id, static_cast<int>(Sistema::propulsione), PERDITA_PRESE, "Prese a mare intasate dal fango: raffreddamento in avaria"});
+            guasti_.push_back({id, static_cast<int>(Sistema::propulsione), PERDITA_PRESE, N_("Prese a mare intasate dal fango: raffreddamento in avaria")});
             if (u.giocatore) messaggio_di_bordo(id, MSG_PRESE);
         }
     }

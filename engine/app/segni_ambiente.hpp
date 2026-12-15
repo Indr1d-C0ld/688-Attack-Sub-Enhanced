@@ -12,6 +12,7 @@
 #include "missioni/griglia_ghiaccio.hpp"
 #include "nucleo/campo_ghiaccio.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/modifica_profilo.hpp"
 #include "nucleo/traccia_replay.hpp"
 
@@ -26,23 +27,23 @@ inline std::string riga_ambiente(const RecordIntervento& x, double t) {
         char b[32];
         std::snprintf(b, sizeof b, formato, v);
         std::string s = b;
-        std::replace(s.begin(), s.end(), '.', ',');
+        if (!inglese()) std::replace(s.begin(), s.end(), '.', ',');   // la virgola decimale in italiano
         return s;
     };
     std::string r;
     if (x.tipo == "strato") {
         const std::string m = testo("modifica");
-        r = m == "togli"      ? "STRATO TOLTO"
-            : m == "rinforza" ? "STRATO X" + cifra(numero("fattore"), "%g")
-            : m == "canale"   ? "CANALE A " + cifra(numero("quota_m"), "%.0f") + " M"
-                              : "STRATO A " + cifra(numero("quota_m"), "%.0f") + " M";
+        r = m == "togli"      ? std::string(tr("STRATO TOLTO"))
+            : m == "rinforza" ? trf("STRATO X{}", cifra(numero("fattore"), "%g"))
+            : m == "canale"   ? trf("CANALE A {} M", cifra(numero("quota_m"), "%.0f"))
+                              : trf("STRATO A {} M", cifra(numero("quota_m"), "%.0f"));
     } else if (x.tipo == "ghiaccio_deriva") {
-        r = "GHIACCIO VERSO " + cifra(numero("rotta"), "%03.0f") + " A " + cifra(numero("velocita_kn"), "%.1f") + " KN";
+        r = trf("GHIACCIO VERSO {} A {} KN", cifra(numero("rotta"), "%03.0f"), cifra(numero("velocita_kn"), "%.1f"));
     } else {
-        r = testo("azione") == "chiudi" ? "POLYNYA SI CHIUDE" : "POLYNYA SI APRE";
+        r = testo("azione") == "chiudi" ? tr("POLYNYA SI CHIUDE") : tr("POLYNYA SI APRE");
     }
     const double transizione = numero("transizione_s");
-    if (transizione > 0.0 && t - x.t < transizione) r += " IN CORSO";   // il font del gioco non ha il segno di percentuale
+    if (transizione > 0.0 && t - x.t < transizione) r += " " + std::string(tr("IN CORSO"));   // il font del gioco non ha il segno di percentuale
     return r;
 }
 
@@ -77,16 +78,16 @@ inline ProfiloSuono profilo_spettatore(const ProfiloSuono& base, const std::vect
 inline std::string riga_strato(const ProfiloSuono& ora, const ProfiloSuono& base) {
     const auto dice = [](const ProfiloSuono& p) {
         // senza SLD, o nelle acque polari, dove c sale dalla superficie e la SLD e' solo il tetto della ricerca: nessuno strato da passare
-        if (p.sld_m <= 0.0 || !modifica_applicabile(p, ModificaStrato::Tipo::sposta)) return std::string("NESSUNO");
+        if (p.sld_m <= 0.0 || !modifica_applicabile(p, ModificaStrato::Tipo::sposta)) return std::string(tr("NESSUNO"));
         return std::to_string(static_cast<int>(std::lround(p.sld_m))) + " M";
     };
     const std::string a = dice(ora), b = dice(base);
-    return "STRATO " + a + (a == b ? std::string() : " (ERA " + b + ")");
+    return trf("STRATO {}", a) + (a == b ? std::string() : " " + trf("(ERA {})", b));
 }
 inline std::string riga_asse(const ProfiloSuono& ora, const ProfiloSuono& base) {
     const auto dice = [](const ProfiloSuono& p) { return std::to_string(static_cast<int>(std::lround(p.asse_m))) + " M"; };
     const std::string a = dice(ora), b = dice(base);
-    return "ASSE " + a + (a == b ? std::string() : " (ERA " + b + ")");
+    return trf("ASSE {}", a) + (a == b ? std::string() : " " + trf("(ERA {})", b));
 }
 // La profondita' mostrata dal grafico: quanto basta per lo strato e per l'unita', non oltre i dati del profilo
 inline double scala_suono(const ProfiloSuono& ora, const ProfiloSuono& base, double quota_m) {

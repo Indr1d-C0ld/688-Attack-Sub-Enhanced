@@ -343,7 +343,7 @@ Nell'Enhanced l'artiglieria si accende con la regola di simulazione (`DanniMissi
 
 - **Volume 1**, cap. 8 §8.3 (l'artiglieria e la risposta: l'immersione d'emergenza, Ctrl+D); cap. 4 per il
   periscopio; cap. 7 per i danni.
-- **La difficoltà** è l'opzione K nella scelta della missione, «NEMICI (ASW, CANNONI)»: facile (il principiante del
+- **La difficoltà** è l'opzione K nella scelta della missione, «NEMICI: …»: facile (il principiante del
   dossier), normale, realistico, minaccia percepita.
 - **Messaggi di bordo** (composti dall'app, `app/partita.cpp`, col rilevamento al posto di `{RIL}`). «Esposto» vuol
   dire con un albero alzato o a quota fino a 2 m:

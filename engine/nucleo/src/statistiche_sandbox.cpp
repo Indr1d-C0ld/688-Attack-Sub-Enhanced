@@ -6,6 +6,7 @@
 #include <set>
 
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -600,7 +601,7 @@ RiassuntoSerie riassunto_partite(const std::vector<StatisticheSandbox>& v) {
     for (const StatisticheSandbox& s : v) {
         EsitoSerie& e = out.esiti[s.esito];
         ++e.volte;
-        if (e.testo.empty()) e.testo = s.esito >= 0 ? s.esito_testo : "non finita";
+        if (e.testo.empty()) e.testo = s.esito >= 0 ? s.esito_testo : N_("non finita");   // si traduce dove si mostra
         for (const auto& [p, x] : s.parti) {
             for (const auto& [nome, val] : numeri_parte(x))
                 if (!(FACOLTATIVI.count(nome) && val < 0.0)) valori[p][nome].push_back(val);

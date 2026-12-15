@@ -26,6 +26,7 @@
 #include "parti_credute.hpp"
 #include "segni_ambiente.hpp"
 #include "trascina_carta.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -63,10 +64,8 @@ std::string maiu(std::string s) {
 }
 
 // il nome della classe per la carta: maiuscolo, senza i trattini bassi delle chiavi (los_angeles)
-std::string nome_classe(std::string s) {
-    for (auto& c : s) c = c == '_' ? ' ' : static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    return s;
-}
+// (in inglese le chiavi italiane dei civili, mercantile, peschereccio..., dal catalogo: contesto «classe»)
+std::string nome_classe(std::string s) { return id_mostrato(s, "classe"); }
 
 std::string taglia(const Font& f, std::string s, int w) {
     while (!s.empty() && f.larghezza(s, 1) > w) s.pop_back();
@@ -218,8 +217,8 @@ int gruppo_di(const std::string& tipo) {
     return 0;
 }
 
-const char* const NOMI_PARTE[] = {"TUTTE", "NATO", "PATTO", "NEUTRALI"};
-const char* const NOMI_TIPO[] = {"TUTTI", "SCOPERTE", "ARMI", "MANOVRE", "ALLERTA E RADIO", "COMANDANTE"};
+const char* const NOMI_PARTE[] = {N_("TUTTE"), "NATO", N_("PATTO"), N_("NEUTRALI")};
+const char* const NOMI_TIPO[] = {N_("TUTTI"), N_("SCOPERTE"), N_("ARMI"), N_("MANOVRE"), N_("ALLERTA E RADIO"), N_("COMANDANTE")};
 constexpr double STIMA_MAX_S = 6.0;   // dal vivo: per quanto un'unita' prosegue a stima dall'ultimo campione
 
 }  // namespace
@@ -481,7 +480,7 @@ void SchermataReplay::aggiorna_registro() {
         const EventoTraccia& e = tr_.registro[registro_visti_];
         RigaRegistro r;
         r.t = e.tempo;
-        r.testo = maiu(e.testo_it.empty() ? e.tipo : e.testo_it);
+        r.testo = maiu(e.testo_it.empty() ? e.tipo : bil(e.testo_it, e.testo_en));
         r.colore = colore_evento(e.tipo);
         r.unita = e.unita;
         r.altra = e.altra;
@@ -498,16 +497,16 @@ void SchermataReplay::aggiorna_registro() {
         char km[24];
         std::snprintf(km, sizeof km, "%.1f KM", e.a / 1000.0);
         if (e.tipo == "contatto_solido") {
-            r.testo = nome_unita(e.unita) + ": TRACCIA SOLIDA SU " + nome_unita(e.altra) + " (" + maiu(e.s) + ", " + km + ")";
+            r.testo = trf("{}: TRACCIA SOLIDA SU {} ({}, {})", nome_unita(e.unita), nome_unita(e.altra), maiu(e.s), km);
             r.colore = colori::CIANO_CHIARO;
             r.gruppo = 1;
         } else if (e.tipo == "contatto_perso") {
-            r.testo = nome_unita(e.unita) + " PERDE " + nome_unita(e.altra);
+            r.testo = trf("{} PERDE {}", nome_unita(e.unita), nome_unita(e.altra));
             r.colore = colori::GRIGIO;
             r.gruppo = 1;
         } else if (e.tipo == "siluro" && (e.s == "aggancio" || e.s == "esca_sedotta" || e.s == "esplosione" || e.s == "perdita")) {
-            const std::string chi = "SILURO DI " + nome_unita(e.altra) + ": ";
-            r.testo = chi + (e.s == "aggancio" ? "AGGANCIA" : e.s == "esca_sedotta" ? "SEDOTTO DA UN'ESCA" : e.s == "esplosione" ? "ESPLODE" : "PERDE IL BERSAGLIO");
+            const std::string chi = trf("SILURO DI {}: ", nome_unita(e.altra));
+            r.testo = chi + (e.s == "aggancio" ? tr("AGGANCIA") : e.s == "esca_sedotta" ? tr("SEDOTTO DA UN'ESCA") : e.s == "esplosione" ? tr("ESPLODE") : tr("PERDE IL BERSAGLIO"));
             r.colore = e.s == "esplosione" ? colori::ROSSO : colori::GIALLO;
             r.gruppo = 2;
             r.dove = Vec2{e.a, e.b};
@@ -569,7 +568,7 @@ void SchermataReplay::apri_pannello() {
     for (const auto& u : istante_vista().unita) {
         if (arma(u) || u.distrutta || u.persa || u.rimossa) continue;
         const int parte = u.flag & 0x18;
-        v.push_back({u.id, nome_unita(u.id) + " (" + std::to_string(u.id) + ")", parte == 0 ? "NEUTRALI" : parte == 0x08 ? "NATO" : "PATTO",
+        v.push_back({u.id, nome_unita(u.id) + " (" + std::to_string(u.id) + ")", parte == 0 ? N_("NEUTRALI") : parte == 0x08 ? "NATO" : N_("PATTO"),
                      u.categoria});
     }
     std::sort(v.begin(), v.end(), [](const UnitaPannello& a, const UnitaPannello& b) { return a.id < b.id; });
@@ -829,13 +828,13 @@ void SchermataReplay::disegna(Tela& t, const Font& f) const {
         disegna_carta(t, f, i);
         disegna_colonna(t, g, i);
         disegna_timeline(t, g);
-        lamiera::piede(t, f, PIEDE_Y, "P PAUSA  + - VELOCITA'  FRECCE EVENTO  TAB UNITA'  S SEGUI  V LETTURA  I O ZOOM  G INTERVENTI",
-                       {{"ESC  FINE", ColoreLampada::rossa},
-                        {confronto_ ? "C  CONFRONTO: SI'" : "C  CONFRONTO", ColoreLampada::ambra},
-                        {"INVIO  ADESSO", ColoreLampada::verde}},
+        lamiera::piede(t, f, PIEDE_Y, tr("P PAUSA  + - VELOCITA'  FRECCE EVENTO  TAB UNITA'  S SEGUI  V LETTURA  I O ZOOM  G INTERVENTI"),
+                       {{tr("ESC  FINE"), ColoreLampada::rossa},
+                        {confronto_ ? tr("C  CONFRONTO: SI'") : tr("C  CONFRONTO"), ColoreLampada::ambra},
+                        {tr("INVIO  ADESSO"), ColoreLampada::verde}},
                        2);
         if (const auto it = tr_.metadati.find("codice"); it != tr_.metadati.end() && !it->second.empty()) {
-            const std::string codice = "CODICE " + it->second;
+            const std::string codice = tr("CODICE ") + it->second;
             f.scrivi(t, 632 - 6 - f.larghezza(codice, 1, 1, false), PIEDE_Y + (13 - f.righe()) / 2, codice, smalto(11), 1, 1, false);
         }
         const Rettangolo c = carta_c_;
@@ -848,16 +847,16 @@ void SchermataReplay::disegna(Tela& t, const Font& f) const {
     // il piede comune
     namespace q = quadro;
     const Font& g = fosforo_ ? *fosforo_ : f;
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - REPLAY");
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - REPLAY"));
     const int bh = g.righe() + 6, by = PIEDE_Y - 3 - bh;
-    std::string titolo = maiu(tr_.missione.empty() ? std::string("MISSIONE") : tr_.missione);
+    std::string titolo = maiu(tr_.missione.empty() ? std::string(tr("MISSIONE")) : tr_.missione);
     if (const auto it = tr_.metadati.find("comandante"); it != tr_.metadati.end()) titolo += " - " + maiu(it->second);
-    titolo += lettura_ == Lettura::verita        ? "  VERITA'"
-              : lettura_ == Lettura::parte_nato  ? "  PARTE NATO"
-              : lettura_ == Lettura::parte_patto ? "  PARTE PATTO"
-              : lettura_ == Lettura::unita       ? "  UNITA' " + nome_unita(scelta_ >= 0 ? scelta_ : giocatore_id_)
-                                                 : "  QUADRO DEL GIOCATORE";
-    const std::string segue = segue_ ? "SEGUE IL BATTELLO" : "SEGUI IL BATTELLO (CLIC)";
+    titolo += lettura_ == Lettura::verita        ? tr("  VERITA'")
+              : lettura_ == Lettura::parte_nato  ? tr("  PARTE NATO")
+              : lettura_ == Lettura::parte_patto ? tr("  PARTE PATTO")
+              : lettura_ == Lettura::unita       ? tr("  UNITA' ") + nome_unita(scelta_ >= 0 ? scelta_ : giocatore_id_)
+                                                 : tr("  QUADRO DEL GIOCATORE");
+    const std::string segue = segue_ ? tr("SEGUE IL BATTELLO") : tr("SEGUI IL BATTELLO (CLIC)");
     carta_c_ = q::schermo(t, {u.x, u.y, u.w, by - 3 - u.y}, g, taglia_q(g, titolo, u.w - 24 - largo_q(g, segue)), segue);
     const Rettangolo c = carta_c_;
     disegna_carta(t, f, i);
@@ -867,25 +866,25 @@ void SchermataReplay::disegna(Tela& t, const Font& f) const {
         using V = sc::VoceLegenda;
         std::vector<V> voci;
         if (lettura_ == Lettura::verita) {
-            voci = {{V::Tipo::proprio, sc::Parte::amico, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, "IL BATTELLO"},
-                    {V::Tipo::unita, sc::Parte::amico, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, "AMICI"},
-                    {V::Tipo::unita, sc::Parte::ostile, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, "OSTILI"},
-                    {V::Tipo::unita, sc::Parte::neutrale, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, "NEUTRALI"}};
+            voci = {{V::Tipo::proprio, sc::Parte::amico, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("IL BATTELLO")},
+                    {V::Tipo::unita, sc::Parte::amico, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("AMICI")},
+                    {V::Tipo::unita, sc::Parte::ostile, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("OSTILI")},
+                    {V::Tipo::unita, sc::Parte::neutrale, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("NEUTRALI")}};
         } else {
-            voci = {{V::Tipo::unita, sc::Parte::ignoto, sc::Dominio::ignoto, sc::Oggetto::siluro, sc::Emissione::ping, 0, "I CONTATTI"},
+            voci = {{V::Tipo::unita, sc::Parte::ignoto, sc::Dominio::ignoto, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("I CONTATTI")},
                     {V::Tipo::croce_tma, sc::Parte::amico, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping,
-                     sc::indice_croce_tma(true), "SOLUZIONE TMA"},
-                    {V::Tipo::oggetto, sc::Parte::amico, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, "LE TUE ARMI"},
-                    {V::Tipo::proprio, sc::Parte::amico, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, "IL BATTELLO"}};
+                     sc::indice_croce_tma(true), tr("SOLUZIONE TMA")},
+                    {V::Tipo::oggetto, sc::Parte::amico, sc::Dominio::superficie, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("LE TUE ARMI")},
+                    {V::Tipo::proprio, sc::Parte::amico, sc::Dominio::subacqueo, sc::Oggetto::siluro, sc::Emissione::ping, 0, tr("IL BATTELLO")}};
         }
         const int hl = g.righe() + 8 + 14 * static_cast<int>(voci.size());   // la testata del riquadro e una riga di 14 per voce
         const Rettangolo l = q::riquadro(t, {c.x + 6, c.y + c.h - 6 - hl, 112, hl}, g,
-                                         lettura_ == Lettura::verita ? "TUTTE LE UNITA'" : "CIO' CHE SAPEVI");
+                                         lettura_ == Lettura::verita ? tr("TUTTE LE UNITA'") : tr("CIO' CHE SAPEVI"));
         sc::disegna_legenda(t, g, l.x, l.y - 1, voci, fosforo(5));
     }
     // la lettura, in alto a destra sulla carta: gli ultimi eventi e la quota degli ultimi 10 minuti
     disegna_lettura(t, g, q::riquadro(t, {c.x + c.w - 6 - 256, c.y + 6, 256, 112}, g,
-                                      lettura_ == Lettura::verita ? "LETTURA: VERITA'" : "LETTURA: QUADRO"));
+                                      lettura_ == Lettura::verita ? tr("LETTURA: VERITA'") : tr("LETTURA: QUADRO")));
     // la fascia del tempo: l'istante e lo stato a sinistra, l'evento corrente a destra, i segni degli eventi (colore e
     // altezza: quadro::fascia_tempo), la ripresa in verde
     {
@@ -897,9 +896,9 @@ void SchermataReplay::disegna(Tela& t, const Font& f) const {
             if (e.tempo <= t_ + 0.5) vicino = &e;
         }
         const std::string sinistra = orologio(t_) + " / " + orologio(tr_.durata) + "  X" + std::to_string(static_cast<int>(velocita_)) +
-                                     (pausa_ ? "  PAUSA" : "");
+                                     (pausa_ ? tr("  PAUSA") : "");
         const std::string destra =
-            vicino ? taglia_q(g, orologio(vicino->tempo).substr(2, 5) + " " + maiu(vicino->testo_it.empty() ? vicino->tipo : vicino->testo_it), 250)
+            vicino ? taglia_q(g, orologio(vicino->tempo).substr(2, 5) + " " + maiu(vicino->testo_it.empty() ? vicino->tipo : bil(vicino->testo_it, vicino->testo_en)), 250)
                    : std::string();
         barra_ = q::fascia_tempo(t, {u.x, by, u.w, bh}, g, sinistra, destra, t_ / durata, tacche);
         for (const RecordIntervento& x : tr_.interventi)   // gli interventi del vetrino di Dio, sopra la barra (G: il seguente)
@@ -913,32 +912,32 @@ void SchermataReplay::disegna(Tela& t, const Font& f) const {
     }
     // il piede comune; il codice partita (app/codice_partita: la missione, il seme e le opzioni, per rigiocarla uguale)
     // in fondo alla riga d'aiuto
-    lamiera::piede(t, f, PIEDE_Y, "P GIOCA/PAUSA  + - VELOCITA'  FRECCE 30 S  TAB EVENTO  I O ZOOM  CLIC: SALTA",
-                   {{"ESC  ESCI", ColoreLampada::rossa},
-                    {lettura_ == Lettura::verita ? "V  LETTURA: QUADRO" : "V  LETTURA: VERITA'", ColoreLampada::ambra},
-                    {"INVIO  RIPRENDI DA QUI", ColoreLampada::verde}},
+    lamiera::piede(t, f, PIEDE_Y, tr("P GIOCA/PAUSA  + - VELOCITA'  FRECCE 30 S  TAB EVENTO  I O ZOOM  CLIC: SALTA"),
+                   {{tr("ESC  ESCI"), ColoreLampada::rossa},
+                    {lettura_ == Lettura::verita ? tr("V  LETTURA: QUADRO") : tr("V  LETTURA: VERITA'"), ColoreLampada::ambra},
+                    {tr("INVIO  RIPRENDI DA QUI"), ColoreLampada::verde}},
                    2);
     if (const auto it = tr_.metadati.find("codice"); it != tr_.metadati.end() && !it->second.empty()) {
-        const std::string codice = "CODICE " + it->second;
+        const std::string codice = tr("CODICE ") + it->second;
         f.scrivi(t, 632 - 6 - f.larghezza(codice, 1, 1, false), PIEDE_Y + (13 - f.righe()) / 2, codice, smalto(11), 1, 1, false);
     }
 }
 
 void SchermataReplay::cornice_vivo(Tela& t, const Font& f) const {
     const Font& g = fosforo_ ? *fosforo_ : f;
-    std::string titolo = maiu(tr_.missione.empty() ? std::string("MISSIONE") : tr_.missione) + "  ";
-    titolo += lettura_ == Lettura::verita       ? "VERITA'"
-              : lettura_ == Lettura::parte_nato  ? "PARTE NATO"
-              : lettura_ == Lettura::parte_patto ? "PARTE PATTO"
-              : lettura_ == Lettura::unita       ? "UNITA' " + nome_unita(scelta_ >= 0 ? scelta_ : giocatore_id_)
-                                                 : "QUADRO DEL BATTELLO";
-    const std::string stato = (indietro_ ? "INDIETRO " + orologio(t_) : "DAL VIVO " + orologio(adesso_)) + "  X" +
-                              std::to_string(static_cast<int>(velocita_)) + (pausa_ ? "  PAUSA" : "");
+    std::string titolo = maiu(tr_.missione.empty() ? std::string(tr("MISSIONE")) : tr_.missione) + "  ";
+    titolo += lettura_ == Lettura::verita       ? tr("VERITA'")
+              : lettura_ == Lettura::parte_nato  ? tr("PARTE NATO")
+              : lettura_ == Lettura::parte_patto ? tr("PARTE PATTO")
+              : lettura_ == Lettura::unita       ? tr("UNITA' ") + nome_unita(scelta_ >= 0 ? scelta_ : giocatore_id_)
+                                                 : tr("QUADRO DEL BATTELLO");
+    const std::string stato = (indietro_ ? tr("INDIETRO ") + orologio(t_) : tr("DAL VIVO ") + orologio(adesso_)) + "  X" +
+                              std::to_string(static_cast<int>(velocita_)) + (pausa_ ? tr("  PAUSA") : "");
     const int wc = LARGHEZZA_TELA - 16 - COLONNA_W - 4;   // la carta: la larghezza utile della consolle meno il registro
     const std::string filtri = filtro_parte_ || filtro_tipo_
-                                   ? std::string(filtro_parte_ ? NOMI_PARTE[filtro_parte_] : "") + (filtro_parte_ && filtro_tipo_ ? " " : "") +
-                                         (filtro_tipo_ ? NOMI_TIPO[filtro_tipo_] : "")
-                                   : "TUTTI";
+                                   ? std::string(filtro_parte_ ? tr(NOMI_PARTE[filtro_parte_]) : "") + (filtro_parte_ && filtro_tipo_ ? " " : "") +
+                                         (filtro_tipo_ ? tr(NOMI_TIPO[filtro_tipo_]) : "")
+                                   : tr("TUTTI");
     // i pezzi del kit (grafica/quadro, gruppo 6): la consolle, lo schermo della carta e quello del registro
     const quadro::DisposizioneVivo d = quadro::consolle_vivo(t, targa_ ? *targa_ : f, g, taglia_q(g, titolo, wc - 24 - largo_q(g, stato)), stato,
                                                              taglia_q(g, filtri, COLONNA_W - 70), COLONNA_W, PIEDE_Y);
@@ -951,8 +950,8 @@ void SchermataReplay::disegna_colonna(Tela& t, const Font& g, const IstanteTracc
     const Rettangolo rg = registro_c_;
     const int x0 = rg.x + 2, w = rg.w - 4, wt = w - largo_q(g, "00:00") - 6;   // la larghezza del testo di quadro::riga_registro
     // i filtri (un clic li fa scorrere: a sinistra la parte, a destra il tipo)
-    scrivi_q(t, g, x0, rg.y + 2, std::string("PARTE ") + NOMI_PARTE[filtro_parte_], filtro_parte_ ? colori::GIALLO : fosforo(4));
-    const std::string tipo = std::string("TIPO ") + NOMI_TIPO[filtro_tipo_];
+    scrivi_q(t, g, x0, rg.y + 2, std::string(tr("PARTE ")) + tr(NOMI_PARTE[filtro_parte_]), filtro_parte_ ? colori::GIALLO : fosforo(4));
+    const std::string tipo = std::string(tr("TIPO ")) + tr(NOMI_TIPO[filtro_tipo_]);
     scrivi_q(t, g, x0 + w - largo_q(g, tipo), rg.y + 2, tipo, filtro_tipo_ ? colori::GIALLO : fosforo(4));
     t.linea_orizzontale(x0, x0 + w - 1, rg.y + 12, fosforo(2));
     // la scheda dell'unita' scelta in fondo, o come sceglierla
@@ -1015,23 +1014,23 @@ void SchermataReplay::disegna_colonna(Tela& t, const Font& g, const IstanteTracc
             y += 10;
         }
     }
-    if (pezzi.empty()) scrivi_q(t, g, x0, y0, "NESSUN EVENTO", fosforo(3));
+    if (pezzi.empty()) scrivi_q(t, g, x0, y0, tr("NESSUN EVENTO"), fosforo(3));
     t.linea_orizzontale(x0, x0 + w - 1, scheda_y_ - 3, fosforo(2));
     if (!u) {
-        scrivi_q(t, g, x0, scheda_y_, segue_ ? "SEGUE IL BATTELLO" : "SEGUI IL BATTELLO (CLIC)", segue_ ? fosforo(5) : fosforo(7));
-        scrivi_q(t, g, x0, scheda_y_ + 11, "TAB SCEGLI UN'UNITA'", fosforo(5));
+        scrivi_q(t, g, x0, scheda_y_, segue_ ? tr("SEGUE IL BATTELLO") : tr("SEGUI IL BATTELLO (CLIC)"), segue_ ? fosforo(5) : fosforo(7));
+        scrivi_q(t, g, x0, scheda_y_ + 11, tr("TAB SCEGLI UN'UNITA'"), fosforo(5));
         return;
     }
     const auto riga_scheda = [&](int k, const std::string& testo, std::uint8_t col) { scrivi_q(t, g, x0, scheda_y_ + 10 * k, taglia_q(g, testo, w), col); };
-    riga_scheda(0, nome_classe(u->classe) + " #" + std::to_string(u->id) + (segue_ ? "  SEGUITA" : "  (S: SEGUI)"),
+    riga_scheda(0, nome_classe(u->classe) + " #" + std::to_string(u->id) + (segue_ ? tr("  SEGUITA") : tr("  (S: SEGUI)")),
                 static_cast<std::uint8_t>(colori_carta::NTDS + lato(*u)));
     char riga[64];
-    std::snprintf(riga, sizeof riga, "%d M  %.0f KN  ROTTA %03d", static_cast<int>(std::lround(u->quota)), u->velocita_kn,
+    std::snprintf(riga, sizeof riga, tr("%d M  %.0f KN  ROTTA %03d"), static_cast<int>(std::lround(u->quota)), u->velocita_kn,
                   static_cast<int>(std::lround(normalizza_360(u->rotta))) % 360);
     riga_scheda(1, riga, fosforo(7));
-    std::string stato = u->allerta >= 0 ? "ALLERTA A" + std::to_string(u->allerta) : std::string("ALLERTA -");
+    std::string stato = u->allerta >= 0 ? tr("ALLERTA A") + std::to_string(u->allerta) : std::string(tr("ALLERTA -"));
     if (u->sigma_nav_m > 0.0) {
-        std::snprintf(riga, sizeof riga, "  STIMA +-%.0f M", 2.0 * u->sigma_nav_m);
+        std::snprintf(riga, sizeof riga, tr("  STIMA +-%.0f M"), 2.0 * u->sigma_nav_m);
         stato += riga;
     }
     riga_scheda(2, stato, fosforo(5));
@@ -1041,13 +1040,13 @@ void SchermataReplay::disegna_colonna(Tela& t, const Font& g, const IstanteTracc
         tma = "TMA " + nome_unita(u->tma_bersaglio) + " " + std::to_string(u->tma_gambe) + "G" +   // gambe, soluzione
               (u->tma_soluzione ? (u->tma_osservabile ? " SOL" : " SOL?") : "");
     riga_scheda(3, tma, u->tma_soluzione ? std::uint8_t{colori::GIALLO} : fosforo(5));
-    std::string armi = u->armi_rimaste >= 0 ? "ARMI " + std::to_string(u->armi_rimaste) : std::string("ARMI -");
-    if (u->tubi_carichi >= 0) armi += "  TUBI CARICHI " + std::to_string(u->tubi_carichi);
+    std::string armi = u->armi_rimaste >= 0 ? tr("ARMI ") + std::to_string(u->armi_rimaste) : std::string(tr("ARMI -"));
+    if (u->tubi_carichi >= 0) armi += tr("  TUBI CARICHI ") + std::to_string(u->tubi_carichi);
     riga_scheda(4, armi, fosforo(5));
-    std::string extra = u->distrutta ? "DISTRUTTA" : u->sul_fondo ? "SUL FONDO" : u->incagliata ? "INCAGLIATA" : "IN AZIONE";
-    if (u->alberi & 0x02) extra += "  PERISCOPIO";
+    std::string extra = u->distrutta ? tr("DISTRUTTA") : u->sul_fondo ? tr("SUL FONDO") : u->incagliata ? tr("INCAGLIATA") : tr("IN AZIONE");
+    if (u->alberi & 0x02) extra += tr("  PERISCOPIO");
     if (u->alberi & 0x04) extra += "  ANTENNA";
-    if (u->alberi & 0x01) extra += "  SCHIERA";
+    if (u->alberi & 0x01) extra += tr("  SCHIERA");
     if (u->emissioni & StatoUnita::EMESSO_PING) extra += "  PING";
     if (u->emissioni & StatoUnita::EMESSO_RADAR) extra += "  RADAR";
     if (u->emissioni & StatoUnita::EMESSO_RADIO) extra += "  RADIO";
@@ -1056,9 +1055,9 @@ void SchermataReplay::disegna_colonna(Tela& t, const Font& g, const IstanteTracc
     std::string ultima;
     for (const auto& e : tr_.registro) {
         if (e.tempo > t_ + 0.5 || e.unita != u->id) continue;
-        if (e.tipo == "reazione_ia" || (u->id == giocatore_id_ && e.tipo == "comandante_ia")) ultima = maiu(e.testo_it);
+        if (e.tipo == "reazione_ia" || (u->id == giocatore_id_ && e.tipo == "comandante_ia")) ultima = maiu(bil(e.testo_it, e.testo_en));
     }
-    riga_scheda(6, ultima.empty() ? maiu(u->categoria) : ultima, colori::CIANO_CHIARO);
+    riga_scheda(6, ultima.empty() ? tr(maiu(u->categoria)) : ultima, colori::CIANO_CHIARO);
     if (suono) {
         riga_scheda(7, riga_strato(*suono, *suono_base_), colori::GIALLO);
         riga_scheda(8, riga_asse(*suono, *suono_base_), fosforo(5));
@@ -1202,18 +1201,18 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                 simbolo(q, categoria_imitata(u.classe), u.classe, parte_di(lato(u)), col);
                 segno_falso(q);
                 linea(t, q, g.a_tela(avanti(u.pos, u.rotta, std::max(500.0, u.velocita_kn * NODO * 120.0))), col);
-                etichetta({q.x + 7, q.y - 3}, "FALSO " + nome_classe(u.classe), col_falso);
+                etichetta({q.x + 7, q.y - 3}, tr("FALSO ") + nome_classe(u.classe), col_falso);
                 continue;
             }
             if (arma(u)) {   // l'arma in acqua, col filo verso chi la guida
                 oggetto(u, q, dove);
                 if (di_nessuno(u)) {   // il siluro dell'incidente provocato: il segno dell'inganno e la parte creduta
                     segno_falso(q);
-                    etichetta({q.x + 7, q.y - 3}, "SILURO DI NESSUNO", col_falso);
+                    etichetta({q.x + 7, q.y - 3}, tr("SILURO DI NESSUNO"), col_falso);
                 } else if (const int fl = flag_ora(u.lanciatore);   // la false flag (D4): la parte che sembra non e' di chi lancia
                            u.lanciatore >= 0 && (u.flag & 0x20) && fl >= 0 && (u.flag & 0x18) != (fl & 0x18)) {
                     segno_falso(q);
-                    etichetta({q.x + 7, q.y - 3}, "FALSE FLAG: CREDUTA " + nome_parte_creduta(u.flag & 0x18), col_falso);
+                    etichetta({q.x + 7, q.y - 3}, tr("FALSE FLAG: CREDUTA ") + nome_parte_creduta(u.flag & 0x18), col_falso);
                     if (const auto vera = dove.find(u.lanciatore); vera != dove.end())   // da chi ha lanciato davvero
                         sc::disegna_doppia_freccia(t, g.a_tela(vera->second), q, col_falso);
                 }
@@ -1323,7 +1322,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                     const sc::Parte pv = v.classe.empty() ? sc::Parte::ignoto : fb == 0 ? sc::Parte::neutrale
                                        : ((fb == 0x08) == (mio == 0x08)) ? sc::Parte::amico : sc::Parte::ostile;
                     const std::uint8_t col = sc::indice_parte_eta(pv, vecchia);
-                    const std::string nome = (v.classe.empty() ? (v.categoria.empty() ? std::string("?") : maiu(v.categoria)) : nome_classe(v.classe)) +
+                    const std::string nome = (v.classe.empty() ? (v.categoria.empty() ? std::string("?") : tr(maiu(v.categoria))) : nome_classe(v.classe)) +
                                              " " + eta(vecchia) + " " + nome_classe(v.sensore);
                     if (v.posizione) {
                         const Vec2 q = g.a_tela(v.pos);
@@ -1339,7 +1338,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                     }
                 }
             else if (tr_.quadri_parte.empty())
-                testo_con_alone(t, g.x + 8, g.y + 6, "QUADRO DI PARTE NON REGISTRATO", f, colori::GRIGIO, colori::NERO);
+                testo_con_alone(t, g.x + 8, g.y + 6, tr("QUADRO DI PARTE NON REGISTRATO"), f, colori::GRIGIO, colori::NERO);
         } else {   // i contatti dell'unita' (record K): posizione stimata o linea di rilevamento, piu' vivi se solidi
             Vec2 da{};
             for (const auto& u : i.unita)
@@ -1365,7 +1364,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
             for (const auto& u : i.unita)   // la soluzione della sua TMA: la croce e due minuti di rotta
                 if (u.id == quale && u.tma_soluzione) croce_tma(u.tma_pos, u.tma_rotta, u.tma_velocita_kn * NODO, u.tma_osservabile);
             if (tr_.contatti_unita.empty())
-                testo_con_alone(t, g.x + 8, g.y + 6, "CONTATTI DELL'UNITA' NON REGISTRATI", f, colori::GRIGIO, colori::NERO);
+                testo_con_alone(t, g.x + 8, g.y + 6, tr("CONTATTI DELL'UNITA' NON REGISTRATI"), f, colori::GRIGIO, colori::NERO);
         }
     }
     if (g0 && (lettura_ == Lettura::verita || lettura_ == Lettura::quadro)) {   // il battello, sempre sopra: il simbolo con un anello bianco, che si veda su ogni fondale
@@ -1393,7 +1392,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                 const Vec2 q = g.a_tela(it->second.back().second.pos);
                 linea(t, {q.x - 4, q.y - 4}, {q.x + 4, q.y + 4}, col);
                 linea(t, {q.x - 4, q.y + 4}, {q.x + 4, q.y - 4}, col);
-                testo_con_alone(t, static_cast<int>(q.x) + 6, static_cast<int>(q.y) - 3, "TOLTA", f, col, colori::NERO);
+                testo_con_alone(t, static_cast<int>(q.x) + 6, static_cast<int>(q.y) - 3, tr("TOLTA"), f, col, colori::NERO);
                 continue;
             }
             if (x->unita >= 0) {
@@ -1445,7 +1444,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                     }
                 else
                     simboli::disegna_intervento(t, c, famiglia_intervento(x->tipo), col);
-                testo_con_alone(t, static_cast<int>(c.x) + 10, static_cast<int>(c.y) - 3, "INCIDENTE", f, col, colori::NERO);
+                testo_con_alone(t, static_cast<int>(c.x) + 10, static_cast<int>(c.y) - 3, tr("INCIDENTE"), f, col, colori::NERO);
             }
             // l'ambiente della D4: la scritta nella zona (il cerchio e' qui sopra), o in alto se vale per tutto il teatro;
             // il pack che deriva con la freccia della rotta
@@ -1479,7 +1478,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
             if (x->tipo == "ordine_falso" && x->ha_punto) {   // il «vai a» dell'ordine falso
                 const Vec2 c = g.a_tela(x->punto);
                 simboli::disegna_intervento(t, c, famiglia_intervento(x->tipo), col);
-                testo_con_alone(t, static_cast<int>(c.x) + 8, static_cast<int>(c.y) - 3, "VAI A (FALSO)", f, col, colori::NERO);
+                testo_con_alone(t, static_cast<int>(c.x) + 8, static_cast<int>(c.y) - 3, tr("VAI A (FALSO)"), f, col, colori::NERO);
             }
         }
         // la polynya dopo la fine dell'intervento: il ghiaccio torna com'era nella stessa transizione, fuori da interventi_a
@@ -1493,7 +1492,7 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
                 linea(t, {c.x + rr * std::cos(a0), c.y + rr * std::sin(a0)}, {c.x + rr * std::cos(a1), c.y + rr * std::sin(a1)}, col);
             }
             simboli::disegna_intervento(t, c, famiglia_intervento("polynya"), col);
-            testo_con_alone(t, static_cast<int>(c.x) + 8, static_cast<int>(c.y) - 3, z.apri ? "POLYNYA SI RICHIUDE" : "POLYNYA SI RIAPRE", f, col, colori::NERO);
+            testo_con_alone(t, static_cast<int>(c.x) + 8, static_cast<int>(c.y) - 3, z.apri ? tr("POLYNYA SI RICHIUDE") : tr("POLYNYA SI RIAPRE"), f, col, colori::NERO);
         }
         std::map<int, std::string> presa;   // l'ultima reazione di ogni unita' all'ordine falso
         std::map<int, std::string> attribuito;   // la false flag: a chi la parte colpita da' la colpa (due minuti)
@@ -1509,31 +1508,31 @@ void SchermataReplay::disegna_carta(Tela& t, const Font& f, const IstanteTraccia
         for (const auto& [id, a] : attribuito)
             if (const auto p = pos_unita(id)) {
                 const Vec2 q = g.a_tela(*p);
-                const std::string chi = a == "usa" ? "NATO" : a == "urss" ? "PATTO" : a == "ignoto" ? "NESSUNO" : maiu(a);
-                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 17, "DA' LA COLPA A " + chi, f, col_falso, colori::NERO);
+                const std::string chi = a == "usa" ? "NATO" : a == "urss" ? tr("PATTO") : a == "ignoto" ? tr("NESSUNO") : maiu(a);
+                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 17, tr("DA' LA COLPA A ") + chi, f, col_falso, colori::NERO);
             }
         if (ordine_attivo)
             for (const auto& [id, r] : presa) {
                 const auto p = pos_unita(id);
                 if (!p) continue;
-                const auto [testo, col] = r == "ordine_creduto"       ? std::pair{"CREDE", std::uint8_t{12}}   // 12: rosso chiaro
-                                          : r == "ordine_ignorato"     ? std::pair{"IGNORA", std::uint8_t{colori::VERDE_CHIARO}}
-                                          : r == "ordine_verifica"     ? std::pair{"VERIFICA", std::uint8_t{colori::GIALLO}}
-                                          : r == "ordine_smascherato"  ? std::pair{"SMASCHERA", std::uint8_t{colori::VERDE_CHIARO}}
-                                                                       : std::pair{"NON RICEVUTO", std::uint8_t{colori::GRIGIO}};
+                const auto [testo, col] = r == "ordine_creduto"       ? std::pair{N_("CREDE"), std::uint8_t{12}}   // 12: rosso chiaro
+                                          : r == "ordine_ignorato"     ? std::pair{N_("IGNORA"), std::uint8_t{colori::VERDE_CHIARO}}
+                                          : r == "ordine_verifica"     ? std::pair{N_("VERIFICA"), std::uint8_t{colori::GIALLO}}
+                                          : r == "ordine_smascherato"  ? std::pair{N_("SMASCHERA"), std::uint8_t{colori::VERDE_CHIARO}}
+                                                                       : std::pair{N_("NON RICEVUTO"), std::uint8_t{colori::GRIGIO}};
                 const Vec2 q = g.a_tela(*p);
-                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 7, testo, f, col, colori::NERO);
+                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 7, tr(testo), f, col, colori::NERO);
             }
         for (const int id : persi)
             if (const auto p = pos_unita(id)) {
                 const Vec2 q = g.a_tela(*p);
-                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 27, "MESSAGGIO PERSO", f, colori::GRIGIO, colori::NERO);
+                testo_con_alone(t, static_cast<int>(q.x) - 10, static_cast<int>(q.y) + 27, tr("MESSAGGIO PERSO"), f, colori::GRIGIO, colori::NERO);
             }
         for (const EventoTraccia* e : localizzazioni) {
             const auto a = pos_unita(e->unita), b = pos_unita(e->altra);
             if (e->unita < 0 && b) {   // la rete strategica: niente linea, il suo fix sbaglia di 65-185 km; il segno sull'unita'
                 const Vec2 qb = g.a_tela(*b);
-                testo_con_alone(t, static_cast<int>(qb.x) - 10, static_cast<int>(qb.y) - 16, "DF DELLA RETE", f, colori::GIALLO, colori::NERO);
+                testo_con_alone(t, static_cast<int>(qb.x) - 10, static_cast<int>(qb.y) - 16, tr("DF DELLA RETE"), f, colori::GIALLO, colori::NERO);
                 continue;
             }
             if (!a || !b) continue;
@@ -1564,11 +1563,11 @@ void SchermataReplay::disegna_lettura(Tela& t, const Font& g, Rettangolo d) cons
         if (qui) t.rettangolo_pieno(d.x, y - 1, d.w, g.righe() + 2, fosforo(1));
         const bool rosso = colore_evento(e->tipo) == colori::ROSSO;
         scrivi_q(t, g, d.x + 2, y, orologio(e->tempo).substr(2, 5), qui ? fosforo(7) : fosforo(4));
-        scrivi_q(t, g, d.x + 36, y, taglia_q(g, maiu(e->testo_it.empty() ? e->tipo : e->testo_it), d.w - 38),
+        scrivi_q(t, g, d.x + 36, y, taglia_q(g, maiu(e->testo_it.empty() ? e->tipo : bil(e->testo_it, e->testo_en)), d.w - 38),
                  rosso ? std::uint8_t{12} : qui ? fosforo(7) : fosforo(5));   // 12: il rosso chiaro di lanci, colpi e danni
         y += 10;
     }
-    if (ultimi.empty()) scrivi_q(t, g, d.x + 2, y, "NESSUN EVENTO", fosforo(3));
+    if (ultimi.empty()) scrivi_q(t, g, d.x + 2, y, tr("NESSUN EVENTO"), fosforo(3));
     y = d.y + 43;
     // la quota degli ultimi 10 minuti: il battello (verde) e il bersaglio (rosso), i termoclini a tratti, il fondale
     // sotto il battello (solo dove entra nella scala); la scala segue le quote, non il fondo
@@ -1580,21 +1579,21 @@ void SchermataReplay::disegna_lettura(Tela& t, const Font& g, Rettangolo d) cons
     };
     const auto* gc = campioni(giocatore_id_);
     const auto* b = bersaglio >= 0 && bersaglio != giocatore_id_ ? campioni(bersaglio) : nullptr;
-    scrivi_q(t, g, d.x + 2, y, "QUOTA 10 MIN", fosforo(4));
+    scrivi_q(t, g, d.x + 2, y, tr("QUOTA 10 MIN"), fosforo(4));
     // nel vetrino il profilo del suono qui sotto il battello, a destra, sulla stessa scala delle quote
     const StatoUnita* con_suono = suono_base_ ? giocatore(ora) : nullptr;
     const std::optional<ProfiloSuono> suono = con_suono ? std::optional<ProfiloSuono>(profilo_spettatore(*suono_base_, tr_.interventi, con_suono->pos, t_)) : std::nullopt;
     {
         std::string noi, suo;
-        if (const auto* gi = giocatore(ora)) noi = "NOI " + std::to_string(static_cast<int>(std::lround(gi->quota))) + " M";
+        if (const auto* gi = giocatore(ora)) noi = trf("NOI {} M", static_cast<int>(std::lround(gi->quota)));
         if (b)
             for (const auto& x : ora.unita)
-                if (x.id == bersaglio) suo = "BERS. " + std::to_string(static_cast<int>(std::lround(x.quota)));
+                if (x.id == bersaglio) suo = trf("BERS. {}", static_cast<int>(std::lround(x.quota)));
         const int ws = suo.empty() ? 0 : largo_q(g, suo);
         if (!suo.empty()) scrivi_q(t, g, d.x + d.w - 2 - ws, y, suo, 12);
         if (!noi.empty()) scrivi_q(t, g, d.x + d.w - 2 - ws - (ws ? largo_q(g, "  ") : 0) - largo_q(g, noi), y, noi, colori::VERDE_CHIARO);
         if (suono) {   // fra il titolo e le quote, quanto ci sta
-            const int da = d.x + 2 + largo_q(g, "QUOTA 10 MIN  "), a_x = d.x + d.w - 2 - ws - (ws ? largo_q(g, "  ") : 0) - largo_q(g, noi) - largo_q(g, " ");
+            const int da = d.x + 2 + largo_q(g, std::string(tr("QUOTA 10 MIN")) + "  "), a_x = d.x + d.w - 2 - ws - (ws ? largo_q(g, "  ") : 0) - largo_q(g, noi) - largo_q(g, " ");
             std::string riga = riga_strato(*suono, *suono_base_);
             if (largo_q(g, riga) > a_x - da) riga = riga.substr(0, riga.find(" ("));   // senza com'era, se non ci sta
             scrivi_q(t, g, da, y, taglia_q(g, riga, a_x - da), colori::GIALLO);
@@ -1663,10 +1662,10 @@ void SchermataReplay::disegna_timeline(Tela& t, const Font& g) const {   // dal 
     for (const auto& e : segni_)
         if (e.tempo <= t_ + 0.5 && (!vicino || e.tempo > vicino->tempo)) vicino = &e;
     std::string sinistra = orologio(t_);
-    if (vicino) sinistra += " " + maiu(vicino->testo_it.empty() ? vicino->tipo : vicino->testo_it);
+    if (vicino) sinistra += " " + maiu(vicino->testo_it.empty() ? vicino->tipo : bil(vicino->testo_it, vicino->testo_en));
     sinistra = taglia_q(g, sinistra, SINISTRA_W);
     for (int k = 0; k < 200 && largo_q(g, sinistra + " ") <= SINISTRA_W; ++k) sinistra += ' ';
-    barra_ = quadro::fascia_tempo(t, fascia_c_, g, sinistra, "ADESSO", t_ / fine, tacche_eventi(segni_, fine, false));
+    barra_ = quadro::fascia_tempo(t, fascia_c_, g, sinistra, tr("ADESSO"), t_ / fine, tacche_eventi(segni_, fine, false));
     const Rettangolo b = barra_;
     if (tr_.ripresa_da >= 0.0) {   // la partita ripresa: da li' il giocatore comandava di nuovo
         const int x = static_cast<int>(x_di(tr_.ripresa_da));

@@ -512,7 +512,7 @@ sonar.aqs13b:
     average attack submarine active range is 3-5 thousand yards, up to 8-12 thousand with good propagation below the
     layer; passive is weak. It also works at night, but on a 40 °C day the helicopter cannot hover and cannot dip.
   uso_it: >-
-    Il ciclo si riconosce: il tonfo del trasduttore, uno o tre minuti di silenzio, ping ogni 6-10 secondi, il
+    Il ciclo si riconosce: il tonfo del trasduttore, da uno a tre minuti di silenzio, ping ogni 6-10 secondi, il
     recupero, poi un altro tonfo 5-10 miglia più in là. Lo senti a circa 27 km mentre lui ti scopre a 3-4: fuggi
     durante il salto, quando il sonar è fuori dall'acqua.
   uso_en: >-

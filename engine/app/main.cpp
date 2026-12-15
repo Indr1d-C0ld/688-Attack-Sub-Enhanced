@@ -123,6 +123,7 @@
 #include "nucleo/classi.hpp"
 #include "nucleo/comando.hpp"
 #include "nucleo/danni.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/fondale.hpp"
 #include "nucleo/mappa_tasti.hpp"
 #include "nucleo/mondo.hpp"
@@ -243,6 +244,7 @@ struct Opzioni {
     bool seme_dato = false;            // --seme vince sul seme del --codice (le serie della sandbox: stesso codice, N semi)
     bool dati_espliciti = false;       // --dati o --cartella-missioni: niente vista dei file importati (docs/30)
     std::string importa;               // --importa: la copia del 1989 da cui importare
+    std::string lingua;                // --lingua it|en: vince sulle preferenze ([avvio] lingua), senza scriverle
 };
 
 Opzioni leggi_opzioni(int argc, char** argv) {
@@ -338,6 +340,11 @@ Opzioni leggi_opzioni(int argc, char** argv) {
         else if (a == "--urto-unita") o.urto_unita = valore();
         else if (a == "--tasti") o.tasti = valore();
         else if (a == "--uscita") o.uscita = valore();
+        else if (a == "--lingua") {
+            o.lingua = valore();
+            Lingua l;
+            if (!lingua_da_nome(o.lingua, l)) throw std::runtime_error("--lingua: it o en, non " + o.lingua);
+        }
         else if (a == "--crt") o.crt = 1;
         else if (a == "--senza-crt") o.crt = 0;
         else if (a == "--periscopio-su") o.periscopio_su = std::atoi(valore().c_str());
@@ -431,14 +438,15 @@ RealismoPartita realismo_partita(const Opzioni& o, bool colore_rilevamento = fal
     const auto aiuto = [&](bool acceso, const char* nome, double peso) {
         if (acceso) r.aiuti.push_back({nome, peso});
     };
-    aiuto(o.navigazione != "realistica", "NAVIGAZIONE ESATTA", 0.10);
+    // i nomi restano italiani nel dato (vanno nel fascicolo): tr() dove si mostrano
+    aiuto(o.navigazione != "realistica", N_("NAVIGAZIONE ESATTA"), 0.10);
     aiuto(o.navigazione == "realistica" && o.gps, "GPS 1990+", 0.05);
-    aiuto(o.asw == "facile", "DIFFICOLTA' FACILE", 0.10);   // l'aiuto del telemetro e l'ASW aereo piu' blando
-    aiuto(o.verita_usata, "VERITA' DEI CONTATTI", 0.05);
-    aiuto(o.scie == "tutte", "SCIE DI TUTTE LE UNITA'", 0.05);
-    aiuto(o.sonarista == "esperto", "SONARISTA ESPERTO", 0.05);
-    aiuto(o.variazioni && !*o.variazioni, "SENZA VARIAZIONI ACUSTICHE", 0.05);
-    aiuto(colore_rilevamento, "SONAR: COLORE PER RILEVAMENTO", 0.05);   // acceso almeno una volta (sonar moderno)
+    aiuto(o.asw == "facile", N_("DIFFICOLTA' FACILE"), 0.10);   // l'aiuto del telemetro e l'ASW aereo piu' blando
+    aiuto(o.verita_usata, N_("VERITA' DEI CONTATTI"), 0.05);
+    aiuto(o.scie == "tutte", N_("SCIE DI TUTTE LE UNITA'"), 0.05);
+    aiuto(o.sonarista == "esperto", N_("SONARISTA ESPERTO"), 0.05);
+    aiuto(o.variazioni && !*o.variazioni, N_("SENZA VARIAZIONI ACUSTICHE"), 0.05);
+    aiuto(colore_rilevamento, N_("SONAR: COLORE PER RILEVAMENTO"), 0.05);   // acceso almeno una volta (sonar moderno)
     for (const auto& a : r.aiuti) r.valore -= a.peso;
     r.valore = std::max(r.valore, 0.5);
     return r;
@@ -562,6 +570,7 @@ struct PreferenzeAvvio {
     int video = 0;
     bool visto = false;
     int modo = -1;   // [avvio] modo: -1 mai scelto, 0 enhanced, 1 classico
+    std::string lingua;   // [avvio] lingua: "it" o "en" (vuota: mai scelta, l'italiano)
 };
 
 PreferenzeAvvio leggi_preferenze_avvio() {
@@ -577,6 +586,8 @@ PreferenzeAvvio leggi_preferenze_avvio() {
         const std::string m = t["avvio"]["modo"].value_or(std::string{});
         if (m == "enhanced") a.modo = 0;
         if (m == "classico") a.modo = 1;
+        Lingua l;
+        if (lingua_da_nome(t["avvio"]["lingua"].value_or(std::string{}), l)) a.lingua = nome_lingua(l);
     } catch (const std::exception&) {
     }
     return a;
@@ -601,6 +612,17 @@ void scrivi_preferenze(int grado, const UscitaSchermo& u, const std::optional<Pr
     f << "[avvio]\nvideo = \"" << QUANDO_VIDEO[std::clamp(av.video, 0, 2)] << "\"   # il video d'apertura: sempre, prima (la prima volta) o mai\nvisto = "
       << (av.visto ? "true" : "false") << "\n";
     if (av.modo >= 0) f << "modo = \"" << (av.modo == 1 ? "classico" : "enhanced") << "\"   # classico o enhanced: si cambia nel menu col tasto O\n";
+    if (!av.lingua.empty()) f << "lingua = \"" << av.lingua << "\"   # it o en (Lingua / Language): si cambia nel menu col tasto L\n";
+}
+
+// La lingua (docs/traduzione_en/convenzioni.md): --lingua, se no le preferenze, se no l'italiano; il catalogo inglese da
+// <dati>/lingua/en (anche dalla vista dei file importati, che sta in <dati>)
+void scegli_lingua(const Opzioni& o) {
+    Lingua l = Lingua::it;
+    if (!o.lingua.empty()) lingua_da_nome(o.lingua, l);
+    else lingua_da_nome(leggi_preferenze_avvio().lingua, l);
+    imposta_lingua(l);
+    if (voci_catalogo() == 0) carica_catalogo(std::filesystem::path(o.dati) / "lingua" / "en");
 }
 
 void scrivi_persistenza_sonar(int grado) { scrivi_preferenze(grado, leggi_uscita_schermo()); }
@@ -970,7 +992,7 @@ bool mostra_albo(Finestra& w, Tela& tela, const Risorse& r, const RegoleCarriera
                 const Fascicolo* f = albo.scelto();
                 const auto it = f ? fs.comandanti.find(f->id) : fs.comandanti.end();
                 SchermataStatisticheCumulate st(dati, it != fs.comandanti.end() ? it->second : fs.globali,
-                                                it != fs.comandanti.end() ? f->nome : std::string("globali"));
+                                                it != fs.comandanti.end() ? f->nome : std::string(tr("globali")));
                 for (double t_st = Finestra::secondi();;) {
                     const Comandi cs = leggi_eventi(w);
                     if (cs.esci) return false;
@@ -1161,8 +1183,8 @@ std::optional<std::filesystem::path> gioca_serie(Finestra& w, Tela& tela, const 
         for (const auto& e : std::filesystem::directory_iterator(uscita, ec))
             if (e.path().extension() == ".m688tr") ++fatte;
         tela.riempi(colori::NERO);
-        const std::string a = "SERIE DEL VETRINO: " + std::to_string(fatte) + " PARTITE FATTE SU " + std::to_string(semi),
-                          b = "OGNI PARTITA SI GIOCA SENZA FINESTRA, " + std::to_string(lavori) + " ALLA VOLTA. ATTENDERE.";
+        const std::string a = trf("SERIE DEL VETRINO: {} PARTITE FATTE SU {}", fatte, semi),
+                          b = trf("OGNI PARTITA SI GIOCA SENZA FINESTRA, {} ALLA VOLTA. ATTENDERE.", lavori);
         r.font.scrivi(tela, LARGHEZZA_TELA / 2 - r.font.larghezza(a, 1) / 2, 200, a, colori::GIALLO, 1);
         r.font.scrivi(tela, LARGHEZZA_TELA / 2 - r.font.larghezza(b, 1) / 2, 220, b, colori::GRIGIO, 1);
         presenta(w, tela, r.giorno, "albo");
@@ -1216,6 +1238,7 @@ int main(int argc, char** argv) {
         if (!o.importa.empty()) return importa_da_riga_di_comando(o.dati, o.importa);
         if (o.schermata == "importazione") return mostra_importazione(o.dati, false) ? 0 : 1;
         if (!prepara_file_originali(o.dati, o.cartella_missioni, o.dati_espliciti, o.istantanea.empty())) return 1;
+        scegli_lingua(o);
         // la grafica PixelLab: Enhanced da riga di comando, il menu (che la rifa' quando si sceglie il modo) e le schermate
         // della carriera, che il classico non ha
         scegli_grafica(o, o.regola == RegolaDanni::simulazione || o.menu || o.schermata == "albo" || o.schermata == "fascicolo");
@@ -1324,7 +1347,7 @@ int main(int argc, char** argv) {
                 std::printf("schermata serie in %s (pagina %d, %d partite)\n", o.istantanea.c_str(), sr.pagina() + 1, sr.serie().semi);
                 return 0;
             }
-            Finestra w("688 Attack Sub - Serie della sandbox");
+            Finestra w(tr("688 Attack Sub - Serie della sandbox"));
             mostra_serie(w, tela, r, o.dati, o.serie);
             return 0;
         }
@@ -1354,7 +1377,7 @@ int main(int argc, char** argv) {
         if (o.schermata == "statistiche-cumulate" && !o.istantanea.empty()) {   // le globali, o un comandante con --voce ID
             const FileStatistiche file = leggi_statistiche();
             StatisticheCumulate c = file.globali;
-            std::string chi = "globali";
+            std::string chi = tr("globali");
             if (!o.voce.empty()) {
                 const auto it = file.comandanti.find(o.voce);
                 c = it != file.comandanti.end() ? it->second : StatisticheCumulate{};
@@ -1510,6 +1533,7 @@ int main(int argc, char** argv) {
             }
             int musica_scelta = scelta.musica();
             std::string brano_menu = musica_del_menu(o, musica_scelta);
+            Lingua lingua_menu = lingua();
             for (;;) {
                 if (scelta.musica() != musica_scelta) {   // M: si cambia, si ricorda
                     musica_scelta = scelta.musica();
@@ -1529,6 +1553,11 @@ int main(int argc, char** argv) {
                         comandanti_in_carica(scelta, *regole_albo);
                         if (marina) scelta.vai_al_battello(*marina == Marina::vmf);
                     }
+                }
+                if (lingua() != lingua_menu) {   // L: si cambia, si ricorda
+                    lingua_menu = lingua();
+                    avvio.lingua = nome_lingua(lingua_menu);
+                    scrivi_preferenze(leggi_persistenza_sonar(), leggi_uscita_schermo(), std::nullopt, avvio);
                 }
                 if (scelta.video() != avvio.video) {   // A: si cambia, si ricorda
                     avvio.video = scelta.video();
@@ -1685,7 +1714,7 @@ int main(int argc, char** argv) {
                                 const int parte = u.flag & 0x18;
                                 const auto n = nomi.find(u.classe);
                                 unita.push_back({UnitaPannello{id, (n != nomi.end() ? n->second : u.classe) + " (" + std::to_string(id) + ")",
-                                                               parte == 0 ? "NEUTRALI" : parte == 0x08 ? "NATO" : "PATTO", u.categoria},
+                                                               parte == 0 ? N_("NEUTRALI") : parte == 0x08 ? "NATO" : N_("PATTO"), u.categoria},
                                                  u.pos});
                             }
                             reg.imposta_missione(std::move(unita), std::move(classi));
@@ -2549,7 +2578,7 @@ int main(int argc, char** argv) {
                 const bool fatta = ricostruisci(ripresa->tempo, [&](double t) {
                     if (leggi_eventi(finestra).esci) return false;
                     tela.riempi(colori::NERO);
-                    const std::string righe[] = {"RICOSTRUZIONE DELLA SITUAZIONE", "RIPRESA DA " + ora(ripresa->tempo), ora(t)};
+                    const std::string righe[] = {tr("RICOSTRUZIONE DELLA SITUAZIONE"), tr("RIPRESA DA ") + ora(ripresa->tempo), ora(t)};
                     for (int k = 0; k < 3; ++k)
                         r.font.scrivi(tela, LARGHEZZA_TELA / 2 - r.font.larghezza(righe[k], 1) / 2, 190 + k * 16, righe[k],
                                       k == 0 ? colori::GIALLO : colori::BIANCO, 1);
@@ -2597,7 +2626,7 @@ int main(int argc, char** argv) {
                     // il vetrino di Dio (docs/28, D1): gli interventi del pannello alla missione, che li applica all'inizio del
                     // passo; l'annulla toglie l'ultimo se non e' ancora scattato, se no si rigioca dall'inizio senza
                     for (const auto& x : rq.interventi)
-                        if (const auto e = mis->intervieni(x); !e.ok) vivo->avviso("INTERVENTO RIFIUTATO: " + e.motivo_it);
+                        if (const auto e = mis->intervieni(x); !e.ok) vivo->avviso(tr("INTERVENTO RIFIUTATO: ") + bil(e.motivo_it, e.motivo_en));
                     if (rq.annulla_ultimo && !mis->interventi().empty()) {
                         const int ultimo = mis->interventi().back().id;
                         if (!mis->annulla_intervento(ultimo)) {
@@ -2738,7 +2767,7 @@ int main(int argc, char** argv) {
                     }
                     if (comandante) {   // il vetrino: cosa sta facendo il comandante IA, e perche'
                         const StatoComandante& sc = comandante->stato();
-                        std::string fase_ia = std::string("COMANDANTE IA: ") + nome_fase_comandante(sc.fase) + (sc.motivo.empty() ? "" : " - " + sc.motivo);
+                        std::string fase_ia = std::string(tr("COMANDANTE IA: ")) + tr(nome_fase_comandante(sc.fase)) + (sc.motivo.empty() ? "" : " - " + testo_motivo_comandante(sc.motivo));
                         for (auto& ch : fase_ia) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
                         pannello.messaggio = fase_ia;
                     }

@@ -58,6 +58,7 @@ int registra_carriera_onore(const Fascicolo& f, const RegoleCarriera* r = nullpt
 struct ImpresaStorica {
     std::string id, marina, battello, comandante, impresa_it, impresa_en, decorazione_it, fonte, confidenza;
     int anno = 0;
+    std::string decorazione_en;   // per la lingua inglese (bil con decorazione_it)
 };
 std::vector<ImpresaStorica> carica_storici(const std::string& percorso);   // in ordine d'anno; std::runtime_error
 

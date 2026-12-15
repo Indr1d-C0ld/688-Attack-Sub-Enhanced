@@ -6,6 +6,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/periscopio.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688::ripetitori {
 
@@ -29,40 +30,40 @@ std::string taglia(const Font& f, std::string s, int w) {
 
 namespace {
 constexpr int PASSO = 11;   // le righe degli schermi a fosforo
-const char* const VISTA = "PERISCOPIO SU: LA VISTA";
+const char* const VISTA = N_("PERISCOPIO SU: LA VISTA");
 }  // namespace
 
 // la manovra: a sinistra il profilo di quota, a destra gli ordini contro lo stato e l'acqua sotto la chiglia
 void manovra(Tela& t, const Fonti& f, const DatiManovra& d) {
     const Font& g = f.schermo;
     lamiera::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA}, 7, 6);
-    const Rettangolo a = q::schermo(t, {4, 4, 420, ALTEZZA_VISTA - 8}, g, d.titolo, "PERISCOPIO GIU'");
+    const Rettangolo a = q::schermo(t, {4, 4, 420, ALTEZZA_VISTA - 8}, g, d.titolo, tr("PERISCOPIO GIU'"));
     q::profilo_quota(t, a, g, d.profilo);
-    const Rettangolo b = q::schermo(t, {428, 4, 208, ALTEZZA_VISTA - 8}, g, d.alfa ? "ZADANO / FAKT" : "ORDINATO / ATTUALE");
+    const Rettangolo b = q::schermo(t, {428, 4, 208, ALTEZZA_VISTA - 8}, g, d.alfa ? "ZADANO / FAKT" : tr("ORDINATO / ATTUALE"));
     int y = b.y + 4;
     const std::vector<int> col = {96, 152};
-    y += q::intestazione(t, b, y, g, "", col, {"ORD.", "ORA"});
+    y += q::intestazione(t, b, y, g, "", col, {tr("ORD."), tr("ORA")});
     int k = 0;
     for (const auto& r : d.righe) q::riga(t, b, y, g, r.nome, col, {r.ordinato, r.attuale}, k++ % 2 == 1), y += PASSO;
     y += 8;
-    y += q::intestazione(t, b, y, g, "SOTTO LA CHIGLIA");
+    y += q::intestazione(t, b, y, g, tr("SOTTO LA CHIGLIA"));
     scrivi(t, g, b.x + 4, y, taglia(g, d.chiglia, b.w - 8), d.chiglia_misurata ? fosforo(6) : fosforo(4)), y += PASSO;
     if (!d.cavitazione.empty()) scrivi(t, g, b.x + 4, y, taglia(g, d.cavitazione, b.w - 8), fosforo(5));
-    scrivi(t, g, b.x + 4, b.y + b.h - 12, VISTA, fosforo(3));
+    scrivi(t, g, b.x + 4, b.y + b.h - 12, tr(VISTA), fosforo(3));
 }
 
 // le armi: a sinistra le armi in acqua e quella scelta, a destra i tubi, il carico e la ricarica
 void armi(Tela& t, const Fonti& f, const DatiArmiRipetitore& d) {
     const Font& g = f.schermo;
     lamiera::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA}, 7, 6);
-    const Rettangolo a = q::schermo(t, {4, 4, 420, ALTEZZA_VISTA - 8}, g, d.alfa ? "ORUZHIE V VODE" : "ARMI IN ACQUA", d.fili);
+    const Rettangolo a = q::schermo(t, {4, 4, 420, ALTEZZA_VISTA - 8}, g, d.alfa ? "ORUZHIE V VODE" : tr("ARMI IN ACQUA"), d.fili);
     int y = a.y + 4;
     if (d.in_acqua.empty()) {
-        q::stato_vuoto(t, {a.x, a.y, a.w, a.h - 16}, g, "NESSUNA ARMA IN ACQUA",
-                       {"I SILURI LANCIATI COMPAIONO QUI", "CON LA CORSA, IL FILO E LO STATO DELLA TESTA"});
+        q::stato_vuoto(t, {a.x, a.y, a.w, a.h - 16}, g, tr("NESSUNA ARMA IN ACQUA"),
+                       {tr("I SILURI LANCIATI COMPAIONO QUI"), tr("CON LA CORSA, IL FILO E LO STATO DELLA TESTA")});
     } else {
         const std::vector<int> col = {20, 70, 130, 186, 244, 322};
-        y += q::intestazione(t, a, y, g, "N.", col, {"ARMA", "CORSA", "FILO", "MODO", "STATO", "BERS."});
+        y += q::intestazione(t, a, y, g, tr("N."), col, {tr("ARMA"), tr("CORSA"), tr("FILO"), tr("MODO"), tr("STATO"), tr("BERS.")});
         // le righe che stanno sopra l'arma scelta (quattro righe e la sua intestazione) e la riga in fondo
         const int max_righe = std::max(1, (a.y + a.h - 12 - 8 - 5 * PASSO - 8 - y) / PASSO);
         int k = 0;
@@ -77,23 +78,23 @@ void armi(Tela& t, const Fonti& f, const DatiArmiRipetitore& d) {
             for (const auto& r : d.scelta) scrivi(t, g, a.x + 4, y, taglia(g, r, a.w - 8), fosforo(6)), y += PASSO;
         }
     }
-    scrivi(t, g, a.x + 4, a.y + a.h - 12, VISTA, fosforo(3));
-    const Rettangolo b = q::schermo(t, {428, 4, 208, ALTEZZA_VISTA - 8}, g, d.alfa ? "TORPEDNYE APPARATY" : "TUBI");
+    scrivi(t, g, a.x + 4, a.y + a.h - 12, tr(VISTA), fosforo(3));
+    const Rettangolo b = q::schermo(t, {428, 4, 208, ALTEZZA_VISTA - 8}, g, d.alfa ? "TORPEDNYE APPARATY" : tr("TUBI"));
     y = b.y + 4;
     const std::vector<int> ct = {24, 92};
-    y += q::intestazione(t, b, y, g, "T.", ct, {"ARMA", "STATO"});
+    y += q::intestazione(t, b, y, g, tr("T."), ct, {tr("ARMA"), tr("STATO")});
     for (const auto& r : d.tubi) {
         q::riga(t, b, y, g, r.numero, ct, {taglia(g, r.arma, 66), taglia(g, r.stato, b.w - 96)}, r.scelto);
         y += PASSO;
     }
     y += 8;
-    y += q::intestazione(t, b, y, g, "CARICO");
+    y += q::intestazione(t, b, y, g, trc("dotazione", "CARICO"));
     const int fondo = b.y + b.h - 4;
     // il carico lascia posto alla ricarica (la sua intestazione e almeno una riga)
     for (std::size_t i = 0; i < d.carico.size() && y + PASSO <= fondo - 8 - 5 - g.righe() - PASSO; ++i)
         scrivi(t, g, b.x + 4, y, taglia(g, d.carico[i], b.w - 8), fosforo(6)), y += PASSO;
     y += 8;
-    y += q::intestazione(t, b, y, g, "RICARICA");
+    y += q::intestazione(t, b, y, g, tr("RICARICA"));
     for (const auto& r : d.ricarica) {
         if (y + g.righe() > fondo) break;
         scrivi(t, g, b.x + 4, y, taglia(g, r, b.w - 8), fosforo(5)), y += PASSO;
@@ -118,28 +119,28 @@ void pannello_carta(Tela& t, const Fonti& f, const DatiPannelloCarta& d) {
     const Rettangolo ps{6, p.y + 20, 300, 44};
     lamiera::pannello(t, ps, 8);
     const std::pair<std::string, bool> spie[] = {
-        {"PILOTA", d.pilota}, {"PROIEZ. " + std::to_string(d.minuti) + " MIN", d.proiezione}, {"SCIE", d.scie}};
+        {tr("PILOTA"), d.pilota}, {trf("PROIEZ. {} MIN", d.minuti), d.proiezione}, {tr("SCIE"), d.scie}};
     int x = ps.x + 8;
     for (const auto& [nome, accesa] : spie) {
         lamiera::spia_voce(t, {x, ps.y + 8, 12, 9}, ColoreLampada::verde, accesa);
         lamiera::secondaria(t, o, x + 16, ps.y + 9, nome, false, sc);
         x += 26 + largo(o, nome);
     }
-    lamiera::secondaria(t, o, ps.x + 8, ps.y + 26, "PUNTI DI ROTTA", false, sc);
+    lamiera::secondaria(t, o, ps.x + 8, ps.y + 26, tr("PUNTI DI ROTTA"), false, sc);
     lamiera::vetro(t, {ps.x + 112, ps.y + 23, 44, 14});
     scrivi(t, o, ps.x + 118, ps.y + 26, std::to_string(d.punti) + "/" + std::to_string(d.punti_max), fosforo(6));
-    lamiera::secondaria(t, o, ps.x + 166, ps.y + 26, "SCALA", false, sc);
+    lamiera::secondaria(t, o, ps.x + 166, ps.y + 26, tr("SCALA"), false, sc);
     lamiera::vetro(t, {ps.x + 214, ps.y + 23, 30, 14});
     const std::string scala = std::to_string(d.scala);
     scrivi(t, o, ps.x + 214 + (30 - largo(o, scala)) / 2, ps.y + 26, scala, fosforo(6));
     // il bersaglio: il titolo della barra e, se ci stanno, i suoi dati
     const Rettangolo pb{310, p.y + 20, 324, 44};
     lamiera::pannello(t, pb, 8);
-    lamiera::secondaria(t, o, pb.x + 8, pb.y + 7, "BERSAGLIO", false, sc);
+    lamiera::secondaria(t, o, pb.x + 8, pb.y + 7, tr("BERSAGLIO"), false, sc);
     const Rettangolo vb{pb.x + 8, pb.y + 19, pb.w - 16, 17};
     lamiera::vetro(t, vb);
     if (d.bersaglio.empty()) {
-        scrivi(t, o, pb.x + 14, pb.y + 24, "NESSUNO", fosforo(4));
+        scrivi(t, o, pb.x + 14, pb.y + 24, tr("NESSUNO"), fosforo(4));
     } else {
         const Rettangolo prima = t.ritaglio();
         t.imposta_ritaglio({vb.x + 2, vb.y, vb.w - 4, vb.h});

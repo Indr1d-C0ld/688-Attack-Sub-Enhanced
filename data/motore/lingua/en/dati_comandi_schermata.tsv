@@ -1,0 +1,162 @@
+# dati_comandi_schermata: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+F2 RADIO	F2 RADIO
+F5 PERISCOPIO	F5 PERISCOPE
+F6 CARTA	F6 CHART
+F8 SONAR	F8 SONAR
+OVUNQUE	ANYWHERE
+Radio (F2)	Radio (F2)
+Stato (F3)	Status (F3)
+Manovra (F4)	Ship Control (F4)
+Periscopio (F5)	Periscope (F5)
+Periscopio: il libretto di riconoscimento	Periscope: the recognition book
+Periscopio: la scheda del filtro del libretto	Periscope: the recognition book filter card
+Navigazione: la carta (F6; sull'Alfa il Sozh)	Navigation: the chart (F6; on the Alfa, the Sozh)
+Navigazione: il quadro del fondale (Ctrl+H)	Navigation: the bottom display (Ctrl+H)
+Carta: righello (4)	Chart: ruler (4)
+Carta: segni (7)	Chart: marks (7)
+Carta: regolo di Ekelund (Q)	Chart: Ekelund ranging (Q)
+Armi (F7)	Weapons (F7)
+Armi (F7): la pagina di tiro dei missili	Weapons (F7): the missile firing page
+Sonar (F8)	Sonar (F8)
+Sonar: libreria di riferimento (B)	Sonar: reference library (B)
+Da ogni stazione	From any station
+Scelta del bersaglio (dopo TARGET)	Target selection (after TARGET)
+Alfa, da ogni stazione	Alfa, from any station
+periscopio, antenna, messaggio precedente e successivo	periscope, antenna, previous and next message
+antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT	antenna, floating wire, previous and next message, orders only, transmission type, transmit, satellite download (688), SLOT buoy
+il ritardo della boa SLOT	SLOT buoy delay
+verifica l'autenticazione del messaggio scelto	checks the authentication of the selected message
+il compartimento ingrandito, uno dopo l'altro, poi la scelta automatica	the enlarged compartment, one after another, then automatic selection
+1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni	1 isolates the compartment shown, then shuts it at once; with doors shut, reopens; 5 the DC parties page or back to the cutaway; on that page 2 and 3 select a system, 4 moves it to the top of the repairs
+il telegrafo, avanti o indietro di una posizione: è la velocità	engine order telegraph, one step ahead or back: this sets speed
+il timone: a sinistra, a dritta, al centro	rudder: left, right, amidships
+la quota: più su, più giù, tiene questa (Enhanced: a passi di 15 m)	depth: shallower, deeper, hold this one (Enhanced: in 15 m steps)
+la quota periscopica	periscope depth
+la quota di 150 piedi	150 feet
+il pilota automatico sui punti di rotta della carta	autopilot along the chart waypoints
+l'emersione d'emergenza	emergency surface
+l'immersione d'emergenza, avanti tutta alla quota di sicurezza	emergency deep, all ahead flank to safe depth
+posarsi sul fondo	bottom the boat
+alza o abbassa il periscopio, da ogni stazione	raises or lowers the periscope, from any station
+ruota il periscopio (Maiusc più veloce; ad alto ingrandimento più lento)	trains the periscope (Shift faster; slower at high magnification)
+l'elevazione, per cercare gli aerei; si ferma ai fermi a molla	elevation, to search for aircraft; stops at the spring detents
+1,5× o 6×	1.5× or 6×
+dalle altre stazioni: l'ingrandimento successivo	from other stations: next magnification
+l'ingrandimento (Enhanced: il successivo, come il pulsante 3)	magnification (Enhanced: the next one, like button 3)
+l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro; sull'Alfa la telecamera verticale	the other periscope, raise or lower, magnification, view mode, photo, filter; on the Alfa, the vertical camera
+lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza	stadimeter; with split-image rangefinders, opens the ghost image, then reads the range
+stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%)	split-image stadimeter: moves the ghost image 2% (Shift 10%)
+rotazione e stadimetro più veloci; negli strumenti della carta, passi più lunghi	faster training and stadimeter; longer steps in the chart tools
+apre o chiude il libretto accanto alla vista; da un'altra stazione porta al Periscopio	opens or closes the book beside the view; from another station, goes to Periscope
+la tavola seguente o precedente	next or previous plate
+IDENTIFICA: la classe della tavola al bersaglio designato, la sua altezza d'albero al quadrante	IDENTIFY: the plate's class to the designated target, its mast height to the dial
+a stadimetro chiuso: l'altezza sul quadrante a mano, 1 m (Maiusc 5 m)	with the stadimeter closed: dial height by hand, 1 m (Shift 5 m)
+l'angolo sulla prora, 10° a sinistra o a dritta	angle on the bow, 10° port or starboard
+a periscopio alzato: l'angolo sulla prora va alla TMA	with the periscope up: angle on the bow goes to TMA
+apre o chiude la scheda del filtro (parte, tipo, «cosa vedo»); chiusa, Tab sfoglia solo le tavole che passano	opens or closes the filter card (side, type, "what I see"); when closed, Tab pages only through matching plates
+chiude la scheda del filtro, poi il libretto	closes the filter card, then the book
+la riga: la parte, il tipo, le etichette (l'elenco scorre)	row: side, type, labels (the list scrolls)
+la parte o il tipo precedente o seguente, passando da TUTTE	previous or next side or type, by way of ALL
+il valore seguente, o segna e toglie la casella	next value, or checks and unchecks the box
+la riga torna a TUTTE	resets the row to ALL
+chiudono la scheda; le frecce tornano al periscopio	close the card; the arrows go back to the periscope
+ingrandisce o riduce	zooms in or out
+nuovo punto di rotta: frecce o clic per il cursore, Invio lo mette, Esc annulla; fino a nove	new waypoint: arrows or click move the cursor, Enter places it, Esc cancels; up to nine
+cancella l'ultimo punto di rotta (anche dalle altre stazioni)	deletes the last waypoint (from other stations too)
+la proiezione del battello e del bersaglio a N minuti	own-ship and target projection N minutes ahead
+i minuti della proiezione	projection minutes
+lo sfondo uniforme	plain background
+lo stile della carta	chart style
+le scie di tutti, la scia del bersaglio, la proiezione disegnata	all trails, the target's trail, the drawn projection
+righello, linee di rilevamento, anelli, segni, CPA, pannello tempo-rilevamento	ruler, bearing lines, rings, marks, CPA, time-bearing panel
+un evento con l'ora sulla posizione del battello	a time-stamped event at own-ship position
+il regolo di Ekelund	Ekelund ranging
+il MATE della TMA: frecce rotta e distanza, Maiusc con su e giù la velocità	TMA MATE: arrows course and range, Shift with Up and Down speed
+pulisce il lucido (tratti, linee, eventi, datum)	clears the overlay (legs, lines, events, datum)
+navigazione realistica: il menu dei punti nave; la cifra sceglie il punto nave	realistic navigation: fix menu; the digit selects the fix
+DIRECT: il siluro filoguidato scelto verso un punto (frecce o clic, Invio)	DIRECT: the selected wire-guided torpedo to a point (arrows or click, Enter)
+un ping dell'ecoscandaglio, il periodo successivo, la potenza piena o bassa, le misure sulla carta	one fathometer ping, next interval, full or low power, soundings on the chart
+chiude la pagina, non il gioco	closes the page, not the game
+muovono l'estremo attivo (Maiusc più veloce); anche il clic	move the active end (Shift faster); click works too
+cambia estremo	switches ends
+aggancia l'estremo al battello o al contatto più vicino	snaps the end to own ship or the nearest contact
+fissa il tratto sul lucido; K toglie l'ultimo	fixes the leg on the overlay; K removes the last one
+muovono il cursore (anche il clic); Maiusc con su e giù, il raggio della zona	move the cursor (click works too); Shift with Up and Down, the area radius
+l'affiliazione	affiliation
+il tipo: subacqueo, superficie, aereo, nota, croce, zona	type: subsurface, surface, air, note, cross, area
+mette il segno e apre la scritta; K toglie l'ultimo	places the mark and opens its label; K removes the last one
+la scritta del segno (Invio o Esc la chiudono)	mark label (Enter or Esc closes it)
+cancella l'ultima lettera della scritta	deletes the last letter of the label
+rotta e distanza (Maiusc più veloce)	course and range (Shift faster)
+la velocità, mezzo nodo alla volta	speed, half a knot at a time
+passa la soluzione al MATE	passes the solution to the MATE
+sceglie il tubo	selects the tube
+la quota del siluro scelto via filo, 15 m più su o più giù	depth of the selected torpedo over the wire, 15 m shallower or deeper
+il campo delle impostazioni del tubo	tube settings field
+il valore del campo	field value
+nel tubo scelto l'arma successiva della rastrelliera	next weapon from the racks into the selected tube
+il siluro via filo 10° a sinistra o a dritta (anche dalle altre stazioni)	wire-guided torpedo 10° left or right (from other stations too)
+CERCA	SEARCH
+la testa attiva	active seeker
+DETONATE	DETONATE
+lo spegnimento	shutdown
+taglia il filo	cuts the wire
+la riga della consolle (fonte, modo, scatola, missione...)	console row (source, mode, box, mission...)
+il valore della riga	row value
+alza o abbassa il coperchio del FIRE	raises or lowers the FIRE cover
+il lancio, solo col coperchio alzato e il tubo pronto (RDY); se no il motivo del rifiuto	launch, only with the cover up and the tube ready (RDY); otherwise the reason it is refused
+la scala della carta di tiro	firing chart scale
+rimette la carta di tiro al centro	recenters the firing chart
+torna alla pagina dei siluri	back to the torpedo page
+su una riga la sceglie, sulla riga scelta cambia il valore; sul FIRE lancia	on a row, selects it; on the selected row, changes the value; on FIRE, launches
+filtro, impulso attivo, filare o recuperare l'antenna rimorchiata, ANALIZZA	filter, active ping, stream or retrieve the towed array, ANALYZE
+sensore, fascio del LOFAR, integrazione, AUTO, modo del cursore: lettura, differenza, armonico, DEMON, RIGHE, STORIA	sensor, LOFAR beam, integration, AUTO, cursor mode: readout, delta, harmonic, DEMON, LINES, HISTORY
+il cursore, su e giù nel tempo, sinistra e destra in frequenza (Maiusc più veloce); nel modo DEMON l'asse e le pale, nel modo RIGHE la riga, nel modo STORIA il tempo	cursor, up and down in time, left and right in frequency (Shift faster); in DEMON mode shaft and blades, in LINES mode the line, in HISTORY mode the time
+il fascio fissato a mano, 5° a sinistra o a dritta	manually trained beam, 5° left or right
+il campo e il valore (pavimento, tetto, palette, scala dei tempi, Doppler della libreria, la maschera delle righe proprie; nel modo 1989 la persistenza del fosforo)	field and value (floor, ceiling, palette, time scale, library Doppler, own-ship line mask; in 1989 mode, phosphor persistence)
+ingrandisce o riduce il LOFAR in frequenza	zooms the LOFAR in or out in frequency
+un tracker nuovo sul fascio puntato	a new tracker on the selected beam
+toglie il tracker seguito	removes the tracker being followed
+aggancia o sgancia il verniero alla riga del cursore; nel modo DEMON la serie trovata, nel modo RIGHE il verniero alla riga scelta, nel modo STORIA «quando è comparsa»	locks or releases the vernier on the cursor line; in DEMON mode the series found, in LINES mode the vernier on the selected line, in HISTORY mode "when it appeared"
+il modo della cuffia	headphone mode
+registra l'ascolto del fascio in un file WAV	records the beam audio to a WAV file
+un'annotazione sulla cascata al cursore; toglie l'ultima	an annotation on the waterfall at the cursor; removes the last one
+salva lo spettro in uno slot; lo slot successivo; il confronto	saves the spectrum to a slot; next slot; comparison
+apre o chiude la libreria di riferimento	opens or closes the reference library
+toglie lo spettro della libreria sovrapposto al LOFAR	removes the library spectrum overlaid on the LOFAR
+la scheda	tab
+la voce	entry
+sovrappone la voce al LOFAR	overlays the entry on the LOFAR
+la stazione; chiude anche la scelta del bersaglio	station; also closes target selection
+pausa	pause
+raddoppia o dimezza la compressione del tempo	doubles or halves time compression
+annulla la scelta in corso; chiude il registro, il menu dei punti nave, la libreria del sonar; toglie la pausa; altrimenti lascia la missione	cancels the current selection; closes the log, the fix menu, the sonar library; unpauses; otherwise leaves the mission
+la schermata dei comandi, sulla scheda della stazione: F11 o Esc la chiude	this command screen, on the station's tab: F11 or Esc closes it
+timone, telegrafo, quota, pilota automatico, periscopio, antenna, emergenze (tabella A.1)	rudder, telegraph, depth, autopilot, periscope, antenna, emergencies (table A.1)
+sceglie il tubo 1, 5 o 7 (missili)	selects tube 1, 5 or 7 (missiles)
+lancia dal tubo scelto	fires from the selected tube
+il siluro filoguidato successivo	next wire-guided torpedo
+TARGET: ferma il tempo e fa scegliere il bersaglio fra i segni della vista (al periscopio) o della carta	TARGET: stops time to pick the target from the marks in the view (at the periscope) or on the chart
+silenzio a bordo, con la ricarica realistica	rig for ultra-quiet, with realistic reloading
+la scheda dell'enciclopedia di ciò che si guarda	the encyclopedia card for what you are looking at
+la diagnosi dei contatti: classe, distanza e AOB veri	contact diagnostics: true class, range and AOB
+salva la schermata	saves a screenshot
+il registro dei messaggi di bordo	the ship's message log
+il radar del battello, emerso o con l'albero su	own-ship radar, surfaced or with the mast up
+il BQS-15, il sonar per le mine	the BQS-15 mine-detection sonar
+la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar	intercept and torpedo warning page, at the Sonar station
+la pagina del quadro del fondale, sulla stazione Navigazione; di nuovo, o Esc, la chiude	bottom display page, at the Navigation station; again, or Esc, closes it
+i suoni spenti o accesi, come Ctrl-Q nel 1989	sound off or on, like Ctrl-Q in 1989
+i suoni senza i campioni, come Ctrl-N nel 1989	sound without samples, like Ctrl-N in 1989
+il Tan	the Tan
+il segno con quella lettera	the mark with that letter
+il segno successivo o precedente, anche quelli senza lettera	next or previous mark, including those without a letter
+il segno più vicino al clic, e la scelta si chiude	the mark nearest the click, and selection closes
+conferma; Esc senza bersaglio	confirms; Esc with no target
+Boksit: il modo della rotta o della quota (manuale, automatico, programma)	Boksit: course or depth mode (manual, automatic, program)
+Boksit: il programma dai punti di rotta della carta	Boksit: program from the chart waypoints
+ПОКС: apre gli sfoghi delle casse principali	ПОКС: opens the main ballast tank vents
+ПОКС: imbarca o espelle mezzo metro cubo nelle casse d'assetto	ПОКС: floods or pumps out half a cubic meter in the trim tanks
+Akkord: designa il bersaglio in uno slot libero	Akkord: designates the target in a free slot
+Akkord: sceglie il bersaglio 1, 2 o 3	Akkord: selects target 1, 2 or 3

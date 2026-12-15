@@ -1,7 +1,7 @@
 FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE
 ================================================
 
-41 file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John
+43 file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John
   W. Ratcliff). Sono qui solo per uso personale di chi possiede il gioco: non si ridistribuiscono.
 
 688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo
@@ -15,9 +15,11 @@ FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE
     data/motore/immagini/MAIN.pal
     data/motore/immagini/TITLE.img
     data/motore/immagini/TITLE.pal
+    data/motore/lingua/en/classico.tsv
     data/motore/palette/giorno.pal
     data/motore/palette/notte.pal
     data/motore/testi/messaggi_bordo.tsv
+    data/motore/testi/messaggi_bordo_en.tsv
 
 688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua
   autori: John W. Ratcliff, Paul Grace e Randall Breen (progetto); Electronic Arts (1988-1989)

@@ -343,12 +343,12 @@ operatore allertato (0,7), battello a 5 nodi, distanza 5 miglia (9,3 km):
   P-3C cerca a 457 m (55,4 miglia, 103 km). Ma il P-3C in ricerca è acceso 6-18 s ogni 2-8 minuti: 1-3 giri da 6 s.
 
 **Una Krivak II contro l'albero di un 688** (prova «elettronica nella missione»). Krivak sovietica in ricerca: radar di
-navigazione (25 m) e Head Net-C (28 m) accesi, il tiro spento. 688 a quota periscopica con l'antenna su, 3 nodi,
+navigazione (23,8 m) e Head Net-C (26,0 m, `[antenne.krivak2]`) accesi, il tiro spento. 688 a quota periscopica con l'antenna su, 3 nodi,
 mare 2:
 
 | Distanza | ESM: navigazione / Head Net | Radar di navigazione contro l'albero | Rischio mostrato |
 |---|---|---|---|
-| 30 km | sente / sente (30,8 / 34,9 km) | oltre l'orizzonte (26,5 km): 0 | sicuro |
+| 30 km | sente / sente (30,2 / 33,9 km) | oltre l'orizzonte (26,0 km): 0 | sicuro |
 | 15 km | sente / sente | `p_giro` 0,03 | attenzione (ρ ≈ 1,7) |
 | 4 km | sente / sente | `p_giro` 0,29 ogni 3 s: in un minuto quasi certo | probabile (ρ ≈ 0,45) |
 
@@ -360,7 +360,7 @@ oscillare. Quando la Krivak vede l'albero passa all'ingaggio, accende il tiro e 
 | Parametro | Fonte | Confidenza |
 |---|---|---|
 | Bande, ruoli e suite per classe | dossier 11 §1 | media; bassa per le bande sovietiche |
-| Periodi e altezze dei radar | dossier 11 §6.1 | **STIMA** salvo l'APS-116/137 (dossier 11 §5.1 [APL97], 300 giri/min) |
+| Periodi e altezze dei radar | dossier 11 §6.1; altezze dai modelli del kit (§2.1) | periodi **STIMA** salvo l'APS-116/137 (dossier 11 §5.1 [APL97], 300 giri/min); altezze misurate sui modelli, **STIMA** solo la mediana delle classi senza antenna misurata |
 | R50 contro periscopio, albero, snorkel | dossier 11 §5.2, §6.1 | **STIMA**: la sezione dei veri alberi è riservata; scelte perché un aereo veda un periscopio a 4-8 miglia con mare 2 |
 | Radar ASW dell'Enhanced (S-3, Tu-142M, Be-12, Ka-27) | dossier 17 §8.2, §10.1 | **STIMA** |
 | Orizzonte radar `1,23 (√h_r + √h_t)` | dossier 11 §0.2, dossier 02 §7.7 | alta |

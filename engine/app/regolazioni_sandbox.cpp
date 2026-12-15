@@ -14,6 +14,7 @@
 #include "grafica/consolle.hpp"
 #include "grafica/lamiera.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/traccia_replay.hpp"
 
 namespace m688 {
@@ -153,31 +154,31 @@ SchermataRegolazioni::SchermataRegolazioni(std::string titolo_missione, Regolazi
 
 const char* nome_situazione_scelta(SituazioneScelta s) {
     switch (s) {
-        case SituazioneScelta::missione: return "DELLA MISSIONE";
-        case SituazioneScelta::pace: return "PACE";
-        case SituazioneScelta::crisi: return "CRISI";
-        case SituazioneScelta::guerra: return "GUERRA";
+        case SituazioneScelta::missione: return N_("DELLA MISSIONE");
+        case SituazioneScelta::pace: return N_("PACE");
+        case SituazioneScelta::crisi: return N_("CRISI");
+        case SituazioneScelta::guerra: return N_("GUERRA");
     }
-    return "DELLA MISSIONE";
+    return N_("DELLA MISSIONE");
 }
 
 const char* nome_livello_scelta(LivelloScelta l) {
     switch (l) {
-        case LivelloScelta::missione: return "DELLA MISSIONE";
-        case LivelloScelta::recluta: return "RECLUTA";
-        case LivelloScelta::regolare: return "REGOLARE";
-        case LivelloScelta::esperto: return "ESPERTO";
+        case LivelloScelta::missione: return N_("DELLA MISSIONE");
+        case LivelloScelta::recluta: return N_("RECLUTA");
+        case LivelloScelta::regolare: return N_("REGOLARE");
+        case LivelloScelta::esperto: return N_("ESPERTO");
     }
-    return "DELLA MISSIONE";
+    return N_("DELLA MISSIONE");
 }
 
 const char* nome_roe_scelta(RoeScelta r) {
     switch (r) {
-        case RoeScelta::missione: return "DELLA MISSIONE";
-        case RoeScelta::trattenute: return "TUTTE TRATTENUTE";
-        case RoeScelta::libere: return "TUTTE LIBERE";
+        case RoeScelta::missione: return N_("DELLA MISSIONE");
+        case RoeScelta::trattenute: return N_("TUTTE TRATTENUTE");
+        case RoeScelta::libere: return N_("TUTTE LIBERE");
     }
-    return "DELLA MISSIONE";
+    return N_("DELLA MISSIONE");
 }
 
 std::vector<VetrinoPronto> leggi_vetrini(const std::filesystem::path& cartella_prove, bool inglese) {
@@ -190,7 +191,7 @@ std::vector<VetrinoPronto> leggi_vetrini(const std::filesystem::path& cartella_p
     }
     const toml::array* voci = t["vetrino"].as_array();
     if (!voci) return r;
-    const char* lingua = inglese ? "en" : "it";
+    const char* lingua = inglese || m688::inglese() ? "en" : "it";   // i testi nella lingua del gioco
     for (const auto& n : *voci) {
         const toml::table* v = n.as_table();
         if (!v || !(*v)["pronto"].value_or(false)) continue;
@@ -298,10 +299,10 @@ void SchermataRegolazioni::disegna(Tela& t, const Font& f) const {
     namespace la = lamiera;
     const RegolazioniSandbox base{};
     la::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_TELA}, 7);
-    la::targa(t, f, LARGHEZZA_TELA / 2, 6, "SANDBOX: IL VETRINO DELL'IA");
+    la::targa(t, f, LARGHEZZA_TELA / 2, 6, tr("SANDBOX: IL VETRINO DELL'IA"));
     la::incisa(t, f, 10, 10, maiuscolo(titolo_), CIANO_CAMBIATO);
-    scheda(t, f, "INTERVENTI");
-    la::incisa(t, f, 16, 32, "NESSUN GIOCATORE: ANCHE IL BATTELLO E' COMANDATO DALL'IA, CON LE STESSE REGOLE DI TUTTI.", colori::BIANCO);
+    scheda(t, f, tr("INTERVENTI"));
+    la::incisa(t, f, 16, 32, tr("NESSUN GIOCATORE: ANCHE IL BATTELLO E' COMANDATO DALL'IA, CON LE STESSE REGOLE DI TUTTI."), colori::BIANCO);
     // una riga: l'etichetta incisa e il valore nel vetro (ciano se cambiato), la riga scelta col filo giallo
     const auto riga = [&](int r, const std::string& etichetta, const std::string& valore, bool cambiato, bool in_colonna) {
         const Rettangolo a = area_riga(r);
@@ -314,41 +315,41 @@ void SchermataRegolazioni::disegna(Tela& t, const Font& f) const {
         if (scelta) la::smusso(t, {w.x - 1, w.y - 1, w.w + 2, w.h + 2}, colori::GIALLO, colori::GIALLO);
     };
     // le tre parti in colonna
-    static constexpr const char* PARTI[] = {"NATO", "PATTO DI VARSAVIA", "NEUTRALI"};
+    static constexpr const char* PARTI[] = {N_("NATO"), N_("PATTO DI VARSAVIA"), N_("NEUTRALI")};
     const SceltaParteSandbox* parti[] = {&r_.nato, &r_.patto, &r_.neutrali};
     const SceltaParteSandbox& pb = base.nato;
     for (int p = 0; p < 3; ++p) {
         la::pannello(t, {PARTE_X0 + p * PARTE_PASSO, PARTE_Y, PARTE_W, PARTE_H}, 8);
-        la::secondaria(t, f, PARTE_X0 + p * PARTE_PASSO + 12, PARTE_Y + 8, PARTI[p]);
+        la::secondaria(t, f, PARTE_X0 + p * PARTE_PASSO + 12, PARTE_Y + 8, tr(PARTI[p]));
         const SceltaParteSandbox& s = *parti[p];
         const int r0 = p * RIGHE_PARTE;
-        riga(r0, "SITUAZIONE", nome_situazione_scelta(s.situazione), s.situazione != pb.situazione, true);
-        riga(r0 + 1, "ROE", nome_roe_scelta(s.roe), s.roe != pb.roe, true);
-        riga(r0 + 2, "LIVELLO DELL'IA", nome_livello_scelta(s.livello), s.livello != pb.livello, true);
-        riga(r0 + 3, "ALLERTA DI PARTENZA", s.allerta < 0 ? "DELLA MISSIONE" : "A" + std::to_string(s.allerta), s.allerta != pb.allerta, true);
-        riga(r0 + 4, "CARICO", s.carico_per_classe ? "PER CLASSE E ANNO" : "DELLA MISSIONE", s.carico_per_classe != pb.carico_per_classe, true);
+        riga(r0, tr("SITUAZIONE"), tr(nome_situazione_scelta(s.situazione)), s.situazione != pb.situazione, true);
+        riga(r0 + 1, "ROE", tr(nome_roe_scelta(s.roe)), s.roe != pb.roe, true);
+        riga(r0 + 2, tr("LIVELLO DELL'IA"), tr(nome_livello_scelta(s.livello)), s.livello != pb.livello, true);
+        riga(r0 + 3, tr("ALLERTA DI PARTENZA"), s.allerta < 0 ? std::string(tr("DELLA MISSIONE")) : "A" + std::to_string(s.allerta), s.allerta != pb.allerta, true);
+        riga(r0 + 4, trc("regolazioni", "CARICO"), s.carico_per_classe ? tr("PER CLASSE E ANNO") : tr("DELLA MISSIONE"), s.carico_per_classe != pb.carico_per_classe, true);
     }
     // la partita
     la::pannello(t, {PARTITA_X, PARTITA_Y, PARTITA_W, PANNELLO_BASSO_H}, 8);
-    la::secondaria(t, f, PARTITA_X + 12, PARTITA_Y + 8, "LA PARTITA");
+    la::secondaria(t, f, PARTITA_X + 12, PARTITA_Y + 8, tr("LA PARTITA"));
     char seme_txt[32];
     if (r_.seme) std::snprintf(seme_txt, sizeof seme_txt, "%u", static_cast<unsigned>(*r_.seme));
     char durata_txt[32];
     std::snprintf(durata_txt, sizeof durata_txt, "%d MIN", r_.durata_min);
-    riga(meteo, "METEO", r_.meteo_realistico ? "DEL TEATRO E DELLA STAGIONE" : "MARE 3, SERENO", r_.meteo_realistico != base.meteo_realistico, false);
-    riga(navigazione, "NAVIGAZIONE", r_.navigazione_realistica ? "REALISTICA" : "PERFETTA", r_.navigazione_realistica != base.navigazione_realistica, false);
-    riga(sensori, "SENSORI E STAZIONI", r_.anni_89 ? "1989" : "MODERNI", r_.anni_89 != base.anni_89, false);
-    riga(seme, "SEME", r_.seme ? seme_txt : "NUOVO A OGNI PARTITA", r_.seme.has_value(), false);
-    riga(durata, "DURATA MASSIMA", durata_txt, r_.durata_min != base.durata_min, false);
-    riga(esito, "ALL'ESITO DELLA MISSIONE", r_.ferma_all_esito ? "SI FERMA" : "CONTINUA FINO ALLA DURATA", r_.ferma_all_esito != base.ferma_all_esito, false);
-    riga(eventi, "TEMPO COMPRESSO AGLI EVENTI", r_.ferma_eventi ? "TORNA A 1X" : "NON SI FERMA", r_.ferma_eventi != base.ferma_eventi, false);
-    riga(traffico, "TRAFFICO CIVILE", r_.traffico ? "NAVI CIVILI NEI TEATRI" : "NESSUNO", r_.traffico != base.traffico, false);
+    riga(meteo, tr("METEO"), r_.meteo_realistico ? tr("DEL TEATRO E DELLA STAGIONE") : tr("MARE 3, SERENO"), r_.meteo_realistico != base.meteo_realistico, false);
+    riga(navigazione, tr("NAVIGAZIONE"), r_.navigazione_realistica ? tr("REALISTICA") : tr("PERFETTA"), r_.navigazione_realistica != base.navigazione_realistica, false);
+    riga(sensori, tr("SENSORI E STAZIONI"), r_.anni_89 ? "1989" : tr("MODERNI"), r_.anni_89 != base.anni_89, false);
+    riga(seme, tr("SEME"), r_.seme ? seme_txt : tr("NUOVO A OGNI PARTITA"), r_.seme.has_value(), false);
+    riga(durata, tr("DURATA MASSIMA"), durata_txt, r_.durata_min != base.durata_min, false);
+    riga(esito, tr("ALL'ESITO DELLA MISSIONE"), r_.ferma_all_esito ? tr("SI FERMA") : tr("CONTINUA FINO ALLA DURATA"), r_.ferma_all_esito != base.ferma_all_esito, false);
+    riga(eventi, tr("TEMPO COMPRESSO AGLI EVENTI"), r_.ferma_eventi ? tr("TORNA A 1X") : tr("NON SI FERMA"), r_.ferma_eventi != base.ferma_eventi, false);
+    riga(traffico, tr("TRAFFICO CIVILE"), r_.traffico ? tr("NAVI CIVILI NEI TEATRI") : tr("NESSUNO"), r_.traffico != base.traffico, false);
     // le parti dell'IA: un quadro di levette con la spia verde
     la::pannello(t, {IA_X, PARTITA_Y, IA_W, PANNELLO_BASSO_H}, 8);
-    la::secondaria(t, f, IA_X + 12, PARTITA_Y + 8, "PARTI DELL'IA");
-    static constexpr const char* IA[] = {"DIFESA", "ARMI", "REAZIONI", "FORZE", "ESM", "SONARISTI"};
-    static constexpr const char* IA_NOTA[] = {"ESCHE, EVASIONE, RITIRATA", "CARICO, TMA, FILO", "AGLI ALLEATI", "ALLERTA, MESSAGGI, ZONE",
-                                              "DELLE UNITA'", "DELL'IA"};
+    la::secondaria(t, f, IA_X + 12, PARTITA_Y + 8, tr("PARTI DELL'IA"));
+    static constexpr const char* IA[] = {N_("DIFESA"), N_("ARMI"), N_("REAZIONI"), N_("FORZE"), "ESM", N_("SONARISTI")};
+    static constexpr const char* IA_NOTA[] = {N_("ESCHE, EVASIONE, RITIRATA"), N_("CARICO, TMA, FILO"), N_("AGLI ALLEATI"), N_("ALLERTA, MESSAGGI, ZONE"),
+                                              N_("DELLE UNITA'"), N_("DELL'IA")};
     const bool accese[] = {r_.difesa, r_.armi, r_.reazioni, r_.forze, r_.esm_ia, r_.sonaristi_ia};
     for (int i = 0; i < 6; ++i) {
         const Rettangolo a = area_riga(difesa + i);
@@ -356,12 +357,12 @@ void SchermataRegolazioni::disegna(Tela& t, const Font& f) const {
         if (scelta) la::vetro(t, a);
         levetta(t, a.x + 10, a.y + 10, accese[i]);
         lampada_rettangolare(t, {a.x + 22, a.y + 5, 10, 10}, ColoreLampada::verde, accese[i]);
-        la::incisa(t, f, a.x + 40, a.y + 2, IA[i], scelta ? colori::GIALLO : accese[i] ? colori::BIANCO : colori::GRIGIO);
-        la::secondaria(t, f, a.x + 40, a.y + 12, IA_NOTA[i], true);
+        la::incisa(t, f, a.x + 40, a.y + 2, tr(IA[i]), scelta ? colori::GIALLO : accese[i] ? colori::BIANCO : colori::GRIGIO);
+        la::secondaria(t, f, a.x + 40, a.y + 12, tr(IA_NOTA[i]), true);
     }
-    la::piede(t, f, PIEDE_Y, "SU E GIU' SCELGONO LA RIGA, SINISTRA E DESTRA CAMBIANO IL VALORE. CIANO: CAMBIATO.",
-              {{"ESC  INDIETRO", ColoreLampada::rossa}, {"S  SERIE DI 10 SEMI", ColoreLampada::ambra},
-               {"INVIO  AVVIA IL VETRINO", ColoreLampada::verde}}, 2);
+    la::piede(t, f, PIEDE_Y, tr("SU E GIU' SCELGONO LA RIGA, SINISTRA E DESTRA CAMBIANO IL VALORE. CIANO: CAMBIATO."),
+              {{tr("ESC  INDIETRO"), ColoreLampada::rossa}, {tr("S  SERIE DI 10 SEMI"), ColoreLampada::ambra},
+               {tr("INVIO  AVVIA IL VETRINO"), ColoreLampada::verde}}, 2);
 }
 
 
@@ -447,7 +448,7 @@ void SchermataRegolazioni::conferma_ora() {
         x.tempo = *ora_;
         v.push_back(std::move(x));
         ordina(static_cast<int>(v.size()) - 1);
-        avviso_ = "AGGIUNTO: " + riga_intervento(v[static_cast<std::size_t>(riga2_ - CAMPI)]);
+        avviso_ = tr("AGGIUNTO: ") + riga_intervento(v[static_cast<std::size_t>(riga2_ - CAMPI)]);
     } else if (riga2_ >= CAMPI && riga2_ - CAMPI < static_cast<int>(v.size())) {
         v[static_cast<std::size_t>(riga2_ - CAMPI)].tempo = *ora_;
         ordina(riga2_ - CAMPI);
@@ -460,7 +461,7 @@ void SchermataRegolazioni::togli_scelto() {
     auto& v = esperimento_.interventi;
     const int i = riga2_ - CAMPI;
     if (i < 0 || i >= static_cast<int>(v.size())) return;
-    avviso_ = "TOLTO: " + riga_intervento(v[static_cast<std::size_t>(i)]);
+    avviso_ = tr("TOLTO: ") + riga_intervento(v[static_cast<std::size_t>(i)]);
     v.erase(v.begin() + i);
     riga2_ = std::min(riga2_, CAMPI + static_cast<int>(v.size()) - 1);
 }
@@ -487,7 +488,7 @@ void SchermataRegolazioni::apri_caricamento() {
     aggiungi(cartella_utente(), false);
     if (!cartella_pronti_.empty()) aggiungi(cartella_pronti_, true);
     if (v.empty()) {
-        avviso_ = "NESSUN ESPERIMENTO DA CARICARE";
+        avviso_ = tr("NESSUN ESPERIMENTO DA CARICARE");
         return;
     }
     caricamento_ = std::move(v);
@@ -499,12 +500,12 @@ void SchermataRegolazioni::carica(const std::filesystem::path& p) {
     try {
         e = leggi_esperimento(p);
     } catch (const std::exception&) {
-        avviso_ = "IL FILE NON SI LEGGE: " + p.filename().string();
+        avviso_ = tr("IL FILE NON SI LEGGE: ") + p.filename().string();
         return;
     }
     const auto k = leggi_codice_sandbox(e.codice);
     if (const auto impronta = impronta_corrente(); impronta && k && k->partita.impronta != *impronta) {
-        avviso_ = "L'ESPERIMENTO E' DI UN'ALTRA MISSIONE";
+        avviso_ = tr("L'ESPERIMENTO E' DI UN'ALTRA MISSIONE");
         return;
     }
     if (k) r_ = k->regolazioni;   // le regolazioni dell'esperimento anche nella prima pagina
@@ -519,13 +520,13 @@ void SchermataRegolazioni::carica(const std::filesystem::path& p) {
     esperimento_ = std::move(e);
     riga2_ = esperimento_.interventi.empty() ? 0 : CAMPI;
     std::string titolo = esperimento_.titolo.empty() ? p.stem().string() : esperimento_.titolo;
-    avviso_ = "CARICATO: " + maiuscolo(titolo);
+    avviso_ = tr("CARICATO: ") + maiuscolo(titolo);
 }
 
 void SchermataRegolazioni::salva(const std::string& nome) {
     const Esperimento e = esperimento();
     if (e.codice.empty()) {
-        avviso_ = "MANCA IL CODICE SANDBOX DELLA PARTITA: NON SI PUO' SALVARE";
+        avviso_ = tr("MANCA IL CODICE SANDBOX DELLA PARTITA: NON SI PUO' SALVARE");
         return;
     }
     const auto cartella = cartella_utente();
@@ -534,9 +535,9 @@ void SchermataRegolazioni::salva(const std::string& nome) {
         std::error_code ec;
         std::filesystem::create_directories(cartella, ec);
         scrivi_esperimento(file, e);
-        avviso_ = "SALVATO: " + maiuscolo(file.filename().string());
+        avviso_ = tr("SALVATO: ") + maiuscolo(file.filename().string());
     } catch (const std::exception&) {
-        avviso_ = "NON SI PUO' SCRIVERE " + maiuscolo(file.string());
+        avviso_ = tr("NON SI PUO' SCRIVERE ") + maiuscolo(file.string());
     }
 }
 
@@ -632,7 +633,7 @@ SchermataRegolazioni::Uscita SchermataRegolazioni::comandi_interventi(const Coma
     };
     const auto confronto = [&] {
         if (v.empty()) {
-            avviso_ = "NESSUN INTERVENTO PROGRAMMATO: N PER AGGIUNGERNE UNO";
+            avviso_ = tr("NESSUN INTERVENTO PROGRAMMATO: N PER AGGIUNGERNE UNO");
             return false;
         }
         return true;
@@ -697,38 +698,36 @@ SchermataRegolazioni::Uscita SchermataRegolazioni::comandi_interventi(const Coma
 void SchermataRegolazioni::disegna_interventi(Tela& t, const Font& f) const {
     namespace la = lamiera;
     la::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_TELA}, 7);
-    la::targa(t, f, LARGHEZZA_TELA / 2, 6, "INTERVENTI PROGRAMMATI");
+    la::targa(t, f, LARGHEZZA_TELA / 2, 6, tr("INTERVENTI PROGRAMMATI"));
     la::incisa(t, f, 10, 10, maiuscolo(titolo_), CIANO_CAMBIATO);
-    scheda(t, f, "REGOLAZIONI");
+    scheda(t, f, tr("REGOLAZIONI"));
     la::incisa(t, f, 16, 32,
-               taglia(f, avviso_.empty() ? "IL VETRINO DI DIO: LO STESSO SCENARIO SENZA (A) E CON (B) GLI INTERVENTI, SUGLI STESSI SEMI." : avviso_, 608),
+               taglia(f, avviso_.empty() ? tr("IL VETRINO DI DIO: LO STESSO SCENARIO SENZA (A) E CON (B) GLI INTERVENTI, SUGLI STESSI SEMI.") : avviso_, 608),
                avviso_.empty() ? colori::BIANCO : colori::GIALLO);
     const auto& v = esperimento_.interventi;
     const bool modale = campo_ || ora_ || caricamento_ || pannello_.aperto();
 
     // l'esperimento: quattro campi, l'etichetta incisa e il valore nel vetro
     la::pannello(t, {ESP_X, ESP_Y, ESP_W, ESP_H}, 8);
-    la::secondaria(t, f, ESP_X + 12, ESP_Y + 8, "L'ESPERIMENTO");
-    char semi_txt[48];
-    std::snprintf(semi_txt, sizeof semi_txt, "%d COPPIE A/B, DAL SEME %llu", esperimento_.semi,
-                  static_cast<unsigned long long>(esperimento_.da));
+    la::secondaria(t, f, ESP_X + 12, ESP_Y + 8, tr("L'ESPERIMENTO"));
+    const std::string semi_txt = trf("{} COPPIE A/B, DAL SEME {}", esperimento_.semi,
+                                     std::to_string(static_cast<unsigned long long>(esperimento_.da)));
     const std::string valori[CAMPI] = {esperimento_.titolo, esperimento_.mostra, esperimento_.ipotesi, semi_txt};
-    static constexpr const char* ETICHETTE[CAMPI] = {"TITOLO", "COSA MOSTRA", "IPOTESI", "SEMI"};
+    static constexpr const char* ETICHETTE[CAMPI] = {N_("TITOLO"), N_("COSA MOSTRA"), N_("IPOTESI"), N_("SEMI")};
     for (int r = 0; r < CAMPI; ++r) {
         const Rettangolo a = area_campo(r);
         const bool scelta = r == riga2_;
         const Rettangolo w{a.x + 124, a.y + 1, a.w - 126, 14};
-        la::incisa(t, f, a.x + 4, a.y + 4, ETICHETTE[r], scelta ? colori::GIALLO : colori::BIANCO);
+        la::incisa(t, f, a.x + 4, a.y + 4, tr(ETICHETTE[r]), scelta ? colori::GIALLO : colori::BIANCO);
         la::vetro(t, w);
-        const std::string testo = valori[r].empty() ? (r == 2 ? "(FACOLTATIVA)" : "(VUOTO: INVIO PER SCRIVERE)") : maiuscolo(valori[r]);
+        const std::string testo = valori[r].empty() ? (r == 2 ? tr("(FACOLTATIVA)") : tr("(VUOTO: INVIO PER SCRIVERE)")) : maiuscolo(valori[r]);
         f.scrivi(t, w.x + 4, w.y + 3, taglia(f, testo, w.w - 8), scelta ? colori::GIALLO : valori[r].empty() ? colori::GRIGIO_SCURO : CIANO_CAMBIATO, 1);
         if (scelta) la::smusso(t, {w.x - 1, w.y - 1, w.w + 2, w.h + 2}, colori::GIALLO, colori::GIALLO);
     }
 
     // gli interventi: l'ora e la riga del pannello, la pagina che contiene la scelta
     la::pannello(t, {INT_X, INT_Y, INT_W, INT_H}, 8);
-    char testata[64];
-    std::snprintf(testata, sizeof testata, "INTERVENTI PROGRAMMATI: %d", static_cast<int>(v.size()));
+    const std::string testata = trf("INTERVENTI PROGRAMMATI: {}", static_cast<int>(v.size()));
     la::secondaria(t, f, INT_X + 12, INT_Y + 8, testata);
     if (pannello_.aperto()) {   // la cartina delle unita' e il pannello
         la::vetro(t, CARTINA);
@@ -747,20 +746,20 @@ void SchermataRegolazioni::disegna_interventi(Tela& t, const Font& f) const {
                 for (int d = -3; d <= 3; ++d) t.pixel(px + d, py, MAGENTA), t.pixel(px, py + d, MAGENTA);
             }
         t.togli_ritaglio();
-        char lato[48];
-        std::snprintf(lato, sizeof lato, "NORD IN ALTO, LATO %.0f KM", k.metri_per_pixel * CARTINA.w / 1000.0);
-        f.scrivi(t, CARTINA.x + 4, CARTINA.y + CARTINA.h - 10, lato, colori::GRIGIO_SCURO, 1);
-        if (pannello_.aspetta_punto()) f.scrivi(t, CARTINA.x + 4, CARTINA.y + 4, "CLIC SULLA CARTINA: IL PUNTO", colori::GIALLO, 1);
+        char km[32];
+        std::snprintf(km, sizeof km, "%.0f", k.metri_per_pixel * CARTINA.w / 1000.0);
+        f.scrivi(t, CARTINA.x + 4, CARTINA.y + CARTINA.h - 10, trf("NORD IN ALTO, LATO {} KM", km), colori::GRIGIO_SCURO, 1);
+        if (pannello_.aspetta_punto()) f.scrivi(t, CARTINA.x + 4, CARTINA.y + 4, tr("CLIC SULLA CARTINA: IL PUNTO"), colori::GIALLO, 1);
         pannello_.disegna(t, f, PANNELLO);
     } else if (caricamento_) {   // i file da caricare: prima quelli dell'utente, poi i pronti
         la::vetro(t, {INT_X + 6, LISTA_Y - 2, INT_W - 12, LISTA_RIGHE * LISTA_RIGA + 4});
-        f.scrivi(t, INT_X + 220, INT_Y + 8, "CARICA: SU E GIU', INVIO, ESC", colori::GIALLO, 1);
+        f.scrivi(t, INT_X + 220, INT_Y + 8, tr("CARICA: SU E GIU', INVIO, ESC"), colori::GIALLO, 1);
         const int n = static_cast<int>(caricamento_->size()), inizio = inizio_lista(scelta_caricamento_);
         for (int i = 0; i < LISTA_RIGHE && inizio + i < n; ++i) {
             const VoceCaricamento& x = (*caricamento_)[static_cast<std::size_t>(inizio + i)];
             const Rettangolo a = area_lista(i);
             const bool scelta = inizio + i == scelta_caricamento_;
-            const std::string tag = x.rovinato ? "ROVINATO" : x.altra_missione ? "ALTRA MISSIONE" : x.pronto ? "PRONTO" : "TUO";
+            const std::string tag = x.rovinato ? tr("ROVINATO") : x.altra_missione ? tr("ALTRA MISSIONE") : x.pronto ? tr("PRONTO") : tr("TUO");
             const int wt = f.larghezza(tag, 1);
             f.scrivi(t, a.x + 6, a.y + 3, taglia(f, maiuscolo(x.titolo + "  (" + x.file.filename().string() + ")"), a.w - wt - 24),
                      scelta ? colori::GIALLO : x.rovinato || x.altra_missione ? colori::GRIGIO_SCURO : colori::GRIGIO, 1);
@@ -769,7 +768,7 @@ void SchermataRegolazioni::disegna_interventi(Tela& t, const Font& f) const {
         }
     } else {
         la::vetro(t, {INT_X + 6, LISTA_Y - 2, INT_W - 12, LISTA_RIGHE * LISTA_RIGA + 4});
-        if (v.empty()) f.scrivi(t, INT_X + 14, LISTA_Y + 3, "NESSUN INTERVENTO: N PER AGGIUNGERNE UNO COL PANNELLO", colori::GRIGIO, 1);
+        if (v.empty()) f.scrivi(t, INT_X + 14, LISTA_Y + 3, tr("NESSUN INTERVENTO: N PER AGGIUNGERNE UNO COL PANNELLO"), colori::GRIGIO, 1);
         const int inizio = inizio_lista(riga2_ - CAMPI);
         for (int i = 0; i < LISTA_RIGHE && inizio + i < static_cast<int>(v.size()); ++i) {
             const Rettangolo a = area_lista(i);
@@ -779,34 +778,34 @@ void SchermataRegolazioni::disegna_interventi(Tela& t, const Font& f) const {
             if (scelta) la::smusso(t, a, colori::GIALLO, colori::GIALLO);
         }
         if (inizio + LISTA_RIGHE < static_cast<int>(v.size()))
-            f.scrivi(t, INT_X + INT_W - 60, INT_Y + 8, "ALTRI...", colori::GRIGIO, 1);
+            f.scrivi(t, INT_X + INT_W - 60, INT_Y + 8, tr("ALTRI..."), colori::GRIGIO, 1);
     }
     if (ora_) {   // l'ora: il riquadro sopra la lista
         const Rettangolo r{120, 236, 400, 74};
         la::pannello(t, r, 9);
-        la::secondaria(t, f, r.x + 12, r.y + 8, nuovo_ ? "ORA DEL NUOVO INTERVENTO" : "ORA DELL'INTERVENTO");
+        la::secondaria(t, f, r.x + 12, r.y + 8, nuovo_ ? tr("ORA DEL NUOVO INTERVENTO") : tr("ORA DELL'INTERVENTO"));
         const Rettangolo w{r.x + 12, r.y + 24, r.w - 24, 22};
         la::vetro(t, w);
         const std::string o = orologio(*ora_);
         f.scrivi(t, w.x + (w.w - f.larghezza(o, 2)) / 2, w.y + 3, o, colori::GIALLO, 2);
-        f.scrivi(t, r.x + 12, r.y + 54, taglia(f, "FRECCE 1 MIN (MAIUSC. 10), SU E GIU' 10 S, INVIO, ESC", r.w - 24), colori::BIANCO, 1);
+        f.scrivi(t, r.x + 12, r.y + 54, taglia(f, tr("FRECCE 1 MIN (MAIUSC. 10), SU E GIU' 10 S, INVIO, ESC"), r.w - 24), colori::BIANCO, 1);
     }
     if (campo_) {   // il testo in scrittura
-        static constexpr const char* NOMI[] = {"TITOLO", "COSA MOSTRA", "IPOTESI", "NOME DEL FILE (.M688V)"};
+        static constexpr const char* NOMI[] = {N_("TITOLO"), N_("COSA MOSTRA"), N_("IPOTESI"), N_("NOME DEL FILE (.M688V)")};
         const Rettangolo r{40, 246, 560, 56};
         la::pannello(t, r, 9);
-        la::secondaria(t, f, r.x + 12, r.y + 8, std::string(NOMI[static_cast<int>(campo_->quale)]) + " (INVIO CONFERMA, ESC ANNULLA)");
+        la::secondaria(t, f, r.x + 12, r.y + 8, std::string(tr(NOMI[static_cast<int>(campo_->quale)])) + tr(" (INVIO CONFERMA, ESC ANNULLA)"));
         const Rettangolo w{r.x + 12, r.y + 26, r.w - 24, 16};
         la::vetro(t, w);
         std::string s = maiuscolo(campo_->buffer) + "_";
         while (f.larghezza(s, 1) > w.w - 8 && s.size() > 1) s.erase(0, 1);   // la coda, dove si scrive
         f.scrivi(t, w.x + 4, w.y + 4, s, colori::BIANCO, 1);
     }
-    const char* aiuto = modale ? "" : "SU E GIU' LA RIGA, INVIO SCRIVE, FRECCE SEMI E ORA. T TOGLIE, S SALVA, C CARICA, TAB REGOLAZIONI.";
+    const char* aiuto = modale ? "" : tr("SU E GIU' LA RIGA, INVIO SCRIVE, FRECCE SEMI E ORA. T TOGLIE, S SALVA, C CARICA, TAB REGOLAZIONI.");
     const la::Stato stato = modale ? la::Stato::disabilitato : la::Stato::normale;
     la::piede(t, f, PIEDE_Y, aiuto,
-              {{"ESC  REGOLAZIONI", ColoreLampada::rossa, stato}, {"N  NUOVO INTERVENTO", ColoreLampada::ambra, stato},
-               {"A  CONFRONTO A/B", ColoreLampada::verde, v.empty() ? la::Stato::disabilitato : stato}}, 2);
+              {{tr("ESC  REGOLAZIONI"), ColoreLampada::rossa, stato}, {tr("N  NUOVO INTERVENTO"), ColoreLampada::ambra, stato},
+               {tr("A  CONFRONTO A/B"), ColoreLampada::verde, v.empty() ? la::Stato::disabilitato : stato}}, 2);
 }
 
 }  // namespace m688

@@ -1,0 +1,222 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «aerei»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/aerei.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+aereo.il38:
+  nome: 'Il-38 May'
+  en: >-
+    The long-range ASW patrol aircraft of Soviet Naval Aviation, with the “Berkut-38” system and the “Wet Eye” search
+    radar under the fuselage. The requirement called for a 2,200 km radius with at least 3 hours on station; between
+    1969 and 1981 it flew more than 4,000 sorties, averaging about 6 hours each, and detected 172 foreign submarines.
+    The typical load is 144 RGB-1 omnidirectional sonobuoys, 10 RGB-2 directional sonobuoys, 10 bombs and 2 torpedoes;
+    the magnetometer is used at 100 m altitude by day and 200 m by night, with the aircraft hand-flown. It did not
+    listen at long range like the P-3C: it laid a barrier of RGB-1s and, when a buoy crossed its detection threshold
+    1-4 km from the boat, the computer worked out course and speed and called for a precision barrier of RGB-2s. A
+    Soviet evaluation center rated it 8 to 10 times less effective at search than the P-3C; its regiments were based
+    at Severomorsk in the North and at Nikolayevka in the Pacific.
+  uso_en: >-
+    It gives itself away with the Berkut radar, switched on in short but frequent bursts before laying buoys and to
+    aim; a series of splashes at regular intervals means it is laying a barrier. Its buoys hear only a few km: a slow,
+    quiet boat away from the barrier often slips past unnoticed, and going deep narrows the strip in which the
+    magnetometer can find it. Up to sea state 5, buoys and MAD work well; from sea state 6 they perform worse.
+  fonti:
+    - 'dossier 17 §3.4 [ART-Il38] [RW-Il38]'
+    - 'dossier 17 §1 (Il-38 load)'
+    - 'dossier 17 §6.3 and §6.6'
+    - 'dossier 17 §8.2-8.3'
+    - 'dossier 11 §1.4 [MPWETEYE]'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.il38]'
+
+aereo.tu142:
+  nome: 'Tu-142MK Bear-F'
+  en: >-
+    The “Bear-F” is the ASW version of Tupolev's big four-engined aircraft with contra-rotating propellers: the
+    Tu-142M and Tu-142MK are the same aircraft, with the “Korshun-K” system accepted into service in 1980. It cruises
+    at about 735 km/h, has an estimated endurance of 14-15 hours and from 1981 reached areas up to 4,200 km from base:
+    Kipelovo for the North Atlantic and the Norwegian Sea, Kamenny Ruchey for the Pacific. Instead of the basic
+    Tu-142's RGB-1s it carries RGB-75 infrasonic, RGB-15 passive, RGB-25 directional and RGB-55A active sonobuoys,
+    explosive echo-ranging charges and 3 torpedoes. The magnetometer atop the fin was so sensitive that every MAD run
+    meant shutting down generators, autopilot, anti-collision beacon and tail turret. In 1983 it took 3 sorties on
+    average for one detection, but after a 1985 exercise with up to 50% false alarms, a 1987 decision admitted that
+    some of the buoys did not work in sea states 3-5 or in the Barents Sea.
+  uso_en: >-
+    Its radar changes frequency with every pulse and is hard to identify on ESM; on the other hand, it hears the
+    boat's radar, so keep yours switched off. Explosions at 25, 150 or 400 m, repeated 2-3 times at the same spot 3-4
+    minutes apart, mean it is looking for your hull's echo: change depth and move away. The RGB-75s hear a boat at 12
+    knots at 15-20 km, a slow one at under 1 km, and in sea states 3-5 they perform poorly.
+  fonti:
+    - 'dossier 17 §3.5 [ART-Tu142] [RW-Tu142]'
+    - 'dossier 17 §1 (Tu-142M/MK)'
+    - 'dossier 17 §4.2 and §6.6'
+    - 'dossier 17 §8.2-8.3'
+    - 'dossier 11 §1.4 [RWTU142]'
+    - 'data/motore/asw_aereo.toml [mezzi.tu142]'
+
+aereo.s3a:
+  nome: 'S-3A Viking'
+  en: >-
+    The Viking is the twin-jet ASW aircraft of US carriers: each embarks a squadron of 8-10, responsible for the
+    middle and outer zones around the group, while helicopters hold the inner zone. The S-3A carries the APS-116
+    radar, a FLIR, the ALR-47 ESM, the ASQ-81 magnetometer on a retractable boom, 60 sonobuoy chutes and 4 Mk 46
+    torpedoes, as well as mines and the B57 nuclear bomb. It transits at high altitude at about 345 knots and stays on
+    station about 5 hours without refueling, with a crew of four. In practice a sortie lasted one deck cycle, about 2
+    hours: the radar made one or two sweeps and then went silent, and a field of 12 DIFARs was laid with hydrophone
+    depths alternating between 90 and 200 feet, above and below the layer. In 1989 it is the Viking of the Pacific
+    carriers; the Atlantic carriers are switching to the S-3B.
+  uso_en: >-
+    It arrives fast and from far away on a contact already reported: the telltales are the splashes of a string of
+    sonobuoys and, on ESM, a radar that makes a couple of sweeps and goes silent; an almost continuous hum means
+    periscope mode, and then the periscope must come down. Its field listens above and below the layer, so changing
+    depth is not enough: better to open the range slowly. It has no propellers and sonar can barely hear it; operating
+    from the carrier it flies poorly in sea state 6 and not at all in sea state 7 or in thunderstorms.
+  fonti:
+    - 'dossier 17 §2.5 [WPS3] [TWZS3] [USNIS3]'
+    - 'dossier 17 §1 (S-3 in 1989) [FASS3]'
+    - 'dossier 17 §5.3'
+    - 'dossier 17 §8.2-8.3'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.s3a]'
+
+aereo.s3b:
+  nome: 'S-3B Viking'
+  en: >-
+    The upgraded Viking, operational from July 1988 with squadron VS-30: East Coast S-3As are converted between 1987
+    and 1991, West Coast ones only in 1992-94. The sensors change: APS-137 ISAR radar, ALR-76 ESM, ARR-78 sonobuoy
+    receiver and AN/UYS-1 processor, plus the Harpoon missile. The APS-137 has a periscope mode in which the antenna
+    turns at 300 rpm with 2,000 pulses per second, a 2.4° beam and one-foot resolution. The airframe, the 60 sonobuoy
+    chutes, the 4 Mk 46s and the roughly 5 hours on station are unchanged from the S-3A: in 1989 it is the Viking of
+    the Atlantic carriers.
+  uso_en: >-
+    Its periscope mode sounds on ESM like an almost continuous hum, modulated 5 times a second: it is the signature of
+    the periscope hunter, and a boat that keeps its periscope up gets seen. In the game its crew is more experienced
+    than the S-3A's, with fewer errors in laying buoys; for the rest, sea-state limits included, the S-3A entry
+    applies.
+  fonti:
+    - 'dossier 17 §2.5 [FASS3] [TWZS3]'
+    - 'dossier 17 §1 (S-3B from 1988) [FASS3] [WPS3]'
+    - 'dossier 17 §8.2'
+    - 'dossier 11 §1.4 [APL97]'
+    - 'data/motore/asw_aereo.toml [mezzi.s3b]'
+
+aereo.be12:
+  nome: 'Be-12 Mail'
+  en: >-
+    Beriev's gull-winged amphibian is the Soviet near-zone hunter, from the Barents Sea to the Sea of Okhotsk and the
+    Mediterranean: 450 km/h cruise, a 500 km tactical radius with 3 hours on station and up to 80 sonobuoys. It relied
+    heavily on the magnetometer, hand-flown at 70-100 m altitude and 300-320 km/h: between 1968 and 1982 up to 30% of
+    detections came from MAD, though with almost no classification. Buoys were laid from 500 m: a checkerboard field
+    of 60-70 buoys covered 5,000 km² with a probability of 0.5-0.6, while MAD alone over 2,500 km² gave just
+    0.01-0.02. Once it had a contact it chased it with barriers laid ahead of the target's course and dropped the
+    torpedo right on the buoy that responded, because omnidirectional buoys gave positions that were too inaccurate.
+    The 1976 Be-12N added the RGB-2 directional buoy and a data link with ships and helicopters; it always flew in
+    pairs, and in 1989 the Be-12s of all fleets made 29 detections.
+  uso_en: >-
+    It comes in pairs and searches low with the magnetometer: at depth the strip in which it can find you narrows. Its
+    buoys hear only a few km out and are useless above sea state 3, so in rough seas it is nearly deaf; after a
+    contact it lays barriers ahead of your course, so change course sharply. It lands on the water only in calm seas,
+    up to sea state 3.
+  fonti:
+    - 'dossier 17 §3.3 [ART-Be12] [ART-Be12N]'
+    - 'dossier 17 §4.2'
+    - 'dossier 17 §5.6'
+    - 'dossier 17 §6.3 and §6.6'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.be12]'
+
+elicottero.sh60b:
+  nome: 'SH-60B Seahawk (LAMPS III)'
+  en: >-
+    The LAMPS III helicopter of Perry frigates, Spruance and Kidd destroyers and Ticonderoga cruisers, one or two per
+    ship, acts as a “remote sensor”: the ship detects the submarine at long range, in the second or third convergence
+    zone, and the helicopter flies down the bearing to localize it, classify it and, if ordered, attack it. The Hawk
+    Link data link relays buoy audio and radar and ESM data to the ship in real time, and the acoustic analysis is
+    done aboard the ship. It has 25 sonobuoy launch tubes, the APS-124 radar, the ALQ-142 ESM, the ASQ-81 magnetometer
+    towed at about 180 feet and 2 Mk 46 Mod 5 torpedoes; in 1989 it has no FLIR. It stays on station about 3 hours at
+    50 miles from the ship and one hour at 150; ahead of a carrier group it must sanitize a belt about 30 miles wide.
+    In heavy seas the waves silence the buoys and break the radio link with the ship, and the helicopter is often
+    diverted to surface surveillance.
+  uso_en: >-
+    If a frigate has heard you at long range, the helicopter hurries down the bearing, lays DIFAR and DICASS buoys
+    around the datum, then makes a low pass with the magnetometer and drops a Mk 46. It has no dipping sonar: on ESM
+    it is identified by its X-band radar, turning at up to 120 rpm. It flies normally up to sea state 4, at sea state
+    5 it is at the limit for deck landing, and from sea state 7 or in thunderstorms it stays on deck.
+  fonti:
+    - 'dossier 17 §2.1 [NAVSRC] [FASSH60] [GAOALFS] [SBIRMAD] [NHHCSH60B] [WPSH60]'
+    - 'dossier 17 §5.3 [SIKS70B]'
+    - 'dossier 17 §8.2'
+    - 'dossier 11 §1.4 [ARMSAPS124]'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.sh60b]'
+
+elicottero.sh60f:
+  nome: 'SH-60F Ocean Hawk'
+  en: >-
+    The SH-60 version for the carrier's inner zone: it carries the AQS-13F dipping sonar, with a 1,575-foot cable, a
+    longer pulse, a faster reel and more power than the Sea King's AQS-13B. It dips the sonar from a hover at about 60
+    feet, has 6 free-fall sonobuoy tubes and a crew of 4; it has neither radar nor magnetometer, and drops Mk 46
+    torpedoes. It entered service on June 22, 1989, but only with the HS-10 training squadron: as an operational
+    helicopter it is an anachronism in 1989.
+  uso_en: >-
+    It appears only in missions from 1990 onward; before that the carrier uses the SH-3H. It hunts like the Sea King,
+    but lowers and recovers its sonar faster and takes the transducer down to about 440 m (ESTIMATE): hiding below the
+    layer helps less. In sea states 4-5 it works poorly; with waves over 10 feet or from sea state 6 it cannot dip.
+  fonti:
+    - 'dossier 17 §2.3 [WPAQS13] [SIKS70B]'
+    - 'dossier 17 §1 (SH-60F) [WPSH60]'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.sh60f]'
+
+elicottero.sh3h:
+  nome: 'SH-3H Sea King'
+  en: >-
+    In 1989 Sikorsky's Sea King is the ASW helicopter of US carriers: a squadron of 6 per ship, with 2 aircraft always
+    in the inner zone, 10-15 miles ahead of the group and on its flanks. Its main sensor is the AQS-13B dipping sonar,
+    active on three frequencies around 10 kHz with at least 211 dB at high power, but also usable passive and as an
+    underwater telephone; it also has a magnetometer, 12 sonobuoy chutes and 2 Mk 46 torpedoes or the B57 nuclear
+    bomb. The official profile calls for a hover at 40 feet with 15 minutes of active transmission, then a 10-mile
+    jump and another dip, six times, in just under three and a half hours of flight. It performs best within 3,000
+    yards of the submarine, and when chasing a contact the cycle drops to 4-6 minutes. At 40 °C it cannot hold a hover
+    and cannot dip, and even at normal temperatures its weight limits it to 3 dips instead of 6.
+  uso_en: >-
+    Its cycle is recognizable: the transducer's splash, 1-3 minutes of silence, a ping every 6-10 seconds, then
+    silence again and another splash 5-10 miles further on. The ping is heard at about 27 km while the echo finds you
+    only at 3-4 km: there is time to take the bearing and slip away during the jump. In sea states 4-5 it works
+    poorly; with waves over 10 feet or from sea state 6 it cannot dip.
+  fonti:
+    - 'dossier 17 §2.2 [RUDZIS] [MILAQS13B]'
+    - 'dossier 17 §5.3'
+    - 'dossier 17 §6.4 and §6.8'
+    - 'dossier 17 §8.3'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.sh3h]'
+
+elicottero.ka25:
+  nome: 'Ka-25PL Hormone-A'
+  en: >-
+    The shipborne ASW helicopter that preceded the Ka-27, with Kamov's coaxial rotors and the “Baikal” system; in
+    1985-1991 it remains aboard the Kresta IIs, the Karas, Moskva and Leningrad and, in part, Kiev and Minsk, with a
+    200 km radius and about 2 hours of flight. The VGS-2 “Oka” dipping sonar is lowered on a 125 m cable: according to
+    the CIA it found a submarine at over 5.5 km in active mode but only out to 2.3 km in passive, and it was judged
+    unusable at night and in bad weather. The Initsiativa-2K radar, whose NATO reporting name is uncertain, sees large
+    ships out to 220 km and a periscope at 10-20 km. It carries either 36 RGB-NM passive sonobuoys or its weapon (the
+    AT-1M torpedo, later the APR-2, or depth charges), plus 3 radar-beacon buoys and 4 markers. That is why they
+    worked in pairs: the search helicopter marked the spot with a radar-beacon buoy and the attack helicopter homed on
+    it by radar.
+  uso_en: >-
+    It comes in pairs: one searches and marks the spot, the other comes in to drop, so the first to find you is not
+    the one that strikes. Its dipping cycle is slower than the Ka-27's and it does not dip at night; its radar is on
+    in flight and almost off in the hover, and spots a raised periscope at 10-20 km. It flies normally up to sea state
+    4, with difficulty at sea state 5, and from sea state 6 or in thunderstorms it stays on deck.
+  fonti:
+    - 'dossier 17 §3.1 [RW-Ka25] [AW-Ka25] [CIA72] [AI79]'
+    - 'dossier 17 §1 (Ka-25) [CIA-REG86]'
+    - 'dossier 17 §4.2 (RLB)'
+    - 'dossier 17 §6.5'
+    - 'dossier 17 §8.2'
+    - 'dossier 11 §1.4 [RWKA25]'
+    - 'dossier 21 §7.1'
+    - 'data/motore/asw_aereo.toml [mezzi.ka25]'

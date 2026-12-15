@@ -12,6 +12,7 @@
 #include "nucleo/meteo.hpp"
 #include "nucleo/onde.hpp"
 #include "nucleo/portata_luci.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -602,8 +603,8 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
 
         if (v.mostra_verita) {
             char testo[96];
-            std::snprintf(testo, sizeof testo, "%s %.1f MN AOB %.0f%s", ic->second.id.c_str(), r / MIGLIO,
-                          aob.gradi, aob.dritta ? "D" : "S");
+            std::snprintf(testo, sizeof testo, "%s %.1f %s AOB %.0f%s", ic->second.id.c_str(), r / MIGLIO, tr("MN"),
+                          aob.gradi, aob.dritta ? trc("aob", "D") : trc("aob", "S"));
             font_.scrivi(t, static_cast<int>(x) - font_.larghezza(testo, 1, 1, false) / 2, static_cast<int>(yo) + 8, testo,
                          colori::GIALLO, 1, 1, false);
         }

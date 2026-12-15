@@ -127,7 +127,7 @@ mostrato (`SchermataReplay::riprendi_da`), ed esce.
 
 | Da | Come | Conferma |
 |---|---|---|
-| debriefing | R (o il pulsante «R RIPRENDI») sull'evento corrente; spento sulla pagina dell'esito | sì: «RIPRENDERE IL COMANDO DA T+HH:MM:SS?», Invio sì, Esc no |
+| debriefing | R (o il pulsante «R  RIPRENDI DA QUI») sull'evento corrente; spento sulla pagina dell'esito | sì: «RIPRENDERE IL COMANDO DA T+HH:MM:SS?», Invio sì, Esc no |
 | replay completo | P dal debriefing, poi Invio all'istante scelto | no: Invio è la scelta |
 | riga di comando | `--missione X --ordini FILE --riprendi-da T` (con o senza finestra) | — |
 
@@ -234,7 +234,7 @@ armi in acqua, un fotogramma chiave ogni 60) sono scelte di progetto, misurate s
 ## 5. Come si vede in gioco
 
 - Volume 1, §10.4 «Riprendi da qui e il replay»; §10.2 per il debriefing.
-- Il debriefing: il pulsante «R RIPRENDI» e la domanda al centro della carta; la scritta della ripresa in alto a
+- Il debriefing: il pulsante «R  RIPRENDI DA QUI» e la domanda al centro della carta; la scritta della ripresa in alto a
   sinistra.
 - La schermata d'attesa della ricostruzione (§2.4).
 

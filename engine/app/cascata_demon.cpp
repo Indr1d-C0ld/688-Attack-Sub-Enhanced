@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include "grafica/palette.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -27,8 +28,9 @@ std::vector<float> pixel(const Spettro& s, double f_max, int larghezza) {
     return px;
 }
 
-std::string virgola(std::string s) {
-    for (char& c : s) if (c == '.') c = ',';
+std::string virgola(std::string s) {   // la virgola decimale in italiano, il punto in inglese
+    if (!inglese())
+        for (char& c : s) if (c == '.') c = ',';
     return s;
 }
 
@@ -181,10 +183,10 @@ void CascataDemon::disegna(Tela& t, const Font& f, Rettangolo r, const StileDemo
     // la lettura dei cursori, in basso
     char buf[96];
     if (asse_hz_ > 0.0)
-        std::snprintf(buf, sizeof buf, "ASSE %.2f %s  %.0f GIRI  PALE %d  PALA %.1f %s%s", asse_hz_, s.unita, asse_hz_ * 60.0, pale_,
-                      asse_hz_ * pale_, s.unita, agganciato_ ? "  AGG" : "");
+        std::snprintf(buf, sizeof buf, "%s %.2f %s  %.0f %s  %s %d  %s %.1f %s%s", tr("ASSE"), asse_hz_, s.unita, asse_hz_ * 60.0, tr("GIRI"),
+                      tr("PALE"), pale_, tr("PALA"), asse_hz_ * pale_, s.unita, agganciato_ ? ("  " + std::string(tr("AGG"))).c_str() : "");
     else
-        std::snprintf(buf, sizeof buf, "%s 0-%.0f %s%s", s.nome, fm, s.unita, righe_[0].empty() ? "  NESSUN DATO" : "");
+        std::snprintf(buf, sizeof buf, "%s 0-%.0f %s%s", s.nome, fm, s.unita, righe_[0].empty() ? ("  " + std::string(tr("NESSUN DATO"))).c_str() : "");
     f.scrivi(t, r.x + 2, r.y + r.h - ALTO_TESTO + 2, virgola(buf), static_cast<std::uint8_t>(asse_hz_ > 0.0 ? colori::GIALLO : testo), 1);
     t.imposta_ritaglio(prima);
     aree_ = nullptr;

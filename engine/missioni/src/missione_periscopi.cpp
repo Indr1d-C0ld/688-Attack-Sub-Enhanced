@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include "missioni/periscopi_missione.hpp"
+#include "nucleo/lingua.hpp"
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/missione.hpp"
 #include "nucleo/battello.hpp"
@@ -225,7 +226,7 @@ void Missione::passo_periscopi(double dt) {
     }
     const bool era_su = P.posto.stato().su;
     if (P.posto.avanza(tempo_, dt, quota_classe(P.posto.classe(), g.quota), g.velocita, stato_mare(), P.caso, meteo_qui_.hs_m())) {
-        guasti_.push_back({g.id, static_cast<int>(Sistema::periscopio), PERDITA_VELOCITA, "Periscopio danneggiato dalla velocità"});
+        guasti_.push_back({g.id, static_cast<int>(Sistema::periscopio), PERDITA_VELOCITA, N_("Periscopio danneggiato dalla velocità")});
         messaggi_peri_.push_back({tempo_, g.id, MSG_PERI_DANNEGGIATO});
     }
     const StatoPeriscopio& s = P.posto.stato();

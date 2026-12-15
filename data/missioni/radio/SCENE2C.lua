@@ -25,7 +25,7 @@ return {
   { id = "METEO", dopo_s = 960, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX FAEROES",
     classifica = "UNCLASSIFIED",
     testo = { it = "FÆR ØER: VENTO DA OVEST 25 NODI, MARE 5. RUMORE DI SUPERFICIE ALTO SOPRA LO STRATO A 90 METRI.",
-              en = "FAEROES: WIND WEST 25 KNOTS, SEA STATE 5. HIGH SURFACE NOISE ABOVE LAYER AT 300 FEET." } },
+              en = "FAEROES: WIND WEST 25 KNOTS, SEA STATE 5. HIGH SURFACE NOISE ABOVE LAYER AT 90 METERS." } },
   -- legati agli eventi (E6): vanno in onda la prima volta che la condizione e' vera
   { id = "ARMI", se = { evento = "lancio_nemico" }, precedenza = "flash", da = "CINCLANTFLT", oggetto = "ROE CHANGE",
     classifica = "SECRET",

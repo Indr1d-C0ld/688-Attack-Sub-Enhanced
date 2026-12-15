@@ -185,7 +185,7 @@ Per il BQQ-5 (impulso di 0,5 s, ψ = 0,011 sr) `Sv + 10 log V` vale −13,8 dB a
 
 I valori sono in dB, dalle formule del §2.2-2.4; contano solo il volume. Superficie e fondo, il rumore e la perdita
 vera possono soltanto peggiorarli. Un Victor III di prua a 10 km non esce dal riverbero di volume nemmeno col
-Doppler. Al traverso sì. Il capitolo C1 (§2.7) dà l'equazione intera dello stesso caso: SE +4,4 dB a 10 km.
+Doppler. Al traverso sì. Il capitolo C1 (§2.7) dà l'equazione intera dello stesso caso: SE +4,3 dB a 10 km.
 
 ### 2.7 Il ping nella missione
 
@@ -329,7 +329,7 @@ Il contatto dal ping del §2.8 resta com'è. Il ricevitore d'intercettazione agg
 
 Il catalogo delle emissioni (`[emissioni.*]` di `acustica.toml`) dà a ognuna tipo, frequenza, durata, CW o FM e
 cadenza tipica. Per esempio: SQS-53 3,3 kHz, 1,5 s, FM, ogni 25 s; BQQ-5 3,5 kHz, 0,5 s, CW, ogni 60 s; BQS-15 25 kHz,
-10 ms, ogni 2 s. Le teste vengono dai transitori `ping_testa_*` della libreria.
+10 ms, ogni 8 s, come la spazzata (§2.9). Le teste vengono dai transitori `ping_testa_*` della libreria.
 
 **I ricevitori** (`[intercettatori.*]`, tutto **STIMA**; dossier 28 §1.3 e §2):
 
@@ -552,7 +552,8 @@ Intercettazione (§2.10):
 - Il BQS-15 usa portate fisse, non l'equazione del sonar: non sente il mare, il fondale o il tipo di mina. Le sue
   spazzate non sono eventi acustici: non alzano il rumore del 688 e non contano come ping nel registro, nelle
   statistiche e nell'achievement «fantasma».
-- Il BQS-15 dell'IA non serve all'IA: le scoperte le tiene solo il giocatore.
+- Il BQS-15 dell'IA serve solo al battello che lo accende: ogni sottomarino dell'IA tiene le sue mine scoperte e il suo
+  pilota le aggira (§2.9), ma non le passa alle altre unità.
 - L'ecoscandaglio e i ritorni del BQS-15 sul fondo e sulle pareti ci sono, nel quadro del fondale del giocatore
   (capitolo C12 §2.11); il ping dell'ecoscandaglio si intercetta (emissione `fathometer`). Il sondatore verso l'alto e
   le chiglie del ghiaccio ci sono dal 29/10/2026 (capitolo E11): i ping del sondatore vanno agli intercettatori come il

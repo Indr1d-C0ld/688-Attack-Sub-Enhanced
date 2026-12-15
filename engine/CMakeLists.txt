@@ -31,6 +31,7 @@ add_library(nucleo STATIC
   nucleo/src/geometria.cpp
   nucleo/src/sole.cpp
   nucleo/src/testi.cpp
+  nucleo/src/lingua.cpp
   nucleo/src/mondo.cpp
   nucleo/src/classi.cpp
   nucleo/src/fondale.cpp
@@ -340,6 +341,13 @@ target_link_libraries(prove PRIVATE grafica missioni)
 target_compile_definitions(prove PRIVATE M688_DATI="${M688_DATI}" M688_MISSIONI="${CMAKE_CURRENT_SOURCE_DIR}/../data/missioni")
 target_compile_definitions(prove PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
 add_test(NAME prove COMMAND prove)
+
+# la lingua (docs/traduzione_en/convenzioni.md): tr, trf, il catalogo inglese e i messaggi di bordo inglesi
+add_executable(prove_lingua test/main.cpp test/prove_lingua.cpp)
+target_include_directories(prove_lingua SYSTEM PRIVATE terzi/doctest)
+target_link_libraries(prove_lingua PRIVATE nucleo)
+target_compile_definitions(prove_lingua PRIVATE M688_DATI="${M688_DATI}")
+add_test(NAME prove_lingua COMMAND prove_lingua)
 
 # importatore dei file del gioco originale (docs/30_importatore_originale.md): libreria senza SDL, lo strumento da riga
 # di comando e le sue prove (quelle sui file del 1989 si saltano senza original-game/)

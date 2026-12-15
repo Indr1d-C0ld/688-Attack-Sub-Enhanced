@@ -7,6 +7,7 @@
 
 #include "nucleo/casuale.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -173,24 +174,24 @@ Divergenza punto_divergenza(const Traccia& a, const Traccia& b, const SoglieDive
         for (const auto& [id, u] : ma) {
             const auto it = mb.find(id);
             if (it == mb.end()) {
-                if (!stessa_presenza(a, b, id, t)) { segna(id, "manca"); break; }
+                if (!stessa_presenza(a, b, id, t)) { segna(id, N_("manca")); break; }
                 continue;
             }
             const StatoUnita& v = *it->second;
             const double dt = std::max(intervallo_campioni(a.unita.at(id), t), intervallo_campioni(b.unita.at(id), t));
             const double corda_m = std::max(u->velocita_kn, v.velocita_kn) * NODO * dt;
-            if (distanza(u->pos, v.pos) > s.posizione_m + corda_m) { segna(id, "posizione"); break; }
-            if (dt == 0.0 && std::fabs(normalizza_180(u->rotta - v.rotta)) > s.rotta_gradi) { segna(id, "rotta"); break; }
-            if (std::fabs(u->quota - v.quota) > s.quota_m + QUOTA_M_S * dt) { segna(id, "quota"); break; }
-            if (std::fabs(u->velocita_kn - v.velocita_kn) > s.velocita_kn + VELOCITA_KN_S * dt) { segna(id, "velocita'"); break; }
+            if (distanza(u->pos, v.pos) > s.posizione_m + corda_m) { segna(id, N_("posizione")); break; }
+            if (dt == 0.0 && std::fabs(normalizza_180(u->rotta - v.rotta)) > s.rotta_gradi) { segna(id, N_("rotta")); break; }
+            if (std::fabs(u->quota - v.quota) > s.quota_m + QUOTA_M_S * dt) { segna(id, N_("quota")); break; }
+            if (std::fabs(u->velocita_kn - v.velocita_kn) > s.velocita_kn + VELOCITA_KN_S * dt) { segna(id, N_("velocita'")); break; }
             if (dt == 0.0 && (u->distrutta != v.distrutta || u->persa != v.persa || u->incagliata != v.incagliata || u->sul_fondo != v.sul_fondo)) {
-                segna(id, "stato");
+                segna(id, N_("stato"));
                 break;
             }
         }
         if (!d.divergono)
             for (const auto& [id, v] : mb)
-                if (!ma.count(id) && !stessa_presenza(b, a, id, t)) { segna(id, "compare"); break; }
+                if (!ma.count(id) && !stessa_presenza(b, a, id, t)) { segna(id, N_("compare")); break; }
     }
     if (d.divergono && d.t_intervento_s >= 0.0) d.dopo_intervento_s = d.t_s - d.t_intervento_s;
     // il registro: il primo evento che cambia (tipo, unita', altra, codice o tempo). Gli interventi del vetrino di Dio
@@ -216,7 +217,7 @@ Divergenza punto_divergenza(const Traccia& a, const Traccia& b, const SoglieDive
             d.divergono = true;
             d.t_s = std::min(ea ? ea->tempo : 1e18, eb ? eb->tempo : 1e18);
             d.unita = ea ? ea->unita : eb->unita;
-            d.come = "evento";
+            d.come = N_("evento");
             if (d.t_intervento_s >= 0.0) d.dopo_intervento_s = d.t_s - d.t_intervento_s;
         }
         break;

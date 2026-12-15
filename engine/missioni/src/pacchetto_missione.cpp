@@ -10,6 +10,7 @@
 #include "lua_isolato.hpp"
 #include "nucleo/fascicolo.hpp"
 #include "nucleo/fondale.hpp"
+#include "nucleo/lingua.hpp"
 #include "sha256.hpp"
 #include "testo_lua.hpp"
 
@@ -25,7 +26,7 @@ constexpr const char* INIZIO = "  pacchetto = {";
 
 std::string leggi_file(const std::filesystem::path& p) {
     std::ifstream f(p, std::ios::binary);
-    if (!f) throw std::runtime_error("impossibile aprire " + p.string());
+    if (!f) throw std::runtime_error(trf("impossibile aprire {}", p.string()));
     return {std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
 }
 
@@ -189,67 +190,69 @@ EsitoImportazione importa_pacchetto(const std::string& testo, const DatiScenario
     };
     // 1. l'impronta, prima di eseguire qualunque cosa
     const auto imp = impronta_di(testo);
-    if (!imp) return no("non e' un pacchetto dell'editor: manca il blocco 'pacchetto'");
-    if (sha256::esadecimale(imp->azzerato) != imp->valore) return no("impronta sbagliata: il file e' rovinato o e' stato modificato");
+    if (!imp) return no(tr("non e' un pacchetto dell'editor: manca il blocco 'pacchetto'"));
+    if (sha256::esadecimale(imp->azzerato) != imp->valore) return no(tr("impronta sbagliata: il file e' rovinato o e' stato modificato"));
     // 2. i formati
     std::optional<Pacchetto> p;
     try {
         p = leggi_pacchetto(testo);
     } catch (const std::exception& x) {
-        return no(std::string("il pacchetto non si carica: ") + x.what());
+        return no(trf("il pacchetto non si carica: {}", x.what()));
     }
-    if (!p) return no("non e' un pacchetto dell'editor: manca il blocco 'pacchetto'");
+    if (!p) return no(tr("non e' un pacchetto dell'editor: manca il blocco 'pacchetto'"));
     if (p->formato_pacchetto < 1 || p->formato_pacchetto > FORMATO_PACCHETTO)
-        return no("formato del pacchetto " + std::to_string(p->formato_pacchetto) + ": serve una versione piu' nuova del gioco");
-    if (p->formato_missione != 1) return no("formato della missione " + std::to_string(p->formato_missione) + " sconosciuto");
-    if (p->formato_editor > FORMATO_EDITOR) return no("formato dell'editor " + std::to_string(p->formato_editor) + ": serve una versione piu' nuova del gioco");
+        return no(trf("formato del pacchetto {}: serve una versione piu' nuova del gioco", std::to_string(p->formato_pacchetto)));
+    if (p->formato_missione != 1) return no(trf("formato della missione {} sconosciuto", std::to_string(p->formato_missione)));
+    if (p->formato_editor > FORMATO_EDITOR) return no(trf("formato dell'editor {}: serve una versione piu' nuova del gioco", std::to_string(p->formato_editor)));
     e.autore = p->autore;
     // 3. lo scenario, nell'ambiente isolato
     std::optional<ScenarioMissione> s;
     try {
         s = leggi_scenario(testo);
     } catch (const std::exception& x) {
-        return no(std::string("lo scenario non si legge: ") + x.what());
+        return no(trf("lo scenario non si legge: {}", x.what()));
     }
-    if (!s) return no("il pacchetto non contiene lo scenario dell'editor");
+    if (!s) return no(tr("il pacchetto non contiene lo scenario dell'editor"));
     e.id = s->id;
-    e.titolo = s->titolo[0];
-    if (!id_valido(s->id)) return no("id della missione non valido: " + s->id);
+    e.titolo = bil(s->titolo[0], s->titolo[1]);
+    if (!id_valido(s->id)) return no(trf("id della missione non valido: {}", s->id));
     // 4. le dipendenze
-    if (!std::filesystem::exists(cartella + "/teatri/" + s->teatro + ".fdl")) return no("teatro sconosciuto: " + s->teatro);
+    if (!std::filesystem::exists(cartella + "/teatri/" + s->teatro + ".fdl")) return no(trf("teatro sconosciuto: {}", s->teatro));
     const auto classi = classi_di(*s);
     std::string mancanti;
     for (const auto& c : classi)
         if (!d.modelli.count(c)) mancanti += (mancanti.empty() ? "" : ", ") + c;
-    if (!mancanti.empty()) return no("classi sconosciute: " + mancanti);
+    if (!mancanti.empty()) return no(trf("classi sconosciute: {}", mancanti));
     if (p->impronta_teatro != impronta_teatro(cartella, s->teatro))
-        e.problemi.push_back("il fondale del teatro e' diverso da quello di chi l'ha creata: le unita' potrebbero essere sulla terra");
-    if (p->impronta_classi != impronta_classi(classi, d)) e.problemi.push_back("i modelli delle classi sono diversi da quelli di chi l'ha creata");
-    if (p->impronta_kit != impronta_kit(d)) e.problemi.push_back("i comandi del giocatore sono di un'altra versione: la missione si rigenera con questi");
+        e.problemi.push_back(tr("il fondale del teatro e' diverso da quello di chi l'ha creata: le unita' potrebbero essere sulla terra"));
+    if (p->impronta_classi != impronta_classi(classi, d)) e.problemi.push_back(tr("i modelli delle classi sono diversi da quelli di chi l'ha creata"));
+    if (p->impronta_kit != impronta_kit(d)) e.problemi.push_back(tr("i comandi del giocatore sono di un'altra versione: la missione si rigenera con questi"));
     // 5. il file rigenerato dallo scenario, e le funzioni m688 del pacchetto
     std::string missione;
     try {
         missione = scrivi_missione_lua(*s, d);
     } catch (const std::exception& x) {
-        return no(std::string("lo scenario non si scrive: ") + x.what());
+        return no(trf("lo scenario non si scrive: {}", x.what()));
     }
     std::set<std::string> conosciute = funzioni_m688(missione);
     conosciute.insert(FUNZIONI_REGOLE.begin(), FUNZIONI_REGOLE.end());
     std::string sconosciute;
     for (const auto& f : funzioni_m688(testo))
         if (!conosciute.count(f)) sconosciute += (sconosciute.empty() ? "" : ", ") + f;
-    if (!sconosciute.empty()) return no("funzioni m688 sconosciute: " + sconosciute + " (il pacchetto e' stato modificato a mano)");
-    if (senza_pacchetto(testo) != missione)
-        e.problemi.push_back("il codice del pacchetto e' diverso da quello che scrive questo gioco: si usa quello rigenerato");
+    if (!sconosciute.empty()) return no(trf("funzioni m688 sconosciute: {} (il pacchetto e' stato modificato a mano)", sconosciute));
+    if (senza_pacchetto(testo) != missione) {
+        e.modificato_a_mano = true;
+        e.problemi.push_back(tr("il codice del pacchetto e' diverso da quello che scrive questo gioco: si usa quello rigenerato"));
+    }
     if (const Fondale f = Fondale::carica(cartella + "/teatri/" + s->teatro + ".fdl"); true)
         for (const auto& a : verifica(*s, f, d))
-            if (a.gravita == AvvisoScenario::Gravita::errore) e.problemi.push_back("da correggere nell'editor: " + a.testo);
+            if (a.gravita == AvvisoScenario::Gravita::errore) e.problemi.push_back(trf("da correggere nell'editor: {}", a.testo));
     // 6. la missione nelle importate
     std::error_code ec;
     std::filesystem::create_directories(destinazione, ec);
     e.file = destinazione / (s->id + ".lua");
     std::ofstream(e.file, std::ios::binary) << missione;
-    if (!std::filesystem::exists(e.file)) return no("impossibile scrivere " + e.file.string());
+    if (!std::filesystem::exists(e.file)) return no(trf("impossibile scrivere {}", e.file.string()));
     e.scenario = std::move(s);
     e.importato = true;
     return e;

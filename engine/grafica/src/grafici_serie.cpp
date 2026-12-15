@@ -6,6 +6,7 @@
 
 #include "grafica/font.hpp"
 #include "grafica/palette.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688::grafici {
 
@@ -79,7 +80,7 @@ void istogramma(Tela& t, const Font& f, Rettangolo r, std::span<const double> va
     if (!o.titolo.empty()) f.scrivi(t, r.x, r.y, o.titolo + (o.unita.empty() ? "" : " (" + o.unita + ")"), o.colore_testo, 1);
     const int x0 = r.x + 18, x1 = r.x + r.w - 2, top = r.y + 12, asse = r.y + r.h - 22;
     if (v.empty() || x1 - x0 < 10 || asse - top < 10) {
-        f.scrivi(t, r.x + r.w / 2 - f.larghezza("NESSUN DATO", 1) / 2, r.y + r.h / 2 - 3, "NESSUN DATO", GRIGIO, 1);
+        f.scrivi(t, r.x + r.w / 2 - f.larghezza(tr("NESSUN DATO"), 1) / 2, r.y + r.h / 2 - 3, tr("NESSUN DATO"), GRIGIO, 1);
         return;
     }
     const Riassunto s = riassumi(v);
@@ -120,14 +121,14 @@ void istogramma(Tela& t, const Font& f, Rettangolo r, std::span<const double> va
     t.linea_verticale(pa, asse + 2, asse + 4, o.colore);
     t.linea_verticale(pb, asse + 2, asse + 4, o.colore);
     // i numeri: min a sinistra, max a destra, la mediana sotto la sua linea se non li copre
-    const std::string smin = numero(lo), smax = numero(hi), smed = "MED " + numero(s.mediana, o.unita);
+    const std::string smin = numero(lo), smax = numero(hi), smed = tr("MED ") + numero(s.mediana, o.unita);
     const int ty = asse + 7;
     f.scrivi(t, x0, ty, smin, o.colore_testo, 1);
     f.scrivi(t, x1 - f.larghezza(smax, 1) + 1, ty, smax, o.colore_testo, 1);
     const int wm = f.larghezza(smed, 1);
     const int xm = std::clamp(x_di(s.mediana) - wm / 2, x0 + f.larghezza(smin, 1) + 4, x1 - f.larghezza(smax, 1) - wm - 4);
     if (xm + wm < x1 - f.larghezza(smax, 1) - 2) f.scrivi(t, xm, ty, smed, o.colore_mediana, 1);
-    const std::string n = std::to_string(s.n) + " PARTITE";
+    const std::string n = std::to_string(s.n) + tr(" PARTITE");
     f.scrivi(t, r.x + r.w - f.larghezza(n, 1) - 1, r.y, n, o.colore_testo, 1);
 }
 
@@ -136,7 +137,7 @@ void barre_esiti(Tela& t, const Font& f, Rettangolo r, std::span<const VoceEsito
     int totale = 0, piu = 0;
     for (const auto& e : voci) totale += e.volte, piu = std::max(piu, e.volte);
     if (!totale) {
-        f.scrivi(t, r.x + r.w / 2 - f.larghezza("NESSUNA PARTITA", 1) / 2, r.y + r.h / 2 - 3, "NESSUNA PARTITA", GRIGIO, 1);
+        f.scrivi(t, r.x + r.w / 2 - f.larghezza(tr("NESSUNA PARTITA"), 1) / 2, r.y + r.h / 2 - 3, tr("NESSUNA PARTITA"), GRIGIO, 1);
         return;
     }
     const int etichetta = std::min(200, r.w * 2 / 5), coda = 76;
@@ -155,7 +156,7 @@ void barre_esiti(Tela& t, const Font& f, Rettangolo r, std::span<const VoceEsito
             t.linea_orizzontale(bx, bx + w - 1, y + 1, BIANCO);
         }
         // «14 SU 20»: nel font del 1989 il posto del «%» ha un altro disegno (sembra un «;»)
-        const std::string q = std::to_string(e.volte) + " SU " + std::to_string(totale);
+        const std::string q = std::to_string(e.volte) + tr(" SU ") + std::to_string(totale);
         f.scrivi(t, bx + bw + 6, y + 2, q, colore_testo, 1);
         y += 14;
     }

@@ -1,4 +1,5 @@
 #include "nucleo/acustica.hpp"
+#include "nucleo/lingua.hpp"
 
 #include "nucleo/analisi_acustica.hpp"
 #include "nucleo/meteo.hpp"
@@ -114,7 +115,7 @@ double arco(double dz, double g, double c) {
 double perdita_fondo_db(TipoFondo t, double f_hz, double angolo_gradi) {
     // 2-6 dB per sabbia o roccia, 8-15 per fango (1-4 kHz), crescente con frequenza e angolo (STIMA). Sabbia e roccia
     // sono piu' veloci dell'acqua: sotto l'angolo critico (Rayleigh: arccos c1/c2, circa 30 gradi per la sabbia, 60
-    // per la roccia) la riflessione e' quasi totale e resta la sola perdita nel sedimento (0,5 e 0,2 dB), che cresce
+    // per la roccia) la riflessione e' quasi totale e resta la sola perdita nel sedimento (0,5 e 0,3 dB), che cresce
     // col quadrato dell'angolo fino al valore di sopra. Il fango (c2 circa c1) non ha angolo critico
     const double base = t == TipoFondo::roccia ? 3.0 : t == TipoFondo::sabbia ? 5.0 : 11.0;
     const double freq = 1.0 + 0.25 * std::log10(std::max(f_hz, 100.0) / 1000.0);
@@ -1104,16 +1105,16 @@ double forza_bersaglio(const FirmaRumore& f, double aspetto) {
 
 const char* nome_tipo_riga(TipoRiga t) {
     switch (t) {
-        case TipoRiga::rete: return "rete";
-        case TipoRiga::pompa: return "pompa";
-        case TipoRiga::turbina: return "turbina";
-        case TipoRiga::riduttore: return "riduttore";
-        case TipoRiga::ausiliario: return "ausiliario";
-        case TipoRiga::diesel: return "diesel";
-        case TipoRiga::elica: return "elica";
-        case TipoRiga::biologico: return "biologico";
-        case TipoRiga::geofisico: return "geofisico";
-        case TipoRiga::industriale: return "industriale";
+        case TipoRiga::rete: return N_("rete");
+        case TipoRiga::pompa: return N_("pompa");
+        case TipoRiga::turbina: return N_("turbina");
+        case TipoRiga::riduttore: return N_("riduttore");
+        case TipoRiga::ausiliario: return N_("ausiliario");
+        case TipoRiga::diesel: return N_("diesel");
+        case TipoRiga::elica: return N_("elica");
+        case TipoRiga::biologico: return N_("biologico");
+        case TipoRiga::geofisico: return N_("geofisico");
+        case TipoRiga::industriale: return N_("industriale");
     }
     return "?";
 }

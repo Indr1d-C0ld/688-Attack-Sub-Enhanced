@@ -688,7 +688,7 @@ ScenarioMissione s8(const DatiScenario& d) {
     r.roe = roe_tutte("trattenuto");
     r.messaggi = {radio("LUOGO", -1.0, "flash", "CINCUSNAVEUR", "LOCAL HOSTILITIES",
                         {"LA MARINA DEL LUOGO HA DICHIARATO OSTILI LE UNITA' AMERICANE. EVITATE LE SUE UNITA': ARMI SOLO PER DIFESA.",
-                         "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENCE ONLY."})};
+                         "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENSE ONLY."})};
     s.radio = r;
     s.briefing[0] = {"PROVA S8", "Una Koni della marina del luogo, in crisi con gli USA e in pace con l'URSS; un Foxtrot sovietico le passa vicino. A 15 minuti il luogo dichiara la guerra agli USA."};
     s.briefing[1] = {"TEST S8", "A local-navy Koni, in crisis with the US and at peace with the USSR; a Soviet Foxtrot passes close by. After 15 minutes the locals declare war on the US."};
@@ -814,7 +814,7 @@ ScenarioMissione m1(const DatiScenario& d) {
     r.roe = roe_tutte("libero");
     s.radio = r;
     s.briefing[0] = {"PROVA M1", "Uno Slava con due Krivak scende verso sud-ovest a 15 nodi. Un cargo neutrale incrocia vicino al gruppo."};
-    s.briefing[1] = {"TEST M1", "A Slava with two Krivaks heads south-west at 15 knots. A neutral freighter crosses close to the group."};
+    s.briefing[1] = {"TEST M1", "A Slava with two Krivaks heads southwest at 15 knots. A neutral freighter crosses close to the group."};
     return s;
 }
 
@@ -1380,7 +1380,7 @@ ScenarioMissione t9(const DatiScenario& d) {
     r.roe = roe_tutte("trattenuto");
     s.radio = r;
     s.briefing[0] = {"PROVA T9", "Il 688 a 2,5 km dalla costa del Jebel Musa: le alture al periscopio di giorno, al crepuscolo e con la luna."};
-    s.briefing[1] = {"TEST T9", "The 688 1.5 nm off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight."};
+    s.briefing[1] = {"TEST T9", "The 688 2.5 km off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight."};
     return s;
 }
 

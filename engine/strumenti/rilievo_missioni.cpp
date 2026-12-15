@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/lingua.hpp"
 #include "missioni/danni_missione.hpp"
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/missione.hpp"
@@ -43,11 +44,16 @@ int main(int argc, char** argv) {
         else if (std::string(argv[i]) == "--senza-variazioni") senza_variazioni = true;
         else if (std::string(argv[i]) == "--navigazione") navigazione = incagli = true;
         else if (std::string(argv[i]) == "--incagli") incagli = true;
+        else if (std::string(argv[i]) == "--lingua" && i + 1 < argc) {   // il rilievo col gioco in inglese: deve uscire uguale
+            Lingua l;
+            if (lingua_da_nome(argv[++i], l)) imposta_lingua(l);
+        }
         else arg.push_back(argv[i]);
     }
     const double durata = arg.size() > 0 ? std::stod(arg[0]) : 3600.0;
     const int semi = arg.size() > 1 ? std::stoi(arg[1]) : 5;
     const std::string dati = M688_DATI, dir = M688_MISSIONI;
+    if (inglese()) carica_catalogo(dati + "/lingua/en");
     std::map<std::string, double> pescaggi;
     const auto classi = carica_classi(dati + "/classi.toml");
     for (const auto& [id, c] : classi) pescaggi[id] = c.pescaggio_m;

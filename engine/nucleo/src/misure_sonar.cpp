@@ -1,4 +1,5 @@
 #include "nucleo/misure_sonar.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <array>
@@ -101,12 +102,12 @@ MisuraCpa misura_cpa(const std::vector<PuntoFrequenza>& punti) {
     std::vector<PuntoFrequenza> pt = punti;
     std::sort(pt.begin(), pt.end(), [](const auto& a, const auto& b) { return a.t < b.t; });
     if (pt.size() < 8) {
-        m.motivo = "troppo pochi punti";
+        m.motivo = tr("troppo pochi punti");   // i motivi vanno solo sullo schermo: gia' tradotti
         return m;
     }
     const double t0 = pt.front().t, t1 = pt.back().t;
     if (t1 - t0 <= 0.0) {
-        m.motivo = "punti tutti allo stesso istante";
+        m.motivo = tr("punti tutti allo stesso istante");
         return m;
     }
     // stima iniziale: estremi dai primi e dagli ultimi punti, CPA alla pendenza massima (retta locale)
@@ -196,9 +197,9 @@ MisuraCpa misura_cpa(const std::vector<PuntoFrequenza>& punti) {
     }
     const double margine = MARGINE_CPA * (t1 - t0);
     m.cpa_osservato = m.t_cpa > t0 + margine && m.t_cpa < t1 - margine;
-    if (!m.cpa_osservato) m.motivo = "CPA non osservato: distanza e velocita' non si separano";
-    else if (m.velocita_relativa_m_s > 40.0 || m.distanza_cpa_m > 1e5) m.motivo = "soluzione fuori misura";
-    else if (m.sigma_distanza_m > 0.5 * m.distanza_cpa_m) m.motivo = "distanza del CPA troppo incerta";
+    if (!m.cpa_osservato) m.motivo = tr("CPA non osservato: distanza e velocita' non si separano");
+    else if (m.velocita_relativa_m_s > 40.0 || m.distanza_cpa_m > 1e5) m.motivo = tr("soluzione fuori misura");
+    else if (m.sigma_distanza_m > 0.5 * m.distanza_cpa_m) m.motivo = tr("distanza del CPA troppo incerta");
     m.valida = m.motivo.empty();
     return m;
 }
@@ -309,15 +310,15 @@ std::optional<Pendenza> pendenza(const std::vector<std::pair<double, double>>& t
 StimaFraz distanza_fraz(double f0_hz, const Pendenza& df_dt, const Pendenza& rateo, bool manovra) {
     StimaFraz s;
     const double b = radianti(rateo.valore), sb = radianti(rateo.sigma);
-    if (manovra) s.motivo = "manovra nella finestra: il moto relativo non e' rettilineo";
-    else if (f0_hz <= 0.0) s.motivo = "frequenza a riposo sconosciuta";
-    else if (std::fabs(b) < 3.0 * sb || b == 0.0) s.motivo = "rateo di rilevamento troppo piccolo";
-    else if (df_dt.valore >= 0.0 || -df_dt.valore < 3.0 * df_dt.sigma) s.motivo = "la frequenza non scende abbastanza";
+    if (manovra) s.motivo = tr("manovra nella finestra: il moto relativo non e' rettilineo");
+    else if (f0_hz <= 0.0) s.motivo = tr("frequenza a riposo sconosciuta");
+    else if (std::fabs(b) < 3.0 * sb || b == 0.0) s.motivo = tr("rateo di rilevamento troppo piccolo");
+    else if (df_dt.valore >= 0.0 || -df_dt.valore < 3.0 * df_dt.sigma) s.motivo = tr("la frequenza non scende abbastanza");
     if (!s.motivo.empty()) return s;
     s.distanza_m = -C_SUONO_MISURE * df_dt.valore / (f0_hz * b * b);
     const double rel = std::sqrt(std::pow(df_dt.sigma / df_dt.valore, 2.0) + std::pow(2.0 * sb / b, 2.0));
     s.sigma_m = s.distanza_m * rel;
-    if (rel > 0.5) s.motivo = "stima troppo incerta";
+    if (rel > 0.5) s.motivo = tr("stima troppo incerta");
     s.valida = s.motivo.empty();
     return s;
 }
@@ -331,7 +332,7 @@ StimaFraz distanza_fraz(double f0_hz, const std::vector<PuntoFrequenza>& frequen
     const auto pf = pendenza(f), pr = pendenza(r);
     if (!pf || !pr) {
         StimaFraz s;
-        s.motivo = "troppo pochi punti";
+        s.motivo = tr("troppo pochi punti");
         return s;
     }
     return distanza_fraz(f0_hz, *pf, *pr, manovra);

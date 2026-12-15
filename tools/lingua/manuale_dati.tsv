@@ -1,0 +1,1009 @@
+# manuale_dati.tsv: valori dei dati che i generatori del manuale traducono con T(valore) (catalogo.py
+# --aggiorna li tiene qui, fuori dal pacchetto). italiano<TAB>inglese[<TAB>contesto]
+"Antonov An-12 taking off from Malta International Airport" di Joluqa (YouTube blzV1AvMPoY), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Antonov_An-12_taking_off_from_Malta_International_Airport.ogv. Modificato.	"Antonov An-12 taking off from Malta International Airport" by Joluqa (YouTube blzV1AvMPoY), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Antonov_An-12_taking_off_from_Malta_International_Airport.ogv. Modified.
+"BlackhawksLilburnGeorgia" di BeeboMan, CC BY 4.0, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:BlackhawksLilburnGeorgia.webm. Modificato.	"BlackhawksLilburnGeorgia" by BeeboMan, CC BY 4.0, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:BlackhawksLilburnGeorgia.webm. Modified.
+"JMSDF SH-60J Sapporo Airshow Okadama Airport" di RUNWAY FUN Aviation & Military & plus (YouTube zCGzVZeXj6s), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:JMSDF_SH-60J_Sapporo_Airshow_Okadama_Airport.ogv. Modificato.	"JMSDF SH-60J Sapporo Airshow Okadama Airport" by RUNWAY FUN Aviation & Military & plus (YouTube zCGzVZeXj6s), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:JMSDF_SH-60J_Sapporo_Airshow_Okadama_Airport.ogv. Modified.
+01 §3.2 (Miasnikov 110); anecoico	01 §3.2 (Miasnikov 110); anechoic
+01 §3.2 (piccola)	01 §3.2 (small)
+01 §3.2 fregate 150-170, Prairie-Masker -10	01 §3.2 frigates 150-170, Prairie-Masker -10
+01 §3.2 fregate senza Masker	01 §3.2 frigates without Masker
+01 §3.2 mercantili 175-185	01 §3.2 merchant ships 175-185
+01 §3.2 petroliere 180-190	01 §3.2 tankers 180-190
+01 §3.2 portaerei/BB 170-180	01 §3.2 carriers/BB 170-180
+01 §3.2 portaerei/BB 170-180 (incrociatore nucleare)	01 §3.2 carriers/BB 170-180 (nuclear cruiser)
+01 §3.2, turbine a gas, Prairie-Masker	01 §3.2, gas turbines, Prairie-Masker
+01 §3.2: 2a generazione, 50 Hz	01 §3.2: 2nd generation, 50 Hz
+01 §3.2: a batteria; snorkel +20-25	01 §3.2: on battery; snorkel +20-25
+01 §3.2: pompe Pb-Bi; anecoico	01 §3.2: Pb-Bi pumps; anechoic
+01 §3.2: scafo grande, 2 assi	01 §3.2: large hull, 2 shafts
+01 §3.2; anecoico (02 §1.4)	01 §3.2; anechoic (02 §1.4)
+02 §4.5: balenottere 180-190 dB a 10-40 Hz (impulsi); STIMA in banda	02 §4.5: baleen whales 180-190 dB at 10-40 Hz (pulses); ESTIMATE in band
+05 §5.1: esca ADC Mk 2, 150 dB, eco puntuale (C6b)	05 §5.1: ADC Mk 2 decoy, 150 dB, point echo (C6b)
+06 §2.1 [RNSINS]: classe 1 nm/giorno	06 §2.1 [RNSINS]: 1 nm/day class
+06 §2.1: STIMA DI GIOCO (deriva non pubblicata)	06 §2.1: GAME ESTIMATE (drift not published)
+06 §2.1: giroscopio elettrostatico dei 688 con Tomahawk, STIMA	06 §2.1: electrostatic gyro of the Tomahawk-capable 688s, ESTIMATE
+06 §2.1: la stima accumula la corrente non nota	06 §2.1: dead reckoning accumulates the unknown current
+06 §6: STIMA 1,5-2 nm/giorno	06 §6: ESTIMATE 1.5-2 nm/day
+06 §6: STIMA 3 nm/giorno (Alfa)	06 §6: ESTIMATE 3 nm/day (Alfa)
+06 §6: STIMA 3 nm/giorno (Victor I/II, Charlie)	06 §6: ESTIMATE 3 nm/day (Victor I/II, Charlie)
+09 §5.1: SL = 269 + 7,53 log lb (Hild09)	09 §5.1: SL = 269 + 7.53 log lb (Hild09)
+09 §5.2: Hild09 (245 dB, fascio verso il fondo)	09 §5.2: Hild09 (245 dB, beam toward the bottom)
+09 §5.2: Hild09, RN-aural (attrezzi da fondo); livelli e ritmo STIMA	09 §5.2: Hild09, RN-aural (bottom gear); levels and rhythm ESTIMATE
+09 §5.2: Hild09, RN-aural; livelli STIMA	09 §5.2: Hild09, RN-aural; levels ESTIMATE
+09 §5.3: ADA037620; livello dei fischi STIMA	09 §5.3: ADA037620; whistle level ESTIMATE
+09 §5.3: Frouin 2016; livello STIMA	09 §5.3: Frouin 2016; level ESTIMATE
+09 §5.3: Haddock; livello STIMA	09 §5.3: Haddock; level ESTIMATE
+09 §5.3: Hild09 (183-189 dB pp per schiocco); colonia STIMA	09 §5.3: Hild09 (183-189 dB pp per snap); colony ESTIMATE
+09 §5.3: Minke 2014; livello STIMA	09 §5.3: Minke 2014; level ESTIMATE
+09 §5.3: Wilson 2004; livello STIMA	09 §5.3: Wilson 2004; level ESTIMATE
+09 §5.4: Fox, Volc99; livello alla distanza di gioco STIMA	09 §5.4: Fox, Volc99; level at game range ESTIMATE
+09 §5.4: IGF; livello STIMA	09 §5.4: IGF; level ESTIMATE
+09 §5.4: PMEL-ice; livello STIMA	09 §5.4: PMEL-ice; level ESTIMATE
+09 §5.5; livello STIMA	09 §5.5; level ESTIMATE
+09 §5.6: Hild09 (205,9 + 10,2 log kJ)	09 §5.6: Hild09 (205.9 + 10.2 log kJ)
+09 §5.6: Hild09 (260 dB equivalente; STIMA 250 rms)	09 §5.6: Hild09 (260 dB equivalent; ESTIMATE 250 rms)
+1 classico, 2 Enhanced	1 Classic, 2 Enhanced
+11,9 Hz, rotori coassiali	11.9 Hz, coaxial rotors
+13-19 kHz ogni 10 s: inconfondibile	13-19 kHz every 10 s: unmistakable
+16 §2.3 e §2.6; 20 dB sotto il colpo (STIMA)	16 §2.3 and §2.6; 20 dB below the impact (ESTIMATE)
+16 §2.6 (180-190 dB per un urto forte); STIMA	16 §2.6 (180-190 dB for a hard impact); ESTIMATE
+16 §2.6 [WP-Kola93]; livello e spettro STIMA	16 §2.6 [WP-Kola93]; level and spectrum ESTIMATE
+16 §2.6 e §2.3 (parti a lama); spettro STIMA	16 §2.6 and §2.3 (blade-like parts); spectrum ESTIMATE
+17 §4.1 e §8.3 [FASSSQ62]; durata STIMA	17 §4.1 and §8.3 [FASSSQ62]; duration ESTIMATE
+17 §4.1 e §8.3 [HOLLER]; livello e durata STIMA	17 §4.1 and §8.3 [HOLLER]; level and duration ESTIMATE
+17 §4.2 [ART-Tu142]; frequenza e livello STIMA	17 §4.2 [ART-Tu142]; frequency and level ESTIMATE
+17 §4.2 [ART-Tu142]; livello STIMA (100-800 g)	17 §4.2 [ART-Tu142]; level ESTIMATE (100-800 g)
+17 §4.2 [ART-Tu142]; livello e durata STIMA	17 §4.2 [ART-Tu142]; level and duration ESTIMATE
+17 §4.3 [PRC68SUS]; livello STIMA	17 §4.3 [PRC68SUS]; level ESTIMATE
+17 §6.4 e §8.3 [MILAQS13B]	17 §6.4 and §8.3 [MILAQS13B]
+17 §6.5 e §8.3; frequenza e livello STIMA	17 §6.5 and §8.3; frequency and level ESTIMATE
+17 §8.3 (215 dB nella tabella dell'asimmetria)	17 §8.3 (215 dB in the asymmetry table)
+17 §8.3 (regola d'ascolto [GIOCO]); livello STIMA: la sfera del 688 lo sente entro ~1 nm	17 §8.3 (listening rule [GIOCO]); level ESTIMATE: the 688's sphere hears it within ~1 nm
+17 §8.3 [ART-Be12] (2,8 km ai sonar sovietici) e [GIOCO]	17 §8.3 [ART-Be12] (2.8 km to Soviet sonars) and [GIOCO]
+17 §8.3 [AT-FERG19] [FMARS22]; livello STIMA	17 §8.3 [AT-FERG19] [FMARS22]; level ESTIMATE
+17 §8.3 [CALC]; livello STIMA	17 §8.3 [CALC]; level ESTIMATE
+17 §8.3 come l'SH-60; giri e livello STIMA (la Knox, 30/10/2026)	17 §8.3 like the SH-60; rpm and level ESTIMATE (the Knox, 30/10/2026)
+17 §8.3; frequenza e livello STIMA	17 §8.3; frequency and level ESTIMATE
+17 §8.3; giri e livello STIMA	17 §8.3; rpm and level ESTIMATE
+17 §8.3; livello STIMA	17 §8.3; level ESTIMATE
+2-3 nello stesso punto a 3-4 min	2-3 at the same spot, 3-4 min apart
+21e §1 e §5.2: [ABA84] (udibili a 30-40 km), [INPEX09] (+15 dB a 5-10 km), [HIL85] via [DOL09]; livello e forma STIMA tarate sul modello	21e §1 and §5.2: [ABA84] (audible at 30-40 km), [INPEX09] (+15 dB at 5-10 km), [HIL85] via [DOL09]; level and shape ESTIMATE calibrated on the model
+22 §3.5 e §7.1; 20 dB sotto lo scoppio sull'acqua (STIMA)	22 §3.5 and §7.1; 20 dB below the burst on the water (ESTIMATE)
+22 §7.1 (30 mm, 48,5 g: 5 dB sotto il 5"); 75 colpi al secondo (4500/min); STIMA	22 §7.1 (30 mm, 48.5 g: 5 dB below the 5"); 75 rounds per second (4,500/min); ESTIMATE
+22 §7.1 e §10 (Cole, specchio di Lloyd); taratura sul modello [CALC]	22 §7.1 and §10 (Cole, Lloyd mirror); calibration on the model [CALC]
+22 §7.2: 30-50 dB sotto lo scoppio dello stesso calibro (STIMA; EIS non scaricabili)	22 §7.2: 30-50 dB below the burst of the same caliber (ESTIMATE; EIS not downloadable)
+22 §7.3: 165-180 dB a 1 m equivalente, picco a ~70 Hz [NOSC732]; si tiene il massimo perche' con la perdita del modello (sorgente a 3 m) si senta entro 5-10 km come nelle fonti della US Navy	22 §7.3: 165-180 dB at 1 m equivalent, peak at ~70 Hz [NOSC732]; the maximum is used because with the model's loss (source at 3 m) it is heard within 5-10 km, as in the US Navy sources
+26 §2.1 Overseas Harriette, §3 portarinfuse; ECHO Bulker	26 §2.1 Overseas Harriette, §3 bulk carriers; ECHO Bulker
+26 §3 BMRT Pulkovskiy Meridian (2 x 520 giri, CPP a 146 giri); ECHO Fishing	26 §3 BMRT Pulkovskiy Meridian (2 x 520 rpm, CPP at 146 rpm); ECHO Fishing
+26 §3 VLCC (Mobil Hawk, turbina GE, elica a 90 giri); ECHO Tanker	26 §3 VLCC (Mobil Hawk, GE turbine, propeller at 90 rpm); ECHO Tanker
+26 §3 cargo generale; ECHO Bulker (V_C 13,9 kn)	26 §3 general cargo; ECHO Bulker (V_C 13.9 kn)
+26 §3 ciancioli; ECHO Fishing	26 §3 purse seiners; ECHO Fishing
+26 §3 navi oceanografiche (Johan Hjort, Revelle); ECHO Government/Research	26 §3 oceanographic ships (Johan Hjort, Revelle); ECHO Government/Research
+26 §3 palangari e reti da posta; ECHO Fishing	26 §3 longliners and gillnetters; ECHO Fishing
+26 §3 peschereccio a rampa occidentale; ECHO Fishing; Veirs 2016 164 ± 9 dB	26 §3 Western stern trawler; ECHO Fishing; Veirs 2016 164 ± 9 dB
+26 §3 petroliera prodotti e chimica; McKenna 2012 chimichiere; ECHO Tanker	26 §3 product and chemical tankers; McKenna 2012 chemical tankers; ECHO Tanker
+26 §3 portacontainer (Econship 7RLB90 a 98 giri); ECHO Containership	26 §3 container ships (Econship 7RLB90 at 98 rpm); ECHO Containership
+26 §3 rimorchiatori (EMD 645, riduttore Falk); ECHO Tug; Veirs 2016 170 ± 5 dB	26 §3 tugs (EMD 645, Falk reduction gear); ECHO Tug; Veirs 2016 170 ± 5 dB
+26 §3 rompighiaccio (Krasin, Kapitan Khlebnikov); ECHO Government; DOSITS +10 dB nel ghiaccio	26 §3 icebreakers (Krasin, Kapitan Khlebnikov); ECHO Government; DOSITS +10 dB in ice
+26 §3 traghetti (Herald of Free Enterprise, Silja Serenade); ECHO Passenger	26 §3 ferries (Herald of Free Enterprise, Silja Serenade); ECHO Passenger
+31 §1: 1a generazione, «il piu' rumoroso» (Conway), sopra il Charlie II; senza rafting	31 §1: 1st generation, “the noisiest” (Conway), above the Charlie II; no rafting
+31 §2: Miasnikov 125-130 dB a 4 kn; 2 assi, eliche a 5 pale	31 §2: Miasnikov 125-130 dB at 4 kn; 2 shafts, 5-blade propellers
+31 §3: fra Delta III e Akula; rafting e anecoico; «come i primi Los Angeles»	31 §3: between Delta III and Akula; rafting and anechoic coating; “like the early Los Angeles boats”
+31 §4: COGAG su 2 assi, nessuna cortina d'aria nota (come Kara)	31 §4: COGAG on 2 shafts, no known air curtain (like Kara)
+31 §5: CODAG su 3 assi, piccola (come Koni)	31 §5: CODAG on 3 shafts, small (like Koni)
+32 §1: il piu' silenzioso degli USA, circolazione naturale del S8G, 7 pale	32 §1: the quietest of the US boats, S8G natural circulation, 7 blades
+32 §2: scafo e macchine della Spruance, Prairie-Masker	32 §2: Spruance hull and machinery, Prairie-Masker
+32 §3: vapore su un asse, Prairie-Masker non confermato	32 §3: steam on one shaft, Prairie-Masker not confirmed
+32 §4: COGOG, Agouti; diesel dei generatori senza raft	32 §4: COGOG, Agouti; generator diesels not rafted
+32 §4: il Batch 2, scafo allungato di 15 m per la 2031Z; le stesse macchine e i diesel senza raft (STIMA)	32 §4: the Batch 2, hull lengthened by 15 m for the 2031Z; the same machinery and the unrafted diesels (ESTIMATE)
+32 §5: SSK di 48 m, amagnetico; snorkel +20-25 come Kilo e Foxtrot	32 §5: 48 m SSK, nonmagnetic; snorkel +20-25 like Kilo and Foxtrot
+336 e 337	336 and 337
+35: SSK svedese come il 206 ma piu' grande (STIMA); snorkel +22,5 come gli altri diesel	35: Swedish SSK like the 206 but larger (ESTIMATE); snorkel +22.5 like the other diesel boats
+35: Vertol 107, 264 giri (STIMA); livello come il Sea King	35: Vertol 107, 264 rpm (ESTIMATE); level like the Sea King
+35: corvetta svedese, 372 t, CODAG su 3 assi (2 MTU 16V396 e una Allison 570), 32 nodi	35: Swedish corvette, 372 t, CODAG on 3 shafts (2 MTU 16V396 and one Allison 570), 32 knots
+35: fregata norvegese (Dealey modificata), 1.760 t, turbina a vapore su 1 asse, 20.000 shp, 25 nodi	35: Norwegian frigate (modified Dealey), 1,760 t, steam turbine on 1 shaft, 20,000 shp, 25 knots
+35: portaerei a vapore, 8 caldaie e 4 assi, 280.000 shp, 32 nodi; sopra la Nimitz (caldaie, ventilatori, pompe)	35: steam carrier, 8 boilers and 4 shafts, 280,000 shp, 32 knots; above the Nimitz (boilers, blowers, pumps)
+35; frequenza e livello STIMA	35; frequency and level ESTIMATE
+38: rotore a 4 pale; giri e livello STIMA, un po' sotto l'SH-2F piu' grande	38: 4-blade rotor; rpm and level ESTIMATE, a little below the larger SH-2F
+4 frequenze, a comando	4 frequencies, on command
+6,5-9,5 kHz, CW o FM, a comando	6.5-9.5 kHz, CW or FM, on command
+68 Hz (4 pale x 17 Hz) e armoniche fino a ~1 kHz	68 Hz (4 blades x 17 Hz) and harmonics up to ~1 kHz
+688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo	688 Attack Sub (1989): font, title screens, palettes and shipboard texts
+688 Attack Sub (1989): i sei campioni .T del classico	688 Attack Sub (1989): the six .T samples of the Classic
+688 Attack Sub (1989): musica dei titoli (AdLib, Tandy, Covox)	688 Attack Sub (1989): title music (AdLib, Tandy, Covox)
+688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua	688 Attack Sub (1989): mission scenarios (SCENE*.LZA) converted to Lua
+80 Hz del rotore di coda	80 Hz from the tail rotor
+Albo d'onore	Honor roll
+Albo dei comandanti	Captains' Roster
+Alfa (Enhanced), da ogni stazione	Alfa (Enhanced), from any station
+Allagamento del tubo lanciasiluri	Torpedo tube flooding
+Allagamento di uno scafo	Hull flooding
+An-12 con gli AI-20M dell'Il-38	An-12 with the Il-38's AI-20M engines
+An-12 con gli AI-20M dell'Il-38; credito come chiede la licenza	An-12 with the Il-38's AI-20M engines; credited as the license requires
+An-24, bimotore AI-24	An-24, twin AI-24 engines
+Aria che sfugge dallo scafo	Air escaping from the hull
+Aringa (Clupea harengus): banco	Atlantic herring (Clupea harengus): school
+Armi (F7): la pagina di tiro dei missili (Enhanced)	Weapons (F7): the missile firing page (Enhanced)
+Astronomico al periscopio	Celestial, by periscope
+Attrezzo che cade	Dropped tool
+Avvio del motore del siluro	Torpedo motor start
+Avvio di una pompa d'assetto o d'esaurimento	Trim or drain pump starting
+Bacheca dei riconoscimenti	Achievement board
+Balenottera azzurra (Balaenoptera musculus)	Blue whale (Balaenoptera musculus)
+Balenottera comune (Balaenoptera physalus)	Fin whale (Balaenoptera physalus)
+Balenottera minore (Balaenoptera acutorostrata)	Minke whale (Balaenoptera acutorostrata)
+Balenottera minore del Pacifico settentrionale (Balaenoptera acutorostrata)	North Pacific minke whale (Balaenoptera acutorostrata)
+Batimetrico (contorni)	Bathymetric (contours)
+Battitura di pali (cantiere portuale o piattaforma)	Pile driving (harbor works or platform)
+Be-12 in sorvolo	Be-12 overflight
+Booster del Tomahawk acceso in acqua	Tomahawk booster ignition in the water
+Branco di delfini (delfino comune, globicefali)	Dolphin pod (common dolphin, pilot whales)
+C-130T con i T56 del P-3; passaggio basso	C-130T with the P-3's T56 engines; low pass
+CC BY-SA: resta un file a se', non si fonde con altro	CC BY-SA: it stays a separate file, not merged with anything else
+Cap. 13. La schermata usa il font del progetto: quello dell'originale arriva proprio dall'importazione.	Ch. 13. The screen uses the project's font: the original's font comes from the import itself.
+Capodoglio (Physeter macrocephalus)	Sperm whale (Physeter macrocephalus)
+Capsula dell'Harpoon: apertura dei tappi	Harpoon capsule: caps blowing off
+Carriera nuova	New career
+Cataloghi, regole e tabelle del motore (classi, armi, sensori, acustica, meteo, carriera, enciclopedia, tasti...)	Catalogs, rules and tables of the engine (classes, weapons, sensors, acoustics, weather, career, encyclopedia, keys...)
+Cedimento di un compartimento in discesa	Compartment collapsing during the descent
+Centrali (F9) e ritratti dei comandanti dell'Enhanced, generati con PixelLab	Enhanced control rooms (F9) and captain portraits, generated with PixelLab
+Charis 7.000	Charis 7.000
+Classico o Enhanced (solo al primo avvio)	Classic or Enhanced (first launch only)
+Collisione: le pale di un'elica che colpiscono	Collision: propeller blades striking
+Collisione: scafo contro scafo	Collision: hull against hull
+Collisione: strisciamento di uno scafo sull'altro	Collision: one hull scraping along the other
+Collisione: vela, timoni o appendici	Collision: sail, rudders or appendages
+Colpo dei piani di profondita'	Diving planes clunk
+Colpo di partenza di un cannone navale	Naval gun firing report
+Conversione degli scenari originali: stessi vincoli dei file da cui derivano	Conversion of the original scenarios: same constraints as the files they derive from
+Copiati o convertiti dai file del gioco originale: non ridistribuibili. Vanno estratti dalla copia del giocatore al primo avvio (o forniti a parte da chi ne ha i diritti)	Copied or converted from the original game files: not redistributable. They must be extracted from the player's copy on first start (or supplied separately by whoever holds the rights)
+Copiati o convertiti dai file del gioco originale: non ridistribuibili. Vanno estratti dalla copia del giocatore al primo avvio (o forniti a parte da chi ne ha i diritti). Copiati senza modifiche	Copied or converted from the original game files: not redistributable. They must be extracted from the player's copy on first start (or supplied separately by whoever holds the rights). Copied unchanged
+Copiati o convertiti dai file del gioco originale: non ridistribuibili. Vanno estratti dalla copia del giocatore al primo avvio (o forniti a parte da chi ne ha i diritti). Rese dal sequencer di CALLS.EXE	Copied or converted from the original game files: not redistributable. They must be extracted from the player's copy on first start (or supplied separately by whoever holds the rights). Rendered from the CALLS.EXE sequencer
+Coro di pesci (sciaenidi)	Fish chorus (sciaenids)
+DejaVu Sans e Sans Mono 2.37	DejaVu Sans and Sans Mono 2.37
+Distacco di un iceberg	Iceberg calving
+Dopo P, in ogni scheda (§11.4).	After P, on any tab (§11.4).
+Dopo S nelle regolazioni, o con --serie (§12.8).	After S in the settings, or with --serie (§12.8).
+Dopo V nella scelta della missione (§12.3).	After V in mission selection (§12.3).
+Due pagine: il report della missione e le sue imprese (ghiaccio, notte, pedinamento, soccorso, riconoscimento, mine, ASW aereo, armi e navigazione).	Two pages: the mission report and its feats (ice, night, trailing, rescue, recognition, mines, air ASW, weapons and navigation).
+Due pagine: le statistiche (abitudini, armi, la carta dei teatri) e le imprese (ghiaccio, notte, pedinamento, soccorso, riconoscimento, mine, ASW aereo, armi e navigazione).	Two pages: the statistics (habits, weapons, the theater map) and the feats (ice, night, trailing, rescue, recognition, mines, air ASW, weapons and navigation).
+E o Backspace	E or Backspace
+E1 di un sottomarino dell'IA	E1 of an AI submarine
+Ecoscandaglio multifascio di una nave oceanografica	Multibeam echo sounder of a research ship
+Editor di missione	Mission editor
+Effetti di bordo sintetizzati (periscopio, tubi, zavorra, scafo, allarmi sovietici...)	Synthesized shipboard effects (periscope, tubes, ballast, hull, Soviet alarms...)
+Eglefino (Melanogrammus aeglefinus): coro	Haddock (Melanogrammus aeglefinus): chorus
+Elicottero in hover: rotore e spruzzi	Helicopter in hover: rotor and spray
+Enhanced, 688: il BQS-15, il sonar per le mine	Enhanced, 688: the BQS-15 mine-detection sonar
+Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni (§7.3)	Enhanced: 1 isolates the compartment shown, then shuts it at once; with doors shut, reopens; 5 the DC parties page or back to the cutaway; on that page 2 and 3 select a system, 4 moves it to the top of the repairs (§7.3)
+Enhanced: aggancia o sgancia il verniero alla riga del cursore; nel modo DEMON la serie trovata, nel modo RIGHE il verniero alla riga scelta, nel modo STORIA «quando è comparsa»	Enhanced: locks or releases the vernier on the cursor line; in DEMON mode the series found, in LINES mode the vernier on the selected line, in HISTORY mode “when it appeared”
+Enhanced: antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT (§4.7)	Enhanced: antenna, floating wire, previous and next message, orders only, transmission type, transmit, satellite download (688), SLOT buoy (§4.7)
+Enhanced: apre o chiude la libreria di riferimento	Enhanced: opens or closes the reference library
+Enhanced: il campo delle impostazioni del tubo	Enhanced: tube settings field
+Enhanced: il campo e il valore (pavimento, tetto, palette, scala dei tempi, Doppler della libreria, la maschera delle righe proprie; nel modo 1989 la persistenza del fosforo)	Enhanced: field and value (floor, ceiling, palette, time scale, library Doppler, own-ship line mask; in 1989 mode, phosphor persistence)
+Enhanced: il cursore, su e giù nel tempo, sinistra e destra in frequenza (Maiusc più veloce); nel modo DEMON l'asse e le pale, nel modo RIGHE la riga, nel modo STORIA il tempo	Enhanced: cursor, up and down in time, left and right in frequency (Shift faster); in DEMON mode shaft and blades, in LINES mode the line, in HISTORY mode the time
+Enhanced: il fascio fissato a mano, 5° a sinistra o a dritta	Enhanced: manually trained beam, 5° left or right
+Enhanced: il modo della cuffia	Enhanced: headphone mode
+Enhanced: il radar del battello, emerso o con l'albero su	Enhanced: own-ship radar, surfaced or with the mast up
+Enhanced: il registro dei messaggi di bordo	Enhanced: the ship's message log
+Enhanced: il regolo di Ekelund	Enhanced: Ekelund ranging
+Enhanced: il ritardo della boa SLOT	Enhanced: SLOT buoy delay
+Enhanced: il valore del campo	Enhanced: field value
+Enhanced: ingrandisce o riduce il LOFAR in frequenza	Enhanced: zooms the LOFAR in or out in frequency
+Enhanced: l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro (§4.1); sull'Alfa la telecamera verticale (§4.4)	Enhanced: the other periscope, raise or lower, magnification, view mode, photo, filter (§4.1); on the Alfa, the vertical camera (§4.4)
+Enhanced: l'elevazione, per cercare gli aerei; si ferma ai fermi a molla	Enhanced: elevation, to search for aircraft; stops at the spring detents
+Enhanced: l'immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency deep, all ahead flank to safe depth
+Enhanced: la pagina del quadro del fondale, sulla stazione Navigazione (§5.5); di nuovo, o Esc, la chiude	Enhanced: bottom display page, at the Navigation station (§5.5); again, or Esc, closes it
+Enhanced: la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar	Enhanced: intercept and torpedo warning page, at the Sonar station
+Enhanced: la quota del siluro scelto via filo, 15 m più su o più giù	Enhanced: depth of the selected torpedo over the wire, 15 m shallower or deeper
+Enhanced: la scheda dell'enciclopedia di ciò che si guarda	Enhanced: the encyclopedia card for what you are looking at
+Enhanced: nel tubo scelto l'arma successiva della rastrelliera	Enhanced: next weapon from the racks into the selected tube
+Enhanced: pulisce il lucido (tratti, linee, eventi, datum)	Enhanced: clears the overlay (legs, lines, events, datum)
+Enhanced: registra l'ascolto del fascio in un file WAV	Enhanced: records the beam audio to a WAV file
+Enhanced: righello, linee di rilevamento, anelli, segni, CPA, pannello tempo-rilevamento (§5.3)	Enhanced: ruler, bearing lines, rings, marks, CPA, time-bearing panel (§5.3)
+Enhanced: salva lo spettro in uno slot; lo slot successivo; il confronto (§3.9)	Enhanced: saves the spectrum to a slot; next slot; comparison (§3.9)
+Enhanced: sensore, fascio del LOFAR, integrazione, AUTO, modo del cursore: lettura, differenza, armonico, DEMON, RIGHE, STORIA (§3.3-3.4)	Enhanced: sensor, LOFAR beam, integration, AUTO, cursor mode: readout, delta, harmonic, DEMON, LINES, HISTORY (§3.3-3.4)
+Enhanced: taglia il filo	Enhanced: cuts the wire
+Enhanced: toglie il tracker seguito	Enhanced: removes the tracker being followed
+Enhanced: toglie lo spettro della libreria sovrapposto al LOFAR	Enhanced: removes the library spectrum overlaid on the LOFAR
+Enhanced: un evento con l'ora sulla posizione del battello	Enhanced: a time-stamped event at own-ship position
+Enhanced: un ping dell'ecoscandaglio, il periodo successivo, la potenza piena o bassa, le misure sulla carta (§5.5)	Enhanced: one fathometer ping, next interval, full or low power, soundings on the chart (§5.5)
+Enhanced: un tracker nuovo sul fascio puntato	Enhanced: a new tracker on the selected beam
+Enhanced: un'annotazione sulla cascata al cursore; toglie l'ultima	Enhanced: an annotation on the waterfall at the cursor; removes the last one
+Enhanced: verifica l'autenticazione del messaggio scelto	Enhanced: checks the authentication of the selected message
+Equalizzazione del tubo	Tube equalization
+Esplosione d'esercitazione	Exercise explosion
+Esplosione subacquea: onda d'urto (1 kg di TNT)	Underwater explosion: shock wave (1 kg of TNT)
+Esplosione subacquea: pulsazione della bolla	Underwater explosion: bubble pulse
+Esplosiva MGAB	MGAB explosive charge
+Espulsione dei rifiuti (TDU)	Trash disposal (TDU)
+Estratto dal codice delle missioni convertite: stessi vincoli. Lo rifa' l'importatore	Extracted from the code of the converted missions: same constraints. The importer rebuilds it
+Fascicolo	Service record
+Fessurazione del ghiaccio	Ice cracking
+File del gioco originale (pacchetto base, al primo avvio o con --schermata importazione)	Original game files (base package, at first launch or with --schermata importazione)
+Foca barbata (Erignathus barbatus)	Bearded seal (Erignathus barbatus)
+Fondali, carte d'epoca, carte delle basi, profili del suono, toponimi e traffico dei teatri	Seabeds, period charts, base charts, sound profiles, place names and traffic of the theaters
+Fosforo 688, Incisione 688, Stampino URSS e Cifre (font bitmap delle stazioni)	Fosforo 688, Incisione 688, Stampino URSS and Cifre (bitmap fonts of the stations)
+Foto del Museo digitalizzate «alla 1989» (320x200, 16 grigi)	Museum photos digitized "1989 style" (320x200, 16 grays)
+Fulmine che colpisce il mare	Lightning striking the sea
+GPL-2 con l'eccezione dei caratteri	GPL-2 with the font exception
+Gamberi schioccatori (Alpheidae): colonia	Snapping shrimp (Alpheidae): colony
+Ghiaccio glaciale che fonde	Melting glacial ice
+Grachev (pubblico dominio), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sound_of_AN-24_airplane.ogg	Grachev (public domain), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sound_of_AN-24_airplane.ogg
+Hkp 4 (Vertol 107) in volo	Hkp 4 (Vertol 107) in flight
+I WAV contengono i campioni delle ROM Roland: solo nel pacchetto privato, per uso personale, mai ridistribuiti. Le ROM non sono nel progetto ne' nel pacchetto	The WAVs contain samples from the Roland ROMs: only in the private package, for personal use, never redistributed. The ROMs are not in the project or the package
+I tasti che valgono da ogni stazione, uno per comando, sono nella tabella A.1; qui ci sono quelli che cambiano secondo\nla stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano ogni comando.	The keys that work from any station, one per command, are in table A.1; here are the ones that change with\nthe station. The digits are the station buttons. Chapters 2-7 explain each command.
+Iceberg che s'incaglia	Iceberg grounding
+Il modulo della carriera nuova	The new career form
+Il-38 in sorvolo	Il-38 overflight
+Imbarcazione con fuoribordo	Outboard motorboat
+In mare	At sea
+In mare, nella sandbox	At sea, in the sandbox
+In tutte le schede	On all tabs
+JetBrains Mono 2.304	JetBrains Mono 2.304
+Ka-25 in volo	Ka-25 in flight
+Ka-25: raro	Ka-25: rare
+Ka-27 in volo	Ka-27 in flight
+La vista dal vivo (§12.5): lo spettatore guarda e non comanda. È la carta del replay mentre la partita va avanti, con a destra il registro dell'IA e la scheda dell'unità scelta. La partita finisce da sola alla durata scelta o all'esito; poi c'è il debriefing con tutti gli eventi e la verità, fuori carriera.	The God's-eye view (§12.5): the spectator watches and does not command. It is the replay chart while the game runs on, with the AI log and the selected unit's card on the right. The game ends by itself at the chosen duration or at the outcome; then comes the debriefing with all the events and the truth, outside the career.
+Lancio: colpo del pistone ad acqua	Launch: water ram stroke
+Lancio: ritorno del pistone	Launch: ram return
+Le opzioni della partita e i tasti di passaggio valgono in tutte e tre le schede (cap. 1, §1.5).	The game options and the switching keys work on all three tabs (ch. 1, §1.5).
+Liberation Sans Narrow 1.07.6	Liberation Sans Narrow 1.07.6
+Liberation Sans e Serif 2.1.5	Liberation Sans and Serif 2.1.5
+Lua 5.4.7	Lua 5.4.7
+Lynx HAS.3 in volo	Lynx HAS.3 in flight
+M, 29_note: banda e cadenza misurate sulla registrazione AFSC; livello e stagione STIMA	M, 29_note: band and cadence measured on the AFSC recording; level and season ESTIMATE
+M, 29_note: banda e durata misurate sulla registrazione SWFSC (Rankin e Barlow 2005); cadenza e livello STIMA	M, 29_note: band and duration measured on the SWFSC recording (Rankin and Barlow 2005); cadence and level ESTIMATE
+M2b: una mina arrivata sul fondo (livello 1: inerte, fondale inadatto)	M2b: a mine that has reached the bottom (`livello` 1: inert, unsuitable bottom)
+M2b: una mina e' scoppiata sotto un bersaglio o ha lanciato il suo siluro	M2b: a mine has exploded under a target or has launched its torpedo
+M6: un diesel dell'IA emerge con la batteria scarica (unita')	M6: an AI diesel boat surfaces with a flat battery (`unita`)
+M6: un'unita' dell'IA perde la propulsione (unita')	M6: an AI unit loses propulsion (`unita`)
+M6: unita' = il rimorchiato, altra = il rimorchiatore; livello 1 alla fine	M6: `unita` = the towed unit, `altra` = the tug; `livello` 1 at the end
+MG-74 Korund (URSS, 1974), dossier 05 §5.2 e §7: semovente da tubo da 533, 3,9 m, fino a 250 m; imita rumore ed eco del sottomarino. Durata STIMA 20 min (15-30)	MG-74 Korund (USSR, 1974), dossier 05 §5.2 and §7: self-propelled, launched from a 533 mm tube, 3.9 m, down to 250 m; mimics the submarine's noise and echo. Endurance ESTIMATE 20 min (15-30)
+MOSS Mk 70 (USA, 1976), dossier 05 §5.1: veicolo da 10" senza testata, eco attiva e firma passiva simili al battello; sugli SSBN, non sui 688 del 1989 (what-if). Durata STIMA 20 min	MOSS Mk 70 (USA, 1976), dossier 05 §5.1: 10" vehicle with no warhead, active echo and passive signature similar to the boat's; on SSBNs, not on the 1989 688s (what-if). Endurance ESTIMATE 20 min
+Marine One 1998, probabile VH-3D; voci e folla	Marine One 1998, probably a VH-3D; voices and crowd
+Megattera (Megaptera novaeangliae)	Humpback whale (Megaptera novaeangliae)
+Mentre si scrive un testo	While typing text
+Mercantile da carico generale	General cargo ship
+Merluzzo (Gadus morhua) in riproduzione	Atlantic cod (Gadus morhua), spawning
+Ministry of Defence of the Russian Federation (mil.ru), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Полеты_Ту-95МС_в_условиях_низких_температур.webm. Modificato: estratto audio, sbiancato e ricolorato.	Ministry of Defence of the Russian Federation (mil.ru), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Полеты_Ту-95МС_в_условиях_низких_температур.webm. Modified: audio extracted, whitened and recolored.
+Missioni del progetto: libreria, prove della sandbox, esperimenti, video d'apertura, radio e ASW aereo delle missioni originali	The project's missions: library, sandbox tests, experiments, opening video, radio and airborne ASW of the original missions
+Missioni originali	Original missions
+Modelli 3D, sprite e scafi delle unita' (il kit grafico)	3D models, sprites and hulls of the units (the graphics kit)
+Museo	Museum
+Musica del remake resa con le ROM Roland MT-32 (i WAV di data/mt32/ nel pacchetto privato)	Remake music rendered with the Roland MT-32 ROMs (the WAVs in data/mt32/ in the private package)
+Musiche FM e timbri del remake	FM music and patches of the remake
+NOAA Fisheries, Southwest Fisheries Science Center, Marine Mammal and Turtle Division, copia della Wayback Machine del 16/10/2011 (https://web.archive.org/web/20111016181104id_/http://swfsc.noaa.gov/uploadedFiles/Divisions/PRD/Sounds/MinkWhaBoin.wav)	NOAA Fisheries, Southwest Fisheries Science Center, Marine Mammal and Turtle Division, Wayback Machine copy of October 16, 2011 (https://web.archive.org/web/20111016181104id_/http://swfsc.noaa.gov/uploadedFiles/Divisions/PRD/Sounds/MinkWhaBoin.wav)
+Nave che si spezza e affonda	Ship breaking up and sinking
+Nave sismica con cannoni ad aria	Seismic survey ship with air guns
+Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox	Objectives of the 22 original missions and plan of the sandbox AI captain
+Orca (Orcinus orca)	Killer whale (Orcinus orca)
+P-3C Orion in sorvolo	P-3C Orion overflight
+Periscopio: il libretto di riconoscimento (Enhanced, §4.3)	Periscope: the recognition book (Enhanced, §4.3)
+Periscopio: la scheda del filtro del libretto (Enhanced, §4.3)	Periscope: the recognition book filter card (Enhanced, §4.3)
+Peschereccio a rampa	Stern trawler
+Peschereccio a strascico al lavoro	Trawler at work
+Peschereccio piccolo in moto	Small fishing boat under way
+Petroliera grande (VLCC a turbina)	Large tanker (turbine VLCC)
+Piattaforma di perforazione fissa	Fixed drilling platform
+Ping del sonar a immersione AQS-13B	AQS-13B dipping sonar ping
+Ping del sonar a immersione AQS-13F	AQS-13F dipping sonar ping
+Ping del sonar a immersione HS-73	HS-73 dipping sonar ping
+Ping del sonar a immersione VGS-2	VGS-2 dipping sonar ping
+Ping del sonar a immersione VGS-3	VGS-3 dipping sonar ping
+Ping della testa attiva del AT-1	AT-1 active seeker ping
+Ping della testa attiva del Mk 46	Mk 46 active seeker ping
+Ping della testa attiva del Mk 48	Mk 48 active seeker ping
+Ping della testa attiva del Mk 48 ADCAP (FM)	Mk 48 ADCAP active seeker ping (FM)
+Ping della testa attiva del SET-65 / TEST-71	SET-65 / TEST-71 active seeker ping
+Ping della testa attiva del Sting Ray	Sting Ray active seeker ping
+Ping della testa attiva del Tp 42	Tp 42 active seeker ping
+Ping della testa attiva del USET-80	USET-80 active seeker ping
+Ping di una boa DICASS (SSQ-62B)	DICASS buoy ping (SSQ-62B)
+Ping di una boa RGB-55A	RGB-55A buoy ping
+Ping di una boa SSQ-47B	SSQ-47B buoy ping
+Porta esterna del tubo	Tube muzzle door
+Portacontainer	Container ship
+Portello che sbatte	Slamming hatch
+Portello di un pozzo VLS	VLS tube hatch
+Profilatore del sottofondo	Sub-bottom profiler
+Proietto che scoppia sull'acqua (5", 3,5 kg)	Shell bursting on the water (5", 3.5 kg)
+Proietto con spoletta di prossimita' che scoppia in aria	Proximity-fuzed shell bursting in the air
+Proietto inerte o rimbalzato che entra in acqua	Inert or ricocheting shell entering the water
+RSDN-20 «Alfa»	RSDN-20 “Alfa”
+Radar sulla costa	Radar on the coastline
+Raffica di un cannone a canne rotanti (AK-630): mezzo secondo	Burst from a rotary-barrel gun (AK-630): half a second
+Registrazione: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), dal progetto Polar Sounds (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8230903-rubbing-sea-ice-recording-2. Modificato: sbiancato e ricolorato dal motore del gioco.	Recording: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from the Polar Sounds project (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8230903-rubbing-sea-ice-recording-2. Modified: whitened and recolored by the game engine.
+Registrazione: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), dal progetto Polar Sounds (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8231522-singing-sea-ice-recording-1. Modificato: sbiancato e ricolorato dal motore del gioco.	Recording: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from the Polar Sounds project (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8231522-singing-sea-ice-recording-1. Modified: whitened and recolored by the game engine.
+Registrazione: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), dal progetto Polar Sounds (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8232592-bearded-seal-erignathus-barbatus. Modificato: sbiancato e ricolorato dal motore del gioco.	Recording: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research (AWI), 2022, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from the Polar Sounds project (AWI, HIFMB, Cities and Memory), https://audioboom.com/posts/8232592-bearded-seal-erignathus-barbatus. Modified: whitened and recolored by the game engine.
+Rete a strascico sul fondo	Trawl dragged along the bottom
+Ricavati dalle missioni del 1989: kit delle missioni rapide	Derived from the 1989 missions: the quick mission kit
+Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni	Recipes of the importer of the original files: expected fingerprints, known versions, translations
+Rilevamenti di fari	Lighthouse bearings
+Risacca e frangenti su costa e bassifondi	Surf and breakers on coasts and shoals
+S dal debriefing dello spettatore (§12.6).	S from the spectator's debriefing (§12.6).
+S-3 Viking in sorvolo	S-3 Viking overflight
+S06: il BQS-15 vede una mina (pos stimata, valore = distanza, livello 1 ormeggiata)	S06: the BQS-15 sees a mine (`pos` estimated, `valore` = range, `livello` 1 moored)
+S10: il cavo della schiera di una nave nell'elica del giocatore (unita' = la nave)	S10: a ship's towed array cable in the player's propeller (`unita` = the ship)
+S10: lo scafo del giocatore tocca il cavo (unita' = la nave)	S10: the player's hull touches the cable (`unita` = the ship)
+SDL3 3.2.10	SDL3 3.2.10
+SH-2F Seasprite in volo	SH-2F Seasprite in flight
+SH-3 Sea King in volo	SH-3 Sea King in flight
+SH-60 in volo	SH-60 in flight
+SH-60J in arrivo	SH-60J arriving
+SH-60J in arrivo; credito come chiede la licenza	SH-60J arriving; credited as the license requires
+SIL OFL 1.1 (progetto); Apache-2.0 (file Debian)	SIL OFL 1.1 (project); Apache-2.0 (Debian files)
+STIMA: ADCAP piu' silenzioso	ESTIMATE: ADCAP quieter
+STIMA: AGI Okean, diesel da 540 CV; in deriva il solo generatore (kit, extracted/navi/agi)	ESTIMATE: Okean AGI, 540 hp diesel; when drifting only the generator (kit, extracted/navi/agi)
+STIMA: base galleggiante Progetto 1886, 141 m e 9.650 t, due diesel su 2 assi, 17 nodi (kit, extracted/navi/ugra); fra le combattenti diesel e i mercantili	ESTIMATE: Project 1886 submarine tender, 141 m and 9,650 t, two diesels on 2 shafts, 17 knots (kit, extracted/navi/ugra); between the diesel combatants and the merchant ships
+STIMA: coordinate non nei dossier	ESTIMATE: coordinates not in the dossiers
+STIMA: coordinate non nei dossier (la heightmap conferma solo che il porto e' sulla costa)	ESTIMATE: coordinates not in the dossiers (the heightmap only confirms that the port is on the coast)
+STIMA: leggero	ESTIMATE: lightweight
+STIMA: motocannoniera norvegese Hauk, 36,5 m e 148 t, due diesel veloci su 2 assi, 34 nodi (kit, extracted/navi/hauk)	ESTIMATE: Norwegian Hauk fast attack craft, 36.5 m and 148 t, two high-speed diesels on 2 shafts, 34 knots (kit, extracted/navi/hauk)
+STIMA: peschereccio a rampa poppiera, diesel da 4000 CV, passo variabile; al lavoro a 2-5,5 kn (kit, extracted/navi/peschereccio)	ESTIMATE: stern trawler, 4,000 hp diesel, controllable-pitch propeller; at work at 2-5.5 kn (kit, extracted/navi/peschereccio)
+STIMA: segui-scia a vapore-gas, rumoroso	ESTIMATE: steam-gas wake homer, noisy
+STIMA: siluro pesante, 150-160 dB a 45 kn	ESTIMATE: heavyweight torpedo, 150-160 dB at 45 kn
+STIMA; anche il type53 delle missioni	ESTIMATE; also the missions' type53
+SUS in pace: attacco simulato contro il giocatore	SUS in peacetime: simulated attack on the player
+Sala siluri	Torpedo room
+Sandbox: regolazioni	Sandbox: settings
+Scafo che scricchiola al cambio di quota	Hull creaking on a depth change
+Scafo che urta il fondo	Hull striking the bottom
+Scelta della missione	Mission selection
+Scelta della missione: codice	Mission selection: code
+Scelta della missione: editor	Mission selection: editor
+Scelta della missione: missione rapida	Mission selection: quick mission
+Serie della sandbox	Sandbox series
+Soffiata d'emergenza delle casse	Emergency ballast tank blow
+Solcometro e girobussola	Log and gyrocompass
+Spirale MGAB SZ: treno di colpi	MGAB SZ spiral: train of bangs
+Statistiche cumulate	Cumulative statistics
+Statistiche della missione	Mission statistics
+Statistiche della sandbox	Sandbox statistics
+T-phase di un terremoto	Earthquake T-phase
+T-phase vulcanico	Volcanic T-phase
+Tonfo del trasduttore del sonar a immersione	Dipping sonar transducer splash
+Tonfo di un siluro aviolanciato	Air-dropped torpedo splash
+Tonfo di una sonoboa	Sonobuoy splash
+Traduzione inglese: catalogo dei testi del motore e dei dati	English translation: catalog of the engine and data texts
+Tremore armonico d'iceberg	Iceberg harmonic tremor
+Tricheco (Odobenus rosmarus)	Walrus (Odobenus rosmarus)
+Tu-142 in sorvolo	Tu-142 overflight
+Tu-95MS a Engels (NK-12, eliche controrotanti)	Tu-95MS at Engels (NK-12, contra-rotating propellers)
+Tu-95MS a Engels (NK-12, eliche controrotanti); credito come chiede la licenza	Tu-95MS at Engels (NK-12, contra-rotating propellers); credited as the license requires
+UH-3H in appontaggio, filmato di un incidente: si usa solo l'avvicinamento	UH-3H landing aboard, footage of an accident: only the approach is used
+Valgono anche i tasti di tutte le schede (sopra).	The keys for all tabs (above) also work here.
+Visivo su punti cospicui	Visual on conspicuous landmarks
+Vulcano sottomarino attivo	Active submarine volcano
+`<` e `>`: la sezione accanto; il nome della sezione: l'indice; una riga: la voce, o nell'indice la sezione; i tasti del piede: indietro, l'immagine, la pagina del testo	`<` and `>`: the adjacent section; the section name: the index; a row: the entry, or in the index the section; the footer buttons: back, the image, the text page
+`Maiusc+L`	`Shift+L`
+a cadenza regolare: tiro d'artiglieria (0,75 s Mk 75, 3 s Mk 45, doppiette AK-130 e AK-726)	at a regular rate: gunfire (0.75 s Mk 75, 3 s Mk 45, AK-130 and AK-726 doublets)
+a intervalli regolari: una barriera di boe	at regular intervals: a sonobuoy barrier
+a segno (Missione::colpi), anche sul giocatore	a hit (Missione::colpi), including on the player
+accende o spegne un livello d'informazione della carta	turns a chart information layer on or off
+accende o spegne un livello dal pannello dei livelli; nel piede i tre pulsanti	turns a layer on or off from the layers panel; in the footer, the three buttons
+accesso ai dati ERA5	access to the ERA5 data
+acustica.toml: 01 §3.2 (Miasnikov 110); anecoico	acustica.toml: 01 §3.2 (Miasnikov 110); anechoic coating
+acustica.toml: 01 §3.2 (piccola)	acustica.toml: 01 §3.2 (small)
+acustica.toml: 01 §3.2 fregate 150-170, Prairie-Masker -10	acustica.toml: 01 §3.2 frigates 150-170, Prairie-Masker -10
+acustica.toml: 01 §3.2 fregate senza Masker	acustica.toml: 01 §3.2 frigates without Masker
+acustica.toml: 01 §3.2 mercantili 175-185	acustica.toml: 01 §3.2 merchants 175-185
+acustica.toml: 01 §3.2 petroliere 180-190	acustica.toml: 01 §3.2 tankers 180-190
+acustica.toml: 01 §3.2 portaerei/BB 170-180	acustica.toml: 01 §3.2 carriers/BB 170-180
+acustica.toml: 01 §3.2 portaerei/BB 170-180 (incrociatore nucleare)	acustica.toml: 01 §3.2 carriers/BB 170-180 (nuclear cruiser)
+acustica.toml: 01 §3.2, turbine a gas, Prairie-Masker	acustica.toml: 01 §3.2, gas turbines, Prairie-Masker
+acustica.toml: 01 §3.2: 2a generazione, 50 Hz	acustica.toml: 01 §3.2: 2nd generation, 50 Hz
+acustica.toml: 01 §3.2: a batteria; snorkel +20-25	acustica.toml: 01 §3.2: on battery; snorkel +20-25
+acustica.toml: 01 §3.2: pompe Pb-Bi; anecoico	acustica.toml: 01 §3.2: Pb-Bi pumps; anechoic coating
+acustica.toml: 01 §3.2: scafo grande, 2 assi	acustica.toml: 01 §3.2: large hull, 2 shafts
+acustica.toml: 01 §3.2; anecoico (02 §1.4)	acustica.toml: 01 §3.2; anechoic coating (02 §1.4)
+acustica.toml: 31 §1: 1a generazione, «il piu' rumoroso» (Conway), sopra il Charlie II; senza rafting	acustica.toml: 31 §1: 1st generation, “the noisiest” (Conway), above the Charlie II; no rafting
+acustica.toml: 31 §2: Miasnikov 125-130 dB a 4 kn; 2 assi, eliche a 5 pale	acustica.toml: 31 §2: Miasnikov 125-130 dB at 4 kn; 2 shafts, 5-bladed propellers
+acustica.toml: 31 §3: fra Delta III e Akula; rafting e anecoico; «come i primi Los Angeles»	acustica.toml: 31 §3: between Delta III and Akula; rafting and anechoic coating; “like the early Los Angeles”
+acustica.toml: 31 §4: COGAG su 2 assi, nessuna cortina d'aria nota (come Kara)	acustica.toml: 31 §4: COGAG on 2 shafts, no known air masking (like Kara)
+acustica.toml: 31 §5: CODAG su 3 assi, piccola (come Koni)	acustica.toml: 31 §5: CODAG on 3 shafts, small (like Koni)
+acustica.toml: 32 §1: il piu' silenzioso degli USA, circolazione naturale del S8G, 7 pale	acustica.toml: 32 §1: the quietest US boat, S8G natural circulation, 7 blades
+acustica.toml: 32 §2: scafo e macchine della Spruance, Prairie-Masker	acustica.toml: 32 §2: Spruance hull and machinery, Prairie-Masker
+acustica.toml: 32 §3: vapore su un asse, Prairie-Masker non confermato	acustica.toml: 32 §3: steam on one shaft, Prairie-Masker not confirmed
+acustica.toml: 32 §4: COGOG, Agouti; diesel dei generatori senza raft	acustica.toml: 32 §4: COGOG, Agouti; generator diesels not rafted
+acustica.toml: 32 §4: il Batch 2, scafo allungato di 15 m per la 2031Z; le stesse macchine e i diesel senza raft (STIMA)	acustica.toml: 32 §4: the Batch 2, hull lengthened by 15 m for the 2031Z; same machinery and unrafted diesels (ESTIMATE)
+acustica.toml: 32 §5: SSK di 48 m, amagnetico; snorkel +20-25 come Kilo e Foxtrot	acustica.toml: 32 §5: 48 m SSK, non-magnetic; snorkel +20-25 like Kilo and Foxtrot
+acustica.toml: 35: SSK svedese come il 206 ma piu' grande (STIMA); snorkel +22,5 come gli altri diesel	acustica.toml: 35: Swedish SSK like the 206 but larger (ESTIMATE); snorkel +22.5 like the other diesels
+acustica.toml: 35: corvetta svedese, 372 t, CODAG su 3 assi (2 MTU 16V396 e una Allison 570), 32 nodi	acustica.toml: 35: Swedish corvette, 372 t, CODAG on 3 shafts (2 MTU 16V396 and one Allison 570), 32 knots
+acustica.toml: 35: fregata norvegese (Dealey modificata), 1.760 t, turbina a vapore su 1 asse, 20.000 shp, 25 nodi	acustica.toml: 35: Norwegian frigate (modified Dealey), 1,760 t, steam turbine on 1 shaft, 20,000 shp, 25 knots
+acustica.toml: 35: portaerei a vapore, 8 caldaie e 4 assi, 280.000 shp, 32 nodi; sopra la Nimitz (caldaie, ventilatori, pompe)	acustica.toml: 35: steam carrier, 8 boilers and 4 shafts, 280,000 shp, 32 knots; above the Nimitz (boilers, blowers, pumps)
+acustica.toml: 688: BQQ-5 attivo, ~3,5 kHz, SL 220-230	acustica.toml: 688: BQQ-5 active, ~3.5 kHz, SL 220-230
+acustica.toml: 688: sfera BQS-13 del BQQ-5 in passivo a bassa frequenza (FAS) con il LOFAR; sorda oltre 20-25 kn	acustica.toml: 688: BQS-13 sphere of the BQQ-5, passive low frequency (FAS) with LOFAR; deaf above 20-25 kn
+acustica.toml: AQS-13B (SH-3H): ~10 kHz, >= 211 dB, 3,5 o 35 ms (17 §6.4, §8.3 [MILAQS13B])	acustica.toml: AQS-13B (SH-3H): ~10 kHz, >= 211 dB, 3.5 or 35 ms (17 §6.4, §8.3 [MILAQS13B])
+acustica.toml: AQS-13B in passivo: banda stretta a 10 kHz, solo contro la cavitazione vicina (17 §6.4)	acustica.toml: AQS-13B passive: narrow band at 10 kHz, only against nearby cavitation (17 §6.4)
+acustica.toml: AQS-13F (SH-60F): 215 dB come nella tabella dell'asimmetria (17 §8.3)	acustica.toml: AQS-13F (SH-60F): 215 dB as in the asymmetry table (17 §8.3)
+acustica.toml: AQS-13F in passivo (17 §6.4)	acustica.toml: AQS-13F passive (17 §6.4)
+acustica.toml: FFG-7: SQS-56, 6,8-8,2 kHz (banda di 10 kHz), SL 220-225	acustica.toml: FFG-7: SQS-56, 6.8-8.2 kHz (10 kHz band), SL 220-225
+acustica.toml: SQS-53 attivo, ~3 kHz, SL 235 nominale (02 §1.5)	acustica.toml: SQS-53 active, ~3 kHz, nominal SL 235 (02 §1.5)
+acustica.toml: STIMA: AGI Okean, diesel da 540 CV; in deriva il solo generatore (kit, extracted/navi/agi)	acustica.toml: ESTIMATE: Okean AGI, 540 hp diesel; drifting, generator only (kit, extracted/navi/agi)
+acustica.toml: STIMA: base galleggiante Progetto 1886, 141 m e 9.650 t, due diesel su 2 assi, 17 nodi (kit, extracted/navi/ugra); fra le combattenti diesel e i mercantili	acustica.toml: ESTIMATE: Project 1886 submarine tender, 141 m and 9,650 t, two diesels on 2 shafts, 17 knots (kit, extracted/navi/ugra); between diesel combatants and merchants
+acustica.toml: STIMA: motocannoniera norvegese Hauk, 36,5 m e 148 t, due diesel veloci su 2 assi, 34 nodi (kit, extracted/navi/hauk)	acustica.toml: ESTIMATE: Norwegian gunboat Hauk, 36.5 m and 148 t, two high-speed diesels on 2 shafts, 34 knots (kit, extracted/navi/hauk)
+acustica.toml: STIMA: peschereccio a rampa poppiera, diesel da 4000 CV, passo variabile; al lavoro a 2-5,5 kn (kit, extracted/navi/peschereccio)	acustica.toml: ESTIMATE: stern trawler, 4000 hp diesel, controllable pitch; working at 2-5.5 kn (kit, extracted/navi/peschereccio)
+acustica.toml: VGS-2 (Ka-25): STIMA	acustica.toml: VGS-2 (Ka-25): ESTIMATE
+acustica.toml: VGS-2 in passivo: STIMA	acustica.toml: VGS-2 passive: ESTIMATE
+acustica.toml: VGS-3 (Ka-27PL): l'attivo solo con un contatto (17 §6.5); frequenza e SL STIMA	acustica.toml: VGS-3 (Ka-27PL): active only with a contact (17 §6.5); frequency and SL ESTIMATE
+acustica.toml: VGS-3 in passivo: un giro <= 30 s per 3-10 min (17 §6.5); bande STIMA	acustica.toml: VGS-3 passive: one sweep <= 30 s over 3-10 min (17 §6.5); bands ESTIMATE
+acustica.toml: WLR-9: intercettazione degli impulsi attivi (contro-scoperta, 02 §5.3); idrofoni a larga apertura, nessun guadagno d'antenna (06 §2: STIMA)	acustica.toml: WLR-9: active ping intercept (counter-detection, 02 §5.3); wide-aperture hydrophones, no array gain (06 §2: ESTIMATE)
+acustica.toml: nave: sonar di prua in passivo (SQS-53/26); LOFAR grossolano (1 Hz, 30 s: STIMA, come i sonobe di prima generazione)	acustica.toml: ship: bow sonar in passive (SQS-53/26); coarse LOFAR (1 Hz, 30 s: ESTIMATE, like first-generation sonobuoys)
+acustica.toml: navi sovietiche: MG-332 Titan-2 e simili, 3-8 kHz	acustica.toml: Soviet ships: MG-332 Titan-2 and similar, 3-8 kHz
+acustica.toml: schiera trainata TB-16, apertura 73 m; inutilizzabile oltre 15-18 kn; cieca in virata oltre 0,3 gradi/s, poi si raddrizza in 2 min (docs/07 §3.4); endfire verso il battello cieco	acustica.toml: TB-16 towed array, 73 m aperture; unusable above 15-18 kn; blind when turning faster than 0.3 deg/s, then straightens out in 2 min (docs/07 §3.4); endfire toward the boat is blind
+aereo	aircraft
+agguato	ambush
+alta per i toni	high for the tones
+alta per la cadenza	high for the cadence
+ancorata: libera un siluro Mk 46 al passaggio di un sottomarino	moored: releases a Mk 46 torpedo when a submarine passes
+annulla	cancels
+annulla l'eliminazione, o torna al menu	cancels the deletion, or returns to the menu
+annulla l'ultimo intervento dato dal pannello: la partita si rigioca dall'inizio senza	undoes the last intervention given from the panel: the game is replayed from the start without it
+antinave	antiship
+antisom	ASW
+applica il carico scelto	applies the selected loadout
+apre l'editor sulla riga scelta; su un vetrino pronto, le sue regolazioni	opens the editor on the selected row; on a ready-made slide, its settings
+apre l'elenco dei carichi per compito (anche col clic sul pulsante del carico): frecce e Invio o il clic sulla riga lo applicano, Esc o un clic fuori chiudono senza cambiare	opens the list of loadouts by mission (also by clicking the loadout button): the arrow keys and Enter or a click on the row apply it, Esc or a click outside close it without changes
+apre l'indice delle sezioni; dall'indice, apre la sezione scelta	opens the section index; from the index, opens the selected section
+apre la missione generata nell'editor	opens the generated mission in the editor
+apre la voce del riferimento con quel numero	opens the entry of the reference with that number
+apre o chiude gli ordini a telescrivente	opens or closes the teletype orders
+arma	weapon
+arma di un'unita' ostile al giocatore (verso chiunque)	weapon of a unit hostile to the player (at anyone)
+arma ostile diretta sul giocatore finita senza colpirlo	hostile weapon aimed at the player that ended without hitting it
+arma senza firma	weapon with no signature
+armi	weapons
+armi tipiche	typical weapons
+arriva prima del proietto	arrives before the shell
+artiglieria	gunnery
+asw_aereo.toml: §2.1b (autonomia 3,5-4,5 h nelle fonti, STIMA)	asw_aereo.toml: §2.1b (endurance 3.5-4.5 h in the sources, ESTIMATE)
+asw_aereo.toml: §6.8 (1,5 h a 100 km, 1 h a 200 km)	asw_aereo.toml: §6.8 (1.5 h at 100 km, 1 h at 200 km)
+asw_aereo.toml: §6.8 (7 h a 1000 km, 3 h a 2200 km)	asw_aereo.toml: §6.8 (7 h at 1000 km, 3 h at 2200 km)
+asw_aereo.toml: §6.8 (8 h a 2000 km, 2 h a 4000 km)	asw_aereo.toml: §6.8 (8 h at 2000 km, 2 h at 4000 km)
+asw_aereo.toml: §6.8 [CALC] da [RUDZIS]	asw_aereo.toml: §6.8 [CALC] from [RUDZIS]
+asw_aereo.toml: §6.8 [CALC] su [FASP3]	asw_aereo.toml: §6.8 [CALC] on [FASP3]
+attacco terra	land attack
+avvia la partita senza giocatore	starts the game with no player
+barriera	barrier
+basi	bases
+boa ostile entro 2 nm dal giocatore	hostile buoy within 2 nm of the player
+cancella l'ultima lettera	deletes the last letter
+cancella l'ultima lettera del nome	deletes the last letter of the name
+cancella l'ultimo carattere	deletes the last character
+cantiere	construction
+capitano di corvetta	Lieutenant Commander
+capitano di fregata	Commander
+capitano di vascello	Captain
+carriera	career
+carta d'epoca o fondale vero (anche `[` e `]`, dove la tastiera li ha); ogni riga delle opzioni si può anche cliccare	period chart or true bathymetry (also `[` and `]`, where the keyboard has them); every options row can also be clicked
+carta: minuti +1; Armi dell'Enhanced: valore successivo. Su tastiera italiana AltGr++	chart: minutes +1; Enhanced Weapons: next value. On an Italian keyboard AltGr++
+carta: minuti -1; Armi dell'Enhanced: valore precedente. Su tastiera italiana AltGr+è	chart: minutes -1; Enhanced Weapons: previous value. On an Italian keyboard AltGr+è
+cavitazione del giocatore (313)	the player's cavitation (313)
+cerca di nuovo le copie	searches for copies again
+chiude il debriefing	closes the debriefing
+chiude il replay	closes the replay
+chiude l'indice; se no torna alla voce di prima; dalla prima, esce dal Museo	closes the index; otherwise back to the previous entry; from the first one, leaves the Museum
+circa 100 Hz del rotore di coda	about 100 Hz from the tail rotor
+circa 95 Hz del rotore di coda	about 95 Hz from the tail rotor
+civile	civilian
+classe senza firma: SSN medio	class with no signature: medium SSN
+classe senza firma: fregata senza Masker	class with no signature: frigate without Masker
+classico: 1,5× o 6×; Enhanced, dalle altre stazioni: l'ingrandimento successivo	Classic: 1.5× or 6×; Enhanced, from other stations: next magnification
+classico: CERCA; Enhanced: la testa attiva	Classic: SEARCH; Enhanced: active seeker
+classico: DETONATE; Enhanced: lo spegnimento	Classic: DETONATE; Enhanced: shutdown
+classico: i suoni senza i campioni, come Ctrl-N nel 1989; Enhanced, Alfa: il Tan	Classic: sound without samples, like Ctrl-N in 1989; Enhanced, Alfa: the Tan
+classico: i suoni spenti o accesi, come Ctrl-Q nel 1989	Classic: sound off or on, like Ctrl-Q in 1989
+classico: lo sfondo uniforme; Enhanced: lo stile della carta	Classic: plain background; Enhanced: chart style
+classico: periscopio, antenna, messaggio precedente e successivo	Classic: periscope, antenna, previous and next message
+climatologia per teatro e mese del meteo dinamico	per-theater, per-month climatology for the dynamic weather
+colpi rapidi che rallentano: un'elica ha colpito qualcosa	rapid bangs that slow down: a propeller has hit something
+colpo d'acqua e bolle, spesso al cambio di guardia	water slug and bubbles, often at the change of the watch
+colpo diretto o schegge sul giocatore, uno per proietto: classe_arma = pezzo, valore = calibro mm, codice = sparo	direct hit or splinters on the player, one per shell: `classe_arma` = gun, `valore` = caliber in mm, `codice` = round
+colpo forte e grave con la risonanza del tubo (~55 Hz): lancio	loud, low thump with the tube resonance (~55 Hz): launch
+colpo metallico e ronzio idraulico: la porta si apre o si chiude	metallic clunk and hydraulic hum: the door is opening or closing
+colpo metallico forte e cupo, poi lo scafo che risuona: due scafi si sono toccati	loud, dull metallic bang, then the hull ringing: two hulls have touched
+colpo metallico isolato: indisciplina a bordo	isolated metallic bang: poor discipline aboard
+colpo secco e grave da un rilevamento qualsiasi, spesso 3-5 colpi in mezzo secondo	sharp, low bang from any bearing, often 3-5 bangs within half a second
+colpo secco in superficie	sharp crack at the surface
+colpo singolo a 25, 150 o 400 m	single bang at 25, 150 or 400 m
+colpo violento, poi le pulsazioni della bolla	violent bang, then the bubble pulses
+comando	command
+come la cannonata, piu' debole: il suono entra in acqua solo sotto lo scoppio (finestra di Snell)	like the gun report, but weaker: the sound enters the water only beneath the burst (Snell's window)
+compilata nel gioco: i file di dati	compiled into the game: the data files
+compilata nel gioco: la musica FM dal vivo (nucleo/musica_fm); negli strumenti, l'analisi della musica originale	compiled into the game: the live FM music (nucleo/musica_fm); in the tools, the analysis of the original music
+compilata nel gioco: la proiezione dei teatri per l'importatore dei file originali (scaricata da https://github.com/OSGeo/PROJ, tag 9.8.1, src/geodesic.c e geodesic.h, il 19/11/2026)	compiled into the game: the theater projection for the importer of the original files (downloaded from https://github.com/OSGeo/PROJ, tag 9.8.1, src/geodesic.c and geodesic.h, on 11/19/2026)
+compilata nel gioco: le missioni	compiled into the game: the missions
+composte per il progetto e dichiarate CC0 (musiche_fm.py, timbri_fm.py); nessun tema o banco d'epoca copiato	composed for the project and released as CC0 (musiche_fm.py, timbri_fm.py); no period theme or patch bank copied
+con gli ordini aperti, la pagina precedente o seguente («(SEGUE) n/m», «(FINE)»)	with the orders open, the previous or next page (“(CONTINUED) n/m”, “(END)”)
+conferma della disposizione delle alette di coda a croce e della presa anulare	confirms the cruciform tail fins and the ring intake
+consultata	consulted
+coordinate STIMA	coordinates ESTIMATE
+costa	coast
+costiero	coastal
+crack corto e secco, senza bolla: esplosione in superficie	short, dry crack, no bubble: surface explosion
+crea la carriera	creates the career
+crostaceo	crustacean
+data/missioni/SCENE3B.lua (testo del briefing); dossier 10 radio §5.4	data/missioni/SCENE3B.lua (briefing text); dossier 10 radio §5.4
+dati via Open-Meteo.com	data via Open-Meteo.com
+derivata	derived
+destra la mette (in rastrelliera, nei pozzi o fra le esche), sinistra la toglie	Right adds it (to the racks, the VLS tubes or the decoys), Left removes it
+digita un codice: partita, missione rapida o sandbox (§11.4, §12.7)	type a code: game, quick mission or sandbox (§11.4, §12.7)
+diporto	recreational
+docs/10_danni_affondamento_esplosioni.md §10.3 punto 2, §10.6	docs/10_danni_affondamento_esplosioni.md §10.3 item 2, §10.6
+docs/10_danni_affondamento_esplosioni.md §10.3 punto 5	docs/10_danni_affondamento_esplosioni.md §10.3 item 5
+docs/10_danni_affondamento_esplosioni.md §10.3 punto 5, §10.7	docs/10_danni_affondamento_esplosioni.md §10.3 item 5, §10.7
+docs/ricerca/35 (bassa): 400 mm, 1975; il resto STIMA	docs/ricerca/35 (low): 400 mm, 1975; the rest ESTIMATE
+docs/ricerca/38 (media); acquisizione STIMA	docs/ricerca/38 (medium); acquisition ESTIMATE
+doctest	doctest
+dopo l'urto entrambi sanno, chiunque fosse il piu' silenzioso	after the impact both know, whichever was the quieter
+doppio	double
+dossier 01 §2.1 e tabella dei sonar [FAS688]	dossier 01 §2.1 and sonar table [FAS688]
+dossier 01 §5.1 (media); anno di servizio STIMA	dossier 01 §5.1 (medium); service year ESTIMATE
+dossier 01 §6.1 (alta); segui-scia	dossier 01 §6.1 (high); wake-homing
+dossier 01 §6.1 (media)	dossier 01 §6.1 (medium)
+dossier 01 §6.1 (media); bassa velocita' STIMA	dossier 01 §6.1 (medium); low speed ESTIMATE
+dossier 01 §6.1 (media); marginale nel 1989	dossier 01 §6.1 (medium); marginal in 1989
+dossier 01 §6.1 (media); non in servizio nel 1989	dossier 01 §6.1 (medium); not in service in 1989
+dossier 01 §6.1 (media); testa e filo STIMA	dossier 01 §6.1 (medium); seeker and wire ESTIMATE
+dossier 01 §6.2 (alta)	dossier 01 §6.2 (high)
+dossier 03 §0 (errori storico-geografici, punto 1)	dossier 03 §0 (historical and geographic errors, item 1)
+dossier 03 §0 (manuale, cap. 3)	dossier 03 §0 (manual, ch. 3)
+dossier 03 §A2; dossier 09 (rumore per teatro)	dossier 03 §A2; dossier 09 (noise by theater)
+dossier 03 §A3 (fonte amatoriale, da verificare)	dossier 03 §A3 (amateur source, to be verified)
+dossier 03 §A3 (posizione dell'isola)	dossier 03 §A3 (position of the island)
+dossier 03 §A7; dossier 09 (sorgenti di rumore)	dossier 03 §A7; dossier 09 (noise sources)
+dossier 04 (tabella delle schiere) [FAS-TB16]; dossier 01 §2.1	dossier 04 (array table) [FAS-TB16]; dossier 01 §2.1
+dossier 05 §5.1 e §5.3; livello STIMA (piu' rumorosa del battello); batteria termica 6-45 min nelle fonti: STIMA 10 min	dossier 05 §5.1 and §5.3; level ESTIMATE (louder than the boat); thermal battery 6-45 min in the sources: ESTIMATE 10 min
+dossier 05 §5.2 e §7 [KREM]	dossier 05 §5.2 and §7 [KREM]
+dossier 14 §1.3 e §4.2	dossier 14 §1.3 and §4.2
+dossier 14 §2.1 e §5.1	dossier 14 §2.1 and §5.1
+dossier 14 §2.12 [AMPMR2] [WFPMR2]: raggio 200 m in un settore di 160 gradi verso l'alto, fondali 200-1000 m, mina a 200-400 m; quota ed errore del razzo STIMA	dossier 14 §2.12 [AMPMR2] [WFPMR2]: radius 200 m in a 160-degree upward sector, water depths 200-1000 m, mine at 200-400 m; rocket depth and error ESTIMATE
+dossier 14 §2.12 [RuPMR1] [AMPMR2]: carica 200 kg, bersagli 30-400 m; raggio meta' di quello della PMR-2, fondali come la PMR-2, quota ed errore del razzo STIMA	dossier 14 §2.12 [RuPMR1] [AMPMR2]: 200 kg charge, targets at 30-400 m; radius half that of the PMR-2, water depths as for the PMR-2, rocket depth and error ESTIMATE
+dossier 14 §2.12 [WPMDT] [AMMDT]: 600 kg, raggio 50 m, fondali fino a 50 m; minimo STIMA	dossier 14 §2.12 [WPMDT] [AMMDT]: 600 kg, radius 50 m, water depth up to 50 m; minimum ESTIMATE
+dossier 14 §2.6 (corsa 13 km, testata 150 kg); raggio, profondita' e velocita' STIMA	dossier 14 §2.6 (13 km run, 150 kg warhead); radius, depth and speed ESTIMATE
+dossier 14 §2.7 (Mk 46 in un contenitore ormeggiato); raggio e profondita' STIMA	dossier 14 §2.7 (Mk 46 in a moored capsule); radius and depth ESTIMATE
+dossier 14 §2.9 (bassa); quota e testa STIMA	dossier 14 §2.9 (low); depth and seeker ESTIMATE
+dossier 14 §2.9 (media); quota e testa STIMA	dossier 14 §2.9 (medium); depth and seeker ESTIMATE
+dossier 17 §6.7 (alta per peso e autoguida); velocita, portata, testata e anno STIMA	dossier 17 §6.7 (high for weight and homing); speed, range, warhead and year ESTIMATE
+dossier 17 §6.7 (alta/media); testata e acquisizione STIMA	dossier 17 §6.7 (high/medium); warhead and acquisition ESTIMATE
+dossier 17 §6.7 (media); portata, testata e acquisizione STIMA	dossier 17 §6.7 (medium); range, warhead and acquisition ESTIMATE
+dossier 21 §3 (tabella dei teatri)	dossier 21 §3 (theater table)
+due tracce si sono scambiate in un incrocio (verita'): unita' = ora, altra = prima	two tracks swapped at a crossing (truth): `unita` = now, `altra` = before
+durata del contatto oltre 800 (categoria) e oltre 1400 (classe), o il giocatore	contact duration over 800 (category) and over 1,400 (class), or the player
+ecoscandaglio	echo sounder
+effetti di bordo e della sala radio	shipboard and radio room effects
+effetti di bordo senza una registrazione vera	shipboard effects with no real recording
+elaborati nei fondali, nelle carte, nei profili del suono e nel meteo del gioco	processed into the seabeds, charts, sound profiles and weather of the game
+elaborazione del progetto dai dati di batimetria e oceanografia, che hanno le loro voci	the project's processing of the bathymetry and oceanography data, which have their own entries
+elaborazione del progetto: ogni immagine ha anche la voce della sua foto, con la licenza di quella	the project's processing: each image also has the entry of its photo, with that photo's license
+elicottero	helicopter
+elimina la carriera del comandante scelto: una prima volta chiede conferma, la seconda è definitiva (anche coi tasti del piede); Esc la annulla	deletes the selected captain's career: the first time it asks for confirmation, the second is final (also with the footer buttons); Esc cancels it
+emettitori.toml (dossier 11 §1 e §6.4)	emettitori.toml (dossier 11 §1 and §6.4)
+esami guardia	watch-standing exams
+esca	decoy
+esca acustica a quota fissa, elica intubata	fixed-depth acoustic decoy, ducted propeller
+esca che disturba o imita la firma del battello	decoy that jams or mimics the boat's signature
+esca semovente da tubo: imita rumore ed eco del battello e si allontana	tube-launched self-propelled decoy: mimics the boat's noise and echo and moves away
+esca semovente da tubo: imita rumore ed eco del sottomarino fino a 250 m	tube-launched self-propelled decoy: mimics the submarine's noise and echo down to 250 m
+esca_mobile	mobile decoy
+esce dal gioco	exits the game
+esce; mentre si scrive il percorso, torna all'elenco; dopo il rapporto, riprova	exits; while typing the path, back to the list; after the report, retries
+esplosione	explosion
+esplosiva	explosive charge
+esplosivo	explosive
+esporta il pacchetto da scambiare	exports the package for sharing
+ferma o riprende	pauses or resumes
+filoguidato, poi testa attiva o passiva	wire-guided, then active or passive homing
+filoguidato, testa attiva o passiva	wire-guided, active or passive homing
+filoguidato, testa attiva o passiva a scansione elettronica	wire-guided, electronically steered active or passive seeker
+fine: esito della missione (codice >= 100 dell'originale)	end: the mission outcome (`codice` >= 100 in the original)
+foto del Type 18: valore = rilevamento vero, livello = indice dell'ingrandimento	Type 18 photo: `valore` = true bearing, `livello` = magnification index
+fruscio con molte righe strette: risonanze dello scafo che si riempie	rushing noise with many narrow lines: resonances of the flooding hull
+fulmine	lightning
+geodesic (PROJ 9.8.1, GeographicLib 2.2)	geodesic (PROJ 9.8.1, GeographicLib 2.2)
+geometria del progetto; le tessiture fotografiche hanno la voce della loro foto	the project's geometry; the photographic textures have the entry of their photo
+germania	Germany
+ghiaccio	ice
+gioca la missione; sulla riga del codice, digita un codice	plays the mission; on the code row, type a code
+gioca subito la missione salvata, senza aprire l'editor; su un vetrino pronto, le sue regolazioni	plays the saved mission at once, without opening the editor; on a ready-made slide, its settings
+gira la pagina del testo («(SEGUE) 1/3»)	turns the text page (“(CONTINUED) 1/3”)
+gli obiettivi e il comandante IA delle missioni originali (servono solo con le missioni importate)	the objectives and the AI captain of the original missions (needed only with the imported missions)
+gorgoglio di 20-30 s: un tubo si prepara	gurgling for 20-30 s: a tube is being readied
+guardiamarina	Ensign
+harpoon	Harpoon
+i dati del motore	the engine data
+i due tasti del piede: indietro (o il debriefing) e avanti (o fine)	the two footer buttons: back (or the debriefing) and forward (or end)
+i quattro tasti del piede (Esc, R, P, E); una riga dell'elenco va a quell'evento; trascinare sposta la carta	the four footer buttons (Esc, R, P, E); a list row goes to that event; dragging pans the chart
+i riconoscimenti del comandante o quelli globali	the captain's achievements or the global ones
+i tasti del piede: indietro, replay, pagina prima e dopo	the footer buttons: back, replay, previous and next page
+i tasti di manovra	the ship control keys
+i teatri	the theaters
+il battello del giocatore va ai posti di combattimento (livello 1) o torna alla condizione normale (0); classe_arma = la causa (siluro, lancio, contatto, normale)	the player's boat goes to battle stations (`livello` 1) or returns to the normal condition (0); `classe_arma` = the cause (`siluro`, `lancio`, `contatto`, `normale`)
+il battello: 688 a sinistra, Alfa a destra (se la missione li ha tutti e due)	the boat: 688 on the left, Alfa on the right (if the mission has both)
+il campo seguente o precedente (anche su e giù; sinistra e destra cambiano la scelta; ogni casella si clicca)	the next or previous field (also Up and Down; Left and Right change the choice; every box can be clicked)
+il campo: nome, marina, carriera breve o completa, indulgenza	the field: name, navy, short or full career, leniency
+il carico successivo	the next loadout
+il cartellino precedente o successivo	the previous or next name card
+il compartimento dei tubi allagato o esploso: le armi a bordo sono perse	the tube compartment flooded or blown up: the weapons aboard are lost
+il fascicolo del comandante	the captain's service record
+il giocatore (o una sua boa) ha trasmesso	the player (or one of its buoys) has transmitted
+il giocatore ha colpito un amico o un neutrale	the player has hit a friendly or a neutral
+il giocatore ha un contatto nuovo (la prima volta per unita')	the player has a new contact (the first time for each unit)
+il giocatore nelle acque di un altro paese (codice = indice), livello 1 all'uscita	the player in another country's waters (`codice` = index), `livello` 1 on leaving
+il giocatore sente il ping di un sonar a immersione	the player hears the ping of a dipping sonar
+il gioco in inglese (Lingua / Language)	the game in English (Lingua / Language)
+il gruppo d'autenticazione verificato: giusta = autentico (falso: riconosciuto non autentico)	the authentication group checked: `giusta` = authentic (false: recognized as not authentic)
+il medaglione	the medallion
+il modo di gioco: Enhanced o classico (anche col clic sul primo tasto in alto); la scelta resta nelle preferenze	game mode: Enhanced or Classic (also by clicking the first button at the top); the choice is kept in the preferences
+il nemico ci ha localizzati (o rilevati) dopo una trasmissione	the enemy has located (or detected) us after a transmission
+il nome	the name
+il pannello a sinistra (classico) o a destra (Enhanced)	the left panel (Classic) or the right one (Enhanced)
+il pannello degli interventi del vetrino di Dio (§12.5): il gruppo, l'intervento, l'unità o il punto (un clic sulla carta), i parametri, quando; Tab scorre, le frecce cambiano il valore, Invio sceglie, Esc torna indietro (dal primo passo chiude il pannello)	the God's-eye slide interventions panel (§12.5): the group, the intervention, the unit or the point (a click on the chart), the parameters, when; Tab cycles, the arrow keys change the value, Enter selects, Esc goes back (from the first step it closes the panel)
+il parametro sopra o sotto	the parameter above or below
+il percorso: le lettere lo scrivono, Backspace cancella	the path: letters type it, Backspace deletes
+il primo colpo caduto entro 50 m dal giocatore: valore = distanza	the first round falling within 50 m of the player: `valore` = range
+il primo contatto visibile di un'IA su un'unita' ostile: unita' = chi scopre	an AI's first visible contact on a hostile unit: `unita` = the one who detects
+il primo minuto	the first minute
+il replay completo	the full replay
+il report o le imprese	the report or the feats
+il sonarista dell'equipaggio: nessuno, recluta, medio, esperto	the crew's sonar operator: none, recruit, average, expert
+il sonarista di un'IA classifica: unita' = chi ascolta, altra = la sorgente vera, classe_creduta, giusta; livello = confidenza (1 POSSUB, 2 PROBSUB, 3 CERTSUB)	an AI's sonar operator classifies: `unita` = the listener, `altra` = the true source, `classe_creduta`, `giusta`; `livello` = confidence (1 POSSUB, 2 PROBSUB, 3 CERTSUB)
+il teatro successivo o precedente; dalle imprese, torna alle statistiche	the next or previous theater; from the feats, back to the statistics
+il testo	the text
+il testo dei PDF del manuale (Regular, Italic, Bold, BoldItalic)	the text of the manual PDFs (Regular, Italic, Bold, BoldItalic)
+il valore del parametro; sulla riga del seme, un seme nuovo	the parameter value; on the seed row, a new seed
+il vetrino di Dio (docs/28): unita' = quella toccata, codice = id dell'intervento, classe_arma = il tipo, livello 1 applicato, 2 finito, 3 fallito; noto falso (lo spettatore lo vede, le parti no)	the God's-eye slide (docs/28): `unita` = the one touched, `codice` = id of the intervention, `classe_arma` = the type, `livello` 1 applied, 2 finished, 3 failed; `noto` false (the spectator sees it, the sides do not)
+il video d'apertura: sempre, la prima volta, mai (§1.5)	the intro video: always, the first time, never (§1.5)
+immagini generate con PixelLab, di chi le genera e distribuibili (termini del 30/10/2026, sez. 1.3 e 3.3); citazione non obbligatoria ma data; vietato usarle per addestrare altri modelli senza permesso di PixelLab; dettagli in data/motore/immagini/pixellab/CREDITI.md	images generated with PixelLab, owned by whoever generates them and distributable (terms of 10/30/2026, sec. 1.3 and 3.3); credit not required but given; not to be used to train other models without PixelLab's permission; details in data/motore/immagini/pixellab
+importa dalla copia con quel numero	imports from the copy with that number
+importa dalla copia scelta (o dal percorso scritto); alla fine, gioca	imports from the selected copy (or the typed path); at the end, plays
+importa un pacchetto	imports a package
+impreparato	unprepared
+impronte SHA-256 dei file attesi e dei file letti (non contengono le opere); le traduzioni italiane dei testi del 1989 come patch legata all'impronta dell'inglese della copia del giocatore (D1 del 18/11/2026); nessun testo inglese dell'originale	SHA-256 fingerprints of the expected and read files (they contain none of the works); the Italian translations of the 1989 texts as a patch tied to the fingerprint of the English in the player's copy (D1 of 11/18/2026); no English text from the original
+in crisi, un atto ostile porta in guerra due parti: unita' = chi l'ha fatto, altra = su chi; codice = lato provocato, livello = lato che provoca; classe_arma = lancio, colpo, salva	in a crisis, a hostile act takes two sides to war: `unita` = the one who did it, `altra` = on whom; `codice` = provoked side, `livello` = provoking side; `classe_arma` = `lancio`, `colpo`, `salva`
+in mare	puts to sea
+in mare; con degli avvisi chiede conferma (Invio parte, Esc resta)	puts to sea; with warnings, asks for confirmation (Enter sails, Esc stays)
+incendio spento o falla tamponata	fire out or leak plugged
+incorporato nei PDF del manuale	embedded in the manual PDFs
+incorporato nei PDF del manuale (Serif solo per le lettere greche)	embedded in the manual PDFs (Serif only for Greek letters)
+incorporato nei PDF del manuale: la licenza va con i PDF	embedded in the manual PDFs: the license goes with the PDFs
+incorporato nel PDF del volume 2 (riferimento)	embedded in the PDF of volume 2 (reference)
+inerziale, TERCOM e DSMAC	inertial, TERCOM and DSMAC
+inerziale, radar attivo in banda J; capsula dal tubo	inertial, J-band active radar; capsule launched from the tube
+inerziale, radar attivo, volo radente	inertial, active radar, sea-skimming
+inerziale; capsula, poi siluro leggero Mk 50 a paracadute	inertial; capsule, then Mk 50 lightweight torpedo by parachute
+ingrandisce o riduce la carta	zooms the chart in or out
+italiano o inglese	Italian or English
+l'albo d'onore	the honor roll
+l'albo dei comandanti	the Captains' Roster
+l'allarme dell'intercettatore che sale: codice 1 siluro in acqua, 2 in acquisizione	the intercept receiver's alarm going up: `codice` 1 torpedo in the water, 2 in acquisition
+l'allerta cambia: codice = lato (8 usa, 16 urss, 0 neutrali), valore = di prima, livello = nuovo, classe_arma = causa; unita' = chi l'ha vissuto (la sua formazione), -1 la forza intera	the alert changes: `codice` = side (8 usa, 16 urss, 0 neutrals), `valore` = before, `livello` = new, `classe_arma` = cause; `unita` = the one that went through it (its formation), -1 the whole force
+l'arma del deposito	the weapon in the depot
+l'evento precedente o successivo	the previous or next event
+l'evento precedente o successivo del registro filtrato (tenuto, continua); dopo l'ultimo si torna al vivo	the previous or next event in the filtered log (held, it repeats); after the last one, back to live
+l'evento successivo o precedente	the next or previous event
+l'evento successivo; dall'esito, il rapporto ACINT (se c'è) o chiude	the next event; from the outcome, the ACINT report (if any) or closes
+l'immagine successiva o precedente della voce	the entry's next or previous image
+l'importatore rifa' dalla copia del giocatore i file del 1989 che il pacchetto base non contiene	the importer rebuilds from the player's copy the 1989 files that the base package does not contain
+l'intervento del vetrino di Dio successivo (i triangoli magenta sopra la linea del tempo)	the next God's-eye slide intervention (the magenta triangles above the timeline)
+l'unità successiva o precedente (le armi no)	the next or previous unit (not weapons)
+la bacheca dei riconoscimenti (senza un comandante scelto, i globali)	the achievement board (with no captain selected, the global one)
+la carta segue l'unità scelta	the chart follows the selected unit
+la carta si sposta più in fretta	the chart pans faster
+la centrale (F9) e i ritratti di albo, fascicolo e cerimonie	the control room (F9) and the portraits in the roster, service record and ceremonies
+la copia del gioco nell'elenco di quelle trovate	the game copy in the list of those found
+la dotazione dell'originale	the original's default load
+la fila sopra o sotto	the row above or below
+la finestra di sistema per scegliere la cartella del gioco	the system dialog to choose the game folder
+la lettura: la verità o il quadro del comandante	the view: the truth or the captain's picture
+la lettura: la verità, il quadro della NATO, il quadro del Patto, il quadro dell'unità scelta; il filtro del registro segue la parte	the view: the truth, the NATO picture, the Pact picture, the selected unit's picture; the log filter follows the side
+la licenza va inclusa con i binari	the license must be included with the binaries
+la lingua del gioco, italiano o inglese (Lingua / Language): resta nelle preferenze	the game language, Italian or English (Lingua / Language): it is kept in the preferences
+la mette in quel tubo, o la toglie se c'è già	loads it into that tube, or removes it if it is already there
+la missione di quella riga	the mission on that row
+la missione scelta: apre il briefing	the selected mission: opens the briefing
+la missione sopra o sotto	the mission above or below
+la musica del menu: il tema dell'Enhanced in FM o con l'MT-32 (i WAV resi dalle ROM dell'utente, dove ci sono), i titoli del 1989 in AdLib, Tandy o Covox, o spenta (§1.6)	menu music: the Enhanced theme in FM or with the MT-32 (WAVs rendered from the user's ROMs, where present), the 1989 titles in AdLib, Tandy or Covox, or off (§1.6)
+la pagina precedente; dalla prima, torna al debriefing	the previous page; from the first one, back to the debriefing
+la pagina successiva	the next page
+la pagina successiva (rapporto, decorazioni, promozioni); dall'ultima, chiude	the next page (report, decorations, promotions); from the last one, closes
+la pagina: 1 le statistiche, 2 le imprese	the page: 1 statistics, 2 feats
+la pagina: copertina, stato di servizio, note caratteristiche, decorazioni, provvedimenti	the page: cover, service history, fitness reports, decorations, disciplinary actions
+la pagina: esiti, per parte, istogrammi	the page: outcomes, by side, histograms
+la riga	the row
+la riga: missione nuova, da una originale, i vetrini pronti dell'IA (in verde, §12.8), le missioni salvate	the row: new mission, from an original, the ready-made AI slides (in green, §12.8), the saved missions
+la sala siluri: il carico (cap. 6)	the torpedo room: the loadout (ch. 6)
+la sandbox, il vetrino dell'IA, sulla missione scelta: le regolazioni, poi la partita senza giocatore (§12); nella scheda editor vale come G	the sandbox, the AI on a slide, on the selected mission: the settings, then the game with no player (§12); on the editor tab it works like G
+la scheda successiva o precedente	the next or previous tab
+la scheda successiva: missioni originali, missione rapida, editor	the next tab: original missions, quick mission, editor
+la scheda: migliori missioni, migliori carriere, comandanti storici	the tab: best missions, best careers, historical captains
+la scheda: missione, unità, rotte, zone, obiettivi, regole, briefing, prova (cap. 11)	the tab: mission, units, routes, zones, objectives, rules, briefing, test (ch. 11)
+la scheda: tattici, stealth, tecnici, storici, carriera, editor, nascosti	the tab: tactical, stealth, technical, historical, career, editor, hidden
+la seconda pagina, gli interventi programmati del vetrino di Dio (anche col clic sulla scheda in alto a destra); Tab o Esc tornano alle regolazioni	the second page, the God's-eye slide's scheduled interventions (also by clicking the tab at top right); Tab or Esc go back to the settings
+la sezione accanto, una per pressione; dopo l'ultima si torna alla prima	the adjacent section, one per keypress; after the last one, back to the first
+la stazione (cap. 2); chiude anche la scelta del bersaglio	the station (ch. 2); also closes target selection
+la telescrivente scrive sei volte più in fretta	the teletype prints six times faster
+la testa fuori oltre 30 s in una guardata: valore = secondi	head up for over 30 s in one look: `valore` = seconds
+la verità (le unità com'erano davvero, gli eventi non noti allora) o il quadro di bordo	the truth (units as they really were, events not known at the time) or the shipboard picture
+la voce (tenuto, scorre); nell'indice, la sezione	the entry (held, it scrolls); in the index, the section
+lancio	launch
+lancio contro le regole d'ingaggio o in una zona protetta	launch against the rules of engagement or in a protected area
+lascia la partita (col pannello aperto, torna indietro nel pannello)	leaves the game (with the panel open, goes back within the panel)
+lastroni che si sfregano e si piegano (pressione), Oceano Australe; credito come chiede la licenza	slabs rubbing and buckling (pressure), Southern Ocean; credited as the license requires
+le ROM dell'MT-32 restano dell'utente, fuori dal progetto	the MT-32 ROMs remain the user's, outside the project
+le foto delle voci del Museo	the photos of the Museum entries
+le frecce	the arrow keys
+le gambe di TMA di un sottomarino dell'IA: unita' = chi, altra = il bersaglio, livello = gambe fatte; codice 0 gamba nuova, 1 soluzione, 2 rinuncia	an AI submarine's TMA legs: `unita` = who, `altra` = the target, `livello` = legs run; `codice` 0 new leg, 1 solution, 2 gave up
+le luci di navigazione d'un'unita' cambiano (docs/27): valore = lo stato (luci::Stato)	a unit's navigation lights change (docs/27): `valore` = the state (luci::Stato)
+le statistiche cumulate (senza un comandante scelto, le globali)	cumulative statistics (with no captain selected, the global ones)
+le statistiche della missione	the mission statistics
+le unita' al periscopio, nel Museo e nella fisica dei danni	the units in the periscope, in the Museum and in the damage physics
+legge il codice: una rapida va alla sua scheda, una partita parte subito, un codice sandbox riapre le regolazioni già compilate	reads the code: a quick mission goes to its tab, a game starts at once, a sandbox code reopens the settings already filled in
+lettere	letters
+lettere, cifre e trattini del codice	the code's letters, digits and hyphens
+libmt32emu (Munt) 2.8.3	libmt32emu (Munt) 2.8.3
+lineare	line array
+lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza (§4.3)	stadimeter; with split-image rangefinders, opens the ghost image, then reads the range (§4.3)
+marcatori	markers
+media per l'esistenza, STIMA per i livelli	medium for existence, ESTIMATE for the levels
+media-bassa	medium-low
+messaggio radio che porta un obiettivo (`da_radio` nel file degli obiettivi)	radio message that carries an objective (`da_radio` in the objectives file)
+meteo	weather
+meteo del teatro e della stagione, o fisso	weather for the theater and season, or fixed
+meteo del teatro e della stagione, o mare 3 e sereno	weather for the theater and season, or sea state 3 and clear
+mette in carica il comandante scelto; sul cartellino vuoto, una carriera nuova. Nel modulo: il campo seguente; sull'ultimo apre il fascicolo	puts the selected captain in command; on the empty card, a new career. In the form: the next field; on the last one, opens the service record
+militare	warship
+mina	mine
+mina da fondo acustico-induttiva, fino a 50 m di fondale	acoustic-induction bottom mine, in water up to 50 m deep
+mina mobile: corre fino a 13 km, poi si posa sul fondo	mobile mine: runs up to 13 km, then settles on the bottom
+mina-razzo antisom ormeggiata a 200-400 m: razzo a 80-100 m/s, attacco in 7 s al piu'	ASW rocket mine moored at 200-400 m: rocket at 80-100 m/s, attack in 7 s at most
+mina-razzo antisom ormeggiata: lancia un razzo subacqueo contro un sottomarino sopra di lei	moored ASW rocket mine: fires an underwater rocket at a submarine passing above it
+missioni e contenuti dell'Enhanced	missions and content of the Enhanced
+misticeto	baleen whale
+mk48	Mk 48
+montato su	mounted on
+musica delle schermate (nucleo/musica_fm)	screen music (nucleo/musica_fm)
+musica delle schermate con l'uscita MT-32	screen music with the MT-32 output
+nascosto	hidden
+nato	NATO
+navigazione incerta: classe_arma = tipo del punto nave; giusta = fatto; valore = spostamento della stima (m); distanza_m = sigma dopo (m); codice = MotivoPuntoNave se non fatto	uncertain navigation: `classe_arma` = type of fix; `giusta` = done; `valore` = shift of the estimate (m); `distanza_m` = sigma after (m); `codice` = MotivoPuntoNave if not done
+navigazione: perfetta, realistica, o realistica col GPS 1990+ (cap. 5)	navigation: perfect, realistic, or realistic with GPS 1990+ (ch. 5)
+nel pacchetto (lib/libSDL3.so.0): finestra, ingresso, audio	in the package (lib/libSDL3.so.0): window, input, audio
+nel pacchetto (lib/libsndio.so.7): dipendenza di SDL3	in the package (lib/libsndio.so.7): an SDL3 dependency
+nel piede delle imprese: il report o indietro	in the feats footer: the report or back
+nel quadro di una parte, la verità delle altre in grigio sotto, per confronto	in one side's picture, the truth of the others grayed underneath, for comparison
+nella scheda unità toglie l'unità scelta; nella scheda rotte, l'ultimo punto	on the units tab, removes the selected unit; on the routes tab, the last point
+nelle note caratteristiche: il replay della missione scelta, se c'è	in the fitness reports: the replay of the selected mission, if any
+nemici (ASW aereo e cannoni): facile, normale, realistico, minaccia percepita	enemies (air ASW and guns): easy, normal, realistic, perceived threat
+nessuna fonte esterna: tracciato 5x7 disegnato a mano, alla Hershey	no external source: 5x7 strokes drawn by hand, after Hershey
+nessuna traccia: dura troppo poco; con un temporale vicino, altri colpi da direzioni diverse	no track: too short; with a thunderstorm nearby, more bangs from different directions
+non distribuita	not distributed
+norvegia	Norway
+odontoceto	toothed whale
+pace (fase 4 D): due navi di parti diverse sotto i 1000 yd: unita', altra; valore = m	peace (phase 4 D): two ships of different sides inside 1,000 yd: `unita`, `altra`; `valore` = m
+passaggio ravvicinato: valore = distanza fra gli scafi, codice 1 se lo sapevamo	close pass: `valore` = distance between the hulls, `codice` 1 if we knew about it
+per parte: scorre la tabella; istogrammi: il numero da mostrare	by side: scrolls the table; histograms: the quantity to show
+periscopi	periscopes
+pesca	fishing
+pesce	fish
+petroliera	tanker
+petrolio	oil
+ping a larga banda FM	broadband FM ping
+ping acuto che accelera man mano che il siluro si avvicina	high-pitched ping that speeds up as the torpedo closes
+ping del giocatore	the player's ping
+ping nemico che arriva al giocatore (312)	enemy ping reaching the player (312)
+pinnipede	pinniped
+pochi secondi, Doppler +-5 Hz	a few seconds, Doppler +-5 Hz
+portacontainer	container ship
+portata da	carried by
+portata da (tipica)	carried by (typical)
+posizioni in lunghezza di presa anulare, cono centrale, ali e alette; forme in pianta. Disegno stilizzato: larghezze e aperture non usate	positions along the length of the ring intake, center cone, wings and fins; plan shapes. Stylized drawing: widths and spans not used
+pubblico dominio (17 U.S.C. §105)	public domain (17 U.S.C. §105)
+pubblico dominio (rilasciato dall'autore)	public domain (released by the author)
+pubblico dominio presunto (sito federale NOAA senza credito per il clip, 17 U.S.C. §105)	presumed public domain (NOAA federal site with no credit for the clip, 17 U.S.C. §105)
+quattro UH-60 in passaggio	four UH-60s passing
+quattro UH-60 in passaggio; credito come chiede la licenza	four UH-60s passing; credited as the license requires
+r7 §1.2 e §6.2 (risonanza c/4L con L ~7 m); STIMA, udibile a 10-40 km	r7 §1.2 and §6.2 (c/4L resonance with L ~7 m); ESTIMATE, audible at 10-40 km
+r7 §1.2 e §6.2; livello STIMA	r7 §1.2 and §6.2; level ESTIMATE
+r7 §1.3: 195-210 dB molto incerti (STIMA)	r7 §1.3: 195-210 dB, very uncertain (ESTIMATE)
+r7 §1.3; STIMA	r7 §1.3; ESTIMATE
+r7 §2.4 e §6.3; STIMA	r7 §2.4 and §6.3; ESTIMATE
+r7 §2.5 e §6.2; STIMA	r7 §2.5 and §6.2; ESTIMATE
+r7 §3.1 (Cole, Willis, dossier 07 §1); taratura STIMA	r7 §3.1 (Cole, Willis, dossier 07 §1); calibration ESTIMATE
+r7 §3.2: la prima bolla ~14 dB sotto l'urto	r7 §3.2: the first bubble ~14 dB below the shock
+r7 §4.1 (Thresher a ~30 nmi) e §6.2; STIMA	r7 §4.1 (Thresher at ~30 nmi) and §6.2; ESTIMATE
+r7 §4.1-4.2 (Scorpion: 17 eventi in 200 s); STIMA	r7 §4.1-4.2 (Scorpion: 17 events in 200 s); ESTIMATE
+r7 §4.3 (MOL Comfort, CTBTO); livelli STIMA	r7 §4.3 (MOL Comfort, CTBTO); levels ESTIMATE
+r7 §4.3 ([Bry18]: oltre 100 righe nel LOFAR); frequenze e livelli STIMA	r7 §4.3 ([Bry18]: over 100 lines on the LOFAR); frequencies and levels ESTIMATE
+r7 §5 e §6.2; STIMA	r7 §5 and §6.2; ESTIMATE
+r7 §6.2 (bolle di Minnaert); STIMA	r7 §6.2 (Minnaert bubbles); ESTIMATE
+r7 §6.2; STIMA	r7 §6.2; ESTIMATE
+r7 §6.3; STIMA	r7 §6.3; ESTIMATE
+raddoppia o dimezza la compressione del tempo, fino a 256×	doubles or halves time compression, up to 256×
+raddoppia o dimezza la velocità	doubles or halves the speed
+radio/ e asw/ aggiungono alle missioni originali contenuti scritti dal progetto; non contengono testi del 1989	radio/ and asw/ add content written by the project to the original missions; they contain no 1989 texts
+rapporti di DanniSottomarini sul giocatore	DanniSottomarini reports on the player
+raro: un contatto o un sospetto	rare: a contact or a suspicion
+razzo antisom dal tubo, carica di profondita'	tube-launched ASW rocket, depth charge
+reattore del giocatore fermo	the player's reactor shut down
+regolare	regular
+rifiuta la missione e torna alla scelta della missione	declines the mission and returns to mission selection
+riprende la missione da quell'istante	resumes the mission from that moment
+riprende la missione dall'evento scelto (Invio conferma, Esc annulla)	resumes the mission from the selected event (Enter confirms, Esc cancels)
+ronzio di micro-scoppi per 1-3 s: AK-630	buzz of micro-bursts for 1-3 s: AK-630
+rotella	mouse wheel
+ruggito a larga banda di 2 s: missile da sottomarino	2 s broadband roar: submarine-launched missile
+ruggito di 30 s con bolle grosse: risalita d'emergenza	30 s roar with large bubbles: emergency surfacing
+rumore di superficie localizzato entro 0,5-1 nm	localized surface noise within 0.5-1 nm
+salta di 30 s indietro o avanti (tenuto, continua)	jumps 30 s back or forward (held, it repeats)
+salva	saves
+salva e prova in mare (prima vanno corretti gli errori)	saves and tests at sea (errors must be fixed first)
+sandbox: il comandante IA del battello cambia fase: classe_arma = fase (transito, pattuglia, tma, attacco, difesa, punto_nave, ritirata), classe_creduta = motivo, altra = il contatto su cui lavora	sandbox: the boat's AI captain changes phase: `classe_arma` = phase (`transito`, `pattuglia`, `tma`, `attacco`, `difesa`, `punto_nave`, `ritirata`), `classe_creduta` = reason, `altra` = the contact it is working on
+saturazione	saturation
+scafo	hull
+sceglie il pannello, un secondo clic conferma; i tasti del piede	selects the panel, a second click confirms; the footer buttons
+sceglie il parametro; nel piede gioca o esce	selects the parameter; in the footer, plays or exits
+sceglie l'arma del deposito; nel piede i pulsanti; nell'elenco, la riga	selects the weapon in the depot; in the footer, the buttons; in the list, the row
+sceglie la missione nella colonna del battello; sulle linguette la scheda; nel piede conferma o esce	selects the mission in the boat's column; on the tab labels, the tab; in the footer, confirms or exits
+sceglie la riga, un secondo clic cambia il valore; nel piede avvia (a destra), fa la serie (al centro) o torna indietro (a sinistra)	selects the row, a second click changes the value; in the footer, starts (right), runs the series (center) or goes back (left)
+sceglie la riga, un secondo clic la apre; nel piede apre o esce	selects the row, a second click opens it; in the footer, opens or exits
+sceglie la scheda dalla linguetta	selects the tab from its label
+sceglie la scheda o il medaglione; i tasti del piede: indietro, comandante o globali, scheda successiva	selects the tab or the medallion; the footer buttons: back, captain or global, next tab
+sceglie un cartellino, un secondo clic come Invio; nel piede: menu, albo d'onore (fascicolo con un comandante), statistiche, Invio	selects a card, a second click works like Enter; in the footer: menu, honor roll (service record with a captain), statistics, Enter
+schianti cupi uno dopo l'altro, sempre piu' profondi	dull crashes one after another, ever deeper
+schianto squillante di lamiera: una vela, un timone o un albero colpiti	ringing crash of plating: a sail, a rudder or a mast struck
+schiocco pirotecnico in superficie, 20-60 s dopo il lancio	pyrotechnic pop at the surface, 20-60 s after launch
+scoppio breve e acuto, poi il fischio che sale: siluro in acqua	short, sharp bang, then the rising whine: torpedo in the water
+scorre il registro	scrolls the roll
+scorre il testo; nelle note caratteristiche, la missione sopra o sotto	scrolls the text; in the fitness reports, the mission above or below
+scorre la tabella	scrolls the table
+scritti dal progetto: i numeri vengono dai dossier di docs/ricerca, con la fonte per campo	written by the project: the numbers come from the dossiers in docs/ricerca, with the source per field
+scritti dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; le citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del 18/11/2026: nel pacchetto base)	written by the project: they summarize briefings and victory conditions and cite the script labels; quotes from the 1989 briefings are a few words long, with the paragraph reference (D2 of 11/18/2026: in the base package)
+scrive a mano il percorso della cartella o dello zip	types the folder or zip path by hand
+sea_lance	Sea Lance
+segnale	signal
+segui-scia, immune alle esche	wake-homing, immune to decoys
+sensori	sensors
+sfera	sphere
+sibilo, poi un colpo secco	hiss, then a sharp bang
+silenzio a bordo, con la ricarica realistica (cap. 6)	rig for ultra-quiet, with realistic reloading (ch. 6)
+siluri	torpedoes
+siluro, missile, esca, boa; missile del modello: livello = taglia della scatola + 1 (1 piccola, 2 media, 3 grande), codice = modo (0 RBL, 1 BOL)	torpedo, missile, decoy, buoy; model missile: `livello` = box size + 1 (1 small, 2 medium, 3 large), `codice` = mode (0 RBL, 1 BOL)
+singolo	single
+sintesi, nessuna fonte esterna	synthesis, no external source
+sismica	seismic
+sndio 1.10	sndio 1.10
+solo consultazione per le misure del profilo (posizione e quota di vela, carenatura, timone; profilo dello scafo); NON proiettato sugli sprite	consulted only for the profile measurements (sail position and height, fairing, rudder; hull profile); NOT projected on the sprites
+solo il tratto 18-32,5 s: il segnale a 391 Hz senza voce (la voce del file dice «this is a drill»)	only the 18-32.5 s stretch: the 391 Hz signal without the voice (the voice in the file says "this is a drill")
+solo le prove: non entra nel gioco ne' nel pacchetto	tests only: not in the game or the package
+solo lo strumento tools/mt32, che rende i brani MT-32: non entra nel gioco ne' nel pacchetto	only the tools/mt32 tool, which renders the MT-32 tracks: not in the game or the package
+sopra la carta la ingrandisce o la riduce, attorno al punto sotto il cursore	over the chart, zooms it in or out around the point under the cursor
+sopra la carta la ingrandisce o la riduce, attorno al punto sotto il cursore; trascinare sposta la carta	over the chart, zooms it in or out around the point under the cursor; dragging pans the chart
+sottotenente di vascello	Lieutenant (junior grade)
+spostano la carta (Maiusc più veloce); col puntatore sulle schede, su e giù scorrono	pan the chart (Shift faster); with the pointer over the tabs, Up and Down scroll
+spostano la carta (con gli ordini chiusi)	pan the chart (with the orders closed)
+stazioni 1989 o moderne (§1.4)	1989 or modern stations (§1.4)
+stazioni della Fase 3 (dossier 19)	the Phase 3 stations (dossier 19)
+storico	historical
+strappi, colpi e lamiere per 5-10 minuti	tearing, bangs and plating for 5-10 minutes
+stridio metallico continuo dopo il colpo (K-407 e Grayling, 1993)	continuous metallic screech after the bang (K-407 and Grayling, 1993)
+sulla carta aggiunge (unità, punto di rotta, zona, centro dell'obiettivo); nelle schede cambia il campo all'indietro	on the chart, adds (unit, waypoint, zone, objective center); in the tabs, cycles the field backward
+sulla carta sceglie (trascinare sposta l'unità, la zona o la carta); nelle schede cambia il campo in avanti; negli avvisi mostra l'unità; nel piede: indietro, salva, esporta, prova in mare	on the chart, selects (dragging moves the unit, the zone or the chart); in the tabs, cycles the field forward; in the warnings, shows the unit; in the footer: back, save, export, test at sea
+sulla carta: il teatro successivo; nel piede: altro teatro (dalle imprese: le statistiche) o indietro	on the map: the next theater; in the footer: another theater (from the feats: the statistics) or back
+sulla linea del tempo, guarda indietro a quell'istante (ADESSO torna al vivo); sulla riga in alto del registro, il filtro per parte (a sinistra) e per tipo (a destra); ADESSO a destra nella fascia del tempo e i tre tasti del piede (FINE, CONFRONTO, ADESSO); su una riga del registro, la carta va all'evento e sceglie l'unità; sul titolo della scheda, segue l'unità; trascinare sposta la carta	on the timeline, looks back to that moment (NOW returns to live); on the top row of the log, the filter by side (left) and by type (right); NOW at the right of the time strip and the three footer buttons (END, COMPARE, NOW); on a log row, the chart goes to the event and selects the unit; on the card title, follows the unit; dragging pans the chart
+sulla linea del tempo, quell'istante; SEGUI torna a seguire il battello; trascinare sposta la carta	on the timeline, that moment; FOLLOW goes back to following the boat; dragging pans the chart
+sulla riga «da una originale»: quale missione convertire	on the “from an original” row: which mission to convert
+sulle linguette, la pagina; nel piede, la pagina seguente o indietro; negli istogrammi, su una barra di partita, il suo replay	on the tab labels, the page; in the footer, the next page or back; in the histograms, on a game's bar, its replay
+sulle linguette, la scheda; su una riga con l'ora, il replay da quell'istante	on the tab labels, the tab; on a row with a time, the replay from that moment
+supercavitante a razzo, non guidato	rocket-propelled supercavitating, unguided
+svezia	Sweden
+svuota	empties everything
+tattico	tactical
+teatro	theater
+tecnico	technical
+tenente di vascello	Lieutenant
+tenuto con G: l'intervento precedente	held with G: the previous intervention
+tenuto mentre si clicca una riga del registro: anche il tempo va a quell'evento	held while clicking a log row: time also jumps to that event
+tessitura della libreria di campioni (R4/R5), sbiancata e ricolorata dal modello	texture of the sample library (R4/R5), bleached and recolored from the model
+testa attiva o passiva	active or passive homing
+testa passiva	passive homing
+testo completo della licenza e delle note in tools/deps/soundfont/MuseScore_General_License.md	full text of the license and notes in tools/deps/soundfont/MuseScore_General_License.md
+tomahawk	Tomahawk
+toml++ 3.4.0	toml++ 3.4.0
+tonfo	splash
+tonfo breve senza esplosione: colpo d'esercitazione o rimbalzo	short splash with no explosion: practice round or ricochet
+tonfo forte, dopo 5-10 s il motore e la testa: siluro in acqua	loud splash, after 5-10 s the motor and the seeker: torpedo in the water
+tonfo sordo e ritmico alla cadenza del pezzo: la nave sta sparando	dull, rhythmic thud at the gun's rate of fire: the ship is firing
+tonfo, poi 1-3 min di silenzio e i ping	splash, then 1-3 min of silence and the pings
+toni a ~3 kHz per 45-120 s: attacco simulato o codice d'ordine	tones at ~3 kHz for 45-120 s: simulated attack or order code
+tools/pipeline/teatri.yaml (latitudine); longitudine STIMA	tools/pipeline/teatri.yaml (latitude); longitude ESTIMATE
+tools/pipeline/teatri.yaml (latitudine, controllata sulla heightmap, docs/02_pipeline_dati.md); longitudine STIMA	tools/pipeline/teatri.yaml (latitude, checked against the heightmap, docs/02_pipeline_dati.md); longitude ESTIMATE
+torna al briefing	back to the briefing
+torna al debriefing	back to the debriefing
+torna al menu; con modifiche non salvate, la prima volta avvisa	back to the menu; with unsaved changes, warns the first time
+torna al vivo dopo aver guardato indietro	back to live after looking back
+torna all'albo	back to the roster
+torna alla scelta della missione	back to mission selection
+torna alle regolazioni	back to the settings
+torna indietro	goes back
+traduzioni del progetto; l'interfaccia del Classico in inglese (classico.tsv) e' dell'originale	the project's translations; the English interface of the Classic (classico.tsv) belongs to the original
+trailer 01: tema «Tikhaya okhota» reso con FluidSynth	trailer 01: the "Tikhaya okhota" theme rendered with FluidSynth
+treno di colpi a 4 Hz	train of bangs at 4 Hz
+trilli discendenti sotto la banchisa artica; credito come chiede la licenza	descending trills under the Arctic pack ice; credited as the license requires
+turbofan: nessun tonale d'elica, soffio largo	turbofan: no propeller tonal, broad hiss
+tutte	all
+tutti gli eventi, o i soli momenti salienti	all events, or highlights only
+tutti i livelli, o nessuno	all layers, or none
+type53	Type 53
+un AOB al periscopio: unita' = il contatto, valore = errore in gradi dalla rotta vera	a periscope AOB: `unita` = the contact, `valore` = error in degrees from the true course
+un TLAM all'ora d'arrivo, la verita' (docs/21 §11.8): classe_arma = missione, classe_creduta = bersaglio, giusta = arrivato, valore = s di volo, pos = landfall o caduta; codice 1 se l'arrivo e' nella finestra (tot +- finestra_s); il giocatore lo sa solo dal BDA alla radio, piu' tardi	a TLAM at its time of arrival, the truth (docs/21 §11.8): `classe_arma` = mission, `classe_creduta` = target, `giusta` = arrived, `valore` = s of flight, `pos` = landfall or impact; `codice` 1 if the arrival is within the window (tot +- finestra_s); the player learns it only from the BDA on the radio, later
+un aereo e' passato nella finestra di Snell sopra il giocatore	an aircraft has passed through the Snell's window above the player
+un campo di mine ostili attraversato col BQS-15 acceso, senza danni	a hostile minefield crossed with the BQS-15 on, unharmed
+un fumogeno o un marcatore aereo in vista del periscopio	a smoke float or an air-dropped marker in periscope view
+un lancio di un'unita' dell'IA: unita' = lanciatore, altra = bersaglio, arma	a launch by an AI unit: `unita` = launcher, `altra` = target, `arma`
+un minuto, da 1:00 a 2:00 (il file intero e' di 9:37)	one minute, from 1:00 to 2:00 (the whole file is 9:37)
+un missile antinave che finisce senza impatto (docs/21 §11.9): unita' = il lanciatore, arma = il missile, classe_arma = la classe; codice 0 esaurito (combustibile o ricerca finita), 1 guasto in volo; valore = s di volo, pos = dove; noto falso (senza collegamento col missile nel 1989: semplicemente non arriva). Codice 2: fermato dalla difesa della nave (T13 del kit): altra = la nave, pos e quota (m sul mare) dello scoppio in aria, valore = kg d'esplosivo (0 inerte)	an antiship missile that ends without impact (docs/21 §11.9): `unita` = the launcher, `arma` = the missile, `classe_arma` = the class; `codice` 0 exhausted (fuel or search over), 1 in-flight failure; `valore` = s of flight, `pos` = where; `noto` false (no link with the missile in 1989: it simply does not arrive). `codice` 2: stopped by the ship's defenses (T13 of the kit): `altra` = the ship, `pos` and `quota` (m above the sea) of the air burst, `valore` = kg of explosive (0 inert)
+un ping dell'ecoscandaglio (quadro del fondale)	a fathometer ping (bottom display)
+un punto nave d'un sottomarino dell'IA (navigazione incerta): unita' = chi, valore = lo spostamento della stima (m), distanza_m = la sigma dopo, classe_arma = il tipo; noto falso	a fix by an AI submarine (uncertain navigation): `unita` = who, `valore` = the shift of the estimate (m), `distanza_m` = the sigma after, `classe_arma` = the type; `noto` false
+un rapporto di contatto fra unita' dell'IA (fase 3 B): unita' = chi riferisce, altra = su chi; codice = canale (0 formazione, 1 aereo-nave, 2 teatro, 3 broadcast ai sottomarini, 4 al giocatore), valore = ritardo s, giusta = arrivato	a contact report between AI units (phase 3 B): `unita` = the reporter, `altra` = on whom; `codice` = channel (0 formation, 1 air-ship, 2 theater, 3 submarine broadcast, 4 to the player), `valore` = delay in s, `giusta` = arrived
+un siluro del modello ha preso un'esca	a model torpedo has taken a decoy
+un sottomarino dell'IA lancia un'esca: unita' = il battello, arma = l'esca, classe_arma = adc_mk2 o mg74; noto se l'equipaggio ha un contatto sul battello	an AI submarine launches a decoy: `unita` = the boat, `arma` = the decoy, `classe_arma` = `adc_mk2` or `mg74`; `noto` if the crew has a contact on the boat
+un'IA aggancia un'unita' ostile (ENGAGE): unita' = chi attacca, altra = bersaglio	an AI engages a hostile unit (ENGAGE): `unita` = the attacker, `altra` = target
+un'IA attacca un'unita' della sua parte (fase 3 C): unita' = chi, altra = su chi, classe_arma = lancio, colpo, salva	an AI attacks a unit of its own side (phase 3 C): `unita` = who, `altra` = on whom, `classe_arma` = `lancio`, `colpo`, `salva`
+un'IA si allontana: unita' = chi, altra = da chi (il lanciatore, il siluro, l'altra unita', chi ha pingato); classe_arma = colpito, siluro, collisione, ping	an AI turns away: `unita` = who, `altra` = from whom (the launcher, the torpedo, the other unit, whoever pinged); `classe_arma` = `colpito`, `siluro`, `collisione`, `ping`
+un'arma da esercitazione a segno: unita' = la vittima, altra = il lanciatore	an exercise weapon hits: `unita` = the victim, `altra` = the launcher
+un'unita' ostile ha la posizione del giocatore (prima volta o dopo 10 minuti)	a hostile unit has the player's position (the first time or after 10 minutes)
+una lettura del telemetro del giocatore (docs/25 §3.3): unita' = il contatto, valore = la distanza letta, distanza_m = la vera, misura_m = l'altezza d'albero usata	a reading of the player's rangefinder (docs/25 §3.3): `unita` = the contact, `valore` = the range read, `distanza_m` = the true one, `misura_m` = the masthead height used
+una manovra d'evasione nuova di un sottomarino dell'IA (valore = quante finora)	a new evasive maneuver by an AI submarine (`valore` = how many so far)
+una nave apre il fuoco su un'unita' che non e' il giocatore: altra = bersaglio	a ship opens fire on a unit that is not the player: `altra` = target
+una nave apre il fuoco sul giocatore (codice 1: d'avvertimento)	a ship opens fire on the player (`codice` 1: warning shot)
+una nave dell'IA fila o recupera il VDS o la schiera (docs/ricerca/33): unita' = la nave, livello 1 filato (in quota) o 0 recuperato, valore = la quota (m; < 0 non ancora), classe_arma = il sistema; noto falso (il giocatore non lo vede)	an AI ship streams or retrieves its VDS or towed array (docs/ricerca/33): `unita` = the ship, `livello` 1 streamed (at depth) or 0 retrieved, `valore` = the depth (m; < 0 not yet), `classe_arma` = the system; `noto` false (the player does not see it)
+una reazione per situazione (fase 4 C): unita' = chi reagisce, altra = la causa (l'attaccato, l'affondato, il contatto); classe_arma = reazione (datum, tiene_sotto, allontana, ascolta, copre, cue, pedina); classe_creduta = ruolo (asw, nave, sottomarino, aereo); codice 0 scoperto, 1 attaccato, 2 affondato, 3 il pedinamento del giocatore fatto dallo script	a reaction by situation (phase 4 C): `unita` = the one reacting, `altra` = the cause (the attacked, the sunk, the contact); `classe_arma` = reaction (`datum`, `tiene_sotto`, `allontana`, `ascolta`, `copre`, `cue`, `pedina`); `classe_creduta` = role (`asw`, `nave`, `sottomarino`, `aereo`); `codice` 0 detected, 1 attacked, 2 sunk, 3 the trailing of the player done by the script
+una serie di 10 semi senza finestra, poi la sua schermata (§12.8)	a series of 10 seeds with no window, then its screen (§12.8)
+unita' distrutta (regola classica, fisica dei danni, urto col fondo)	unit destroyed (classic rules, damage physics, bottom impact)
+urto col fondo del giocatore	the player's bottom impact
+urto del giocatore: valore = energia normale (MJ), livello 1 se radente	the player's collision: `valore` = normal energy (MJ), `livello` 1 if glancing
+urto fra due unita' dell'IA: valore = energia normale (MJ)	collision between two AI units: `valore` = normal energy (MJ)
+va all'esito	goes to the outcome
+veterano	veteran
+vmf	VMF
+vsok	VSOK
+vulcano	volcano
+ymfm	ymfm
+zona protetta conosciuta	known protected area
+~10 kHz, ogni 6-10 s	~10 kHz, every 6-10 s
+~10 kHz, ogni 6-10 s, 3-6 ping poi silenzio	~10 kHz, every 6-10 s, 3-6 pings then silence
+~10 kHz, ogni 6-10 s: l'Hkp 4 svedese	~10 kHz, every 6-10 s: the Swedish Hkp 4
+~13 Hz, i due rotori in tandem a 3 pale	~13 Hz, the two 3-blade tandem rotors
+~13-14 Hz con i battimenti dei rotori coassiali	~13-14 Hz with the beating of the coaxial rotors
+~17 Hz del rotore principale	~17 Hz from the main rotor
+~20 Hz del rotore principale a 4 pale	~20 Hz from the 4-blade main rotor
+~21 Hz del rotore principale a 4 pale	~21 Hz from the 4-blade main rotor
+~49 e 98 Hz (eliche controrotanti)	~49 and 98 Hz (contra-rotating propellers)
+~70 Hz e armoniche	~70 Hz and harmonics
+§1.3 [alta]	§1.3 [high]
+§3.1 [alta]	§3.1 [high]
+§3.1 [media]	§3.1 [medium]
+§3.1; nastrino non descritto nel dossier	§3.1; ribbon not described in the dossier
+§3.2 [alta]	§3.2 [high]
+§3.2 [alta]; PROPOSTA per la guerra	§3.2 [high]; PROPOSED for wartime
+§3.2 [media]	§3.2 [medium]
+§3.2; colori da verificare	§3.2; colors to be verified
+§3.4 [alta]	§3.4 [high]
+§3.4 [media]	§3.4 [medium]
+§3.4; PROPOSTA per la guerra, nastrino da verificare	§3.4; PROPOSED for wartime, ribbon to be verified
+§3.4; dal 28/12/1988, nastrino da verificare	§3.4; since 28 Dec 1988, ribbon to be verified
+§3.5 [alta]	§3.5 [high]
+§3.7 PROPOSTA	§3.7 PROPOSED
+§3.7 PROPOSTA (senza nastrino)	§3.7 PROPOSED (no ribbon)
+«Contiene informazioni modificate del Copernicus Climate Change Service (1981-1990)»	"Contains modified Copernicus Climate Change Service information (1981-1990)"
+«singing sea ice», Oceano Australe; credito come chiede la licenza	"singing sea ice", Southern Ocean; credited as the license requires
+ausiliario	auxiliary	riga
+biologico	biological	riga
+diesel	diesel	riga
+elica	propeller	riga
+pompa	pump	riga
+rete	grid	riga
+riduttore	reduction gear	riga
+turbina	turbine	riga

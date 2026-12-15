@@ -1,4 +1,5 @@
 #include "missioni/missione.hpp"
+#include "nucleo/lingua.hpp"
 #include "missioni/asw_missione.hpp"
 #include "missioni/artiglieria_missione.hpp"
 #include "missioni/collisioni_missione.hpp"
@@ -974,7 +975,10 @@ Missione::Missione(const std::string& file, std::uint64_t seme, const LimitiScri
     }
     lua_pop(L_, 1);
     lua_getfield(L_, t, "titolo");
-    if (lua_istable(L_, -1)) titolo_ = campo_stringa(L_, lua_gettop(L_), "it", id_);
+    if (lua_istable(L_, -1)) {
+        titolo_ = campo_stringa(L_, lua_gettop(L_), "it", id_);
+        titolo_en_ = campo_stringa(L_, lua_gettop(L_), "en", titolo_);   // la traduzione inglese (titolo())
+    }
     lua_pop(L_, 1);
     lua_getfield(L_, t, "posa");
     if (lua_istable(L_, -1)) {
@@ -1350,7 +1354,10 @@ std::string Missione::testo_esito(int n) const {
     std::string s;
     if (lua_istable(L_, -1)) {
         lua_rawgeti(L_, -1, n);
-        if (lua_istable(L_, -1)) s = campo_stringa(L_, lua_gettop(L_), "it");
+        if (lua_istable(L_, -1)) {
+            s = campo_stringa(L_, lua_gettop(L_), "it");
+            if (inglese()) s = campo_stringa(L_, lua_gettop(L_), "en", s);   // nella lingua del gioco, con ricaduta
+        }
         lua_pop(L_, 1);
     }
     lua_pop(L_, 2);

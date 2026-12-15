@@ -17,7 +17,7 @@
 # che non ci siano ROM o brani MT-32 (tools/mt32/controlla_rom.py), file oltre i 50 MiB, eseguibili ELF o link.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/../.." && pwd)
-D=${1:-$HOME/Claude/688-attack-sub-enhanced}
+D=$(readlink -f "${1:-$HOME/Claude/688-attack-sub-enhanced}")   # la copia sta su Data, in ~/Claude c'e' il link (15/12/2026)
 case "$D" in "$R"|"$R"/*) echo "la copia non va dentro il progetto: $D"; exit 1;; esac
 mkdir -p "$D"
 
@@ -79,6 +79,8 @@ P /docs/immagini_readme/
 - /tools/manuale/figura_firma
 - /tools/manuale/sonda_schemi_boe
 - /tools/pdf/node_modules/
+- /tools/pdf/build/
+- /tools/pdf/build_en/
 - /tools/pdf/controllo/
 - /tools/toponimi/grezzi/naturalearth/
 - /tools/rilascio/crediti_scatti/
@@ -106,6 +108,7 @@ P /docs/immagini_readme/
 + /tools/schermate/***
 + /tools/rapide/***
 + /tools/importatore/***
++ /tools/lingua/***
 + /tools/radio/***
 + /tools/anteprime/***
 + /tools/toponimi/***

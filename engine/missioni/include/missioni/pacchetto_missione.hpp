@@ -33,7 +33,8 @@ struct EsitoImportazione {
     std::string sorgente;                     // il nome del file importato (per l'elenco del menu)
     std::string id, titolo, autore;
     std::filesystem::path file;               // il .lua scritto nella cartella delle importate
-    std::vector<std::string> problemi;        // perche' no (errori) o che cosa sapere (avvertimenti), in italiano
+    std::vector<std::string> problemi;        // perche' no (errori) o che cosa sapere (avvertimenti), nella lingua del gioco
+    bool modificato_a_mano = false;           // il codice del pacchetto non e' quello che scrive questo gioco (si rigenera)
     std::optional<ScenarioMissione> scenario;
 };
 

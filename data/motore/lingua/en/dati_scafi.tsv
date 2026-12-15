@@ -1,0 +1,10 @@
+# dati_scafi: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+locali	spaces
+macchine	machinery
+zavorra	ballast
+deposito	stowage
+batterie	battery
+reattore	reactor
+carico	cargo
+ala	wing

@@ -225,11 +225,14 @@ def voci_originale():
         return sorted(os.path.relpath(p, RADICE) for m in modelli for p in glob.glob(f'{RADICE}/{m}'))
     voce = dict(gruppo='asset dell\'originale', url='', licenza='proprietaria', attribuzione=True, condivisione=False,
                 uso='derivata', stato='proprietario', categoria='originale')
+    # testi/: anche messaggi_bordo_en.tsv (i messaggi del 1989 come in GAME.EXE, lo rifa' l'importatore); lingua/en/
+    # classico.tsv: l'interfaccia dei .CLS del 1989 per il Classico in inglese (non la rifa' l'importatore: nel pacchetto
+    # base il Classico in inglese usa per le etichette il catalogo del progetto)
     return [dict(voce, titolo='688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo',
                  file='extracted/raw/DISK1', autore=f'software di John W. Ratcliff, grafica di Michael Kosaka e Wilfredo J. '
                  f'Aguilar; {EA}', nota=NON_RIDISTRIBUIBILE,
                  derivati=rel('data/motore/font/originale.fnt', 'data/motore/immagini/MAIN.*', 'data/motore/immagini/TITLE.*',
-                              'data/motore/palette/*', 'data/motore/testi/*')),
+                              'data/motore/palette/*', 'data/motore/testi/*', 'data/motore/lingua/en/classico.tsv')),
             dict(voce, titolo='688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua', file='extracted/raw',
                  autore=f'John W. Ratcliff, Paul Grace e Randall Breen (progetto); {EA}', derivati=rel('data/missioni/SCENE*.lua'),
                  nota='Conversione degli scenari originali: stessi vincoli dei file da cui derivano'),
@@ -472,6 +475,10 @@ def voci_nostre():
                  nota='scritti dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; '
                       'le citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del '
                       '18/11/2026: nel pacchetto base)'),
+            dict(voce, titolo='Traduzione inglese: catalogo dei testi del motore e dei dati', file='tools/lingua/catalogo.py, '
+                 'docs/traduzione_en/convenzioni.md', uso='il gioco in inglese (Lingua / Language)',
+                 derivati=rel('data/motore/lingua/en/*.tsv', tranne=('data/motore/lingua/en/classico.tsv',)),
+                 nota='traduzioni del progetto; l\'interfaccia del Classico in inglese (classico.tsv) e\' dell\'originale'),
             dict(voce, titolo='Ricette dell\'importatore dei file originali: impronte attese, versioni note, traduzioni',
                  file='tools/importatore/prepara_ricette.py, docs/30_importatore_originale.md',
                  uso='l\'importatore rifa\' dalla copia del giocatore i file del 1989 che il pacchetto base non contiene',

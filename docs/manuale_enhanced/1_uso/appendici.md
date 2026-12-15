@@ -149,6 +149,7 @@ Le opzioni della partita e i tasti di passaggio valgono in tutte e tre le schede
 | `N` | navigazione: perfetta, realistica, o realistica col GPS 1990+ (cap. 5) |
 | `M` | la musica del menu: il tema dell'Enhanced in FM o con l'MT-32 (i WAV resi dalle ROM dell'utente, dove ci sono), i titoli del 1989 in AdLib, Tandy o Covox, o spenta (§1.6) |
 | `A` | il video d'apertura: sempre, la prima volta, mai (§1.5) |
+| `L` | la lingua del gioco, italiano o inglese (Lingua / Language): resta nelle preferenze |
 | `F1` | il Museo |
 | `C` | l'albo dei comandanti |
 

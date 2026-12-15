@@ -12,13 +12,23 @@
 #include "grafica/quadro.hpp"
 #include "grafica/simboli_carta.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
 namespace {
+// l'esito di una partita salvato nel file (il registro lo scrive in italiano: «Fine della missione (esito N)») nella
+// lingua del gioco; gli altri testi passano dal catalogo
+std::string esito_mostrato(const std::string& s) {
+    static const std::string inizio = "Fine della missione (esito ";
+    if (inglese() && s.rfind(inizio, 0) == 0 && s.size() > inizio.size() && s.back() == ')')
+        return trf("Fine della missione (esito {})", s.substr(inizio.size(), s.size() - inizio.size() - 1));
+    return tr(s);
+}
+
 
 constexpr int PIEDE_Y = 428;   // il piede comune: i due tasti a 450-476, larghi 308 da x 8 e 324
-const char* const LINGUETTE[] = {"1 ESITI", "2 PER PARTE", "3 ISTOGRAMMI"};
+const char* const LINGUETTE[] = {N_("1 ESITI"), N_("2 PER PARTE"), N_("3 ISTOGRAMMI")};
 
 // i testi sul fosforo (font a celle variabili, formato 2), come grafica/quadro
 int largo_q(const Font& f, std::string_view s) { return f.larghezza(s, 1, f.formato() == 2 ? f.spazio_predefinito() : 1, f.formato() != 2); }
@@ -39,34 +49,34 @@ struct VoceNome {
 };
 const std::vector<VoceNome>& voci() {
     static const std::vector<VoceNome> v = {
-        {"unita", {"UNITA'", "", 1.0}},
-        {"perse", {"PERSE", "", 1.0}},
-        {"inflitte", {"INFLITTE", "", 1.0}},
-        {"scambio", {"SCAMBIO", "", 1.0}},
-        {"scoperte", {"SCOPERTE FATTE", "", 1.0}},
-        {"scoperte_subite", {"SCOPERTE SUBITE", "", 1.0}},
-        {"ritardo_medio_s", {"RITARDO DI SCOPERTA", "s", 1.0}},
-        {"distanza_media_m", {"DISTANZA DI SCOPERTA", "km", 0.001}},
-        {"reazione_media_s", {"SCOPERTA - ALLERTA", "s", 1.0}},
-        {"ingaggio_medio_s", {"SCOPERTA - INGAGGIO", "s", 1.0}},
-        {"lancio_medio_s", {"SCOPERTA - LANCIO", "s", 1.0}},
-        {"gambe_medie", {"GAMBE DI TMA", "", 1.0}},
-        {"soluzione_media_s", {"TEMPO ALLA SOLUZIONE", "s", 1.0}},
-        {"errore_lancio_medio_m", {"ERRORE AL LANCIO", "m", 1.0}},
-        {"lanci", {"LANCI", "", 1.0}},
-        {"a_segno", {"A SEGNO", "", 1.0}},
-        {"esche", {"ESCHE", "", 1.0}},
-        {"esche_efficaci", {"ESCHE EFFICACI", "", 1.0}},
-        {"evasione_media_s", {"MINACCIA - EVASIONE", "s", 1.0}},
-        {"periscopio_medio_s", {"PERISCOPIO ALZATO", "s", 1.0}},
-        {"antenna_media_s", {"ANTENNA ALZATA", "s", 1.0}},
-        {"radar_medio_s", {"RADAR ACCESO", "s", 1.0}},
-        {"ping", {"PING", "", 1.0}},
-        {"radio", {"TRASMISSIONI RADIO", "", 1.0}},
-        {"contro_scoperte", {"CONTRO-SCOPERTE", "", 1.0}},
-        {"errore_nav_medio_m", {"ERRORE DI NAVIGAZIONE", "m", 1.0}},
-        {"errore_nav_max_m", {"ERRORE NAV. MASSIMO", "m", 1.0}},
-        {"punti_nave", {"PUNTI NAVE", "", 1.0}},
+        {"unita", {N_("UNITA'"), "", 1.0}},
+        {"perse", {N_("PERSE"), "", 1.0}},
+        {"inflitte", {N_("INFLITTE"), "", 1.0}},
+        {"scambio", {N_("SCAMBIO"), "", 1.0}},
+        {"scoperte", {N_("SCOPERTE FATTE"), "", 1.0}},
+        {"scoperte_subite", {N_("SCOPERTE SUBITE"), "", 1.0}},
+        {"ritardo_medio_s", {N_("RITARDO DI SCOPERTA"), "s", 1.0}},
+        {"distanza_media_m", {N_("DISTANZA DI SCOPERTA"), "km", 0.001}},
+        {"reazione_media_s", {N_("SCOPERTA - ALLERTA"), "s", 1.0}},
+        {"ingaggio_medio_s", {N_("SCOPERTA - INGAGGIO"), "s", 1.0}},
+        {"lancio_medio_s", {N_("SCOPERTA - LANCIO"), "s", 1.0}},
+        {"gambe_medie", {N_("GAMBE DI TMA"), "", 1.0}},
+        {"soluzione_media_s", {N_("TEMPO ALLA SOLUZIONE"), "s", 1.0}},
+        {"errore_lancio_medio_m", {N_("ERRORE AL LANCIO"), "m", 1.0}},
+        {"lanci", {N_("LANCI"), "", 1.0}},
+        {"a_segno", {N_("A SEGNO"), "", 1.0}},
+        {"esche", {N_("ESCHE"), "", 1.0}},
+        {"esche_efficaci", {N_("ESCHE EFFICACI"), "", 1.0}},
+        {"evasione_media_s", {N_("MINACCIA - EVASIONE"), "s", 1.0}},
+        {"periscopio_medio_s", {N_("PERISCOPIO ALZATO"), "s", 1.0}},
+        {"antenna_media_s", {N_("ANTENNA ALZATA"), "s", 1.0}},
+        {"radar_medio_s", {N_("RADAR ACCESO"), "s", 1.0}},
+        {"ping", {N_("PING"), "", 1.0}},
+        {"radio", {N_("TRASMISSIONI RADIO"), "", 1.0}},
+        {"contro_scoperte", {N_("CONTRO-SCOPERTE"), "", 1.0}},
+        {"errore_nav_medio_m", {N_("ERRORE DI NAVIGAZIONE"), "m", 1.0}},
+        {"errore_nav_max_m", {N_("ERRORE NAV. MASSIMO"), "m", 1.0}},
+        {"punti_nave", {N_("PUNTI NAVE"), "", 1.0}},
     };
     return v;
 }
@@ -77,13 +87,13 @@ Voce voce(const std::string& nome) {
 }
 std::string etichetta(const std::string& nome) {
     const Voce v = voce(nome);
-    if (v.etichetta) return v.etichetta;
+    if (v.etichetta) return tr(v.etichetta);
     std::string s = nome;
     for (auto& c : s) c = c == '_' ? ' ' : static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
 }
 // 0x18: la parte del luogo (M7, unita' con schieramento = 'luogo'), una terza parte armata solo nell'Enhanced
-const char* nome_parte(int p) { return p == 0x08 ? "NATO" : p == 0x10 ? "PATTO" : p == 0x18 ? "LUOGO" : "NEUTRALI"; }
+const char* nome_parte(int p) { return tr(p == 0x08 ? N_("NATO") : p == 0x10 ? N_("PATTO") : p == 0x18 ? N_("LUOGO") : N_("NEUTRALI")); }
 std::uint8_t colore_parte(int p) {   // sul fosforo: NATO ciano chiaro, Patto rosso chiaro, luogo giallo, neutrali verde chiaro
     return static_cast<std::uint8_t>(p == 0x08 ? colori::CIANO_CHIARO : p == 0x10 ? 12 : p == 0x18 ? colori::GIALLO : colori::VERDE_CHIARO);
 }
@@ -180,12 +190,13 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
     namespace g = grafici;
     namespace q = quadro;
     const Font& fg = fosforo_ ? *fosforo_ : f;
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - SERIE DELLA SANDBOX");
-    const std::string destra = std::to_string(s_.semi) + " PARTITE, SEMI " + std::to_string(s_.da) + "-" + std::to_string(s_.da + s_.semi - 1);
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - SERIE DELLA SANDBOX"));
+    const std::string destra = std::to_string(s_.semi) + tr(" PARTITE, SEMI ") + std::to_string(s_.da) + "-" + std::to_string(s_.da + s_.semi - 1);
     const Rettangolo a = q::schermo(t, {u.x, u.y, u.w, PIEDE_Y - 4 - u.y}, fg, maiu(s_.missione), destra);
     int y0 = a.y + 2;
     {
-        const std::vector<std::string> nomi(std::begin(LINGUETTE), std::end(LINGUETTE));
+        std::vector<std::string> nomi;
+        for (const char* l : LINGUETTE) nomi.push_back(tr(l));
         linguette_.clear();
         int x = a.x + 2;   // come quadro::linguette
         for (const auto& n : nomi) {
@@ -202,7 +213,8 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
         const EsitoSerie* m = nullptr;
         for (const auto& [codice, e] : s_.riassunto.esiti)
             if (!m || e.volte > m->volte) m = &e;
-        return m ? maiu(m->testo) + ": " + std::to_string(m->volte) + " SU " + std::to_string(s_.semi) : std::string("-");
+        // il testo dell'esito viene dalla missione (serie.toml, [esiti] testo): tradotto se il catalogo lo ha
+        return m ? maiu(esito_mostrato(m->testo)) + ": " + std::to_string(m->volte) + tr(" SU ") + std::to_string(s_.semi) : std::string("-");
     };
     std::vector<std::string> armi;
     for (const auto& [parte, voci_pk] : s_.riassunto.pk)
@@ -211,15 +223,15 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
     const auto pk = [&](int parte, const std::string& arma) {
         if (const auto ip = s_.riassunto.pk.find(parte); ip != s_.riassunto.pk.end())
             if (const auto ia = ip->second.find(arma); ia != ip->second.end())
-                return std::to_string(ia->second.first) + " SU " + std::to_string(ia->second.second);
+                return std::to_string(ia->second.first) + tr(" SU ") + std::to_string(ia->second.second);
         return std::string("-");
     };
     if (pagina_ == 0) {   // gli esiti
         std::vector<g::VoceEsito> v;
-        for (const auto& [codice, e] : s_.riassunto.esiti) v.push_back({codice, maiu(e.testo), e.volte});
+        for (const auto& [codice, e] : s_.riassunto.esiti) v.push_back({codice, maiu(esito_mostrato(e.testo)), e.volte});
         std::sort(v.begin(), v.end(), [](const g::VoceEsito& x, const g::VoceEsito& z) { return x.volte > z.volte; });
         int y = y0 + 4;
-        y += q::intestazione(t, a, y, fg, "COME SONO FINITE LE PARTITE");
+        y += q::intestazione(t, a, y, fg, tr("COME SONO FINITE LE PARTITE"));
         g::barre_esiti(t, f, {a.x + 6, y + 2, a.w - 12, 14 * std::max<int>(1, static_cast<int>(v.size()))}, v, fosforo(6), fosforo(6), fosforo(3));
         y += 14 * static_cast<int>(v.size()) + 14;
         // il Pk per classe d'arma, sommato sulle partite: a segno su lanciate, per parte
@@ -227,7 +239,7 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
             std::vector<int> col;
             std::vector<std::string> nomi;
             for (std::size_t j = 0; j < parti_.size(); ++j) col.push_back(200 + 150 * static_cast<int>(j)), nomi.push_back(nome_parte(parti_[j]));
-            y += q::intestazione(t, a, y, fg, "PK PER ARMA (A SEGNO SU LANCIATE)", col, nomi);
+            y += q::intestazione(t, a, y, fg, tr("PK PER ARMA (A SEGNO SU LANCIATE)"), col, nomi);
             for (const auto& arma : armi) {
                 if (y + 11 > fondo - 30) break;
                 std::vector<std::string> celle;
@@ -236,8 +248,8 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
                 y += 11;
             }
         }
-        if (!s_.codice.empty()) scrivi_q(t, fg, a.x + 4, fondo - 22, "CODICE " + s_.codice, fosforo(6));
-        if (!s_.data.empty()) scrivi_q(t, fg, a.x + 4, fondo - 11, "GIOCATA IL " + s_.data, fosforo(4));
+        if (!s_.codice.empty()) scrivi_q(t, fg, a.x + 4, fondo - 22, tr("CODICE ") + s_.codice, fosforo(6));
+        if (!s_.data.empty()) scrivi_q(t, fg, a.x + 4, fondo - 11, tr("GIOCATA IL ") + s_.data, fosforo(4));
     } else if (pagina_ == 1) {   // per parte: media +- scarto, la barra statistica, min-max; NATO e Patto sulla stessa scala
         // le colonne del kit: per parte il valore, la barra larga 80 e l'intervallo
         constexpr int XN = 150, BN = 236, RN = 322, XP = 374, BP = 460, RP = 546, BW = 80;
@@ -247,7 +259,7 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
         std::vector<int> col;
         for (std::size_t j = 0; j < parti_.size() && j < 2; ++j) col.push_back(xs[j][0]), col.push_back(xs[j][2]);
         int y = y0;
-        y += q::intestazione(t, a, y, fg, "MEDIA +- SCARTO", col, nomi);
+        y += q::intestazione(t, a, y, fg, tr("MEDIA +- SCARTO"), col, nomi);
         // in fondo la sintesi: l'esito, il Pk delle armi, il codice
         const int righe_sintesi = 2 + static_cast<int>(armi.size()) + (s_.codice.empty() ? 0 : 1);
         const int y_sintesi = fondo - righe_sintesi * 10 - 4;
@@ -285,8 +297,8 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
         std::vector<int> cs;
         std::vector<std::string> ns;
         for (std::size_t j = 0; j < parti_.size() && j < 2; ++j) cs.push_back(xs[j][0]), ns.push_back(nome_parte(parti_[j]));
-        ys += q::intestazione(t, a, ys, fg, "IN SINTESI (PAGINA 1)", cs, ns) - 5;
-        q::riga(t, a, ys, fg, "COME SONO FINITE", {XN}, {esito_frequente()});
+        ys += q::intestazione(t, a, ys, fg, tr("IN SINTESI (PAGINA 1)"), cs, ns) - 5;
+        q::riga(t, a, ys, fg, tr("COME SONO FINITE"), {XN}, {esito_frequente()});
         ys += 10;
         for (const auto& arma : armi) {
             std::vector<std::string> celle;
@@ -294,15 +306,15 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
             q::riga(t, a, ys, fg, "PK " + maiu(arma), cs, celle);
             ys += 10;
         }
-        if (!s_.codice.empty()) q::riga(t, a, ys, fg, "CODICE DELLA SERIE", {XN}, {s_.codice});
+        if (!s_.codice.empty()) q::riga(t, a, ys, fg, tr("CODICE DELLA SERIE"), {XN}, {s_.codice});
     } else {   // gli istogrammi del numero scelto e le partite
         if (numeri_.empty()) {
-            scrivi_q(t, fg, a.x + 6, y0 + 10, "NESSUN NUMERO NELLA SERIE", fosforo(4));
+            scrivi_q(t, fg, a.x + 6, y0 + 10, tr("NESSUN NUMERO NELLA SERIE"), fosforo(4));
         } else {
             const std::string& nome = numeri_[static_cast<std::size_t>(numero_)];
             const Voce v = voce(nome);
             int y = y0 + 2;
-            y += q::intestazione(t, a, y, fg, "< " + etichetta(nome) + " >   (FRECCE SU E GIU')");
+            y += q::intestazione(t, a, y, fg, "< " + etichetta(nome) + tr(" >   (FRECCE SU E GIU')"));
             const int wi = (a.w - 24) / 2;
             for (std::size_t j = 0; j < parti_.size() && j < 2; ++j) {
                 g::OpzioniIstogramma o;
@@ -316,7 +328,7 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
             y += 200;
             // una barra per partita, della prima parte (la NATO se c'e'): un clic apre il replay di quella partita
             const int p0 = parti_.empty() ? 0x08 : parti_.front();
-            y += q::intestazione(t, a, y, fg, std::string("LE PARTITE (") + nome_parte(p0) + ", CLIC: IL REPLAY)");
+            y += q::intestazione(t, a, y, fg, trf("LE PARTITE ({}, CLIC: IL REPLAY)", nome_parte(p0)));
             const auto vv = valori(p0, nome);
             const Rettangolo rb{a.x + 6, y + 2, a.w - 12, std::max(20, fondo - 14 - y - 2)};
             barre_ = g::barre_partite(t, rb, vv, colore_parte(p0));
@@ -329,12 +341,12 @@ void SchermataSerie::disegna(Tela& t, const Font& f) const {
                 if (z.w >= largo_q(fg, seme) + 2) scrivi_q(t, fg, z.x + (z.w - largo_q(fg, seme)) / 2, base + 3, seme, fosforo(4));
             }
             if (!barre_.empty() && barre_.front().w < 14 && !s_.partite.empty())   // troppo strette per i numeri: il primo e l'ultimo
-                scrivi_q(t, fg, a.x + 6, base + 3, "SEME " + std::to_string(s_.partite.front().seme) + " ... " + std::to_string(s_.partite.back().seme),
+                scrivi_q(t, fg, a.x + 6, base + 3, tr("SEME ") + std::to_string(s_.partite.front().seme) + " ... " + std::to_string(s_.partite.back().seme),
                          fosforo(4));
         }
     }
-    lamiera::piede(t, f, PIEDE_Y, "TAB PAGINA   FRECCE NUMERO O SCORRONO   CLIC SU UNA PARTITA: IL REPLAY",
-                   {{"TAB  PAGINA SEGUENTE", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+    lamiera::piede(t, f, PIEDE_Y, tr("TAB PAGINA   FRECCE NUMERO O SCORRONO   CLIC SU UNA PARTITA: IL REPLAY"),
+                   {{tr("TAB  PAGINA SEGUENTE"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
 }
 
 }  // namespace m688

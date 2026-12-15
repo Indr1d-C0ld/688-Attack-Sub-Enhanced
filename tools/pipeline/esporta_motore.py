@@ -599,6 +599,44 @@ def esporta_testi():
     open(f'{USCITA}/testi/messaggi_bordo.tsv', 'w').write('\n'.join(righe) + '\n')
     return len(righe)
 
+# I messaggi di bordo in inglese (docs/traduzione_en/convenzioni.md): stessi codici e stesso ordine dell'italiano. Quelli
+# del 1989 sono il testo di GAME.EXE cosi' com'e' (minuscolo, senza punteggiatura: il motore lo mette in forma,
+# nucleo/testi.cpp forma_1989), quelli propri del motore vengono da messaggi_motore_en.tsv. L'importatore rifa' lo
+# stesso file dalla copia del giocatore (messaggi_bordo_en.ricetta.tsv, tools/importatore/prepara_ricette.py)
+def messaggi_motore_en():
+    out = {}
+    for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'messaggi_motore_en.tsv'), encoding='utf-8'):
+        r = r.rstrip('\n')
+        if not r or r.startswith('#'): continue
+        k, t = r.split('\t', 1)
+        out[int(k)] = t
+    return out
+
+
+def righe_testi_en():
+    """[(codice, testo inglese, fonte in GAME.EXE o '')] nell'ordine di messaggi_bordo.tsv"""
+    d = json.load(open(f'{RADICE}/docs/traduzione/messaggi_bordo.json'))
+    exe = json.load(open(f'{RADICE}/docs/traduzione/messaggi_exe.json'))
+    propri = messaggi_motore_en()
+    fonti = {}
+    for k, v in d.items():
+        if k.startswith('0x') and isinstance(v, dict) and v.get('it'): fonti[int(k, 16)] = (v['en'], f'T:{int(k, 16):02x}')
+    for k in MESSAGGI_EXE: fonti[k] = (exe[f'0x{k:02x}']['en'], f'T:{k:02x}')
+    for k, ds in MESSAGGI_EXE_DS.items(): fonti[k] = (exe[ds]['en'], ds)
+    out = []
+    for r in open(f'{USCITA}/testi/messaggi_bordo.tsv', encoding='utf-8').read().split('\n')[:-1]:
+        k = int(r.split('\t', 1)[0])
+        if k in fonti: out.append((k, fonti[k][0], fonti[k][1]))
+        elif k in propri: out.append((k, propri[k], ''))
+        else: raise SystemExit(f'messaggio {k}: manca l\'inglese in tools/pipeline/messaggi_motore_en.tsv')
+    return out
+
+
+def esporta_testi_en():
+    righe = righe_testi_en()
+    open(f'{USCITA}/testi/messaggi_bordo_en.tsv', 'w', encoding='utf-8').write(''.join(f'{k}\t{t}\n' for k, t, _ in righe))
+    return len(righe)
+
 # pescaggio a pieno carico in metri (cupola del sonar compresa; per i sottomarini in superficie), valori
 # indicativi dei dossier e delle schede pubbliche: servono al motore per gli incagli (engine/README.md)
 PESCAGGIO = {
@@ -710,6 +748,7 @@ if __name__ == '__main__':
     esporta_palette()
     esporta_schermate()
     print('messaggi di bordo:', esporta_testi())
+    print('messaggi di bordo in inglese:', esporta_testi_en())
     print('font: glifi', esporta_font())
     from font_stazioni import esporta_font_stazioni   # tools/pipeline/font_stazioni.py (Fase 3, dossier 19 §9.4)
     print('font delle stazioni:', esporta_font_stazioni(RADICE))

@@ -143,14 +143,15 @@ def perdite(blocco, titolo, sottotitolo, nomi, xmax, xt, nome, cz_km=None):
 
 def main():
     b = leggi()
+    # strato, asse e prima CZ scritti qui: quelli di ProfiloSuono::analizza (la tabella profili_suono del capitolo C2)
     perdite(b["tl_faroe"], "Perdita di trasmissione alle Fær Øer, febbraio",
-            "1 kHz; strato a 250 m, asse a 650 m. Sorgente a 150 m.",
+            "1 kHz; strato a 225 m, asse a 600 m. Sorgente a 150 m.",
             ["livello A,\nricevitore a 150 m", "livello A,\nricevitore a 400 m", "raggi,\nricevitore a 400 m"],
-            60, range(0, 61, 10), "c2_perdite_faroe.svg", cz_km=51.0)
+            60, range(0, 61, 10), "c2_perdite_faroe.svg", cz_km=54.9)
     perdite(b["tl_otranto"], "Perdita di trasmissione nel Canale d'Otranto, agosto",
-            "1 kHz; nessuno strato, asse del canale a 95 m.",
+            "1 kHz; nessuno strato, asse del canale a 75 m.",
             ["livello A,\n100 m → 100 m", "raggi,\n100 m → 100 m", "raggi,\n20 m → 150 m"],
-            45, range(0, 46, 5), "c2_perdite_otranto.svg", cz_km=39.5)
+            45, range(0, 46, 5), "c2_perdite_otranto.svg", cz_km=41.4)
 
     p = b["profilo_faroe"]
     meta = dict(zip(p["intestazione"][::2], map(float, p["intestazione"][1::2])))

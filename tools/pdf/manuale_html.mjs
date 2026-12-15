@@ -9,12 +9,33 @@
 //     "volumi": [ { "n": 1, "cartella": "1_uso", "titolo": "Manuale d'uso", "per_chi": "...", "contenuto": "...",
 //                   "pdf": "688_manuale_1_uso.pdf", "copertina": "figure/x.png" } ] }
 // Scrive <uscita>/volume_<n>.html e <uscita>/rimandi.json (rimandi trovati e non risolti, per il controllo).
+// Con "lingua": "en" (manuale_pdf.py --lingua en) legge i volumi inglesi: rimandi, note di lavoro, parti, copertina,
+// colophon, indice e testatine in inglese (le forme fisse in docs/traduzione_en/b1_lavoro/brief_traduttori.md).
 
 import fs from "node:fs";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
 
 const conf = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const EN = conf.lingua === "en";
+// le parole fisse della pagina, nelle due lingue
+const T = EN ? {
+    lang: "en", testata: "688 ATTACK SUB · ENHANCED EDITION", volume: "Volume", per: "For", indice: "Contents",
+    presentazione: "Introduction", parte: "Part", piede: "Enhanced Edition Manual",
+    colophon: (vol, altri, data) => `<p><b>688 Attack Sub, Enhanced Edition.</b> Manual, Volume ${vol.n} of 4: ${esc(vol.titolo)}.</p>
+<p>The other volumes: ${altri}.</p>
+<p>Typeset on ${esc(data)}. Cross-references between chapters and volumes are clickable when all four volumes are in the
+same folder. Photo credits are in the captions and in the game's Museum; the full credits, with the licenses for data,
+sounds and fonts, are in the package's <code>LICENZE/CREDITI.txt</code> file.</p>`,
+} : {
+    lang: "it", testata: "688 ATTACK SUB · EDIZIONE ENHANCED", volume: "Volume", per: "Per", indice: "Indice",
+    presentazione: "Presentazione", parte: "Parte", piede: "Manuale dell'edizione Enhanced",
+    colophon: (vol, altri, data) => `<p><b>688 Attack Sub, edizione Enhanced.</b> Manuale, volume ${vol.n} di 4: ${esc(vol.titolo)}.</p>
+<p>Gli altri volumi: ${altri}.</p>
+<p>Composto ${/^(1|8|11)\b/.test(data) ? "l'" : "il "}${esc(data)}. I rimandi fra capitoli e volumi sono cliccabili, se i quattro volumi stanno nella stessa
+cartella. I crediti delle foto sono nelle didascalie e nel Museo del gioco; quelli completi, con le licenze di dati, suoni e
+caratteri, nel file <code>LICENZE/CREDITI.txt</code> del pacchetto.</p>`,
+};
 
 // ---------------------------------------------------------------- sillabazione (Liang, pattern di LibreOffice/liblouis)
 const pattern = new Map();
@@ -83,10 +104,14 @@ const numero_titolo = (s) => (/^((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?\s+\S/.exec(s) || 
 // capitolo, gli stati di lavorazione, gli indici «approvati», la colonna degli autori, le appendici solo pianificate e i
 // nomi dei file. Quello che si toglie finisce in tolti.json, per il controllo.
 const tolti = [];
-const SEZIONI_DI_LAVORO = /^## (Stato|Stato dei capitoli|Appendici generate dai dati|Appendici)\s*$/;
+const SEZIONI_DI_LAVORO = EN ? /^## (Status|Chapter status|Generated appendices|Appendices)\s*$/
+    : /^## (Stato|Stato dei capitoli|Appendici generate dai dati|Appendici)\s*$/;
+const FRASI_DI_LAVORO = EN ? /^(Authors?|Review|Status|Editor|Draft of)\b/ : /^(Autor[ei]|Revisione|Stato|Curatore|Bozza del)\b/;
+const RIGA_AUTORI = EN ? /^\*Authors?:/ : /^\*Autor[ei]:/;
+const COLONNA_AUTORE = EN ? "Author" : "Autore";
 function frasi_senza_lavoro(testo) {   // le frasi «Autore: …», «Revisione del …», «Stato: …» di un paragrafo
     const frasi = testo.split(/(?<=\.)\s+(?=[A-ZÀ-Ý«(`*])/);
-    const resto = frasi.filter((f) => !/^(Autor[ei]|Revisione|Stato|Curatore|Bozza del)\b/.test(f));
+    const resto = frasi.filter((f) => !FRASI_DI_LAVORO.test(f));
     return { resto: resto.join(" "), via: frasi.filter((f) => !resto.includes(f)) };
 }
 function per_il_rilascio(nome, ch, s) {
@@ -96,7 +121,7 @@ function per_il_rilascio(nome, ch, s) {
     const h1 = righe.findIndex((r) => /^# /.test(r));
     let i = h1 + 1;
     while (i < righe.length && !righe[i].trim()) ++i;
-    if (h1 >= 0 && /^\*Autor[ei]:/.test(righe[i] || "")) {
+    if (h1 >= 0 && RIGA_AUTORI.test(righe[i] || "")) {
         let j = i;
         while (j < righe.length && righe[j].trim()) ++j;
         const par = righe.slice(i, j).join(" ").trim().replace(/^\*/, "").replace(/\*$/, "");
@@ -116,13 +141,15 @@ function per_il_rilascio(nome, ch, s) {
         if (sezione) continue;
         let x = r;
         // «*Indice approvato (…). Il manuale …*»: se il corsivo continua, il suo asterisco d'apertura resta
-        const app = /(\*?)Indice approvato \([^)]*\)\.(\*?)\s*/.exec(x);
+        const app = (EN ? /(\*?)Index approved \([^)]*\)\.(\*?)\s*/ : /(\*?)Indice approvato \([^)]*\)\.(\*?)\s*/).exec(x);
         if (app) {
             via(app[0].trim());
             x = x.replace(app[0], app[1] && !app[2] ? "*" : "");
         }
-        for (const re of [/\*Indice del [^*]*Curatore: kit\.\*\s*/,
-                          /Le tabelle copiate dal volume 2 si rigenerano [^.]*\.\s*/, /\s*Da ricercare con le fonti dell'epoca\./]) {
+        for (const re of EN ? [/\*Index of [^*]*Editor: kit\.\*\s*/,
+                               /The tables copied from Volume 2 are regenerated [^.]*\.\s*/, /\s*To be researched with period sources\./]
+                            : [/\*Indice del [^*]*Curatore: kit\.\*\s*/,
+                               /Le tabelle copiate dal volume 2 si rigenerano [^.]*\.\s*/, /\s*Da ricercare con le fonti dell'epoca\./]) {
             const m = re.exec(x);
             if (m) {
                 via(m[0].trim());
@@ -135,15 +162,15 @@ function per_il_rilascio(nome, ch, s) {
             via("rimando a `SCHEMA_AUTORI.md`");
             x = x.replace(/^schema di `SCHEMA_AUTORI\.md`: /, "");
         }
-        if (/^La colonna «autore» dice chi scrive il capitolo/.test(x)) {
+        if (/^La colonna «autore» dice chi scrive il capitolo|^The “author” column (says|tells) who writes the chapter/.test(x)) {
             via(x);
             continue;
         }
         // la colonna «Autore» delle tabelle dei capitoli
         if (/^\|/.test(x)) {
             const celle = x.split("|");
-            if (celle.some((c) => c.trim() === "Autore")) {
-                autore = celle.findIndex((c) => c.trim() === "Autore");
+            if (celle.some((c) => c.trim() === COLONNA_AUTORE)) {
+                autore = celle.findIndex((c) => c.trim() === COLONNA_AUTORE);
                 via("colonna «Autore» di una tabella");
             }
             if (autore > 0) {
@@ -211,14 +238,20 @@ for (const vol of volumi) for (const cap of vol.capitoli) per_file.set(`${vol.ca
 // ---------------------------------------------------------------- i rimandi scritti nel testo
 const CH = String.raw`(?:[A-F](?:1[0-3]|[1-9])|T(?:1[0-2]|[1-9]))`;
 const SEC = String.raw`§\s?(?:[A-Z]\.)?\d+(?:\.\d+)*`;
+// le parole dei rimandi: «capitolo F1 §2.5», «cap. 10 del volume 1», «appendice A»; in inglese «chapter F1 §2.5»,
+// «ch. 10 of Volume 1», «Appendix A»
+const W = EN ? { cap: String.raw`\b[Cc]hapters?|\bch\.`, del: String.raw`\s+of\s+[Vv]olume\s+`, app: String.raw`\bAppendix`,
+                 e: String.raw`\s+and\s+` }
+             : { cap: String.raw`\b[Cc]apitol[oi]|\bcap\.`, del: String.raw`\s+del\s+volume\s+`, app: String.raw`\b[Aa]ppendice`,
+                 e: String.raw`\s+e\s+|\s+ed\s+` };
 const RIMANDO = new RegExp(
     [
-        String.raw`(?<capw>\b[Cc]apitol[oi]|\bcap\.)\s+(?<capc>${CH})\b(?:\s*,?\s*(?<caps>${SEC}))?`,
-        String.raw`(?<capw2>\b[Cc]apitol[oi]|\bcap\.)\s+(?<capn>\d{1,2}(?:\.\d+)*)(?![\d])(?:\s*,?\s*(?<capns>${SEC}))?(?<delvol>\s+del\s+volume\s+(?<dv>[1-4]))?`,
+        String.raw`(?<capw>${W.cap})\s+(?<capc>${CH})\b(?:\s*,?\s*(?<caps>${SEC}))?`,
+        String.raw`(?<capw2>${W.cap})\s+(?<capn>\d{1,2}(?:\.\d+)*)(?![\d])(?:\s*,?\s*(?<capns>${SEC}))?(?<delvol>${W.del}(?<dv>[1-4]))?`,
         String.raw`\b(?<chc>${CH})\s*,?\s*(?<chs>${SEC})`,
         String.raw`(?<sec>${SEC})`,
         String.raw`\b[Vv]olume\s+(?<vol>[1-4])\b`,
-        String.raw`\b[Aa]ppendice\s+(?<app>[A-Z])\b`,
+        String.raw`${W.app}\s+(?<app>[A-Z])\b`,
         String.raw`(?<![\w.])(?<ax>A\.\d{1,2})(?![\w])`,
         String.raw`\b(?<bare>${CH})\b`,
     ].join("|"),
@@ -271,7 +304,8 @@ function risolvi(m, s, env, precedente, catena) {
     }
     if (g.sec) {
         const prima = s.slice(0, m.index);
-        const v = /[Vv]olume\s+([1-4])\s*[,(]\s*$/.exec(prima);   // «volume 1, §2.6», «il volume 1 (§3.8»
+        // «volume 1, §2.6», «il volume 1 (§3.8»; in inglese anche «Volume 1 §2.6»
+        const v = (EN ? /[Vv]olume\s+([1-4])\s*[,(]?\s*$/ : /[Vv]olume\s+([1-4])\s*[,(]\s*$/).exec(prima);
         if (v) {
             env.contesto = { vol: vol_n(Number(v[1])), cap: null };
             return href(env, env.contesto.vol, sezione(env.contesto.vol, null, g.sec));
@@ -294,7 +328,7 @@ function risolvi(m, s, env, precedente, catena) {
         return c ? href(env, v, sezione(v, c, g.app || g.ax) || c.id) : null;
     }
     if (g.bare) {   // una sigla da sola solo dentro un elenco di capitoli: «capitoli C1, C2 e C4»
-        if (!precedente || !/^(\s*,\s*|\s+e\s+|\s+ed\s+|\s*\/\s*)$/.test(s.slice(precedente, m.index))) return undefined;
+        if (!precedente || !new RegExp(String.raw`^(\s*,\s*|${W.e}|\s*\/\s*)$`).test(s.slice(precedente, m.index))) return undefined;
         const voce = per_lettera.get(g.bare);
         return voce ? href(env, voce[0], voce[1].id) : null;
     }
@@ -303,7 +337,7 @@ function risolvi(m, s, env, precedente, catena) {
 // un «§» che non è del manuale: dei dossier di ricerca, di un file, di una legge, o dopo un numero («13 §3.1» in una colonna
 // delle fonti); e quelli che lo seguono in catena («dossier 01 §2 e §8.1»)
 const ESTERNO_PRIMA = [
-    /(?:[Dd]ossier|appunti|progetto|vol\.|U\.S\.C\.)\s*[\d.]*\s*,?\s*$/,
+    EN ? /(?:[Dd]ossier|notes|project|vol\.|U\.S\.C\.)\s*[\d.]*\s*,?\s*$/ : /(?:[Dd]ossier|appunti|progetto|vol\.|U\.S\.C\.)\s*[\d.]*\s*,?\s*$/,
     /\.(?:md|toml|cpp|hpp|lua|py|txt|json)`?:?\s*$/,
     /docs\/\w+`?\s*$/,
     /(?:^|[^\w.§])\d+\s*$/,
@@ -320,7 +354,7 @@ function fine_frase(g) {
     }
     return false;
 }
-const CATENA = /^(?:[-–]\d+(?:\.\d+)*)?(?:\s*[,;]\s*|\s+e\s+|\s+ed\s+)$/;
+const CATENA = new RegExp(String.raw`^(?:[-–]\d+(?:\.\d+)*)?(?:\s*[,;]\s*|${W.e})$`);
 function testo_con_rimandi(s, env, dopo_codice) {
     if (env.titolo) return esc(s);
     if (env.link) return esc(sillaba_testo(s));
@@ -497,7 +531,7 @@ function parti_del_volume(vol) {   // le parti del volume 2: «## Parte A — Fo
     const pres = vol.capitoli.find((c) => c.k === "presentazione");
     const parti = new Map();
     for (const t of pres ? pres.titoli : []) {
-        const m = /^Parte\s+([A-Z])\s+[—-]\s+(.+)$/.exec(t.testo);
+        const m = new RegExp(String.raw`^${T.parte}\s+([A-Z])\s+[—-]\s+(.+)$`).exec(t.testo);
         if (m) parti.set(m[1], m[2]);
     }
     return parti;
@@ -509,7 +543,7 @@ function indice_html(vol, parti) {
     for (const cap of vol.capitoli) {
         if (cap.lettera && parti.has(cap.lettera) && cap.lettera !== parte) {
             parte = cap.lettera;
-            righe.push(`<li class="parte"><a href="#v${vol.n}-parte-${parte}"><span class="t">Parte ${parte} — ${esc(parti.get(parte))}</span><span class="riempi"></span><span class="pn" data-d="v${vol.n}-parte-${parte}">000</span></a></li>`);
+            righe.push(`<li class="parte"><a href="#v${vol.n}-parte-${parte}"><span class="t">${T.parte} ${parte} — ${esc(parti.get(parte))}</span><span class="riempi"></span><span class="pn" data-d="v${vol.n}-parte-${parte}">000</span></a></li>`);
         }
         const env = { vol, cap, link: 1, titolo: true };
         const voce = (livello, testo_html, id) =>
@@ -518,25 +552,21 @@ function indice_html(vol, parti) {
         const sotto = cap.titoli.some((x) => x.livello === 2) ? 2 : 3;
         for (const x of cap.titoli.slice(1)) if (x.livello === sotto) voce(2, md.renderer.renderInline(x.figli, md.options, env), x.id);
     }
-    return `<nav class="indice" style="page: p-indice"><h1 id="v${vol.n}-indice">Indice</h1><ol>${righe.join("\n")}</ol></nav>\n`;
+    return `<nav class="indice" style="page: p-indice"><h1 id="v${vol.n}-indice">${T.indice}</h1><ol>${righe.join("\n")}</ol></nav>\n`;
 }
 
 function copertina_html(vol) {
     const img = vol.copertina ? `<img class="pixel" src="${esc(vol.copertina)}" alt="">` : "";
     return `<section class="copertina" id="v${vol.n}">
-<p class="testata">688 ATTACK SUB · EDIZIONE ENHANCED</p>
-<p class="vol">Volume ${vol.n}</p>
+<p class="testata">${T.testata}</p>
+<p class="vol">${T.volume} ${vol.n}</p>
 <h1 class="titolo-vol">${esc(vol.titolo)}</h1>
-<p class="per-chi">Per ${esc(vol.per_chi)}: ${esc(vol.contenuto)}</p>
+<p class="per-chi">${T.per} ${esc(vol.per_chi)}: ${esc(vol.contenuto)}</p>
 <div class="quadro">${img}</div>
-<p class="piede">Manuale dell'edizione Enhanced · ${esc(conf.data)}</p>
+<p class="piede">${T.piede} · ${esc(conf.data)}</p>
 </section>
 <section class="colophon">
-<p><b>688 Attack Sub, edizione Enhanced.</b> Manuale, volume ${vol.n} di 4: ${esc(vol.titolo)}.</p>
-<p>Gli altri volumi: ${volumi.filter((v) => v.n !== vol.n).map((v) => `<a class="rif" href="${esc(v.pdf)}#v${v.n}">${v.n}. ${esc(v.titolo)}</a>`).join(" · ")}.</p>
-<p>Composto ${/^(1|8|11)\b/.test(conf.data) ? "l'" : "il "}${esc(conf.data)}. I rimandi fra capitoli e volumi sono cliccabili, se i quattro volumi stanno nella stessa
-cartella. I crediti delle foto sono nelle didascalie e nel Museo del gioco; quelli completi, con le licenze di dati, suoni e
-caratteri, nel file <code>LICENZE/CREDITI.txt</code> del pacchetto.</p>
+${T.colophon(vol, volumi.filter((v) => v.n !== vol.n).map((v) => `<a class="rif" href="${esc(v.pdf)}#v${v.n}">${v.n}. ${esc(v.titolo)}</a>`).join(" · "), conf.data)}
 </section>\n`;
 }
 
@@ -549,12 +579,12 @@ for (const vol of volumi) {
     for (const cap of vol.capitoli) {
         if (cap.lettera && parti.has(cap.lettera) && cap.lettera !== parte) {
             parte = cap.lettera;
-            pezzi.push(`<section class="pagina-parte" id="v${vol.n}-parte-${parte}"><p class="parte-n">Parte ${parte}</p><p class="parte-t">${esc(parti.get(parte))}</p></section>\n`);
+            pezzi.push(`<section class="pagina-parte" id="v${vol.n}-parte-${parte}"><p class="parte-n">${T.parte} ${parte}</p><p class="parte-t">${esc(parti.get(parte))}</p></section>\n`);
         }
         const classe = cap.k === "presentazione" ? "cap presentazione" : "cap";
         pezzi.push(`<section class="${classe}" style="page: ${pagina_nome(cap)}">\n${capitolo_html(vol, cap)}</section>\n`);
-        const titolo = cap.k === "presentazione" ? "Presentazione" : cap.titolo;
-        pagine.push(`@page ${pagina_nome(cap)} { @top-left { content: ${css_stringa(`Volume ${vol.n} · ${vol.titolo}`)}; } ` +
+        const titolo = cap.k === "presentazione" ? T.presentazione : cap.titolo;
+        pagine.push(`@page ${pagina_nome(cap)} { @top-left { content: ${css_stringa(`${T.volume} ${vol.n} · ${vol.titolo}`)}; } ` +
             `@top-right { content: ${css_stringa(titolo)}; } }`);
     }
     corpi.set(vol.n, { pezzi, pagine, parti });
@@ -564,13 +594,13 @@ for (const vol of volumi) {
     const { pezzi, pagine, parti } = corpi.get(vol.n);
     // le destinazioni che gli altri volumi chiamano: Chromium le scrive solo se un link del documento le usa
     const ancore = [`v${vol.n}`, ...(richiesti.get(vol.n) || [])].map((id) => `<a href="#${esc(id)}">.</a>`).join("");
-    const testata = `Volume ${vol.n} · ${vol.titolo}`;
+    const testata = `${T.volume} ${vol.n} · ${vol.titolo}`;
     const html = `<!doctype html>
-<html lang="it"><head><meta charset="utf-8">
-<title>688 Attack Sub Enhanced — Volume ${vol.n}: ${esc(vol.titolo)}</title>
+<html lang="${T.lang}"><head><meta charset="utf-8">
+<title>688 Attack Sub Enhanced — ${T.volume} ${vol.n}: ${esc(vol.titolo)}</title>
 <link rel="stylesheet" href="manuale.css">
 <style>
-@page p-indice { @top-left { content: ${css_stringa(testata)}; } @top-right { content: "Indice"; } }
+@page p-indice { @top-left { content: ${css_stringa(testata)}; } @top-right { content: "${T.indice}"; } }
 ${pagine.join("\n")}
 </style></head><body>
 <div class="ancore" aria-hidden="true">${ancore}</div>${copertina_html(vol)}${indice_html(vol, parti)}${pezzi.join("")}

@@ -12,11 +12,25 @@ document.fonts.ready.then(() => {
     const r = document.createRange();
     const da_cambiare = nodi.map((n) => {
         const spezzati = new Set();
+        // spezzato se la lettera dopo il trattino sta su una riga più in basso di quella prima. Non basta guardare se il
+        // trattino ha larghezza: dentro una legatura («ff», «fi», «ffl») il suo riquadro è quello della legatura intera,
+        // e così «efficienza» e «debriefing» prendevano un trattino in mezzo alla riga (14/12/2026, B1)
+        const riquadro = (da) => {
+            r.setStart(n, da);
+            r.setEnd(n, da + 1);
+            return r.getBoundingClientRect();
+        };
+        // Il trattino disegnato è a fine riga, salvo dentro una legatura: lì si controlla che la parola continui sotto.
+        // Quello disegnato ma non a capo (la legatura) resta un trattino morbido: toglierlo cambiava le righe della stampa
+        // e una parola troppo lunga allargava la pagina, che Chromium rimpiccioliva tutta (volume 2 da 432 a 320
+        // pagine, 15/12/2026, principale)
         for (let i = n.data.indexOf(SHY); i >= 0; i = n.data.indexOf(SHY, i + 1)) {
-            r.setStart(n, i);
-            r.setEnd(n, i + 1);
-            const box = r.getBoundingClientRect();
-            if (box.width > 0.5) spezzati.add(i);   // disegnato: è a fine riga
+            if (riquadro(i).width <= 0.5) continue;                         // non disegnato: si toglie
+            if (i > 0 && i + 1 < n.data.length) {
+                const prima = riquadro(i - 1), dopo = riquadro(i + 1);
+                if (dopo.top - prima.top <= prima.height / 2) { spezzati.add(-1 - i); continue; }   // legatura: resta
+            }
+            spezzati.add(i);                                               // a fine riga: trattino vero
         }
         return spezzati;
     });
@@ -27,6 +41,7 @@ document.fonts.ready.then(() => {
             const c = n.data[i];
             if (c !== SHY) s += c;
             else if (da_cambiare[k].has(i)) s += "-";
+            else if (da_cambiare[k].has(-1 - i)) s += SHY;
         }
         n.data = s;
     });

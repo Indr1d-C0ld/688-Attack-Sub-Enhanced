@@ -1,7 +1,8 @@
 # F8. La sandbox
 
 *Autore: kit (curatore), dal codice di principale, runtime, trailer-1 e disassemblatore. Revisione del 29/10/2026.
-Stato: rivisto (curatore: kit); V1, V2 e V3 (serie, vetrini pronti e piano delle originali) agganciate.*
+Stato: rivisto (curatore: kit); V1, V2 e V3 (serie, vetrini pronti e piano delle originali) agganciate. Aggiornamento
+del 18/11/2026: le spazzate dei sonar per mine e ghiaccio nelle statistiche tecniche (§2.5).*
 
 ## 1. A che serve
 

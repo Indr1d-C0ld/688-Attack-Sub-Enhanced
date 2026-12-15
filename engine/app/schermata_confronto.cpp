@@ -9,14 +9,24 @@
 #include "grafica/lamiera.hpp"
 #include "grafica/quadro.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
 namespace {
+// l'esito di una partita salvato nel file (il registro lo scrive in italiano: «Fine della missione (esito N)») nella
+// lingua del gioco; gli altri testi passano dal catalogo
+std::string esito_mostrato(const std::string& s) {
+    static const std::string inizio = "Fine della missione (esito ";
+    if (inglese() && s.rfind(inizio, 0) == 0 && s.size() > inizio.size() && s.back() == ')')
+        return trf("Fine della missione (esito {})", s.substr(inizio.size(), s.size() - inizio.size() - 1));
+    return tr(s);
+}
+
 
 constexpr int PIEDE_Y = 428;   // il piede comune: i due tasti a 450-476, larghi 308 da x 8 e 324
 constexpr int RIGA = 10;       // l'altezza di una riga delle tabelle
-const char* const LINGUETTE[] = {"1 ESITI", "2 PER PARTE", "3 COPPIE"};
+const char* const LINGUETTE[] = {N_("1 ESITI"), N_("2 PER PARTE"), N_("3 COPPIE")};
 constexpr int PAGINE = 3;
 
 // i testi sul fosforo (font a celle variabili, formato 2), come grafica/quadro
@@ -93,7 +103,7 @@ bool SchermataConfronto::comandi(const Comandi& c, double) {
     for (const char l : c.lettere)
         if (l == 'E' || l == 'e') {   // il rapporto scritto
             const auto p = scrivi_rapporto();
-            avviso_ = p.empty() ? "IL RAPPORTO NON SI E' POTUTO SCRIVERE" : "RAPPORTO SCRITTO: " + p.filename().string();
+            avviso_ = p.empty() ? std::string(tr("IL RAPPORTO NON SI E' POTUTO SCRIVERE")) : tr("RAPPORTO SCRITTO: ") + p.filename().string();
         }
     for (const auto& [x, y] : c.clic) {
         if (y >= PIEDE_Y + 22 && y < PIEDE_Y + 48) {   // i tasti del piede: TAB la pagina seguente, ESC indietro
@@ -129,14 +139,15 @@ void SchermataConfronto::palette(Palette& p) const {
 void SchermataConfronto::disegna(Tela& t, const Font& f) const {
     namespace q = quadro;
     const Font& fg = fosforo_ ? *fosforo_ : f;
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - CONFRONTO A/B");
-    const std::string destra = std::to_string(d_.coppie.size()) + " COPPIE, SEMI " + std::to_string(d_.da) + "-" +
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - CONFRONTO A/B"));
+    const std::string destra = std::to_string(d_.coppie.size()) + tr(" COPPIE, SEMI ") + std::to_string(d_.da) + "-" +
                                std::to_string(d_.da + (d_.coppie.empty() ? 0 : d_.coppie.size() - 1));
     const std::string titolo = maiu(d_.titolo.empty() ? d_.missione : d_.titolo);
     const Rettangolo a = q::schermo(t, {u.x, u.y, u.w, PIEDE_Y - 4 - u.y}, fg, taglia(fg, titolo, u.w - 40 - largo_q(fg, destra)), destra);
     int y0 = a.y + 2;
     {
-        const std::vector<std::string> nomi(std::begin(LINGUETTE), std::end(LINGUETTE));
+        std::vector<std::string> nomi;
+        for (const char* l : LINGUETTE) nomi.push_back(tr(l));
         linguette_.clear();
         int x = a.x + 2;   // come quadro::linguette
         for (const auto& n : nomi) {
@@ -151,12 +162,13 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
     indici_coppie_.clear();
     const auto testo_esito = [&](int k) {
         const auto it = d_.testi_esiti.find(k);
-        return it != d_.testi_esiti.end() ? maiu(it->second) : k < 0 ? std::string("NON FINITA") : "ESITO " + std::to_string(k);
+        // il testo dell'esito viene dalla missione (confronto.toml, [esiti."codice"] testo): tradotto se il catalogo lo ha
+        return it != d_.testi_esiti.end() ? maiu(esito_mostrato(it->second)) : k < 0 ? std::string(tr("NON FINITA")) : tr("ESITO ") + std::to_string(k);
     };
     if (pagina_ == 0) {   // gli esiti: le tre colonne, poi la differenza su una scala comune -100..+100
         constexpr int XA = 230, XB = 320, XD = 410, XC = 540;
         int y = y0 + 2;
-        y += q::intestazione(t, a, y, fg, "COME SONO FINITE (%, 95%)", {XA, XB, XD, XC}, {"A SENZA", "B CON", "B - A", "SOLO A/B"});
+        y += q::intestazione(t, a, y, fg, tr("COME SONO FINITE (%, 95%)"), {XA, XB, XD, XC}, {tr("A SENZA"), tr("B CON"), "B - A", tr("SOLO A/B")});
         int k = 0;
         for (const auto& [codice, e] : d_.confronto.esiti) {
             if (y + RIGA > fondo - 90) break;
@@ -170,7 +182,7 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
         }
         // la differenza di ogni esito su una scala comune: lo zero al centro, l'intervallo, il punto
         y += 6;
-        y += q::intestazione(t, a, y, fg, "B - A CON L'INTERVALLO (DA -100 A +100)");
+        y += q::intestazione(t, a, y, fg, tr("B - A CON L'INTERVALLO (DA -100 A +100)"));
         const int x0 = a.x + XA, w = a.w - XA - 16, xz = x0 + w / 2;
         const auto xp = [&](double p) { return x0 + static_cast<int>(std::lround((std::clamp(p, -1.0, 1.0) + 1.0) / 2.0 * w)); };
         const int y_scala = y;
@@ -186,7 +198,7 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
         // gli interventi di B e l'ipotesi
         int yi = std::max(y + 6, fondo - 36);
         if (!d_.interventi.empty()) {
-            scrivi_q(t, fg, a.x + 4, yi, taglia(fg, "INTERVENTI: " + maiu(d_.interventi.front()) + (d_.interventi.size() > 1 ? " (+" + std::to_string(d_.interventi.size() - 1) + ")" : ""), a.w - 8), fosforo(6));
+            scrivi_q(t, fg, a.x + 4, yi, taglia(fg, tr("INTERVENTI: ") + maiu(d_.interventi.front()) + (d_.interventi.size() > 1 ? " (+" + std::to_string(d_.interventi.size() - 1) + ")" : ""), a.w - 8), fosforo(6));
             yi += RIGA;
         }
         if (!d_.mostra.empty()) scrivi_q(t, fg, a.x + 4, yi, taglia(fg, maiu(d_.mostra), a.w - 8), fosforo(4)), yi += RIGA;
@@ -196,12 +208,12 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
         std::vector<std::pair<std::string, std::vector<std::string>>> righe;   // (etichetta, celle); etichetta vuota: una parte
         std::vector<bool> significative, intestazioni;
         for (const auto& [parte, m] : d_.confronto.parti) {
-            righe.push_back({nome_parte_confronto(parte), {}});
+            righe.push_back({tr(nome_parte_confronto(parte)), {}});
             significative.push_back(false), intestazioni.push_back(true);
             for (const auto& [nome, n] : m) {
                 if (n.coppie == 0) continue;
                 const std::string un = unita_numero(nome);
-                righe.push_back({etichetta_numero(nome) + (un.empty() ? "" : " (" + maiu(un) + ")"),
+                righe.push_back({tr(etichetta_numero(nome)) + (un.empty() ? "" : " (" + maiu(un) + ")"),
                                  {valore(n.mediana_a, nome), valore(n.mediana_b, nome),
                                   con_segno(valore(n.differenza, nome)) + " (" + valore(n.basso, nome) + ";" + valore(n.alto, nome) + ")",
                                   std::to_string(n.sale) + "/" + std::to_string(n.scende) + "/" + std::to_string(n.uguale)}});
@@ -209,7 +221,7 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
             }
         }
         int y = y0 + 2;
-        y += q::intestazione(t, a, y, fg, "MEDIANE E DIFFERENZA (95%)", {XA, XB, XD, XS}, {"A SENZA", "B CON", "B - A", "SU/GIU/="});
+        y += q::intestazione(t, a, y, fg, tr("MEDIANE E DIFFERENZA (95%)"), {XA, XB, XD, XS}, {tr("A SENZA"), tr("B CON"), "B - A", tr("SU/GIU/=")});
         righe_visibili_ = std::max(1, (fondo - 14 - y) / RIGA);
         const int da = std::min(scorri_, std::max(0, static_cast<int>(righe.size()) - righe_visibili_));
         for (int k = da; k < static_cast<int>(righe.size()) && k < da + righe_visibili_; ++k, y += RIGA) {
@@ -221,14 +233,15 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
             q::riga(t, a, y, fg, taglia(fg, et, XA - 12), {XA, XB, XD, XS}, celle, (k - da) % 2 == 1);
             if (significative[static_cast<std::size_t>(k)]) scrivi_q(t, fg, a.x + XD, y, celle[2], colori::GIALLO);
         }
-        std::string nota = static_cast<int>(righe.size()) > righe_visibili_ ? "FRECCE SU E GIU': SCORRONO.  " : "";
+        std::string nota = static_cast<int>(righe.size()) > righe_visibili_ ? tr("FRECCE SU E GIU': SCORRONO.  ") : "";
         if (static_cast<int>(d_.coppie.size()) < COPPIE_MINIME)   // il bootstrap con poche coppie: niente giallo
-            nota += "POCHE COPPIE: IN GIALLO DA " + std::to_string(COPPIE_MINIME) + " IN SU";
+            nota += trf("POCHE COPPIE: IN GIALLO DA {} IN SU", static_cast<int>(COPPIE_MINIME));
         if (!nota.empty()) scrivi_q(t, fg, a.x + 4, fondo - 10, nota, fosforo(4));
     } else {   // le coppie: il punto di divergenza e il primo evento diverso; un clic apre i due replay
         constexpr int XE = 50, XB = 140, XV = 230, XD = 300, XC = 360, XP = 430;
         int y = y0 + 2;
-        y += q::intestazione(t, a, y, fg, "SEME", {XE, XB, XV, XD, XC, XP}, {"ESITO A", "ESITO B", "DIVERGE", "DOPO", "COME", "PRIMO EVENTO DIVERSO"});
+        y += q::intestazione(t, a, y, fg, tr("SEME"), {XE, XB, XV, XD, XC, XP},
+                             {tr("ESITO A"), tr("ESITO B"), tr("DIVERGE"), tr("DOPO"), tr("COME"), tr("PRIMO EVENTO DIVERSO")});
         righe_visibili_ = std::max(1, (fondo - 14 - y) / RIGA);
         const int n = static_cast<int>(d_.coppie.size());
         const int da = std::min(scorri_, std::max(0, n - righe_visibili_));
@@ -237,18 +250,18 @@ void SchermataConfronto::disegna(Tela& t, const Font& f) const {
             const std::string ev = !c.evento_b.empty() ? c.evento_b : c.evento_a;
             q::riga(t, a, y, fg, std::to_string(c.seme), {XE, XB, XV, XD, XC, XP},
                     {taglia(fg, testo_esito(c.esito_a), XB - XE - 6), taglia(fg, testo_esito(c.esito_b), XV - XB - 6),
-                     c.divergono ? orologio(c.t_s) : std::string("MAI"),
+                     c.divergono ? orologio(c.t_s) : std::string(tr("MAI")),
                      c.dopo_intervento_s >= 0.0 ? std::to_string(static_cast<int>(c.dopo_intervento_s)) + " S" : std::string("-"),
-                     maiu(c.come.empty() ? std::string("-") : c.come), taglia(fg, maiu(ev.empty() ? std::string("-") : ev), a.w - XP - 6)},
+                     maiu(c.come.empty() ? std::string("-") : tr(c.come)), taglia(fg, maiu(ev.empty() ? std::string("-") : ev), a.w - XP - 6)},
                     (k - da) % 2 == 1);
             if (c.esito_a != c.esito_b) scrivi_q(t, fg, a.x + XB, y, taglia(fg, testo_esito(c.esito_b), XV - XB - 6), colori::GIALLO);
             righe_coppie_.push_back({a.x, y - 1, a.w, RIGA});
             indici_coppie_.push_back(k);
         }
-        scrivi_q(t, fg, a.x + 4, fondo - 10, "IN GIALLO: L'ESITO CAMBIA.  CLIC SU UNA COPPIA: I DUE REPLAY AL PUNTO DI DIVERGENZA", fosforo(4));
+        scrivi_q(t, fg, a.x + 4, fondo - 10, tr("IN GIALLO: L'ESITO CAMBIA.  CLIC SU UNA COPPIA: I DUE REPLAY AL PUNTO DI DIVERGENZA"), fosforo(4));
     }
-    lamiera::piede(t, f, PIEDE_Y, "TAB PAGINA   FRECCE SCORRONO   CLIC SU UNA COPPIA: I DUE REPLAY   E: IL RAPPORTO",
-                   {{"TAB  PAGINA SEGUENTE", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+    lamiera::piede(t, f, PIEDE_Y, tr("TAB PAGINA   FRECCE SCORRONO   CLIC SU UNA COPPIA: I DUE REPLAY   E: IL RAPPORTO"),
+                   {{tr("TAB  PAGINA SEGUENTE"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
 }
 
 }  // namespace m688

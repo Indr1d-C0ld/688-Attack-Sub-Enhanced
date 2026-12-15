@@ -9,6 +9,7 @@
 #include <fstream>
 #include <sstream>
 
+#include "nucleo/lingua.hpp"
 #include "nucleo/statistiche_sandbox.hpp"
 
 namespace m688 {
@@ -23,35 +24,35 @@ struct VoceNumero {
 };
 // come app/schermata_serie: i numeri di numeri_parte con l'etichetta e l'unita' mostrata
 const VoceNumero VOCI[] = {
-    {"unita", "UNITA'", "", 1.0},
-    {"perse", "PERSE", "", 1.0},
-    {"inflitte", "INFLITTE", "", 1.0},
-    {"scambio", "SCAMBIO", "", 1.0},
-    {"scoperte", "SCOPERTE FATTE", "", 1.0},
-    {"scoperte_subite", "SCOPERTE SUBITE", "", 1.0},
-    {"ritardo_medio_s", "RITARDO DI SCOPERTA", "s", 1.0},
-    {"distanza_media_m", "DISTANZA DI SCOPERTA", "km", 0.001},
-    {"reazione_media_s", "SCOPERTA - ALLERTA", "s", 1.0},
-    {"ingaggio_medio_s", "SCOPERTA - INGAGGIO", "s", 1.0},
-    {"lancio_medio_s", "SCOPERTA - LANCIO", "s", 1.0},
-    {"gambe_medie", "GAMBE DI TMA", "", 1.0},
-    {"soluzione_media_s", "TEMPO ALLA SOLUZIONE", "s", 1.0},
-    {"errore_lancio_medio_m", "ERRORE AL LANCIO", "m", 1.0},
-    {"lanci", "LANCI", "", 1.0},
-    {"a_segno", "A SEGNO", "", 1.0},
-    {"esche", "ESCHE", "", 1.0},
-    {"esche_efficaci", "ESCHE EFFICACI", "", 1.0},
-    {"evasione_media_s", "MINACCIA - EVASIONE", "s", 1.0},
-    {"periscopio_medio_s", "PERISCOPIO ALZATO", "s", 1.0},
-    {"antenna_media_s", "ANTENNA ALZATA", "s", 1.0},
-    {"radar_medio_s", "RADAR ACCESO", "s", 1.0},
-    {"ping", "PING", "", 1.0},
-    {"radio", "TRASMISSIONI RADIO", "", 1.0},
-    {"contro_scoperte", "CONTRO-SCOPERTE", "", 1.0},
-    {"errore_nav_medio_m", "ERRORE DI NAVIGAZIONE", "m", 1.0},
-    {"errore_nav_max_m", "ERRORE NAV. MASSIMO", "m", 1.0},
-    {"punti_nave", "PUNTI NAVE", "", 1.0},
-    {"durata_s", "DURATA", "min", 1.0 / 60.0},
+    {"unita", N_("UNITA'"), "", 1.0},
+    {"perse", N_("PERSE"), "", 1.0},
+    {"inflitte", N_("INFLITTE"), "", 1.0},
+    {"scambio", N_("SCAMBIO"), "", 1.0},
+    {"scoperte", N_("SCOPERTE FATTE"), "", 1.0},
+    {"scoperte_subite", N_("SCOPERTE SUBITE"), "", 1.0},
+    {"ritardo_medio_s", N_("RITARDO DI SCOPERTA"), "s", 1.0},
+    {"distanza_media_m", N_("DISTANZA DI SCOPERTA"), "km", 0.001},
+    {"reazione_media_s", N_("SCOPERTA - ALLERTA"), "s", 1.0},
+    {"ingaggio_medio_s", N_("SCOPERTA - INGAGGIO"), "s", 1.0},
+    {"lancio_medio_s", N_("SCOPERTA - LANCIO"), "s", 1.0},
+    {"gambe_medie", N_("GAMBE DI TMA"), "", 1.0},
+    {"soluzione_media_s", N_("TEMPO ALLA SOLUZIONE"), "s", 1.0},
+    {"errore_lancio_medio_m", N_("ERRORE AL LANCIO"), "m", 1.0},
+    {"lanci", N_("LANCI"), "", 1.0},
+    {"a_segno", N_("A SEGNO"), "", 1.0},
+    {"esche", N_("ESCHE"), "", 1.0},
+    {"esche_efficaci", N_("ESCHE EFFICACI"), "", 1.0},
+    {"evasione_media_s", N_("MINACCIA - EVASIONE"), "s", 1.0},
+    {"periscopio_medio_s", N_("PERISCOPIO ALZATO"), "s", 1.0},
+    {"antenna_media_s", N_("ANTENNA ALZATA"), "s", 1.0},
+    {"radar_medio_s", N_("RADAR ACCESO"), "s", 1.0},
+    {"ping", N_("PING"), "", 1.0},
+    {"radio", N_("TRASMISSIONI RADIO"), "", 1.0},
+    {"contro_scoperte", N_("CONTRO-SCOPERTE"), "", 1.0},
+    {"errore_nav_medio_m", N_("ERRORE DI NAVIGAZIONE"), "m", 1.0},
+    {"errore_nav_max_m", N_("ERRORE NAV. MASSIMO"), "m", 1.0},
+    {"punti_nave", N_("PUNTI NAVE"), "", 1.0},
+    {"durata_s", N_("DURATA"), "min", 1.0 / 60.0},
 };
 const VoceNumero* voce(const std::string& nome) {
     for (const auto& v : VOCI)
@@ -131,7 +132,7 @@ double scala_numero(const std::string& nome) {
     const VoceNumero* v = voce(nome);
     return v ? v->scala : 1.0;
 }
-const char* nome_parte_confronto(int p) { return p == 0x08 ? "NATO" : p == 0x10 ? "PATTO" : p == 0x18 ? "LUOGO" : "NEUTRALI"; }
+const char* nome_parte_confronto(int p) { return p == 0x08 ? N_("NATO") : p == 0x10 ? N_("PATTO") : p == 0x18 ? N_("LUOGO") : N_("NEUTRALI"); }
 
 DatiConfronto confronta_tracce(const std::vector<Traccia>& a, const std::vector<Traccia>& b, const std::vector<std::string>& nomi_a,
                                const std::vector<std::string>& nomi_b, std::uint64_t da, const ParametriBootstrap& par) {

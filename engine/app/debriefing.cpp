@@ -18,6 +18,7 @@
 #include "nucleo/radio.hpp"
 #include "stazione_radio.hpp"
 #include "trascina_carta.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -33,8 +34,8 @@ std::string maiuscolo(std::string s) {
     return s;
 }
 
-std::string nome_tipo(TipoEvento t) {
-    std::string s = maiuscolo(nome_evento(t));
+std::string nome_tipo(TipoEvento t) {   // le chiavi: i nomi di nome_evento (N_ in missioni/registro_missione)
+    std::string s = maiuscolo(tr(nome_evento(t)));
     std::replace(s.begin(), s.end(), '_', ' ');
     return s;
 }
@@ -262,7 +263,7 @@ void SchermataDebriefing::disegna(Tela& t, const Font& f) const {
     const auto oro = static_cast<std::uint8_t>(colori::GIALLO);
     // la consolle con la testata classificata: il timbro a sinistra, il gruppo data-ora dell'evento a destra
     const Font& tg = targa_ ? *targa_ : f;
-    const Rettangolo u = quadro::consolle(t, tg, std::string(urss_ ? "RAPPORTO DI CAMPAGNA - " : "DEBRIEFING - ") + maiuscolo(m.titolo()));
+    const Rettangolo u = quadro::consolle(t, tg, std::string(urss_ ? tr("RAPPORTO DI CAMPAGNA - ") : "DEBRIEFING - ") + maiuscolo(m.titolo()));
     const double tc = tempo_corrente();
     lamiera::testata_classificata(t, tg, urss_ ? "SEKRETNO" : "SECRET", m.radio() ? m.radio()->dtg(tc) : orologio(tc));
     // a sinistra la carta, incassata nel vetro del pannello
@@ -282,25 +283,25 @@ void SchermataDebriefing::disegna(Tela& t, const Font& f) const {
     // il piede comune: quattro tasti (scelta dell'utente), gli altri comandi nella riga d'aiuto
     const lamiera::Stato riprendi = corrente_ < eventi() ? lamiera::Stato::normale : lamiera::Stato::disabilitato;
     lamiera::piede(t, f, PIEDE_Y,
-                   std::string("FRECCE EVENTO   TAB ") + (tutti_ ? "SALIENTI" : "TUTTI") + "   V " + (verita_ ? "QUADRO" : "VERITA'") +
-                       "   I O ZOOM   S STATISTICHE   INVIO AVANTI",
-                   {{"ESC  CHIUDI", ColoreLampada::rossa}, {"R  RIPRENDI DA QUI", ColoreLampada::ambra, riprendi},
-                    {"P  REPLAY", ColoreLampada::ambra}, {"E  ESITO", ColoreLampada::verde}},
+                   std::string(tr("FRECCE EVENTO   TAB ")) + (tutti_ ? tr("SALIENTI") : tr("TUTTI")) + "   V " + (verita_ ? tr("QUADRO") : tr("VERITA'")) +
+                       tr("   I O ZOOM   S STATISTICHE   INVIO AVANTI"),
+                   {{tr("ESC  CHIUDI"), ColoreLampada::rossa}, {tr("R  RIPRENDI DA QUI"), ColoreLampada::ambra, riprendi},
+                    {"P  REPLAY", ColoreLampada::ambra}, {tr("E  ESITO"), ColoreLampada::verde}},
                    3);
     const auto ombra = [&](int x, int y, const std::string& s, std::uint8_t col) {
         f.scrivi(t, x + 1, y + 1, s, colori::NERO, 1);
         f.scrivi(t, x, y, s, col, 1);
     };
     if (ripresa_)   // questa partita e' una ripresa: fuori carriera
-        ombra(mappa_.x + 6, mappa_.y + 4, "RIPRESA DA " + orologio(*ripresa_) + " - NON CONTA PER LA CARRIERA", oro);
+        ombra(mappa_.x + 6, mappa_.y + 4, trf("RIPRESA DA {} - NON CONTA PER LA CARRIERA", orologio(*ripresa_)), oro);
     if (conferma_) {   // la domanda, al centro della carta
         const int w = 380, h = 64, x = mappa_.x + (mappa_.w - w) / 2, y = mappa_.y + (mappa_.h - h) / 2;
         t.rettangolo_pieno(x, y, w, h, colori::NERO);
         cornice(t, x, y, w, h, colori::GIALLO);
-        const std::string righe[] = {"RIPRENDERE IL COMANDO DA " + orologio(tempo_corrente()) + "?",
-                                     ripresa_ ? "ANCHE LA NUOVA RIPRESA NON CONTA PER LA CARRIERA."
-                                              : "LA MISSIONE COSÌ COM'È VA AGLI ATTI; LA RIPRESA NON CONTA.",
-                                     "INVIO SÌ      ESC NO"};
+        const std::string righe[] = {trf("RIPRENDERE IL COMANDO DA {}?", orologio(tempo_corrente())),
+                                     ripresa_ ? tr("ANCHE LA NUOVA RIPRESA NON CONTA PER LA CARRIERA.")
+                                              : tr("LA MISSIONE COSÌ COM'È VA AGLI ATTI; LA RIPRESA NON CONTA."),
+                                     tr("INVIO SÌ      ESC NO")};
         for (int i = 0; i < 3; ++i)
             f.scrivi(t, x + w / 2 - f.larghezza(righe[i], 1) / 2, y + 10 + i * 17, righe[i], i == 2 ? oro : colori::BIANCO, 1);
     }
@@ -400,7 +401,7 @@ void SchermataDebriefing::disegna_carta_tracce(Tela& t, const Font& f) const {
         segnaposto(static_cast<int>(q.x), static_cast<int>(q.y), std::to_string(corrente_ + 1), true, colori::GIALLO);
     }
     t.togli_ritaglio();
-    const char* nota = verita_ ? "VERITA': TRACCE VERE DI TUTTE LE UNITA'" : "I O O LA ROTELLA ZOOM, TRASCINA SPOSTA";
+    const char* nota = verita_ ? tr("VERITA': TRACCE VERE DI TUTTE LE UNITA'") : tr("I O O LA ROTELLA ZOOM, TRASCINA SPOSTA");
     t.rettangolo_pieno(mappa_.x + 2, mappa_.y + mappa_.h - 14, f.larghezza(nota, 1) + 8, 12, colori::NERO);
     f.scrivi(t, mappa_.x + 6, mappa_.y + mappa_.h - 12, nota, verita_ ? colori::CIANO_CHIARO : colori::BIANCO, 1);
 }
@@ -411,8 +412,7 @@ void SchermataDebriefing::disegna_riquadro(Tela& t, const Font& f) const {
     const int x0 = foglio_.x, w = foglio_.w;
     char riga[96];
     int y = foglio_.y;
-    std::snprintf(riga, sizeof riga, "EVENTO %d DI %d", corrente_ + 1, eventi());
-    f.scrivi(t, x0, y, riga, NERO, 1);
+    f.scrivi(t, x0, y, trf("EVENTO {} DI {}", corrente_ + 1, eventi()), NERO, 1);
     f.scrivi(t, x0 + w - f.larghezza(orologio(e.tempo), 1), y, orologio(e.tempo), PENNA, 1);
     t.linea_orizzontale(x0, x0 + w - 1, y + 10, NERO);
     y += RIGA + 3;
@@ -424,8 +424,8 @@ void SchermataDebriefing::disegna_riquadro(Tela& t, const Font& f) const {
     disegna_cartolina_evento(t, f, e, {x0 + 1, y + 1, w - 2, ch - 2});
     cornice(t, x0, y, w, ch, NERO);
     y += ch + 5;
-    std::string testo = e.testo_it.empty() ? e.testo_en : e.testo_it;
-    if (!e.noto) testo = "(NON NOTO ALLORA) " + testo;
+    std::string testo = e.testo_it.empty() ? e.testo_en : bil(e.testo_it, e.testo_en);
+    if (!e.noto) testo = tr("(NON NOTO ALLORA) ") + testo;
     int righe_testo = 0;
     for (const auto& l : StazioneRadio::a_capo(f, maiuscolo(testo), w)) {
         if (++righe_testo > 4) break;
@@ -434,17 +434,17 @@ void SchermataDebriefing::disegna_riquadro(Tela& t, const Font& f) const {
     }
     if (e.distanza_m > 0.0) {
         std::snprintf(riga, sizeof riga, "%.1f NM", e.distanza_m / 1852.0);
-        lamiera::voce_modulo(t, f, x0, y, w, "DISTANZA", riga, PENNA);
+        lamiera::voce_modulo(t, f, x0, y, w, tr("DISTANZA"), riga, PENNA);
         y += RIGA;
     }
     // l'interesse, a tacche di penna
-    f.scrivi(t, x0, y, "INTERESSE", NERO, 1);
-    const int bx = x0 + 6 + f.larghezza("INTERESSE", 1), bw = x0 + w - bx;
+    f.scrivi(t, x0, y, tr("INTERESSE"), NERO, 1);
+    const int bx = x0 + 6 + f.larghezza(tr("INTERESSE"), 1), bw = x0 + w - bx;
     cornice(t, bx, y + 1, bw, 6, NERO);
     t.rettangolo_pieno(bx + 1, y + 2, (bw - 2) * std::clamp(e.interesse, 0, 100) / 100, 4, PENNA);
     y += RIGA + 4;
     // l'elenco compatto, con l'evento corrente al centro, in negativo
-    f.scrivi(t, x0, y, tutti_ ? "TUTTI GLI EVENTI" : "MOMENTI SALIENTI", NERO, 1);
+    f.scrivi(t, x0, y, tutti_ ? tr("TUTTI GLI EVENTI") : tr("MOMENTI SALIENTI"), NERO, 1);
     t.linea_orizzontale(x0, x0 + w - 1, y + 10, NERO);
     y += RIGA + 2;
     lista_y_ = y;
@@ -599,16 +599,16 @@ void SchermataDebriefing::disegna_acint(Tela& t, const Font& f) const {
             y += RIGA;
         }
     };
-    f.scrivi(t, x0, y, urss_ ? "RAPPORTO ACINT (GRU)" : "ACINT REPORT", NERO, 1);
+    f.scrivi(t, x0, y, urss_ ? tr("RAPPORTO ACINT (GRU)") : "ACINT REPORT", NERO, 1);
     t.linea_orizzontale(x0, x0 + w - 1, y + 10, NERO);
     y += RIGA + 6;
-    const auto& testo = acint_->testo_it;
+    const auto& testo = inglese() && !acint_->testo_en.empty() ? acint_->testo_en : acint_->testo_it;
     for (std::size_t i = 0; i < testo.size(); ++i) {
         scrivi(testo[i], i == 0 ? ROSSO : NERO);
         y += 3;
     }
-    if (acint_->voci.empty()) scrivi("NESSUN CONTATTO REGISTRATO A LUNGO", NERO);
-    f.scrivi(t, x0, fondo, "INVIO CHIUDE", PENNA, 1);
+    if (acint_->voci.empty()) scrivi(tr("NESSUN CONTATTO REGISTRATO A LUNGO"), NERO);
+    f.scrivi(t, x0, fondo, tr("INVIO CHIUDE"), PENNA, 1);
 }
 
 void SchermataDebriefing::disegna_esito(Tela& t, const Font& f) const {
@@ -632,13 +632,13 @@ void SchermataDebriefing::disegna_esito(Tela& t, const Font& f) const {
         lamiera::voce_modulo(t, f, x0, y, w, etichetta, valore, penna);
         y += RIGA;
     };
-    const auto titolo = [&](const char* s) {
+    const auto titolo = [&](const char* s) {   // gia' tradotto
         if (y + RIGA > fondo) return;
         f.scrivi(t, x0, y, s, NERO, 1);
         t.linea_orizzontale(x0, x0 + f.larghezza(s, 1), y + 10, NERO);
         y += RIGA + 1;
     };
-    f.scrivi(t, x0, y, urss_ ? "RAPPORTO DI CAMPAGNA" : "RAPPORTO DI MISSIONE", NERO, 1);
+    f.scrivi(t, x0, y, urss_ ? tr("RAPPORTO DI CAMPAGNA") : tr("RAPPORTO DI MISSIONE"), NERO, 1);
     t.linea_orizzontale(x0, x0 + w - 1, y + 10, NERO);
     y += RIGA + 6;
     // l'esito, col timbro: verde il successo, marrone il parziale o il richiamo, rosso il resto
@@ -649,53 +649,51 @@ void SchermataDebriefing::disegna_esito(Tela& t, const Font& f) const {
                                                                                         : ROSSO;
     std::string nome = nome_categoria_esito(cat);
     std::replace(nome.begin(), nome.end(), '_', ' ');
-    nome = maiuscolo(nome);
-    f.scrivi(t, x0, y + 2, "ESITO", NERO, 1);
+    nome = maiuscolo(tr(nome));   // le chiavi in VOCI_CARRIERA (app/esito)
+    f.scrivi(t, x0, y + 2, tr("ESITO"), NERO, 1);
     lamiera::timbro(t, f, x0 + 40, y - 2, taglia(f, nome, w - 52), col_cat);
     y += RIGA + 7;
     // il font non ha il segno di percentuale
-    std::snprintf(riga, sizeof riga, "%d PER CENTO", static_cast<int>(std::lround(esito_.completezza * 100.0)));
-    voce("COMPLETEZZA", riga);
-    voce("DURATA", orologio(esito_.durata_s));
+    voce(tr("COMPLETEZZA"), trf("{} PER CENTO", static_cast<int>(std::lround(esito_.completezza * 100.0))));
+    voce(tr("DURATA"), orologio(esito_.durata_s));
     if (p_.missione().meteo()) {   // il meteo a fine missione (Enhanced, docs/15 M4)
         const StatoMeteo& s = p_.missione().meteo_qui();
-        std::snprintf(riga, sizeof riga, "MARE %d, VIS. %.0f KM%s", s.stato_mare(), s.visibilita_m / 1000.0,
-                      s.lampi_al_minuto > 0.0 ? ", TEMP." : s.pioggia_mm_h > 0.5 ? ", PIOGGIA" : s.nebbia != Nebbia::nessuna ? ", NEBBIA" : "");
-        voce("METEO", riga);
+        std::snprintf(riga, sizeof riga, "%.0f", s.visibilita_m / 1000.0);
+        voce(tr("METEO"), trf("MARE {}, VIS. {} KM{}", s.stato_mare(), riga,
+                              s.lampi_al_minuto > 0.0 ? tr(", TEMP.") : s.pioggia_mm_h > 0.5 ? tr(", PIOGGIA") : s.nebbia != Nebbia::nessuna ? tr(", NEBBIA") : ""));
     }
     y += 4;
-    titolo("OBIETTIVI");
+    titolo(tr("OBIETTIVI"));
     for (const auto& o : esito_.obiettivi) {
         using S = Obiettivo::Stato;
         if (y + RIGA > fondo) break;
         // la casella: la X se raggiunto; il fallito in rosso, il parziale o in corso col conto a penna
         lamiera::casella(t, x0, y, o.stato == S::raggiunto, PENNA);
-        std::string s = (o.testo_it.empty() ? o.testo_en : o.testo_it);
-        if (o.richiesti > 1) s += ": " + std::to_string(o.fatti) + " SU " + std::to_string(o.richiesti);
+        std::string s = (o.testo_it.empty() ? o.testo_en : bil(o.testo_it, o.testo_en));
+        if (o.richiesti > 1) s += ": " + trf("{} SU {}", o.fatti, o.richiesti);
         scrivi(s, o.stato == S::fallito ? ROSSO : o.primario ? NERO : colori::GRIGIO_SCURO, 13);
     }
     y += 4;
-    titolo("ARMI E BERSAGLI");
-    voce("LANCI / A SEGNO", std::to_string(esito_.lanci) + " / " + std::to_string(esito_.lanci_a_segno));
-    voce("AFFONDATI: OSTILI", std::to_string(esito_.affondati_ostili));
-    voce("NEUTRALI / AMICI", std::to_string(esito_.affondati_neutrali) + " / " + std::to_string(esito_.affondati_amici),
+    titolo(tr("ARMI E BERSAGLI"));
+    voce(tr("LANCI / A SEGNO"), std::to_string(esito_.lanci) + " / " + std::to_string(esito_.lanci_a_segno));
+    voce(tr("AFFONDATI: OSTILI"), std::to_string(esito_.affondati_ostili));
+    voce(tr("NEUTRALI / AMICI"), std::to_string(esito_.affondati_neutrali) + " / " + std::to_string(esito_.affondati_amici),
          esito_.affondati_neutrali + esito_.affondati_amici > 0 ? ROSSO : PENNA);
-    voce("SILURI EVITATI", std::to_string(esito_.siluri_evitati));
-    voce("COLPI SUBITI", std::to_string(esito_.colpi_subiti), esito_.colpi_subiti > 0 ? ROSSO : PENNA);
-    voce("CLASSIFICAZIONI GIUSTE", std::to_string(esito_.classificazioni_giuste));
-    voce("ERRATE", std::to_string(esito_.classificazioni_errate));
+    voce(tr("SILURI EVITATI"), std::to_string(esito_.siluri_evitati));
+    voce(tr("COLPI SUBITI"), std::to_string(esito_.colpi_subiti), esito_.colpi_subiti > 0 ? ROSSO : PENNA);
+    voce(tr("CLASSIFICAZIONI GIUSTE"), std::to_string(esito_.classificazioni_giuste));
+    voce(tr("ERRATE"), std::to_string(esito_.classificazioni_errate));
     if (esito_.danno_massimo > 0.0) {
-        std::snprintf(riga, sizeof riga, "%d PER CENTO", static_cast<int>(std::lround(esito_.danno_massimo * 100.0)));
-        voce("DANNO MASSIMO", riga, ROSSO);
+        voce(tr("DANNO MASSIMO"), trf("{} PER CENTO", static_cast<int>(std::lround(esito_.danno_massimo * 100.0))), ROSSO);
     }
-    if (!esito_.ordini_rispettati) scrivi("ORDINI NON RISPETTATI", ROSSO);
+    if (!esito_.ordini_rispettati) scrivi(tr("ORDINI NON RISPETTATI"), ROSSO);
     if (!esito_.testo_it.empty()) {   // il messaggio del comando, con quello che resta del foglio
         y += 4;
         scrivi(esito_.testo_it, PENNA);
     }
     const int ultima = foglio_.y + foglio_.h - RIGA;
-    if (!codice_.empty()) f.scrivi(t, x0, ultima - RIGA, "CODICE " + codice_, NERO, 1);
-    f.scrivi(t, x0, ultima, confronto_ ? "INVIO: CLASSIFICAZIONI" : acint_ ? "INVIO: RAPPORTO ACINT" : "INVIO CHIUDE", PENNA, 1);
+    if (!codice_.empty()) f.scrivi(t, x0, ultima - RIGA, std::string(tr("CODICE ")) + codice_, NERO, 1);
+    f.scrivi(t, x0, ultima, confronto_ ? tr("INVIO: CLASSIFICAZIONI") : acint_ ? tr("INVIO: RAPPORTO ACINT") : tr("INVIO CHIUDE"), PENNA, 1);
 }
 
 // Le classificazioni della missione (docs/25 §3.2): il sonar (equipaggio o giocatore) contro la vista al periscopio, con
@@ -704,8 +702,7 @@ void SchermataDebriefing::disegna_classificazioni(Tela& t, const Font& f) const 
     const ConfrontoClassificazioni& c = *confronto_;
     const int x0 = foglio_.x, w = foglio_.w, fondo = foglio_.y + foglio_.h - RIGA;
     int y = foglio_.y;
-    char riga[96];
-    f.scrivi(t, x0, y, urss_ ? "CLASSIFICAZIONI: GIDROAKUSTIKA E VISTA" : "CLASSIFICAZIONI: SONAR E VISTA", NERO, 1);
+    f.scrivi(t, x0, y, urss_ ? tr("CLASSIFICAZIONI: GIDROAKUSTIKA E VISTA") : tr("CLASSIFICAZIONI: SONAR E VISTA"), NERO, 1);
     t.linea_orizzontale(x0, x0 + w - 1, y + 10, NERO);
     y += RIGA + 6;
     const auto voce = [&](const std::string& etichetta, const std::string& valore, std::uint8_t penna = PENNA) {
@@ -714,12 +711,10 @@ void SchermataDebriefing::disegna_classificazioni(Tela& t, const Font& f) const 
         y += RIGA;
     };
     // il font non ha il segno di percentuale
-    std::snprintf(riga, sizeof riga, "%d, %d PER CENTO", c.acustiche, static_cast<int>(std::lround(c.percento_acustica())));
-    voce("SONAR", c.acustiche ? riga : "NESSUNA");
-    std::snprintf(riga, sizeof riga, "%d, %d PER CENTO", c.visive, static_cast<int>(std::lround(c.percento_visiva())));
-    voce("VISTA", c.visive ? riga : "NESSUNA");
-    voce("PRIMA GIUSTA", "SONAR " + std::to_string(c.prima_acustica) + ", VISTA " + std::to_string(c.prima_visiva));
-    if (c.automatiche) voce("AUTOMATICHE", std::to_string(c.automatiche), colori::GRIGIO_SCURO);
+    voce("SONAR", c.acustiche ? trf("{}, {} PER CENTO", c.acustiche, static_cast<int>(std::lround(c.percento_acustica()))) : std::string(tr("NESSUNA")));
+    voce(tr("VISTA"), c.visive ? trf("{}, {} PER CENTO", c.visive, static_cast<int>(std::lround(c.percento_visiva()))) : std::string(tr("NESSUNA")));
+    voce(tr("PRIMA GIUSTA"), trf("SONAR {}, VISTA {}", c.prima_acustica, c.prima_visiva));
+    if (c.automatiche) voce(tr("AUTOMATICHE"), std::to_string(c.automatiche), colori::GRIGIO_SCURO);
     y += 6;
     // per contatto: la classe vera, poi S e V con la credute e l'esito (giusta, della famiglia, solo la categoria...)
     const auto nome = [](std::string k) {
@@ -732,15 +727,15 @@ void SchermataDebriefing::disegna_classificazioni(Tela& t, const Font& f) const 
         const std::uint8_t col = p.esito == E::giusta ? colori::VERDE : p.esito == E::sbagliata ? ROSSO
                                  : p.esito == E::assente ? colori::GRIGIO_SCURO : colori::MARRONE;
         const std::string s = p.esito == E::assente ? std::string(chi) + " -"
-                                                    : std::string(chi) + " " + nome(p.classe.empty() ? "categoria" : p.classe) + ": " + maiuscolo(nome_esito(p.esito));
+                                                    : std::string(chi) + " " + (p.classe.empty() ? maiuscolo(tr("categoria")) : nome(p.classe)) + ": " + maiuscolo(tr(nome_esito(p.esito)));
         f.scrivi(t, x0 + 8, y, taglia(f, s, w - 8), col, 1);
         y += RIGA;
     };
     int fatti = 0;
     for (const ConfrontoContatto& k : c.contatti) {
         if (y + 3 * RIGA > fondo) break;
-        const char* primo = k.prima == ConfrontoContatto::Prima::acustica ? "  (PRIMA IL SONAR)"
-                            : k.prima == ConfrontoContatto::Prima::visiva  ? "  (PRIMA LA VISTA)" : "";
+        const char* primo = k.prima == ConfrontoContatto::Prima::acustica ? tr("  (PRIMA IL SONAR)")
+                            : k.prima == ConfrontoContatto::Prima::visiva  ? tr("  (PRIMA LA VISTA)") : "";
         f.scrivi(t, x0, y, taglia(f, nome(k.classe_vera) + primo, w), NERO, 1);
         y += RIGA;
         parte("S", k.acustica);
@@ -749,8 +744,8 @@ void SchermataDebriefing::disegna_classificazioni(Tela& t, const Font& f) const 
         ++fatti;
     }
     if (fatti < static_cast<int>(c.contatti.size()))
-        f.scrivi(t, x0, fondo - RIGA, "E ALTRI " + std::to_string(static_cast<int>(c.contatti.size()) - fatti), NERO, 1);
-    f.scrivi(t, x0, fondo, acint_ ? "INVIO: RAPPORTO ACINT" : "INVIO CHIUDE", PENNA, 1);
+        f.scrivi(t, x0, fondo - RIGA, trf("E ALTRI {}", static_cast<int>(c.contatti.size()) - fatti), NERO, 1);
+    f.scrivi(t, x0, fondo, acint_ ? tr("INVIO: RAPPORTO ACINT") : tr("INVIO CHIUDE"), PENNA, 1);
 }
 
 }  // namespace m688

@@ -1,4 +1,5 @@
 #include "nucleo/intercettazione.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -51,21 +52,21 @@ double mediana(std::vector<double> v) {
 
 const char* nome_tipo_emissione(TipoEmissione t) {
     switch (t) {
-        case TipoEmissione::scafo: return "sonar di piattaforma";
-        case TipoEmissione::immersione: return "sonar a immersione";
-        case TipoEmissione::boa: return "boa attiva";
-        case TipoEmissione::testa: return "testa d'arma";
-        case TipoEmissione::ricerca_hf: return "sonar ad alta frequenza";
-        case TipoEmissione::ignoto: return "ignoto";
+        case TipoEmissione::scafo: return N_("sonar di piattaforma");
+        case TipoEmissione::immersione: return N_("sonar a immersione");
+        case TipoEmissione::boa: return N_("boa attiva");
+        case TipoEmissione::testa: return N_("testa d'arma");
+        case TipoEmissione::ricerca_hf: return N_("sonar ad alta frequenza");
+        case TipoEmissione::ignoto: return N_("ignoto");
     }
     return "?";
 }
 
-const char* nome_allarme(Allarme a) {
+const char* nome_allarme(Allarme a) {   // solo per lo schermo: gia' tradotto
     switch (a) {
-        case Allarme::nessuno: return "nessuno";
-        case Allarme::siluro_in_acqua: return "SILURO IN ACQUA";
-        case Allarme::siluro_in_acquisizione: return "SILURO IN ACQUISIZIONE";
+        case Allarme::nessuno: return tr("nessuno");
+        case Allarme::siluro_in_acqua: return tr("SILURO IN ACQUA");
+        case Allarme::siluro_in_acquisizione: return tr("SILURO IN ACQUISIZIONE");
     }
     return "?";
 }

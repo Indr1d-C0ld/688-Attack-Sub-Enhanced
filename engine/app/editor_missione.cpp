@@ -19,6 +19,7 @@
 #include "missioni/pacchetto_missione.hpp"
 #include "missioni/registro_missione.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -35,12 +36,14 @@ constexpr int CONTENUTO_Y = 72, CONTENUTO_FINE = 378, RIGA = 10;
 constexpr int AVVISI_Y = 380, VERIFICA_Y = 405;     // due avvisi cliccabili, poi la riga della verifica con la spia
 constexpr int PIEDE_Y = 428;                        // il piede comune: i quattro tasti a 450-476, larghi 150
 
-const char* const NOMI_SCHEDE[] = {"MISS", "UNIT", "ROTT", "ZONE", "OBIE", "REGO", "BRIE", "PROV"};
+const char* const NOMI_SCHEDE[] = {N_("MISS"), N_("UNIT"), N_("ROTT"), N_("ZONE"), N_("OBIE"), N_("REGO"), N_("BRIE"), N_("PROV")};
 const char* const TEATRI[] = {"faroe", "barents", "celtica", "gibilterra", "otranto", "kunashir", "baltico"};
-const char* const NOMI_TEATRI[] = {"FAER OER", "BARENTS", "PIATTAFORMA CELTICA", "GIBILTERRA", "OTRANTO", "KUNASHIR", "BALTICO"};
+// anche nel briefing automatico, che si scrive nel file della missione: li' resta l'italiano; a schermo tr()
+const char* const NOMI_TEATRI[] = {N_("FAER OER"), N_("BARENTS"), N_("PIATTAFORMA CELTICA"), N_("GIBILTERRA"), N_("OTRANTO"), N_("KUNASHIR"),
+                                   N_("BALTICO")};
 const char* const SITUAZIONI[] = {"pace", "crisi", "guerra"};
 const char* const COMPORTAMENTI[] = {"", "R_nave", "R_sottomarino", "R_aereo", "R_pedina"};
-const char* const NOMI_COMPORTAMENTI[] = {"SOLO ROTTA", "NAVE", "SOTTOMARINO", "AEREO", "PEDINAMENTO"};
+const char* const NOMI_COMPORTAMENTI[] = {N_("SOLO ROTTA"), N_("NAVE"), N_("SOTTOMARINO"), N_("AEREO"), N_("PEDINAMENTO")};
 const char* const TIPI_OBIETTIVO[] = {"affondare", "proteggere", "raggiungere", "scoprire", "non_essere_scoperto", "sopravvivere", "minare",
                                       "variabile", "contatto", "foto", "zona_inviolata", "colpire", "tlam", "scatola",
                                       "identificare", "telemetro", "rotta_stimata"};   // gli ultimi tre: docs/25, I13 e I14
@@ -50,17 +53,18 @@ const char* const LUCI[] = {"", "moto", "fonda", "pesca", "manovra_limitata", "n
 const char* const TRASMISSIONI[] = {"contatto", "attacco", "situazione", "conferma", "richiesta", "previsione"};   // m688.trasmesso
 const char* const PARTI_ZONA[] = {"", "amica", "neutrale"};   // zona inviolata: vuoto = ostile
 const char* const CATEGORIE_ESITO[] = {"", "successo", "successo_parziale", "fallimento", "richiamato"};
-const char* const CONDIZIONI[] = {"TEMPO", "UNITA COLPITA", "UNITA FUORI", "GIOCATORE IN ZONA", "GIOCATORE FUORI ZONA",
-                                  "UNITA IN ZONA", "ALLARME", "GIOCATORE HA LANCIATO", "VARIABILE", "REGOLA SCATTATA",
-                                  "GIOCATORE SOTTO I NODI", "GIOCATORE A QUOTA", "GIOCATORE IN SUPERFICIE", "ALBERI ALZATI",
-                                  "OBIETTIVO COMPIUTO", "CONTATTO SU", "SENZA CONTATTO SU", "PING VICINO A", "OSTILE HA LANCIATO",
-                                  "UNITA VEDE", "UNITA NON VEDE", "VICINO AL CAVO", "UNITA IN SUPERFICIE", "GIOCATORE SOPRA I NODI",
-                                  "UNITA IN AVARIA", "UNITA A RIMORCHIO", "GIOCATORE HA TRASMESSO", "EVENTO", "UNITA CLASSIFICA",
-                                  "GIOCATORE VICINO A"};
+const char* const CONDIZIONI[] = {N_("TEMPO"), N_("UNITA COLPITA"), N_("UNITA FUORI"), N_("GIOCATORE IN ZONA"), N_("GIOCATORE FUORI ZONA"),
+                                  N_("UNITA IN ZONA"), N_("ALLARME"), N_("GIOCATORE HA LANCIATO"), N_("VARIABILE"), N_("REGOLA SCATTATA"),
+                                  N_("GIOCATORE SOTTO I NODI"), N_("GIOCATORE A QUOTA"), N_("GIOCATORE IN SUPERFICIE"), N_("ALBERI ALZATI"),
+                                  N_("OBIETTIVO COMPIUTO"), N_("CONTATTO SU"), N_("SENZA CONTATTO SU"), N_("PING VICINO A"), N_("OSTILE HA LANCIATO"),
+                                  N_("UNITA VEDE"), N_("UNITA NON VEDE"), N_("VICINO AL CAVO"), N_("UNITA IN SUPERFICIE"), N_("GIOCATORE SOPRA I NODI"),
+                                  N_("UNITA IN AVARIA"), N_("UNITA A RIMORCHIO"), N_("GIOCATORE HA TRASMESSO"), N_("EVENTO"), N_("UNITA CLASSIFICA"),
+                                  N_("GIOCATORE VICINO A")};
 constexpr int N_CONDIZIONI = static_cast<int>(std::size(CONDIZIONI));
-const char* const AZIONI[] = {"MESSAGGIO", "FINE MISSIONE", "VARIABILE", "COMPORTAMENTO", "VAI A", "ENTRA IN SCENA",
-                              "CUE ASW", "ALLARME", "SPOSTA ZONA", "RADIO", "SITUAZIONE", "POSA MINE", "AVARIA", "RIMORCHIA",
-                              "MOLLA IL RIMORCHIO", "ESERCITAZIONE", "ATTACCA UNITA'", "LANCIA MISSILE", "QUOTA", "RUMORE", "COMANDA MINE", "TOGLI UNITA'", "SALVATI"};
+const char* const AZIONI[] = {N_("MESSAGGIO"), N_("FINE MISSIONE"), N_("VARIABILE"), N_("COMPORTAMENTO"), N_("VAI A"), N_("ENTRA IN SCENA"),
+                              N_("CUE ASW"), N_("ALLARME"), N_("SPOSTA ZONA"), N_("RADIO"), N_("SITUAZIONE"), N_("POSA MINE"), N_("AVARIA"),
+                              N_("RIMORCHIA"), N_("MOLLA IL RIMORCHIO"), N_("ESERCITAZIONE"), N_("ATTACCA UNITA'"), N_("LANCIA MISSILE"),
+                              N_("QUOTA"), N_("RUMORE"), N_("COMANDA MINE"), N_("TOGLI UNITA'"), N_("SALVATI")};
 const char* const TIPI_MINA[] = {"mk67", "mdt", "mk60", "pmr1", "pmr2"};
 const char* const STATI_UNITA[] = {"", "avaria", "incagliata", "relitto"};   // M6 e I10: lo stato iniziale delle unita' dell'IA
 const char* const ANTENNE_SONAR[] = {"", "lineare", "scafo"};                // sonar speciale: vuoto = sfera
@@ -132,6 +136,35 @@ std::string maiu(const std::string& s) {
     return o;
 }
 
+// I valori delle chiavi dello scenario (in minuscolo nel file) come si mostrano: il maiuscolo, tradotto se e' uno di
+// questi; gli altri (classi, id, eventi del registro) restano come sono
+const char* const VALORI[] = {
+    N_("PACE"), N_("CRISI"), N_("GUERRA"),                                                   // situazioni
+    N_("URSS"), N_("NEUTRALE"), N_("LUOGO"), N_("AMICA"), N_("OSTILE"),                      // parti
+    N_("AVARIA"), N_("INCAGLIATA"), N_("RELITTO"),                                           // stati delle unita'
+    N_("SILENZIO"), N_("NAVIGAZIONE"), N_("RICERCA"), N_("INTERMITTENTE"), N_("INGAGGIO"),   // EMCON
+    N_("MOTO"), N_("FONDA"), N_("PESCA"), N_("MANOVRA_LIMITATA"), N_("NON_GOVERNA"), N_("SPENTE"),   // luci
+    N_("NESSUNA"), N_("AVVEZIONE"), N_("FUMO_DI_MARE"), N_("RADIAZIONE"), N_("PRECIPITAZIONE"),      // nebbie
+    N_("ANTISOM"), N_("ANTINAVE"), N_("MINAMENTO"), N_("SCORTA"),                            // carico
+    N_("LINEARE"), N_("SCAFO"),                                                              // antenne del sonar speciale
+    N_("AZIONE"), N_("LIBERA_ASW"), N_("PROTETTA"),                                          // zone della radio
+    N_("AFFONDARE"), N_("PROTEGGERE"), N_("RAGGIUNGERE"), N_("SCOPRIRE"), N_("NON_ESSERE_SCOPERTO"), N_("SOPRAVVIVERE"),
+    N_("MINARE"), N_("VARIABILE"), N_("CONTATTO"), N_("FOTO"), N_("ZONA_INVIOLATA"), N_("COLPIRE"), N_("SCATOLA"),
+    N_("IDENTIFICARE"), N_("TELEMETRO"), N_("ROTTA_STIMATA"), N_("ESITO"),                   // obiettivi
+    N_("PICCOLA"), N_("MEDIA"), N_("GRANDE"),                                                // taglie della scatola
+    N_("ATTACCO"), N_("SITUAZIONE"), N_("CONFERMA"), N_("RICHIESTA"), N_("PREVISIONE"),      // trasmissioni
+    N_("SUCCESSO"), N_("SUCCESSO_PARZIALE"), N_("FALLIMENTO"), N_("RICHIAMATO"), N_("DAGLI OBIETTIVI"),   // esiti
+    N_("LANCIO_NEMICO"), N_("AVVISTATO"), N_("SCOPERTA"), N_("AFFONDAMENTO"),                // eventi della radio
+    N_("SOTTOMARINI"), N_("NAVI"), N_("MERCANTILI"), N_("NEUTRALI"), N_("AEREI"),            // categorie delle ROE
+    N_("LIBERO"), N_("STRETTO"), N_("TRATTENUTO"),                                           // stati delle ROE
+};
+std::string valore_chiave(const std::string& v) {
+    const std::string m = maiu(v);
+    for (const char* x : VALORI)
+        if (m == x) return tr(x);
+    return m;
+}
+
 // il testo tagliato alla larghezza (scala 1)
 std::string taglia(const Font& f, std::string s, int w) {
     while (!s.empty() && f.larghezza(s, 1) > w) s.pop_back();
@@ -167,7 +200,7 @@ std::string ciclo(const char* const (&v)[N], const std::string& s, int dir) {
 }
 int ciclo_intero(int x, int dir, int da, int a) { return x + dir < da ? a : x + dir > a ? da : x + dir; }
 
-std::string si_no(bool b) { return b ? "SI" : "NO"; }
+std::string si_no(bool b) { return b ? tr("SI") : "NO"; }
 std::string ore(double s) {
     char b[16];
     std::snprintf(b, sizeof b, "%d:%02d", static_cast<int>(s / 3600.0), static_cast<int>(std::fmod(s, 3600.0) / 60.0));
@@ -430,8 +463,8 @@ void SchermataEditor::disegna_carta(Tela& t, const Font& f) const {
     // scala e coordinate del puntatore
     t.togli_ritaglio();
     char b[64];
-    std::snprintf(b, sizeof b, "SCALA %.0f M/PX", mpp_);
-    testo_con_alone(t, CARTA_X + 4, CARTA_Y + CARTA_H - 10, b, f, colori::BIANCO, colori::NERO);
+    std::snprintf(b, sizeof b, "%.0f", mpp_);
+    testo_con_alone(t, CARTA_X + 4, CARTA_Y + CARTA_H - 10, trf("SCALA {} M/PX", b), f, colori::BIANCO, colori::NERO);
 }
 
 // --- pannello ------------------------------------------------------------------------------------------------------------
@@ -492,20 +525,20 @@ void SchermataEditor::costruisci() const {
 void SchermataEditor::pannello_missione() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "LA MISSIONE", colori::CIANO_CHIARO);
-    voce(y, "TITOLO", maiu(s_.titolo[0]), [e](int) { e->scrivi_testo(&e->s_.titolo[0], "TITOLO"); });
-    voce(y, "TITOLO EN", maiu(s_.titolo[1]), [e](int) { e->scrivi_testo(&e->s_.titolo[1], "TITOLO INGLESE"); });
-    voce(y, "AUTORE", maiu(s_.autore), [e](int) { e->scrivi_testo(&e->s_.autore, "AUTORE"); });
+    riga(y, tr("LA MISSIONE"), colori::CIANO_CHIARO);
+    voce(y, trc("editor", "TITOLO"), maiu(s_.titolo[0]), [e](int) { e->scrivi_testo(&e->s_.titolo[0], trc("editor", "TITOLO")); });
+    voce(y, tr("TITOLO EN"), maiu(s_.titolo[1]), [e](int) { e->scrivi_testo(&e->s_.titolo[1], tr("TITOLO INGLESE")); });
+    voce(y, tr("AUTORE"), maiu(s_.autore), [e](int) { e->scrivi_testo(&e->s_.autore, tr("AUTORE")); });
     voce(y, "ID", s_.id, {});
     y += 3;
-    riga(y, "LUOGO E TEMPO", colori::CIANO_CHIARO);
-    voce(y, "TEATRO", NOMI_TEATRI[indice(TEATRI, s_.teatro)], [e](int d) {
+    riga(y, tr("LUOGO E TEMPO"), colori::CIANO_CHIARO);
+    voce(y, tr("TEATRO"), tr(NOMI_TEATRI[indice(TEATRI, s_.teatro)]), [e](int d) {
         e->s_.teatro = ciclo(TEATRI, e->s_.teatro, d);
         e->carica_teatro();
         e->inquadra();
         e->cambiato();
     });
-    voce(y, "PARTE", s_.alfa ? "ALFA (URSS)" : "688 (USA)", [e](int) {
+    voce(y, tr("PARTE"), s_.alfa ? tr("ALFA (URSS)") : "688 (USA)", [e](int) {
         e->s_.alfa = !e->s_.alfa;
         auto& g = e->s_.unita[0];
         g.classe = e->s_.alfa ? "alfa" : "los_angeles";
@@ -515,24 +548,25 @@ void SchermataEditor::pannello_missione() const {
         e->cambiato();
     });
     // la data in una riga sola; il valore si cambia per parti (clic e destro sulla riga), la riga sotto sceglie la parte
-    static const char* const MESI[] = {"GEN", "FEB", "MAR", "APR", "MAG", "GIU", "LUG", "AGO", "SET", "OTT", "NOV", "DIC"};
-    static const char* const PARTI_DATA[] = {"GIORNO", "MESE", "ANNO"};
+    static const char* const MESI[] = {N_("GEN"), N_("FEB"), N_("MAR"), N_("APR"), N_("MAG"), N_("GIU"), N_("LUG"), N_("AGO"), N_("SET"), N_("OTT"),
+                                       N_("NOV"), N_("DIC")};
+    static const char* const PARTI_DATA[] = {N_("GIORNO"), N_("MESE"), N_("ANNO")};
     char data[48];
-    std::snprintf(data, sizeof data, "%02d %s %04d", s_.giorno, MESI[std::clamp(s_.mese, 1, 12) - 1], s_.anno);
-    voce(y, "DATA", data, [e](int d) {
+    std::snprintf(data, sizeof data, "%02d %s %04d", s_.giorno, tr(MESI[std::clamp(s_.mese, 1, 12) - 1]), s_.anno);
+    voce(y, tr("DATA"), data, [e](int d) {
         if (e->parte_data_ == 0) e->s_.giorno = ciclo_intero(e->s_.giorno, d, 1, 28);
         else if (e->parte_data_ == 1) e->s_.mese = ciclo_intero(e->s_.mese, d, 1, 12);
         else e->s_.anno = ciclo_intero(e->s_.anno, d, 1985, 1991);
         e->cambiato();
     });
-    voce(y, "  SI CAMBIA", PARTI_DATA[std::clamp(parte_data_, 0, 2)], [e](int d) {
+    voce(y, tr("  SI CAMBIA"), tr(PARTI_DATA[std::clamp(parte_data_, 0, 2)]), [e](int d) {
         e->parte_data_ = ((e->parte_data_ + d) % 3 + 3) % 3;
         e->elementi_validi_ = false;
     });
-    voce(y, "ORA UTC", ore(s_.ora_utc * 3600.0), [e](int d) { e->s_.ora_utc = std::fmod(e->s_.ora_utc + 0.5 * d + 24.0, 24.0); e->cambiato(); });
-    voce(y, "METEO", s_.meteo_realistico ? "REALISTICO" : "SEMPLIFICATO", [e](int) { e->s_.meteo_realistico = !e->s_.meteo_realistico; e->cambiato(); });
+    voce(y, tr("ORA UTC"), ore(s_.ora_utc * 3600.0), [e](int d) { e->s_.ora_utc = std::fmod(e->s_.ora_utc + 0.5 * d + 24.0, 24.0); e->cambiato(); });
+    voce(y, tr("METEO"), s_.meteo_realistico ? tr("REALISTICO") : tr("SEMPLIFICATO"), [e](int) { e->s_.meteo_realistico = !e->s_.meteo_realistico; e->cambiato(); });
     // meteo fissato (E6): fermo per tutta la missione, sopra il meteo del teatro
-    voce(y, "METEO FISSO", si_no(s_.meteo_fisso.has_value()), [e](int) {
+    voce(y, tr("METEO FISSO"), si_no(s_.meteo_fisso.has_value()), [e](int) {
         if (e->s_.meteo_fisso) e->s_.meteo_fisso.reset();
         else e->s_.meteo_fisso = MeteoFissoScenario{std::nullopt, std::nullopt, 3.0, 20000.0, std::nullopt, std::nullopt, std::nullopt, ""};
         e->cambiato();
@@ -540,23 +574,23 @@ void SchermataEditor::pannello_missione() const {
     if (s_.meteo_fisso) {
         const auto& m = *s_.meteo_fisso;
         const auto testo = [](const std::optional<double>& v, const char* unita, double scala) {
-            return v ? std::to_string(static_cast<int>(*v / scala)) + unita : std::string("DEL TEATRO");
+            return v ? std::to_string(static_cast<int>(*v / scala)) + unita : std::string(tr("DEL TEATRO"));
         };
-        voce(y, "  MARE", testo(m.stato_mare, "", 1.0), [e](int d) {
+        voce(y, tr("  MARE"), testo(m.stato_mare, "", 1.0), [e](int d) {
             auto& v = e->s_.meteo_fisso->stato_mare;
             const double x = v.value_or(-1.0) + d;
             if (x < 0.0 || x > 9.0) v.reset();
             else v = x;
             e->cambiato();
         });
-        voce(y, "  VENTO", testo(m.vento_m_s, " M/S", 1.0), [e](int d) {
+        voce(y, tr("  VENTO"), testo(m.vento_m_s, " M/S", 1.0), [e](int d) {
             auto& v = e->s_.meteo_fisso->vento_m_s;
             const double x = v.value_or(-2.0) + 2.0 * d;
             if (x < 0.0 || x > 30.0) v.reset();
             else v = x;
             e->cambiato();
         });
-        voce(y, "  VISIBILITA'", testo(m.visibilita_m, " KM", 1000.0), [e](int d) {
+        voce(y, tr("  VISIBILITA'"), testo(m.visibilita_m, " KM", 1000.0), [e](int d) {
             static const double PASSI[] = {500.0, 1000.0, 2000.0, 5000.0, 10000.0, 20000.0, 40000.0};
             auto& v = e->s_.meteo_fisso->visibilita_m;
             int i = -1;
@@ -567,23 +601,23 @@ void SchermataEditor::pannello_missione() const {
             else v = PASSI[i];
             e->cambiato();
         });
-        voce(y, "  NEBBIA", m.nebbia.empty() ? "DEL TEATRO" : maiu(m.nebbia), [e](int d) {
+        voce(y, tr("  NEBBIA"), m.nebbia.empty() ? tr("DEL TEATRO") : valore_chiave(m.nebbia), [e](int d) {
             auto& v = e->s_.meteo_fisso->nebbia;
             v = ciclo(NEBBIE, v, d);
             e->cambiato();
         });
     }
-    voce(y, "SITUAZIONE", maiu(s_.situazione), [e](int d) { e->s_.situazione = ciclo(SITUAZIONI, e->s_.situazione, d); e->cambiato(); });
+    voce(y, tr("SITUAZIONE"), valore_chiave(s_.situazione), [e](int d) { e->s_.situazione = ciclo(SITUAZIONI, e->s_.situazione, d); e->cambiato(); });
     // M7: con unita' del luogo, la situazione di partenza fra il luogo e le altre due parti (senza: in pace con tutti)
     if (s_.situazione_luogo || std::any_of(s_.unita.begin(), s_.unita.end(), [](const UnitaScenario& u) { return u.parte == "luogo"; })) {
         const SituazioneLuogo sl = s_.situazione_luogo.value_or(SituazioneLuogo{});
-        voce(y, "LUOGO CON USA", maiu(sl.usa), [e](int d) {
+        voce(y, tr("LUOGO CON USA"), valore_chiave(sl.usa), [e](int d) {
             auto& v = e->s_.situazione_luogo;
             if (!v) v = SituazioneLuogo{};
             v->usa = ciclo(SITUAZIONI, v->usa, d);
             e->cambiato();
         });
-        voce(y, "LUOGO CON URSS", maiu(sl.urss), [e](int d) {
+        voce(y, tr("LUOGO CON URSS"), valore_chiave(sl.urss), [e](int d) {
             auto& v = e->s_.situazione_luogo;
             if (!v) v = SituazioneLuogo{};
             v->urss = ciclo(SITUAZIONI, v->urss, d);
@@ -591,14 +625,14 @@ void SchermataEditor::pannello_missione() const {
         });
     }
     y += 3;
-    riga(y, "REGOLE", colori::CIANO_CHIARO);
+    riga(y, tr("REGOLE"), colori::CIANO_CHIARO);
     // danni iniziali (Enhanced, scheda I07): nessuno, lievi (propulsione al 70%, schiera persa), gravi (un'esplosione
     // vicina, propulsione al 40%, acqua e fuoco in sala macchine); le voci fini si scrivono nel file
     const auto livello_danni = [](const std::optional<DanniInizialiScenario>& d) {
         return !d ? 0 : d->urto ? 2 : 1;
     };
-    static const char* const DANNI[] = {"NESSUNO", "LIEVI", "GRAVI"};
-    voce(y, "DANNI INIZIALI", DANNI[livello_danni(s_.danni_iniziali)], [e, livello_danni](int d) {
+    static const char* const DANNI[] = {N_("NESSUNO"), N_("LIEVI"), N_("GRAVI")};
+    voce(y, tr("DANNI INIZIALI"), tr(DANNI[livello_danni(s_.danni_iniziali)]), [e, livello_danni](int d) {
         const int n = (livello_danni(e->s_.danni_iniziali) + (d < 0 ? 2 : 1)) % 3;
         auto& x = e->s_.danni_iniziali;
         if (n == 0) x.reset();
@@ -607,25 +641,25 @@ void SchermataEditor::pannello_missione() const {
         e->cambiato();
     });
     // armi da esercitazione (I03, S01): tutte inerti, il colpo si conta (obiettivo «colpire») senza danni
-    voce(y, "ARMI", s_.esercitazione ? "DA ESERCITAZIONE" : "VERE", [e](int) { e->s_.esercitazione = !e->s_.esercitazione; e->cambiato(); });
-    voce(y, "PARANOIA", std::to_string(s_.paranoia), [e](int d) { e->s_.paranoia = ciclo_intero(e->s_.paranoia, d, 0, 3); e->cambiato(); });
-    voce(y, "DIFFICOLTA'", std::to_string(s_.difficolta), [e](int d) { e->s_.difficolta = ciclo_intero(e->s_.difficolta, d, 1, 5); e->cambiato(); });
-    voce(y, "DURATA", ore(s_.durata_s), [e](int d) { e->s_.durata_s = std::clamp(e->s_.durata_s + 1800.0 * d, 1800.0, 12.0 * 3600.0); e->cambiato(); });
+    voce(y, tr("ARMI"), s_.esercitazione ? tr("DA ESERCITAZIONE") : tr("VERE"), [e](int) { e->s_.esercitazione = !e->s_.esercitazione; e->cambiato(); });
+    voce(y, tr("PARANOIA"), std::to_string(s_.paranoia), [e](int d) { e->s_.paranoia = ciclo_intero(e->s_.paranoia, d, 0, 3); e->cambiato(); });
+    voce(y, tr("DIFFICOLTA'"), std::to_string(s_.difficolta), [e](int d) { e->s_.difficolta = ciclo_intero(e->s_.difficolta, d, 1, 5); e->cambiato(); });
+    voce(y, tr("DURATA"), ore(s_.durata_s), [e](int d) { e->s_.durata_s = std::clamp(e->s_.durata_s + 1800.0 * d, 1800.0, 12.0 * 3600.0); e->cambiato(); });
     static const char* const TIPI[] = {"antisom", "antinave", "minamento", "scorta"};
-    voce(y, "CARICO", maiu(s_.carico.tipo_missione), [e](int d) {
+    voce(y, tr("CARICO"), valore_chiave(s_.carico.tipo_missione), [e](int d) {
         e->s_.carico.tipo_missione = ciclo(TIPI, e->s_.carico.tipo_missione, d);
         e->imposta_carico();
         e->cambiato();
     });
     // le esche semoventi (famiglia esca_mobile di carico.toml): la MG-74 dell'Alfa; la MOSS Mk 70 del 688 e' what-if e
     // c'e' solo nel modo moderno. Si dichiarano nel deposito: 0, 2 o 4
-    voce(y, s_.alfa ? "ESCHE MG-74" : "ESCHE MOSS (WHAT-IF)", std::to_string(esche_mobili(s_.carico)), [e](int d) {
+    voce(y, s_.alfa ? tr("ESCHE MG-74") : tr("ESCHE MOSS (WHAT-IF)"), std::to_string(esche_mobili(s_.carico)), [e](int d) {
         const int n = esche_mobili(e->s_.carico);
         imposta_esche_mobili(e->s_.carico, d > 0 ? (n >= 4 ? 0 : n + 2) : (n <= 0 ? 4 : n - 2));
         e->cambiato();
     });
-    voce(y, "OSPITI", std::to_string(s_.carico.ospiti), [e](int) { e->s_.carico.ospiti = e->s_.carico.ospiti ? 0 : 6; e->cambiato(); });
-    voce(y, "CARRIERA", si_no(s_.carriera.has_value()), [e](int) {
+    voce(y, tr("OSPITI"), std::to_string(s_.carico.ospiti), [e](int) { e->s_.carico.ospiti = e->s_.carico.ospiti ? 0 : 6; e->cambiato(); });
+    voce(y, tr("CARRIERA"), si_no(s_.carriera.has_value()), [e](int) {
         if (e->s_.carriera) e->s_.carriera.reset();
         else {
             static const char* const AVV[] = {"impreparato", "regolare", "veterano", "elite"};
@@ -634,9 +668,9 @@ void SchermataEditor::pannello_missione() const {
         }
         e->cambiato();
     });
-    static const char* const CHIUSURE[] = {"SOLO TEMPO", "BERSAGLI FINITI"};
+    static const char* const CHIUSURE[] = {N_("SOLO TEMPO"), N_("BERSAGLI FINITI")};
     const bool bersagli = s_.chiusura.tipo == ChiusuraScenario::Tipo::unita_finite;
-    voce(y, "FINE", CHIUSURE[bersagli ? 1 : 0], [e](int) {
+    voce(y, tr("FINE"), tr(CHIUSURE[bersagli ? 1 : 0]), [e](int) {
         if (e->s_.chiusura.tipo == ChiusuraScenario::Tipo::unita_finite) e->s_.chiusura = {};
         else {
             e->s_.chiusura = {};
@@ -648,18 +682,18 @@ void SchermataEditor::pannello_missione() const {
         e->cambiato();
     });
     y += 4;
-    riga(y, "BERSAGLI FINITI: LE UNITA' DEGLI", colori::GRIGIO);
-    riga(y, "OBIETTIVI AFFONDARE. LE ALTRE FINI", colori::GRIGIO);
-    riga(y, "CON LE REGOLE (FINE MISSIONE).", colori::GRIGIO);
+    riga(y, tr("BERSAGLI FINITI: LE UNITA' DEGLI"), colori::GRIGIO);
+    riga(y, tr("OBIETTIVI AFFONDARE. LE ALTRE FINI"), colori::GRIGIO);
+    riga(y, tr("CON LE REGOLE (FINE MISSIONE)."), colori::GRIGIO);
 }
 
 void SchermataEditor::pannello_unita() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "NUOVA UNITA' (CLIC DESTRO SULLA CARTA)", colori::CIANO_CHIARO);
+    riga(y, tr("NUOVA UNITA' (CLIC DESTRO SULLA CARTA)"), colori::CIANO_CHIARO);
     static const char* const PARTI[] = {"usa", "urss", "neutrale", "luogo"};
-    voce(y, "PARTE", maiu(parte_nuova_), [e](int d) { e->parte_nuova_ = ciclo(PARTI, e->parte_nuova_, d); e->elementi_validi_ = false; });
-    voce(y, "CLASSE", maiu(classe_nuova_), [e](int d) {
+    voce(y, tr("PARTE"), valore_chiave(parte_nuova_), [e](int d) { e->parte_nuova_ = ciclo(PARTI, e->parte_nuova_, d); e->elementi_validi_ = false; });
+    voce(y, tr("CLASSE"), maiu(classe_nuova_), [e](int d) {
         std::vector<std::string> v;
         for (const auto& [k, m] : e->d_.modelli)
             if (k.rfind("giocatore_", 0) != 0) v.push_back(k);
@@ -672,14 +706,14 @@ void SchermataEditor::pannello_unita() const {
     });
     y += 4;
     if (unita_ < 0 || unita_ >= static_cast<int>(s_.unita.size())) {
-        riga(y, "NESSUNA UNITA' SCELTA", colori::GRIGIO);
+        riga(y, tr("NESSUNA UNITA' SCELTA"), colori::GRIGIO);
         return;
     }
     const auto& u = s_.unita[static_cast<std::size_t>(unita_)];
     const auto i = static_cast<std::size_t>(unita_);
-    riga(y, "UNITA' " + std::to_string(u.id) + (u.giocatore ? " (GIOCATORE)" : ""), colori::CIANO_CHIARO);
-    voce(y, "CLASSE", maiu(u.classe), {});
-    voce(y, "PARTE", maiu(u.parte), u.giocatore ? std::function<void(int)>{} : std::function<void(int)>([e, i](int d) {
+    riga(y, u.giocatore ? trf("UNITA' {} (GIOCATORE)", std::to_string(u.id)) : trf("UNITA' {}", std::to_string(u.id)), colori::CIANO_CHIARO);
+    voce(y, tr("CLASSE"), maiu(u.classe), {});
+    voce(y, tr("PARTE"), valore_chiave(u.parte), u.giocatore ? std::function<void(int)>{} : std::function<void(int)>([e, i](int d) {
         static const char* const P[] = {"usa", "urss", "neutrale", "luogo"};   // luogo: la terza parte armata (M7)
         auto& x = e->s_.unita[i];
         x.parte = ciclo(P, x.parte, d);
@@ -687,16 +721,16 @@ void SchermataEditor::pannello_unita() const {
         x.flag = (x.flag & ~0x18) | lato;
         e->cambiato();
     }));
-    voce(y, "ROTTA", std::to_string(static_cast<int>(u.rotta)), [e, i](int d) { e->s_.unita[i].rotta = normalizza_360(e->s_.unita[i].rotta + 15.0 * d); e->cambiato(); });
-    voce(y, "VELOCITA' KN", std::to_string(static_cast<int>(std::lround(u.velocita))), [e, i](int d) {
+    voce(y, tr("ROTTA"), std::to_string(static_cast<int>(u.rotta)), [e, i](int d) { e->s_.unita[i].rotta = normalizza_360(e->s_.unita[i].rotta + 15.0 * d); e->cambiato(); });
+    voce(y, tr("VELOCITA' KN"), std::to_string(static_cast<int>(std::lround(u.velocita))), [e, i](int d) {
         e->s_.unita[i].velocita = std::max(0.0, e->s_.unita[i].velocita + d);
         e->cambiato();
     });
     if (u.categoria == "sottomarino")
-        voce(y, "QUOTA M", std::to_string(static_cast<int>(u.quota)), [e, i](int d) { e->s_.unita[i].quota = std::max(10.0, e->s_.unita[i].quota + 10.0 * d); e->cambiato(); });
+        voce(y, tr("QUOTA M"), std::to_string(static_cast<int>(u.quota)), [e, i](int d) { e->s_.unita[i].quota = std::max(10.0, e->s_.unita[i].quota + 10.0 * d); e->cambiato(); });
     if (u.giocatore) return;
     if (u.classe == "foxtrot" || u.classe == "kilo")   // la batteria dei diesel dell'IA (Enhanced): a 0,05 emergono per forza
-        voce(y, "BATTERIA", u.batteria ? std::to_string(static_cast<int>(std::lround(*u.batteria * 100.0))) + "%" : "80% (PREDEFINITA)", [e, i](int d) {
+        voce(y, tr("BATTERIA"), u.batteria ? std::to_string(static_cast<int>(std::lround(*u.batteria * 100.0))) + "%" : tr("80% (PREDEFINITA)"), [e, i](int d) {
             auto& b = e->s_.unita[i].batteria;
             const double x = b.value_or(0.8) + 0.1 * d;
             if (x > 1.0001 || x < 0.0999) b.reset();
@@ -704,13 +738,13 @@ void SchermataEditor::pannello_unita() const {
             e->cambiato();
         });
     if (u.categoria != "aereo")   // M6: in avaria (senza propulsione) o incagliata, finche' una regola non la fa rimorchiare
-        voce(y, "STATO", u.stato.empty() ? std::string("IN MARE") : maiu(u.stato), [e, i](int d) {
+        voce(y, tr("STATO"), u.stato.empty() ? std::string(trc("editor", "IN MARE")) : valore_chiave(u.stato), [e, i](int d) {
             e->s_.unita[i].stato = ciclo(STATI_UNITA, e->s_.unita[i].stato, d);
             e->cambiato();
         });
     if (u.categoria == "nave")   // un sonar attivo speciale (Enhanced): l'esempio dello Slava, 230 dB a 3,5 kHz, antenna di 15 m
-        voce(y, "SONAR SPECIALE", u.sonar_speciale ? std::to_string(static_cast<int>(u.sonar_speciale->sl_db)) + " DB" +
-                                                         (u.sonar_speciale->ogni_s > 0.0 ? ", PING OGNI MINUTO" : "")
+        voce(y, tr("SONAR SPECIALE"), u.sonar_speciale ? std::to_string(static_cast<int>(u.sonar_speciale->sl_db)) + " DB" +
+                                                         (u.sonar_speciale->ogni_s > 0.0 ? tr(", PING OGNI MINUTO") : "")
                                                    : std::string("NO"),
              [e, i](int d) {
                  auto& x = e->s_.unita[i].sonar_speciale;
@@ -720,32 +754,32 @@ void SchermataEditor::pannello_unita() const {
                  e->cambiato();
              });
     if (u.sonar_speciale)
-        voce(y, "ANTENNA", u.sonar_speciale->antenna.empty() ? std::string("SFERA") : maiu(u.sonar_speciale->antenna), [e, i](int d) {
+        voce(y, tr("ANTENNA"), u.sonar_speciale->antenna.empty() ? std::string(tr("SFERA")) : valore_chiave(u.sonar_speciale->antenna), [e, i](int d) {
             auto& a = e->s_.unita[i].sonar_speciale->antenna;
             a = ciclo(ANTENNE_SONAR, a, d);
             e->cambiato();
         });
     // le armi che lancia sono inerti (il Kilo dell'I03, il giocatore dell'S01)
-    voce(y, "ARMI", u.armi_esercitazione ? "DA ESERCITAZIONE" : "VERE", [e, i](int) {
+    voce(y, tr("ARMI"), u.armi_esercitazione ? tr("DA ESERCITAZIONE") : tr("VERE"), [e, i](int) {
         e->s_.unita[i].armi_esercitazione = !e->s_.unita[i].armi_esercitazione;
         e->cambiato();
     });
     // l'EMCON di partenza (Enhanced; S13: il bersaglio coi simulatori radar accesi); vuoto: quello della parte
-    voce(y, "EMCON", u.emcon.empty() ? std::string("DELLA PARTE") : maiu(u.emcon), [e, i](int d) {
+    voce(y, "EMCON", u.emcon.empty() ? std::string(tr("DELLA PARTE")) : valore_chiave(u.emcon), [e, i](int d) {
         e->s_.unita[i].emcon = ciclo(EMCON, e->s_.unita[i].emcon, d);
         e->cambiato();
     });
     // le luci di navigazione di notte (Enhanced, docs/27); vuoto: le sceglie il motore dal tipo, dalla velocita' e dalla guerra
-    voce(y, "LUCI", u.luci.empty() ? std::string("AUTOMATICHE") : maiu(u.luci), [e, i](int d) {
+    voce(y, tr("LUCI"), u.luci.empty() ? std::string(tr("AUTOMATICHE")) : valore_chiave(u.luci), [e, i](int d) {
         e->s_.unita[i].luci = ciclo(LUCI, e->s_.unita[i].luci, d);
         e->cambiato();
     });
-    voce(y, "COMPORTAMENTO", NOMI_COMPORTAMENTI[indice(COMPORTAMENTI, u.comportamento)], [e, i](int d) {
+    voce(y, tr("COMPORTAMENTO"), tr(NOMI_COMPORTAMENTI[indice(COMPORTAMENTI, u.comportamento)]), [e, i](int d) {
         e->s_.unita[i].comportamento = ciclo(COMPORTAMENTI, e->s_.unita[i].comportamento, d);
         e->cambiato();
     });
-    const auto opz = [](const auto& o, auto f) { return o ? f(*o) : std::string("MISSIONE"); };
-    voce(y, "PARANOIA", opz(u.parametri.paranoia, [](int x) { return std::to_string(x); }), [e, i](int d) {
+    const auto opz = [](const auto& o, auto f) { return o ? f(*o) : std::string(tr("MISSIONE")); };
+    voce(y, tr("PARANOIA"), opz(u.parametri.paranoia, [](int x) { return std::to_string(x); }), [e, i](int d) {
         auto& p = e->s_.unita[i].parametri.paranoia;
         const int v = p ? *p + d : (d > 0 ? 0 : 3);
         if (v < 0 || v > 3) p.reset();
@@ -753,7 +787,7 @@ void SchermataEditor::pannello_unita() const {
         e->cambiato();
     });
     if (u.categoria == "sottomarino")
-        voce(y, "SALVE", opz(u.parametri.salve, [](int x) { return std::to_string(x); }), [e, i](int d) {
+        voce(y, tr("SALVE"), opz(u.parametri.salve, [](int x) { return std::to_string(x); }), [e, i](int d) {
             auto& p = e->s_.unita[i].parametri.salve;
             const int v = p ? *p + d : (d > 0 ? 1 : 6);
             if (v < 1 || v > 6) p.reset();
@@ -761,7 +795,7 @@ void SchermataEditor::pannello_unita() const {
             e->cambiato();
         });
     if (u.categoria != "aereo")
-        voce(y, "PORTATA NM", opz(u.parametri.portata_nm, [](double x) { return std::to_string(static_cast<int>(x)); }), [e, i](int d) {
+        voce(y, tr("PORTATA NM"), opz(u.parametri.portata_nm, [](double x) { return std::to_string(static_cast<int>(x)); }), [e, i](int d) {
             auto& p = e->s_.unita[i].parametri.portata_nm;
             const double v = p ? *p + d : (d > 0 ? 1.0 : 8.0);
             if (v < 1.0 || v > 8.0) p.reset();
@@ -769,17 +803,17 @@ void SchermataEditor::pannello_unita() const {
             e->cambiato();
         });
     if (u.comportamento == "R_pedina")
-        voce(y, "DISTANZA NM", opz(u.parametri.distanza_nm, [](double x) { return std::to_string(static_cast<int>(x)); }), [e, i](int d) {
+        voce(y, tr("DISTANZA NM"), opz(u.parametri.distanza_nm, [](double x) { return std::to_string(static_cast<int>(x)); }), [e, i](int d) {
             auto& p = e->s_.unita[i].parametri.distanza_nm;
             const double v = p ? *p + d : (d > 0 ? 1.0 : 8.0);
             if (v < 1.0 || v > 8.0) p.reset();
             else p = v;
             e->cambiato();
         });
-    voce(y, "NEL BRIEFING", si_no(!u.nascosta), [e, i](int) { e->s_.unita[i].nascosta = !e->s_.unita[i].nascosta; e->cambiato(); });
+    voce(y, tr("NEL BRIEFING"), si_no(!u.nascosta), [e, i](int) { e->s_.unita[i].nascosta = !e->s_.unita[i].nascosta; e->cambiato(); });
     std::vector<std::string> regole{""};
     for (const auto& r : s_.regole) regole.push_back(r.id);
-    voce(y, "DI RISERVA", u.entra_con.empty() ? "NO" : "REGOLA " + maiu(u.entra_con), [e, i, regole](int d) {
+    voce(y, tr("DI RISERVA"), u.entra_con.empty() ? "NO" : trf("REGOLA {}", maiu(u.entra_con)), [e, i, regole](int d) {
         auto it = std::find(regole.begin(), regole.end(), e->s_.unita[i].entra_con);
         int k = it == regole.end() ? 0 : static_cast<int>(it - regole.begin());
         k = (k + d + static_cast<int>(regole.size())) % static_cast<int>(regole.size());
@@ -805,84 +839,84 @@ void SchermataEditor::pannello_unita() const {
         });
     }
     y += 4;
-    riga(y, "ELIMINA L'UNITA' (X)", colori::ROSSO, [e](int) { e->elimina_unita(e->unita_); });
+    riga(y, tr("ELIMINA L'UNITA' (X)"), colori::ROSSO, [e](int) { e->elimina_unita(e->unita_); });
 }
 
 void SchermataEditor::pannello_rotte() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "ROTTA (CLIC DESTRO: UN PUNTO)", colori::CIANO_CHIARO);
+    riga(y, tr("ROTTA (CLIC DESTRO: UN PUNTO)"), colori::CIANO_CHIARO);
     if (unita_ < 0 || unita_ >= static_cast<int>(s_.unita.size())) {
-        riga(y, "SCEGLI UN'UNITA' SULLA CARTA", colori::GRIGIO);
+        riga(y, tr("SCEGLI UN'UNITA' SULLA CARTA"), colori::GRIGIO);
         return;
     }
     const auto i = static_cast<std::size_t>(unita_);
     const auto& u = s_.unita[i];
-    riga(y, "UNITA' " + std::to_string(u.id) + " " + maiu(u.classe), colori::BIANCO);
-    voce(y, "PUNTI", std::to_string(u.punti.size()), {});
-    static const char* const FINI[] = {"SI FERMA", "RICOMINCIA", "ESCE DAL TEATRO"};
+    riga(y, trf("UNITA' {} {}", std::to_string(u.id), maiu(u.classe)), colori::BIANCO);
+    voce(y, tr("PUNTI"), std::to_string(u.punti.size()), {});
+    static const char* const FINI[] = {N_("SI FERMA"), N_("RICOMINCIA"), N_("ESCE DAL TEATRO")};
     const int fine = u.ciclica ? 1 : u.esce ? 2 : 0;
-    voce(y, "A FINE ROTTA", FINI[fine], [e, i](int d) {
+    voce(y, tr("A FINE ROTTA"), tr(FINI[fine]), [e, i](int d) {
         const int k = ((e->s_.unita[i].ciclica ? 1 : e->s_.unita[i].esce ? 2 : 0) + d + 3) % 3;
         e->s_.unita[i].ciclica = k == 1;
         e->s_.unita[i].esce = k == 2;
         e->cambiato();
     });
-    riga(y, "TOGLI L'ULTIMO PUNTO (X)", colori::BIANCO, [e, i](int) {
+    riga(y, tr("TOGLI L'ULTIMO PUNTO (X)"), colori::BIANCO, [e, i](int) {
         if (!e->s_.unita[i].punti.empty()) e->s_.unita[i].punti.pop_back();
         e->cambiato();
     });
-    riga(y, "CANCELLA LA ROTTA", colori::ROSSO, [e, i](int) { e->s_.unita[i].punti.clear(); e->cambiato(); });
+    riga(y, tr("CANCELLA LA ROTTA"), colori::ROSSO, [e, i](int) { e->s_.unita[i].punti.clear(); e->cambiato(); });
     y += 4;
-    if (u.giocatore) riga(y, "LA ROTTA DEL GIOCATORE NON SI USA", colori::GRIGIO);
+    if (u.giocatore) riga(y, tr("LA ROTTA DEL GIOCATORE NON SI USA"), colori::GRIGIO);
 }
 
 void SchermataEditor::pannello_zone() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "ZONE (CLIC DESTRO: UNA NUOVA)", colori::CIANO_CHIARO);
+    riga(y, tr("ZONE (CLIC DESTRO: UNA NUOVA)"), colori::CIANO_CHIARO);
     for (std::size_t k = 0; k < s_.zone.size(); ++k)
-        riga(y, (static_cast<int>(k) == zona_ ? "> " : "  ") + maiu(s_.zone[k].id) + " " + maiu(s_.zone[k].nome[0]),
+        riga(y, (static_cast<int>(k) == zona_ ? "> " : "  ") + maiu(s_.zone[k].id) + " " + maiu(bil(s_.zone[k].nome[0], s_.zone[k].nome[1])),
              static_cast<int>(k) == zona_ ? colori::GIALLO : colori::BIANCO, [e, k](int) { e->zona_ = static_cast<int>(k); e->elementi_validi_ = false; });
     if (zona_ < 0 || zona_ >= static_cast<int>(s_.zone.size())) return;
     const auto i = static_cast<std::size_t>(zona_);
     const auto& z = s_.zone[i];
     y += 4;
-    voce(y, "ID", maiu(z.id), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].id, "ID DELLA ZONA"); });
-    voce(y, "NOME", maiu(z.nome[0]), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].nome[0], "NOME DELLA ZONA"); });
-    voce(y, "NOME EN", maiu(z.nome[1]), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].nome[1], "NOME INGLESE"); });
-    voce(y, "RAGGIO M", std::to_string(static_cast<int>(z.cerchio.r)), [e, i](int d) {
+    voce(y, "ID", maiu(z.id), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].id, tr("ID DELLA ZONA")); });
+    voce(y, trc("editor", "NOME"), maiu(z.nome[0]), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].nome[0], tr("NOME DELLA ZONA")); });
+    voce(y, tr("NOME EN"), maiu(z.nome[1]), [e, i](int) { e->scrivi_testo(&e->s_.zone[i].nome[1], tr("NOME INGLESE")); });
+    voce(y, tr("RAGGIO M"), std::to_string(static_cast<int>(z.cerchio.r)), [e, i](int d) {
         e->s_.zone[i].cerchio.r = std::clamp(e->s_.zone[i].cerchio.r + 500.0 * d, 500.0, 50000.0);
         e->cambiato();
     });
     // la sala radio la dichiara al giocatore (Enhanced): l'area d'azione, dove navi e aerei amici non usano armi antisom
-    voce(y, "DALLA RADIO", z.radio.empty() ? std::string("NO") : maiu(z.radio), [e, i](int d) {
+    voce(y, tr("DALLA RADIO"), z.radio.empty() ? std::string("NO") : valore_chiave(z.radio), [e, i](int d) {
         e->s_.zone[i].radio = ciclo(ZONE_RADIO, e->s_.zone[i].radio, d);
         e->cambiato();
     });
     if (!z.radio.empty())
-        voce(y, "DICHIARATA", z.da_messaggio ? "DA UN MESSAGGIO" : "ALL'INIZIO", [e, i](int) {
+        voce(y, tr("DICHIARATA"), z.da_messaggio ? tr("DA UN MESSAGGIO") : tr("ALL'INIZIO"), [e, i](int) {
             e->s_.zone[i].da_messaggio = !e->s_.zone[i].da_messaggio;
             e->cambiato();
         });
-    riga(y, "ELIMINA LA ZONA (X)", colori::ROSSO, [e, i](int) {
+    riga(y, tr("ELIMINA LA ZONA (X)"), colori::ROSSO, [e, i](int) {
         e->s_.zone.erase(e->s_.zone.begin() + static_cast<long>(i));
         e->zona_ = -1;
         e->cambiato();
     });
     y += 4;
-    riga(y, "LE REGOLE CONTROLLANO IL CERCHIO.", colori::GRIGIO);
+    riga(y, tr("LE REGOLE CONTROLLANO IL CERCHIO."), colori::GRIGIO);
 }
 
 void SchermataEditor::pannello_obiettivi() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "OBIETTIVI", colori::CIANO_CHIARO);
+    riga(y, tr("OBIETTIVI"), colori::CIANO_CHIARO);
     for (std::size_t k = 0; k < s_.obiettivi.size(); ++k)
-        riga(y, (static_cast<int>(k) == obiettivo_ ? "> " : "  ") + maiu(s_.obiettivi[k].id) + " " + maiu(s_.obiettivi[k].tipo),
+        riga(y, (static_cast<int>(k) == obiettivo_ ? "> " : "  ") + maiu(s_.obiettivi[k].id) + " " + valore_chiave(s_.obiettivi[k].tipo),
              static_cast<int>(k) == obiettivo_ ? colori::GIALLO : colori::BIANCO,
              [e, k](int) { e->obiettivo_ = static_cast<int>(k); e->elementi_validi_ = false; });
-    riga(y, "+ NUOVO OBIETTIVO", colori::VERDE_CHIARO, [e](int) {
+    riga(y, tr("+ NUOVO OBIETTIVO"), colori::VERDE_CHIARO, [e](int) {
         ObiettivoScenario o;
         o.id = "O" + std::to_string(e->s_.obiettivi.size() + 1);
         o.tipo = "affondare";
@@ -894,36 +928,36 @@ void SchermataEditor::pannello_obiettivi() const {
     const auto i = static_cast<std::size_t>(obiettivo_);
     const auto& o = s_.obiettivi[i];
     y += 4;
-    voce(y, "ID", maiu(o.id), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].id, "ID DELL'OBIETTIVO"); });
-    voce(y, "TIPO", maiu(o.tipo), [e, i](int d) { e->s_.obiettivi[i].tipo = ciclo(TIPI_OBIETTIVO, e->s_.obiettivi[i].tipo, d); e->cambiato(); });
+    voce(y, "ID", maiu(o.id), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].id, tr("ID DELL'OBIETTIVO")); });
+    voce(y, tr("TIPO"), valore_chiave(o.tipo), [e, i](int d) { e->s_.obiettivi[i].tipo = ciclo(TIPI_OBIETTIVO, e->s_.obiettivi[i].tipo, d); e->cambiato(); });
     std::string ids;
     for (const int x : o.unita) ids += std::to_string(x) + " ";
-    voce(y, "UNITA'", ids.empty() ? "-" : ids, {});
-    riga(y, "+ AGGIUNGI L'UNITA' SCELTA SULLA CARTA", colori::BIANCO, [e, i](int) {
+    voce(y, tr("UNITA'"), ids.empty() ? "-" : ids, {});
+    riga(y, tr("+ AGGIUNGI L'UNITA' SCELTA SULLA CARTA"), colori::BIANCO, [e, i](int) {
         if (e->unita_ < 0 || e->unita_ >= static_cast<int>(e->s_.unita.size())) return;
         auto& v = e->s_.obiettivi[i].unita;
         const int id = e->s_.unita[static_cast<std::size_t>(e->unita_)].id;
         if (std::find(v.begin(), v.end(), id) == v.end()) v.push_back(id);
         e->cambiato();
     });
-    riga(y, "- TOGLI L'ULTIMA UNITA'", colori::BIANCO, [e, i](int) {
+    riga(y, tr("- TOGLI L'ULTIMA UNITA'"), colori::BIANCO, [e, i](int) {
         if (!e->s_.obiettivi[i].unita.empty()) e->s_.obiettivi[i].unita.pop_back();
         e->cambiato();
     });
     if (o.tipo == "contatto" || o.tipo == "zona_inviolata")   // contatto: minuti di contatto; zona: la tolleranza dentro
-        voce(y, o.tipo == "contatto" ? "MINUTI" : "TOLLERANZA MIN", std::to_string(static_cast<int>(o.minuti)), [e, i](int d) {
+        voce(y, o.tipo == "contatto" ? tr("MINUTI") : tr("TOLLERANZA MIN"), std::to_string(static_cast<int>(o.minuti)), [e, i](int d) {
             auto& v = e->s_.obiettivi[i].minuti;
             v = std::clamp(v + (e->s_.obiettivi[i].tipo == "contatto" ? 5.0 : 1.0) * d, 0.0, 120.0);
             e->cambiato();
         });
     if (o.tipo == "foto" || o.tipo == "raggiungere")   // foto: entro la distanza; raggiungere senza zona: un'unita' in moto
-        voce(y, "DISTANZA", o.distanza_m > 0.0 ? std::to_string(static_cast<int>(o.distanza_m)) + " M" : "-", [e, i](int d) {
+        voce(y, tr("DISTANZA"), o.distanza_m > 0.0 ? std::to_string(static_cast<int>(o.distanza_m)) + " M" : "-", [e, i](int d) {
             auto& v = e->s_.obiettivi[i].distanza_m;
             v = std::clamp(v + 500.0 * d, 0.0, 20000.0);
             e->cambiato();
         });
     if (o.tipo == "zona_inviolata")   // nessuna unita' della parte nella zona
-        voce(y, "PARTE", o.parte.empty() ? "OSTILE" : maiu(o.parte), [e, i](int d) {
+        voce(y, tr("PARTE"), o.parte.empty() ? tr("OSTILE") : valore_chiave(o.parte), [e, i](int d) {
             auto& v = e->s_.obiettivi[i].parte;
             v = ciclo(PARTI_ZONA, v, d);
             e->cambiato();
@@ -931,7 +965,7 @@ void SchermataEditor::pannello_obiettivi() const {
     if (o.tipo == "tlam") {   // i TLAM della missione arrivati (MINIMO), di serie nella finestra del tempo sul bersaglio
         std::vector<std::string> missioni{""};
         for (const auto& x : s_.tlam) missioni.push_back(x.id);
-        voce(y, "MISSIONE TLAM", o.missione.empty() ? std::string("QUALUNQUE") : maiu(o.missione), [e, i, missioni](int d) {
+        voce(y, tr("MISSIONE TLAM"), o.missione.empty() ? std::string(tr("QUALUNQUE")) : maiu(o.missione), [e, i, missioni](int d) {
             auto& v = e->s_.obiettivi[i].missione;
             auto it = std::find(missioni.begin(), missioni.end(), v);
             const int n = static_cast<int>(missioni.size());
@@ -939,63 +973,63 @@ void SchermataEditor::pannello_obiettivi() const {
             v = missioni[static_cast<std::size_t>(((k + d) % n + n) % n)];
             e->cambiato();
         });
-        voce(y, "NELLA FINESTRA", si_no(o.finestra), [e, i](int) { e->s_.obiettivi[i].finestra = !e->s_.obiettivi[i].finestra; e->cambiato(); });
+        voce(y, tr("NELLA FINESTRA"), si_no(o.finestra), [e, i](int) { e->s_.obiettivi[i].finestra = !e->s_.obiettivi[i].finestra; e->cambiato(); });
     }
     if (o.tipo == "scatola")   // il lancio dell'Harpoon con la ricerca al piu' di questa taglia
-        voce(y, "SCATOLA MASSIMA", o.massima.empty() ? std::string("-") : maiu(o.massima), [e, i](int d) {
+        voce(y, tr("SCATOLA MASSIMA"), o.massima.empty() ? std::string("-") : valore_chiave(o.massima), [e, i](int d) {
             auto& v = e->s_.obiettivi[i].massima;
             v = ciclo(TAGLIE_SCATOLA, v, d);
             e->cambiato();
         });
     if (o.tipo == "telemetro")   // le distanze lette col telemetro entro questo errore relativo, a passi del 5%
-        voce(y, "ERRORE MASSIMO", o.errore > 0.0 ? std::to_string(static_cast<int>(std::lround(o.errore * 100.0))) + "%" : "-", [e, i](int d) {
+        voce(y, tr("ERRORE MASSIMO"), o.errore > 0.0 ? std::to_string(static_cast<int>(std::lround(o.errore * 100.0))) + "%" : "-", [e, i](int d) {
             auto& v = e->s_.obiettivi[i].errore;
             v = std::clamp(std::round((v + 0.05 * d) * 20.0) / 20.0, 0.0, 0.5);
             e->cambiato();
         });
     if (o.tipo == "rotta_stimata")   // le rotte dall'AOB entro questo errore, a passi di 5 gradi
-        voce(y, "ERRORE MASSIMO", o.errore > 0.0 ? std::to_string(static_cast<int>(std::lround(o.errore))) + " GRADI" : "-", [e, i](int d) {
+        voce(y, tr("ERRORE MASSIMO"), o.errore > 0.0 ? trf("{} GRADI", std::to_string(static_cast<int>(std::lround(o.errore)))) : "-", [e, i](int d) {
             auto& v = e->s_.obiettivi[i].errore;
             v = std::clamp(v + 5.0 * d, 0.0, 90.0);
             e->cambiato();
         });
     if (o.tipo == "rotta_stimata")   // dall'AOB al periscopio, o dalla TMA al MATE (anche ripetute sulla stessa unita')
-        voce(y, "STIMA", o.da_tma ? "TMA AL MATE" : "AOB AL PERISCOPIO", [e, i](int) {
+        voce(y, tr("STIMA"), o.da_tma ? tr("TMA AL MATE") : tr("AOB AL PERISCOPIO"), [e, i](int) {
             auto& v = e->s_.obiettivi[i].da_tma;
             v = !v;
             e->cambiato();
         });
     if (o.tipo == "variabile")   // raggiunto con la variabile d'autore almeno al minimo
-        voce(y, "VARIABILE", o.indice < 0 ? "-" : "V" + std::to_string(o.indice), [e, i](int d) {
+        voce(y, tr("VARIABILE"), o.indice < 0 ? "-" : "V" + std::to_string(o.indice), [e, i](int d) {
             auto& v = e->s_.obiettivi[i].indice;
             v = ciclo_intero(v < 0 ? (d > 0 ? -1 : 1) : v, d, 0, 9);
             e->cambiato();
         });
-    voce(y, "MINIMO", o.minimo < 0 ? "TUTTE" : std::to_string(o.minimo), [e, i](int d) {
+    voce(y, tr("MINIMO"), o.minimo < 0 ? tr("TUTTE") : std::to_string(o.minimo), [e, i](int d) {
         auto& m = e->s_.obiettivi[i].minimo;
         m = m + d < -1 ? 20 : m + d > 20 ? -1 : m + d;
         if (m == 0) m = d > 0 ? 1 : -1;
         e->cambiato();
     });
-    voce(y, "ZONA", o.cerchio ? "R " + std::to_string(static_cast<int>(o.cerchio->r)) + " M (CLIC DESTRO)" : "NO (CLIC DESTRO)", [e, i](int d) {
+    voce(y, tr("ZONA"), o.cerchio ? trf("R {} M (CLIC DESTRO)", std::to_string(static_cast<int>(o.cerchio->r))) : tr("NO (CLIC DESTRO)"), [e, i](int d) {
         auto& c = e->s_.obiettivi[i].cerchio;
         if (!c) return;
         c->r = c->r + 500.0 * d;
         if (c->r < 500.0) c.reset();
         e->cambiato();
     });
-    voce(y, "ENTRO", o.entro_s < 0 ? "SEMPRE" : ore(o.entro_s), [e, i](int d) {
+    voce(y, tr("ENTRO"), o.entro_s < 0 ? tr("SEMPRE") : ore(o.entro_s), [e, i](int d) {
         auto& t = e->s_.obiettivi[i].entro_s;
         t = t < 0 ? (d > 0 ? 1800.0 : e->s_.durata_s) : t + 1800.0 * d;
         if (t <= 0.0 || t > e->s_.durata_s) t = -1.0;
         e->cambiato();
     });
-    voce(y, "PRIMARIO", si_no(o.primario), [e, i](int) { e->s_.obiettivi[i].primario = !e->s_.obiettivi[i].primario; e->cambiato(); });
+    voce(y, tr("PRIMARIO"), si_no(o.primario), [e, i](int) { e->s_.obiettivi[i].primario = !e->s_.obiettivi[i].primario; e->cambiato(); });
     if (o.tipo == "proteggere")
-        voce(y, "NON COLPIRE", si_no(!o.colpire), [e, i](int) { e->s_.obiettivi[i].colpire = !e->s_.obiettivi[i].colpire; e->cambiato(); });
-    voce(y, "TESTO", maiu(o.testo[0]), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].testo[0], "TESTO DELL'OBIETTIVO"); });
-    voce(y, "TESTO EN", maiu(o.testo[1]), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].testo[1], "TESTO INGLESE"); });
-    riga(y, "ELIMINA L'OBIETTIVO (X)", colori::ROSSO, [e, i](int) {
+        voce(y, tr("NON COLPIRE"), si_no(!o.colpire), [e, i](int) { e->s_.obiettivi[i].colpire = !e->s_.obiettivi[i].colpire; e->cambiato(); });
+    voce(y, trc("editor", "TESTO"), maiu(o.testo[0]), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].testo[0], tr("TESTO DELL'OBIETTIVO")); });
+    voce(y, tr("TESTO EN"), maiu(o.testo[1]), [e, i](int) { e->scrivi_testo(&e->s_.obiettivi[i].testo[1], tr("TESTO INGLESE")); });
+    riga(y, tr("ELIMINA L'OBIETTIVO (X)"), colori::ROSSO, [e, i](int) {
         e->s_.obiettivi.erase(e->s_.obiettivi.begin() + static_cast<long>(i));
         e->obiettivo_ = -1;
         e->cambiato();
@@ -1005,11 +1039,11 @@ void SchermataEditor::pannello_obiettivi() const {
 void SchermataEditor::pannello_regole() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "REGOLE: QUANDO... ALLORA...", colori::CIANO_CHIARO);
+    riga(y, tr("REGOLE: QUANDO... ALLORA..."), colori::CIANO_CHIARO);
     for (std::size_t k = 0; k < s_.regole.size(); ++k)
         riga(y, (static_cast<int>(k) == regola_ ? "> " : "  ") + maiu(s_.regole[k].id), static_cast<int>(k) == regola_ ? colori::GIALLO : colori::BIANCO,
              [e, k](int) { e->regola_ = static_cast<int>(k); e->azione_ = -1; e->elementi_validi_ = false; });
-    riga(y, "+ NUOVA REGOLA", colori::VERDE_CHIARO, [e](int) {
+    riga(y, tr("+ NUOVA REGOLA"), colori::VERDE_CHIARO, [e](int) {
         RegolaScenario r;
         r.id = "R" + std::to_string(e->s_.regole.size() + 1);
         CondizioneScenario c;
@@ -1026,8 +1060,8 @@ void SchermataEditor::pannello_regole() const {
     const auto ri = static_cast<std::size_t>(regola_);
     const auto& r = s_.regole[ri];
     y += 4;
-    voce(y, "ID", maiu(r.id), [e, ri](int) { e->scrivi_testo(&e->s_.regole[ri].id, "ID DELLA REGOLA"); });
-    voce(y, "UNA VOLTA", si_no(r.una_volta), [e, ri](int) { e->s_.regole[ri].una_volta = !e->s_.regole[ri].una_volta; e->cambiato(); });
+    voce(y, "ID", maiu(r.id), [e, ri](int) { e->scrivi_testo(&e->s_.regole[ri].id, tr("ID DELLA REGOLA")); });
+    voce(y, tr("UNA VOLTA"), si_no(r.una_volta), [e, ri](int) { e->s_.regole[ri].una_volta = !e->s_.regole[ri].una_volta; e->cambiato(); });
     // i valori che si scelgono a ciclo: unita', zone, regole
     std::vector<int> ids;
     for (const auto& u : s_.unita) ids.push_back(u.id);
@@ -1046,11 +1080,11 @@ void SchermataEditor::pannello_regole() const {
         int k = it == v.end() ? 0 : static_cast<int>(it - v.begin()) + d;
         return v[static_cast<std::size_t>((k + static_cast<int>(v.size())) % static_cast<int>(v.size()))];
     };
-    riga(y, "QUANDO (TUTTE VERE):", colori::CIANO_CHIARO);
+    riga(y, tr("QUANDO (TUTTE VERE):"), colori::CIANO_CHIARO);
     for (std::size_t k = 0; k < r.quando.size(); ++k) {
         const auto& c = r.quando[k];
         using T = CondizioneScenario::Tipo;
-        riga(y, " " + std::string(CONDIZIONI[static_cast<int>(c.tipo)]), colori::BIANCO, [e, ri, k](int d) {
+        riga(y, " " + std::string(tr(CONDIZIONI[static_cast<int>(c.tipo)])), colori::BIANCO, [e, ri, k](int d) {
             auto& x = e->s_.regole[ri].quando[k];
             x.tipo = static_cast<T>((static_cast<int>(x.tipo) + d + N_CONDIZIONI) % N_CONDIZIONI);
             e->cambiato();
@@ -1064,16 +1098,16 @@ void SchermataEditor::pannello_regole() const {
                 break;
             case T::unita_colpita:
             case T::unita_fuori:
-                valore = "UNITA' " + std::to_string(c.unita);
+                valore = trf("UNITA' {}", std::to_string(c.unita));
                 az = [e, ri, k, ciclo_id](int d) { auto& v = e->s_.regole[ri].quando[k].unita; v = ciclo_id(v, d); e->cambiato(); };
                 break;
             case T::giocatore_in_zona:
             case T::giocatore_fuori_zona:
-                valore = "ZONA " + maiu(c.zona);
+                valore = trf("ZONA {}", maiu(c.zona));
                 az = [e, ri, k, zone, ciclo_nome](int d) { auto& v = e->s_.regole[ri].quando[k].zona; v = ciclo_nome(zone, v, d); e->cambiato(); };
                 break;
             case T::unita_in_zona:
-                valore = "UNITA' " + std::to_string(c.unita) + " ZONA " + maiu(c.zona);
+                valore = trf("UNITA' {} ZONA {}", std::to_string(c.unita), maiu(c.zona));
                 az = [e, ri, k, zone, ciclo_id, ciclo_nome](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1091,13 +1125,13 @@ void SchermataEditor::pannello_regole() const {
                 };
                 break;
             case T::regola_scattata:
-                valore = "REGOLA " + maiu(c.regola);
+                valore = trf("REGOLA {}", maiu(c.regola));
                 az = [e, ri, k, regole, ciclo_nome](int d) { auto& v = e->s_.regole[ri].quando[k].regola; v = ciclo_nome(regole, v, d); e->cambiato(); };
                 break;
             case T::vicino_al_cavo:
             case T::giocatore_vicino_a: {   // sinistro: la distanza (al cavo a passi di 20 m, all'unita' di 500); destro: l'unita'
                 const bool cavo = c.tipo == T::vicino_al_cavo;
-                valore = "UNITA' " + std::to_string(c.unita) + " ENTRO " + std::to_string(static_cast<int>(c.valore)) + " M";
+                valore = trf("UNITA' {} ENTRO {} M", std::to_string(c.unita), std::to_string(static_cast<int>(c.valore)));
                 az = [e, ri, k, ciclo_id, cavo](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1110,16 +1144,16 @@ void SchermataEditor::pannello_regole() const {
             case T::unita_in_superficie:
             case T::unita_in_avaria:
             case T::unita_rimorchiata:
-                valore = "UNITA' " + std::to_string(c.unita);
+                valore = trf("UNITA' {}", std::to_string(c.unita));
                 az = [e, ri, k, ciclo_id](int d) { auto& v = e->s_.regole[ri].quando[k].unita; v = ciclo_id(v, d); e->cambiato(); };
                 break;
             case T::giocatore_sopra_nodi:
             case T::giocatore_sotto_nodi:
-                valore = std::to_string(static_cast<int>(c.valore)) + " NODI";
+                valore = trf("{} NODI", std::to_string(static_cast<int>(c.valore)));
                 az = [e, ri, k](int d) { auto& v = e->s_.regole[ri].quando[k].valore; v = std::clamp(v + d, 1.0, 40.0); e->cambiato(); };
                 break;
             case T::giocatore_a_quota:   // sinistro: il fondo della fascia; destro: la cima (passi di 10 m)
-                valore = "DA " + std::to_string(static_cast<int>(c.valore)) + " A " + std::to_string(static_cast<int>(c.fino_a)) + " M";
+                valore = trf("DA {} A {} M", std::to_string(static_cast<int>(c.valore)), std::to_string(static_cast<int>(c.fino_a)));
                 az = [e, ri, k](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.fino_a = x.fino_a >= 600.0 ? x.valore : x.fino_a + 10.0;
@@ -1130,13 +1164,13 @@ void SchermataEditor::pannello_regole() const {
             case T::obiettivo_compiuto: {
                 std::vector<std::string> obiettivi;
                 for (const auto& o : s_.obiettivi) obiettivi.push_back(o.id);
-                valore = "OBIETTIVO " + maiu(c.obiettivo);
+                valore = trf("OBIETTIVO {}", maiu(c.obiettivo));
                 az = [e, ri, k, obiettivi, ciclo_nome](int d) { auto& v = e->s_.regole[ri].quando[k].obiettivo; v = ciclo_nome(obiettivi, v, d); e->cambiato(); };
                 break;
             }
             case T::contatto_su:
             case T::senza_contatto_su:
-                valore = "UNITA' " + std::to_string(c.unita) + " " + std::to_string(static_cast<int>(c.valore)) + " MIN";
+                valore = trf("UNITA' {} {} MIN", std::to_string(c.unita), std::to_string(static_cast<int>(c.valore)));
                 az = [e, ri, k, ciclo_id](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1145,7 +1179,7 @@ void SchermataEditor::pannello_regole() const {
                 };
                 break;
             case T::ping_vicino:
-                valore = "UNITA' " + std::to_string(c.unita) + " ENTRO " + std::to_string(static_cast<int>(c.valore)) + " M";
+                valore = trf("UNITA' {} ENTRO {} M", std::to_string(c.unita), std::to_string(static_cast<int>(c.valore)));
                 az = [e, ri, k, ciclo_id](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1159,9 +1193,8 @@ void SchermataEditor::pannello_regole() const {
                                           // in un'altra riga
                 static const char* const CONFIDENZE[] = {"NONSUB", "POSSUB", "PROBSUB", "CERTSUB"};   // unita_classifica
                 const bool minuti = c.tipo != T::unita_classifica;
-                valore = "UNITA' " + std::to_string(c.unita) +
-                         (minuti ? " " + std::to_string(static_cast<int>(c.valore)) + " MIN"
-                                 : std::string(" DA ") + CONFIDENZE[std::clamp(static_cast<int>(c.valore), 0, 3)]);
+                valore = minuti ? trf("UNITA' {} {} MIN", std::to_string(c.unita), std::to_string(static_cast<int>(c.valore)))
+                                : trf("UNITA' {} DA {}", std::to_string(c.unita), CONFIDENZE[std::clamp(static_cast<int>(c.valore), 0, 3)]);
                 az = [e, ri, k, ciclo_id, minuti](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d < 0) x.unita = ciclo_id(x.unita, 1);
@@ -1170,7 +1203,7 @@ void SchermataEditor::pannello_regole() const {
                     e->cambiato();
                 };
                 riga(y, "   " + valore, colori::GRIGIO, az);
-                valore = c.bersaglio < 0 ? "SU: IL GIOCATORE" : "SU: UNITA' " + std::to_string(c.bersaglio);
+                valore = c.bersaglio < 0 ? std::string(tr("SU: IL GIOCATORE")) : trf("SU: UNITA' {}", std::to_string(c.bersaglio));
                 az = [e, ri, k, ids](int d) {
                     auto& v = e->s_.regole[ri].quando[k].bersaglio;
                     auto it = std::find(ids.begin(), ids.end(), v);
@@ -1183,7 +1216,7 @@ void SchermataEditor::pannello_regole() const {
                 break;
             }
             case T::giocatore_ha_trasmesso:   // sinistro: dopo quanto (passi di 5 minuti); destro: il tipo di trasmissione
-                valore = (c.trasmissione.empty() ? std::string("CONTATTO") : maiu(c.trasmissione)) + " DOPO " + ore(c.valore);
+                valore = trf("{} DOPO {}", valore_chiave(c.trasmissione.empty() ? std::string("contatto") : c.trasmissione), ore(c.valore));
                 az = [e, ri, k](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) x.trasmissione = ciclo(TRASMISSIONI, x.trasmissione, 1);
@@ -1192,7 +1225,7 @@ void SchermataEditor::pannello_regole() const {
                 };
                 break;
             case T::evento: {   // sinistro: dopo quanto (passi di 5 minuti); destro: l'evento del registro (nome_evento)
-                valore = (c.evento.empty() ? std::string("-") : maiu(c.evento)) + " DOPO " + ore(c.valore);
+                valore = trf("{} DOPO {}", c.evento.empty() ? std::string("-") : maiu(c.evento), ore(c.valore));
                 az = [e, ri, k](int d) {
                     auto& x = e->s_.regole[ri].quando[k];
                     if (d > 0) {
@@ -1209,7 +1242,7 @@ void SchermataEditor::pannello_regole() const {
                 break;
             }
             case T::ostile_ha_lanciato:
-                valore = c.unita < 0 ? "UNA QUALUNQUE" : "UNITA' " + std::to_string(c.unita);
+                valore = c.unita < 0 ? std::string(tr("UNA QUALUNQUE")) : trf("UNITA' {}", std::to_string(c.unita));
                 az = [e, ri, k, ids](int d) {
                     auto& v = e->s_.regole[ri].quando[k].unita;
                     auto it = std::find(ids.begin(), ids.end(), v);
@@ -1223,18 +1256,18 @@ void SchermataEditor::pannello_regole() const {
             default: break;
         }
         if (az) riga(y, "   " + valore, colori::GRIGIO, az);
-        riga(y, "   - TOGLI", colori::ROSSO, [e, ri, k](int) {
+        riga(y, tr("   - TOGLI"), colori::ROSSO, [e, ri, k](int) {
             auto& q = e->s_.regole[ri].quando;
             q.erase(q.begin() + static_cast<long>(k));
             e->cambiato();
         });
     }
-    riga(y, " + CONDIZIONE", colori::VERDE_CHIARO, [e, ri](int) { e->s_.regole[ri].quando.push_back({}); e->cambiato(); });
-    riga(y, "ALLORA:", colori::CIANO_CHIARO);
+    riga(y, tr(" + CONDIZIONE"), colori::VERDE_CHIARO, [e, ri](int) { e->s_.regole[ri].quando.push_back({}); e->cambiato(); });
+    riga(y, tr("ALLORA:"), colori::CIANO_CHIARO);
     for (std::size_t k = 0; k < r.allora.size(); ++k) {
         const auto& a = r.allora[k];
         using T = AzioneScenario::Tipo;
-        riga(y, (static_cast<int>(k) == azione_ ? ">" : " ") + std::string(AZIONI[static_cast<int>(a.tipo)]), colori::BIANCO, [e, ri, k](int d) {
+        riga(y, (static_cast<int>(k) == azione_ ? ">" : " ") + std::string(tr(AZIONI[static_cast<int>(a.tipo)])), colori::BIANCO, [e, ri, k](int d) {
             auto& x = e->s_.regole[ri].allora[k];
             x.tipo = static_cast<T>((static_cast<int>(x.tipo) + d + N_AZIONI) % N_AZIONI);
             if (x.tipo == T::avaria || x.tipo == T::esercitazione) x.valore = 1;   // di partenza: in avaria, armi inerti
@@ -1244,24 +1277,24 @@ void SchermataEditor::pannello_regole() const {
         switch (a.tipo) {
             case T::messaggio:   // un codice di messaggi_bordo.tsv, o un testo proprio della missione (E6)
                 if (a.testo[0].empty())
-                    riga(y, "   CODICE " + std::to_string(a.codice), colori::GRIGIO,
+                    riga(y, "   " + trf("CODICE {}", std::to_string(a.codice)), colori::GRIGIO,
                          [e, ri, k](int d) { auto& v = e->s_.regole[ri].allora[k].codice; v = ciclo_intero(v, d, 1, 99); e->cambiato(); });
-                riga(y, "   TESTO PROPRIO " + (a.testo[0].empty() ? std::string("-") : maiu(a.testo[0])), colori::GRIGIO,
-                     [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[0], "MESSAGGIO DI BORDO"); });
+                riga(y, "   " + trf("TESTO PROPRIO {}", a.testo[0].empty() ? std::string("-") : maiu(a.testo[0])), colori::GRIGIO,
+                     [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[0], tr("MESSAGGIO DI BORDO")); });
                 if (!a.testo[0].empty())
-                    riga(y, "   TESTO EN " + maiu(a.testo[1]), colori::GRIGIO,
-                         [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[1], "MESSAGGIO IN INGLESE"); });
+                    riga(y, "   " + trf("TESTO EN {}", maiu(a.testo[1])), colori::GRIGIO,
+                         [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[1], tr("MESSAGGIO IN INGLESE")); });
                 break;
             case T::fine:
-                riga(y, "   ESITO " + std::to_string(a.codice) + " " + maiu(a.categoria.empty() ? "dagli obiettivi" : a.categoria), colori::GRIGIO,
+                riga(y, "   " + trf("ESITO {} {}", std::to_string(a.codice), valore_chiave(a.categoria.empty() ? "dagli obiettivi" : a.categoria)), colori::GRIGIO,
                      [e, ri, k](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d > 0) x.codice = ciclo_intero(x.codice < 30 ? 29 : x.codice, 1, 30, 99);
                          else x.categoria = ciclo(CATEGORIE_ESITO, x.categoria, 1);
                          e->cambiato();
                      });
-                riga(y, "   TESTO " + maiu(a.testo[0]), colori::GRIGIO, [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[0], "TESTO DELL'ESITO"); });
-                riga(y, "   TESTO EN " + maiu(a.testo[1]), colori::GRIGIO, [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[1], "TESTO INGLESE"); });
+                riga(y, "   " + trf("TESTO {}", maiu(a.testo[0])), colori::GRIGIO, [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[0], tr("TESTO DELL'ESITO")); });
+                riga(y, "   " + trf("TESTO EN {}", maiu(a.testo[1])), colori::GRIGIO, [e, ri, k](int) { e->scrivi_testo(&e->s_.regole[ri].allora[k].testo[1], tr("TESTO INGLESE")); });
                 break;
             case T::variabile:
                 riga(y, "   V" + std::to_string(a.indice) + " " + a.operazione + " " + std::to_string(a.valore), colori::GRIGIO, [e, ri, k](int d) {
@@ -1272,7 +1305,7 @@ void SchermataEditor::pannello_regole() const {
                 });
                 break;
             case T::comportamento:
-                riga(y, "   UNITA' " + std::to_string(a.unita) + " " + NOMI_COMPORTAMENTI[indice(COMPORTAMENTI, a.comportamento)], colori::GRIGIO,
+                riga(y, "   " + trf("UNITA' {} {}", std::to_string(a.unita), tr(NOMI_COMPORTAMENTI[indice(COMPORTAMENTI, a.comportamento)])), colori::GRIGIO,
                      [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1282,7 +1315,7 @@ void SchermataEditor::pannello_regole() const {
                 break;
             case T::vai_a:
             case T::cue_asw:
-                riga(y, a.tipo == T::vai_a ? "   UNITA' " + std::to_string(a.unita) + " (CLIC DESTRO: META)" : "   CLIC DESTRO: IL PUNTO", colori::GRIGIO,
+                riga(y, a.tipo == T::vai_a ? "   " + trf("UNITA' {} (CLIC DESTRO: META)", std::to_string(a.unita)) : "   " + std::string(tr("CLIC DESTRO: IL PUNTO")), colori::GRIGIO,
                      [e, ri, k, ciclo_id](int d) {
                          e->azione_ = static_cast<int>(k);
                          auto& x = e->s_.regole[ri].allora[k];
@@ -1290,7 +1323,7 @@ void SchermataEditor::pannello_regole() const {
                          e->cambiato();
                      });
                 if (a.tipo == T::vai_a)
-                    riga(y, "   VELOCITA' " + (a.velocita < 0.0 ? std::string("DI PRIMA") : std::to_string(static_cast<int>(a.velocita)) + " NODI"), colori::GRIGIO,
+                    riga(y, "   " + trf("VELOCITA' {}", a.velocita < 0.0 ? std::string(tr("DI PRIMA")) : trf("{} NODI", std::to_string(static_cast<int>(a.velocita)))), colori::GRIGIO,
                          [e, ri, k](int d) {
                              auto& v = e->s_.regole[ri].allora[k].velocita;
                              v = v < 0.0 ? (d > 0 ? 0.0 : 30.0) : v + 2.0 * d;
@@ -1299,11 +1332,11 @@ void SchermataEditor::pannello_regole() const {
                          });
                 break;
             case T::entra:
-                riga(y, "   UNITA' DI RISERVA " + std::to_string(a.unita), colori::GRIGIO,
+                riga(y, "   " + trf("UNITA' DI RISERVA {}", std::to_string(a.unita)), colori::GRIGIO,
                      [e, ri, k, ciclo_id](int d) { auto& v = e->s_.regole[ri].allora[k].unita; v = ciclo_id(v, d); e->cambiato(); });
                 break;
             case T::sposta_zona:
-                riga(y, "   ZONA " + maiu(a.zona) + " (CLIC DESTRO: DOVE)", colori::GRIGIO, [e, ri, k, zone, ciclo_nome](int d) {
+                riga(y, "   " + trf("ZONA {} (CLIC DESTRO: DOVE)", maiu(a.zona)), colori::GRIGIO, [e, ri, k, zone, ciclo_nome](int d) {
                     e->azione_ = static_cast<int>(k);
                     auto& v = e->s_.regole[ri].allora[k].zona;
                     v = ciclo_nome(zone, v, d);
@@ -1315,7 +1348,7 @@ void SchermataEditor::pannello_regole() const {
                 std::vector<std::string> radio;
                 if (s_.radio)
                     for (const auto& m : s_.radio->messaggi) radio.push_back(m.id);
-                riga(y, "   MESSAGGIO " + (a.zona.empty() ? std::string("-") : maiu(a.zona)) + (radio.empty() ? " (NESSUNO: SCHEDA BRIEFING)" : ""),
+                riga(y, "   " + trf("MESSAGGIO {}", a.zona.empty() ? std::string("-") : maiu(a.zona)) + (radio.empty() ? tr(" (NESSUNO: SCHEDA BRIEFING)") : ""),
                      colori::GRIGIO, [e, ri, k, radio, ciclo_nome](int d) {
                          auto& v = e->s_.regole[ri].allora[k].zona;
                          v = ciclo_nome(radio, v, d);
@@ -1324,8 +1357,8 @@ void SchermataEditor::pannello_regole() const {
                 break;
             }
             case T::posa_mina:   // sinistro: l'unita' che posa; destro: tipo, poi quante
-                riga(y, "   UNITA' " + std::to_string(a.unita) + " " + maiu(a.comportamento.empty() ? std::string("-") : a.comportamento) + " X" +
-                            std::to_string(std::max(1, a.valore)),
+                riga(y, "   " + trf("UNITA' {} {} X{}", std::to_string(a.unita), maiu(a.comportamento.empty() ? std::string("-") : a.comportamento),
+                                   std::to_string(std::max(1, a.valore))),
                      colori::GRIGIO, [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d > 0) x.unita = ciclo_id(x.unita, 1);
@@ -1337,9 +1370,9 @@ void SchermataEditor::pannello_regole() const {
             case T::avaria:   // sinistro: l'unita'; destro: in avaria o riparata (esercitazione: armi inerti o vere)
             case T::esercitazione:
             case T::molla_rimorchio:
-                riga(y, "   UNITA' " + std::to_string(a.unita) +
-                            (a.tipo == T::avaria          ? (a.valore == 0 ? " RIPARATA" : " IN AVARIA")
-                             : a.tipo == T::esercitazione ? (a.valore == 0 ? " ARMI VERE" : " ARMI INERTI")
+                riga(y, "   " + trf("UNITA' {}", std::to_string(a.unita)) +
+                            (a.tipo == T::avaria          ? (a.valore == 0 ? tr(" RIPARATA") : tr(" IN AVARIA"))
+                             : a.tipo == T::esercitazione ? (a.valore == 0 ? tr(" ARMI VERE") : tr(" ARMI INERTI"))
                                                           : ""),
                      colori::GRIGIO, [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
@@ -1352,7 +1385,7 @@ void SchermataEditor::pannello_regole() const {
                 std::vector<std::string> gruppi = {""};
                 for (const auto& mn : e->s_.mine)
                     if (mn.comandata && std::find(gruppi.begin(), gruppi.end(), mn.gruppo) == gruppi.end()) gruppi.push_back(mn.gruppo);
-                riga(y, "   GRUPPO " + (a.zona.empty() ? std::string("TUTTE") : maiu(a.zona)), colori::GRIGIO, [e, ri, k, gruppi](int d) {
+                riga(y, "   " + trf("GRUPPO {}", a.zona.empty() ? std::string(tr("TUTTE")) : maiu(a.zona)), colori::GRIGIO, [e, ri, k, gruppi](int d) {
                     auto& x = e->s_.regole[ri].allora[k];
                     auto it = std::find(gruppi.begin(), gruppi.end(), x.zona);
                     const int n = static_cast<int>(gruppi.size());
@@ -1365,7 +1398,7 @@ void SchermataEditor::pannello_regole() const {
             case T::quota:    // sinistro: l'unita'; destro: la quota, a passi di 10 m fino a 300
             case T::rumore:   // l'unita' che fa il rumore
             case T::togli:    // l'unita' che esce dal gioco
-                riga(y, "   UNITA' " + std::to_string(a.unita) + (a.tipo == T::quota ? " A " + std::to_string(a.valore) + " M" : std::string()),
+                riga(y, "   " + (a.tipo == T::quota ? trf("UNITA' {} A {} M", std::to_string(a.unita), std::to_string(a.valore)) : trf("UNITA' {}", std::to_string(a.unita))),
                      colori::GRIGIO, [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d < 0 || x.tipo != T::quota) x.unita = ciclo_id(x.unita, 1);
@@ -1374,7 +1407,7 @@ void SchermataEditor::pannello_regole() const {
                      });
                 break;
             case T::salvati:   // sinistro: gli uomini in acqua (a passi di 5); destro: i salvati, fino a quelli in acqua
-                riga(y, "   SALVATI " + std::to_string(a.valore) + " SU " + std::to_string(a.indice), colori::GRIGIO, [e, ri, k](int d) {
+                riga(y, "   " + trf("SALVATI {} SU {}", std::to_string(a.valore), std::to_string(a.indice)), colori::GRIGIO, [e, ri, k](int d) {
                     auto& x = e->s_.regole[ri].allora[k];
                     if (d < 0) x.indice = x.indice >= 200 ? 5 : x.indice + 5;
                     else x.valore = x.valore >= x.indice ? 0 : x.valore + 1;
@@ -1383,15 +1416,15 @@ void SchermataEditor::pannello_regole() const {
                 });
                 break;
             case T::rimorchia:   // sinistro: il rimorchiatore; destro: il rimorchiato; poi la velocita'
-                riga(y, "   UNITA' " + std::to_string(a.unita) + " RIMORCHIA " + std::to_string(a.bersaglio), colori::GRIGIO,
+                riga(y, "   " + trf("UNITA' {} RIMORCHIA {}", std::to_string(a.unita), std::to_string(a.bersaglio)), colori::GRIGIO,
                      [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d < 0) x.unita = ciclo_id(x.unita, 1);
                          else x.bersaglio = ciclo_id(x.bersaglio, 1);
                          e->cambiato();
                      });
-                riga(y, "   A " + std::to_string(static_cast<int>(a.velocita > 0.0 ? a.velocita : 6.0)) + " NODI, CAVO " +
-                            std::to_string(a.valore > 0 ? a.valore : 300) + " M",
+                riga(y, "   " + trf("A {} NODI, CAVO {} M", std::to_string(static_cast<int>(a.velocita > 0.0 ? a.velocita : 6.0)),
+                                   std::to_string(a.valore > 0 ? a.valore : 300)),
                      colori::GRIGIO, [e, ri, k](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d > 0) x.velocita = x.velocita <= 0.0 ? 7.0 : x.velocita >= 12.0 ? 2.0 : x.velocita + 1.0;   // da 6
@@ -1400,13 +1433,13 @@ void SchermataEditor::pannello_regole() const {
                      });
                 break;
             case T::situazione:
-                riga(y, "   ARMI DELL'IA: " + maiu(a.comportamento.empty() ? std::string("-") : a.comportamento), colori::GRIGIO, [e, ri, k](int d) {
+                riga(y, "   " + trf("ARMI DELL'IA: {}", valore_chiave(a.comportamento.empty() ? std::string("-") : a.comportamento)), colori::GRIGIO, [e, ri, k](int d) {
                     auto& v = e->s_.regole[ri].allora[k].comportamento;
                     v = ciclo(SITUAZIONI_IA, v, d);
                     e->cambiato();
                 });
                 // M7: fra quali parti cambia (vuoto: tutte, come prima); col luogo solo la coppia scelta
-                riga(y, a.fra_a.empty() ? std::string("   FRA: TUTTE LE PARTI") : "   FRA: " + maiu(a.fra_a) + " E " + maiu(a.fra_b), colori::GRIGIO,
+                riga(y, a.fra_a.empty() ? "   " + std::string(tr("FRA: TUTTE LE PARTI")) : "   " + trf("FRA: {} E {}", valore_chiave(a.fra_a), valore_chiave(a.fra_b)), colori::GRIGIO,
                      [e, ri, k](int d) {
                          static const std::pair<const char*, const char*> COPPIE[] = {{"", ""}, {"usa", "luogo"}, {"urss", "luogo"}, {"usa", "urss"}};
                          auto& x = e->s_.regole[ri].allora[k];
@@ -1420,7 +1453,8 @@ void SchermataEditor::pannello_regole() const {
                      });
                 break;
             case T::lancia_missile: {   // sinistro: chi lancia; destro: il bersaglio (il giocatore o un'unita'); poi quanti (I11)
-                riga(y, "   UNITA' " + std::to_string(a.unita) + " SU " + (a.bersaglio < 0 ? std::string("IL GIOCATORE") : "UNITA' " + std::to_string(a.bersaglio)),
+                riga(y, "   " + (a.bersaglio < 0 ? trf("UNITA' {} SU IL GIOCATORE", std::to_string(a.unita))
+                                          : trf("UNITA' {} SU UNITA' {}", std::to_string(a.unita), std::to_string(a.bersaglio))),
                      colori::GRIGIO, [e, ri, k, ciclo_id, ids](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d < 0) {
@@ -1434,7 +1468,7 @@ void SchermataEditor::pannello_regole() const {
                          }
                          e->cambiato();
                      });
-                riga(y, "   MISSILI: " + std::to_string(std::max(1, a.valore)), colori::GRIGIO, [e, ri, k](int d) {
+                riga(y, "   " + trf("MISSILI: {}", std::to_string(std::max(1, a.valore))), colori::GRIGIO, [e, ri, k](int d) {
                     auto& v = e->s_.regole[ri].allora[k].valore;
                     v = std::clamp(std::max(1, v) + d, 1, 8);
                     e->cambiato();
@@ -1442,34 +1476,34 @@ void SchermataEditor::pannello_regole() const {
                 break;
             }
             case T::attacca_unita:   // sinistro: chi attacca; destro: il bersaglio; poi con o senza soluzione (I03, I05)
-                riga(y, "   UNITA' " + std::to_string(a.unita) + " ATTACCA " + std::to_string(a.bersaglio), colori::GRIGIO,
+                riga(y, "   " + trf("UNITA' {} ATTACCA {}", std::to_string(a.unita), std::to_string(a.bersaglio)), colori::GRIGIO,
                      [e, ri, k, ciclo_id](int d) {
                          auto& x = e->s_.regole[ri].allora[k];
                          if (d < 0) x.unita = ciclo_id(x.unita, 1);
                          else x.bersaglio = ciclo_id(x.bersaglio, 1);
                          e->cambiato();
                      });
-                riga(y, a.valore == 1 ? "   SENZA SOLUZIONE: SUL RILEVAMENTO VERO" : "   CON LA SOLUZIONE DELLA TMA", colori::GRIGIO, [e, ri, k](int) {
+                riga(y, "   " + std::string(a.valore == 1 ? tr("SENZA SOLUZIONE: SUL RILEVAMENTO VERO") : tr("CON LA SOLUZIONE DELLA TMA")), colori::GRIGIO, [e, ri, k](int) {
                     auto& v = e->s_.regole[ri].allora[k].valore;
                     v = v == 1 ? 0 : 1;
                     e->cambiato();
                 });
                 break;
         }
-        riga(y, "   - TOGLI", colori::ROSSO, [e, ri, k](int) {
+        riga(y, tr("   - TOGLI"), colori::ROSSO, [e, ri, k](int) {
             auto& v = e->s_.regole[ri].allora;
             v.erase(v.begin() + static_cast<long>(k));
             e->azione_ = -1;
             e->cambiato();
         });
     }
-    riga(y, " + AZIONE", colori::VERDE_CHIARO, [e, ri](int) {
+    riga(y, tr(" + AZIONE"), colori::VERDE_CHIARO, [e, ri](int) {
         AzioneScenario a;
         a.codice = 35;
         e->s_.regole[ri].allora.push_back(a);
         e->cambiato();
     });
-    riga(y, "ELIMINA LA REGOLA (X)", colori::ROSSO, [e, ri](int) {
+    riga(y, tr("ELIMINA LA REGOLA (X)"), colori::ROSSO, [e, ri](int) {
         e->s_.regole.erase(e->s_.regole.begin() + static_cast<long>(ri));
         e->regola_ = -1;
         e->cambiato();
@@ -1479,8 +1513,8 @@ void SchermataEditor::pannello_regole() const {
 void SchermataEditor::pannello_briefing() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    static const char* const VISTE[] = {"BRIEFING (ITALIANO)", "BRIEFING (INGLESE)", "RADIO (ENHANCED)"};
-    riga(y, VISTE[lingua_briefing_], colori::CIANO_CHIARO, [e](int d) {
+    static const char* const VISTE[] = {N_("BRIEFING (ITALIANO)"), N_("BRIEFING (INGLESE)"), N_("RADIO (ENHANCED)")};
+    riga(y, tr(VISTE[lingua_briefing_]), colori::CIANO_CHIARO, [e](int d) {
         e->lingua_briefing_ = (e->lingua_briefing_ + (d < 0 ? 2 : 1)) % 3;
         e->riga_briefing_ = -1;
         e->elementi_validi_ = false;
@@ -1494,45 +1528,45 @@ void SchermataEditor::pannello_briefing() const {
         riga(y, (static_cast<int>(k) == riga_briefing_ ? "> " : "") + maiu(righe[k]), static_cast<int>(k) == riga_briefing_ ? colori::GIALLO : colori::BIANCO,
              [e, k](int) {
                  if (e->riga_briefing_ == static_cast<int>(k))
-                     e->scrivi_testo(&e->s_.briefing[static_cast<std::size_t>(e->lingua_briefing_)][k], "RIGA DEL BRIEFING");
+                     e->scrivi_testo(&e->s_.briefing[static_cast<std::size_t>(e->lingua_briefing_)][k], tr("RIGA DEL BRIEFING"));
                  e->riga_briefing_ = static_cast<int>(k);
                  e->elementi_validi_ = false;
              });
     y += 4;
-    riga(y, "+ AGGIUNGI UNA RIGA", colori::VERDE_CHIARO, [e](int) {
+    riga(y, tr("+ AGGIUNGI UNA RIGA"), colori::VERDE_CHIARO, [e](int) {
         auto& v = e->s_.briefing[static_cast<std::size_t>(e->lingua_briefing_)];
         v.push_back("");
         e->riga_briefing_ = static_cast<int>(v.size()) - 1;
-        e->scrivi_testo(&v.back(), "RIGA DEL BRIEFING");
+        e->scrivi_testo(&v.back(), tr("RIGA DEL BRIEFING"));
         e->cambiato();
     });
-    riga(y, "- TOGLI LA RIGA SCELTA (X)", colori::ROSSO, [e](int) {
+    riga(y, tr("- TOGLI LA RIGA SCELTA (X)"), colori::ROSSO, [e](int) {
         auto& v = e->s_.briefing[static_cast<std::size_t>(e->lingua_briefing_)];
         if (e->riga_briefing_ >= 0 && e->riga_briefing_ < static_cast<int>(v.size())) v.erase(v.begin() + e->riga_briefing_);
         e->riga_briefing_ = -1;
         e->cambiato();
     });
-    riga(y, "RIFAI IL BRIEFING AUTOMATICO", colori::BIANCO, [e](int) { e->briefing_automatico(); e->cambiato(); });
-    riga(y, "CLIC SU UNA RIGA SCELTA: SCRIVERLA", colori::GRIGIO);
+    riga(y, tr("RIFAI IL BRIEFING AUTOMATICO"), colori::BIANCO, [e](int) { e->briefing_automatico(); e->cambiato(); });
+    riga(y, tr("CLIC SU UNA RIGA SCELTA: SCRIVERLA"), colori::GRIGIO);
 }
 
 // La sala radio della missione (R3 ed E6): intestazione degli ordini, ROE di partenza, messaggi a tempo, su condizione
 // o mandati da una regola (azione «radio»)
 void SchermataEditor::pannello_radio(int& y) const {
     auto* e = QUI;
-    voce(y, "RADIO DELLA MISSIONE", si_no(s_.radio.has_value()), [e](int) {
+    voce(y, tr("RADIO DELLA MISSIONE"), si_no(s_.radio.has_value()), [e](int) {
         if (e->s_.radio) e->s_.radio.reset();
         else e->s_.radio = RadioScenario{};
         e->messaggio_radio_ = -1;
         e->cambiato();
     });
     if (!s_.radio) {
-        riga(y, "SENZA: SOLO GLI ORDINI DAL BRIEFING", colori::GRIGIO);
-        riga(y, "E IL TRAFFICO DI FONDO", colori::GRIGIO);
+        riga(y, tr("SENZA: SOLO GLI ORDINI DAL BRIEFING"), colori::GRIGIO);
+        riga(y, tr("E IL TRAFFICO DI FONDO"), colori::GRIGIO);
         return;
     }
     const auto& r = *s_.radio;
-    voce(y, "INTESTAZIONE DEGLI ORDINI", r.ordini ? "SI" : "DAL BRIEFING", [e](int) {
+    voce(y, tr("INTESTAZIONE DEGLI ORDINI"), r.ordini ? tr("SI") : tr("DAL BRIEFING"), [e](int) {
         auto& o = e->s_.radio->ordini;
         if (o) o.reset();
         else o = OrdiniScenario{e->s_.alfa ? "KP SF" : "COMSUBLANT", e->s_.alfa ? "PL" : "USS LOS ANGELES (SSN 688)", maiu(e->s_.titolo[1]),
@@ -1540,10 +1574,10 @@ void SchermataEditor::pannello_radio(int& y) const {
         e->cambiato();
     });
     if (r.ordini) {
-        voce(y, "  DA", maiu(r.ordini->da), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->da, "MITTENTE DEGLI ORDINI"); });
-        voce(y, "  A", maiu(r.ordini->a), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->a, "DESTINATARIO"); });
-        voce(y, "  OGGETTO", maiu(r.ordini->oggetto), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->oggetto, "OGGETTO DEGLI ORDINI"); });
-        voce(y, "  CLASSIFICA", r.ordini->classifica, [e](int d) {
+        voce(y, tr("  DA"), maiu(r.ordini->da), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->da, tr("MITTENTE DEGLI ORDINI")); });
+        voce(y, tr("  A"), maiu(r.ordini->a), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->a, tr("DESTINATARIO")); });
+        voce(y, tr("  OGGETTO"), maiu(r.ordini->oggetto), [e](int) { e->scrivi_testo(&e->s_.radio->ordini->oggetto, tr("OGGETTO DEGLI ORDINI")); });
+        voce(y, tr("  CLASSIFICA"), r.ordini->classifica, [e](int d) {
             auto& v = e->s_.radio->ordini->classifica;
             v = ciclo(CLASSIFICHE, v, d);
             e->cambiato();
@@ -1553,7 +1587,7 @@ void SchermataEditor::pannello_radio(int& y) const {
     const auto voci_roe = [&](int& yy, const RoeScenario& roe, std::function<RoeScenario&()> dove, const char* rientro) {
         for (const char* c : CATEGORIE_RADIO) {
             const auto it = roe.find(c);
-            voce(yy, std::string(rientro) + maiu(c), it == roe.end() ? "-" : maiu(it->second), [e, c, dove](int d) {
+            voce(yy, std::string(rientro) + valore_chiave(c), it == roe.end() ? "-" : valore_chiave(it->second), [e, c, dove](int d) {
                 auto& m = dove();
                 const std::string v = ciclo(STATI_ROE, m.count(c) ? m.at(c) : std::string(), d);
                 if (v.empty()) m.erase(c);
@@ -1562,20 +1596,20 @@ void SchermataEditor::pannello_radio(int& y) const {
             });
         }
     };
-    riga(y, "ROE DI PARTENZA", colori::CIANO_CHIARO);
+    riga(y, tr("ROE DI PARTENZA"), colori::CIANO_CHIARO);
     voci_roe(y, r.roe, [e]() -> RoeScenario& { return e->s_.radio->roe; }, "  ");
     y += 4;
-    riga(y, "MESSAGGI", colori::CIANO_CHIARO);
+    riga(y, tr("MESSAGGI"), colori::CIANO_CHIARO);
     for (std::size_t i = 0; i < r.messaggi.size(); ++i) {
         const auto& m = r.messaggi[i];
-        const std::string quando = m.su_richiesta ? "DA REGOLA" : !m.se_evento.empty() ? maiu(m.se_evento) : ore(m.dopo_s);
+        const std::string quando = m.su_richiesta ? tr("DA REGOLA") : !m.se_evento.empty() ? valore_chiave(m.se_evento) : ore(m.dopo_s);
         riga(y, (static_cast<int>(i) == messaggio_radio_ ? "> " : "  ") + maiu(m.id) + " " + maiu(m.precedenza) + " " + quando,
              static_cast<int>(i) == messaggio_radio_ ? colori::GIALLO : colori::BIANCO, [e, i](int) {
                  e->messaggio_radio_ = static_cast<int>(i);
                  e->elementi_validi_ = false;
              });
     }
-    riga(y, "+ MESSAGGIO", colori::VERDE_CHIARO, [e](int) {
+    riga(y, tr("+ MESSAGGIO"), colori::VERDE_CHIARO, [e](int) {
         auto& v = e->s_.radio->messaggi;
         MessaggioScenario m;
         m.id = "M" + std::to_string(v.size() + 1);
@@ -1591,22 +1625,22 @@ void SchermataEditor::pannello_radio(int& y) const {
     const auto& m = r.messaggi[i];
     const auto msg = [e, i]() -> MessaggioScenario& { return e->s_.radio->messaggi[i]; };
     y += 4;
-    voce(y, "ID", maiu(m.id), [e, msg](int) { e->scrivi_testo(&msg().id, "ID DEL MESSAGGIO"); });
-    voce(y, "DA REGOLA", si_no(m.su_richiesta), [e, msg](int) { msg().su_richiesta = !msg().su_richiesta; e->cambiato(); });
+    voce(y, "ID", maiu(m.id), [e, msg](int) { e->scrivi_testo(&msg().id, tr("ID DEL MESSAGGIO")); });
+    voce(y, tr("DA REGOLA"), si_no(m.su_richiesta), [e, msg](int) { msg().su_richiesta = !msg().su_richiesta; e->cambiato(); });
     if (!m.su_richiesta) {
-        voce(y, "DOPO", ore(m.dopo_s), [e, msg](int d) { msg().dopo_s = std::max(0.0, msg().dopo_s + 300.0 * d); e->cambiato(); });
-        voce(y, "SE (EVENTO)", m.se_evento.empty() ? "-" : maiu(m.se_evento), [e, msg](int d) {
+        voce(y, tr("DOPO"), ore(m.dopo_s), [e, msg](int d) { msg().dopo_s = std::max(0.0, msg().dopo_s + 300.0 * d); e->cambiato(); });
+        voce(y, tr("SE (EVENTO)"), m.se_evento.empty() ? "-" : valore_chiave(m.se_evento), [e, msg](int d) {
             msg().se_evento = ciclo(EVENTI_RADIO, msg().se_evento, d);
             e->cambiato();
         });
     }
-    voce(y, "PRECEDENZA", maiu(m.precedenza), [e, msg](int d) { msg().precedenza = ciclo(PRECEDENZE, msg().precedenza, d); e->cambiato(); });
-    voce(y, "DA", maiu(m.da), [e, msg](int) { e->scrivi_testo(&msg().da, "MITTENTE"); });
-    voce(y, "OGGETTO", maiu(m.oggetto), [e, msg](int) { e->scrivi_testo(&msg().oggetto, "OGGETTO"); });
-    voce(y, "CLASSIFICA", m.classifica, [e, msg](int d) { msg().classifica = ciclo(CLASSIFICHE, msg().classifica, d); e->cambiato(); });
-    voce(y, "TESTO", maiu(m.testo[0]), [e, msg](int) { e->scrivi_testo(&msg().testo[0], "TESTO DEL MESSAGGIO"); });
-    voce(y, "TESTO EN", maiu(m.testo[1]), [e, msg](int) { e->scrivi_testo(&msg().testo[1], "TESTO INGLESE"); });
-    voce(y, "AUTENTICO", m.autentico ? "SI" : "NO (INGANNO)", [e, msg](int) { msg().autentico = !msg().autentico; e->cambiato(); });
+    voce(y, tr("PRECEDENZA"), maiu(m.precedenza), [e, msg](int d) { msg().precedenza = ciclo(PRECEDENZE, msg().precedenza, d); e->cambiato(); });
+    voce(y, tr("DA"), maiu(m.da), [e, msg](int) { e->scrivi_testo(&msg().da, tr("MITTENTE")); });
+    voce(y, tr("OGGETTO"), maiu(m.oggetto), [e, msg](int) { e->scrivi_testo(&msg().oggetto, tr("OGGETTO")); });
+    voce(y, tr("CLASSIFICA"), m.classifica, [e, msg](int d) { msg().classifica = ciclo(CLASSIFICHE, msg().classifica, d); e->cambiato(); });
+    voce(y, trc("editor", "TESTO"), maiu(m.testo[0]), [e, msg](int) { e->scrivi_testo(&msg().testo[0], tr("TESTO DEL MESSAGGIO")); });
+    voce(y, tr("TESTO EN"), maiu(m.testo[1]), [e, msg](int) { e->scrivi_testo(&msg().testo[1], tr("TESTO INGLESE")); });
+    voce(y, tr("AUTENTICO"), m.autentico ? tr("SI") : tr("NO (INGANNO)"), [e, msg](int) { msg().autentico = !msg().autentico; e->cambiato(); });
     // le zone della radio (scheda Zone, «dalla radio») che il messaggio dichiara o toglie: una per voce
     std::vector<std::string> zone_radio{""};
     for (const auto& z : s_.zone)
@@ -1622,11 +1656,11 @@ void SchermataEditor::pannello_radio(int& y) const {
             e->cambiato();
         });
     };
-    voce_zona("DICHIARA LA ZONA", &MessaggioScenario::zone_aggiungi);
-    voce_zona("TOGLIE LA ZONA", &MessaggioScenario::zone_togli);
-    riga(y, "CAMBIA LE ROE", colori::CIANO_CHIARO);
+    voce_zona(tr("DICHIARA LA ZONA"), &MessaggioScenario::zone_aggiungi);
+    voce_zona(tr("TOGLIE LA ZONA"), &MessaggioScenario::zone_togli);
+    riga(y, tr("CAMBIA LE ROE"), colori::CIANO_CHIARO);
     voci_roe(y, m.roe, [msg]() -> RoeScenario& { return msg().roe; }, "  ");
-    riga(y, "- TOGLI IL MESSAGGIO", colori::ROSSO, [e, i](int) {
+    riga(y, tr("- TOGLI IL MESSAGGIO"), colori::ROSSO, [e, i](int) {
         auto& v = e->s_.radio->messaggi;
         v.erase(v.begin() + static_cast<long>(i));
         e->messaggio_radio_ = -1;
@@ -1637,11 +1671,11 @@ void SchermataEditor::pannello_radio(int& y) const {
 void SchermataEditor::pannello_prova() const {
     int y = CONTENUTO_Y;
     auto* e = QUI;
-    riga(y, "PROVA", colori::CIANO_CHIARO);
-    riga(y, "SIMULA 10 MINUTI (CLASSICO)", colori::BIANCO, [e](int) { e->riepilogo_ = e->simula(600.0); e->elementi_validi_ = false; });
-    riga(y, "SALVA (S)", colori::BIANCO, [e](int) { e->salva(); });
-    riga(y, "ESPORTA IL PACCHETTO (E)", colori::BIANCO, [e](int) { e->esporta(); });
-    riga(y, "PROVA IN MARE (G)", colori::BIANCO, {});
+    riga(y, tr("PROVA"), colori::CIANO_CHIARO);
+    riga(y, tr("SIMULA 10 MINUTI (CLASSICO)"), colori::BIANCO, [e](int) { e->riepilogo_ = e->simula(600.0); e->elementi_validi_ = false; });
+    riga(y, tr("SALVA (S)"), colori::BIANCO, [e](int) { e->salva(); });
+    riga(y, tr("ESPORTA IL PACCHETTO (E)"), colori::BIANCO, [e](int) { e->esporta(); });
+    riga(y, tr("PROVA IN MARE (G)"), colori::BIANCO, {});
     if (!riepilogo_.empty()) {
         y += 4;
         std::size_t i = 0;
@@ -1653,7 +1687,7 @@ void SchermataEditor::pannello_prova() const {
         }
     }
     y += 4;
-    riga(y, "VERIFICA: " + std::to_string(avvisi_.size()) + " AVVISI", colori::CIANO_CHIARO);
+    riga(y, trf("VERIFICA: {} AVVISI", std::to_string(avvisi_.size())), colori::CIANO_CHIARO);
     for (const auto& a : avvisi_) {
         const int u = a.unita;
         riga(y, maiu(a.testo), a.gravita == AvvisoScenario::Gravita::errore ? colori::ROSSO : colori::GIALLO, [e, u](int) {
@@ -1804,11 +1838,11 @@ bool SchermataEditor::salva() {
         std::filesystem::create_directories(cartella_);
         std::ofstream(cartella_ / (s_.id + ".lua"), std::ios::binary) << testo;
         modificato_ = false;
-        messaggio_ = "SALVATA: " + s_.id + ".LUA";
+        messaggio_ = trf("SALVATA: {}.LUA", s_.id);
         elementi_validi_ = false;
         return true;
     } catch (const std::exception& ex) {
-        messaggio_ = "NON SALVATA: " + maiu(ex.what());
+        messaggio_ = trf("NON SALVATA: {}", maiu(ex.what()));
         return false;
     }
 }
@@ -1823,10 +1857,10 @@ bool SchermataEditor::esporta() {
         const std::string testo = esporta_pacchetto(s_, d_, dati_, data);
         std::filesystem::create_directories(esportate_);
         std::ofstream(pacchetto(), std::ios::binary) << testo;
-        messaggio_ = "ESPORTATA: " + maiu(pacchetto().filename().string()) + " (MISSIONI_ESPORTATE)";
+        messaggio_ = trf("ESPORTATA: {} (MISSIONI_ESPORTATE)", maiu(pacchetto().filename().string()));
         return true;
     } catch (const std::exception& ex) {
-        messaggio_ = "NON ESPORTATA: " + maiu(ex.what());
+        messaggio_ = trf("NON ESPORTATA: {}", maiu(ex.what()));
         return false;
     }
 }
@@ -1838,14 +1872,14 @@ std::string SchermataEditor::simula(double secondi) {
         // coi limiti delle missioni importate (app/partita.cpp): lo scenario puo' venire da un pacchetto di terzi
         Missione m(f.string(), seme(), LimitiScript{10'000'000, std::size_t{64} << 20});
         for (int i = 0; i < static_cast<int>(secondi / 2.0) && !m.esito(); ++i) m.avanza(2.0);
-        std::string r = "DOPO " + ore(m.tempo()) + ": " + std::to_string(m.unita().size()) + " UNITA'\n";
-        r += std::to_string(m.messaggi().size()) + " MESSAGGI, " + std::to_string(m.colpi().size()) + " COLPI\n";
-        if (m.esito()) r += "ESITO " + std::to_string(*m.esito()) + "\n";
-        r += m.errori().empty() ? "NESSUN ERRORE DEGLI SCRIPT" : "ERRORE: " + maiu(m.errori().front());
+        std::string r = trf("DOPO {}: {} UNITA'", ore(m.tempo()), std::to_string(m.unita().size())) + "\n";
+        r += trf("{} MESSAGGI, {} COLPI", std::to_string(m.messaggi().size()), std::to_string(m.colpi().size())) + "\n";
+        if (m.esito()) r += trf("ESITO {}", std::to_string(*m.esito())) + "\n";
+        r += m.errori().empty() ? std::string(tr("NESSUN ERRORE DEGLI SCRIPT")) : trf("ERRORE: {}", maiu(m.errori().front()));
         std::filesystem::remove(f);
         return r;
     } catch (const std::exception& ex) {
-        return "NON SI CARICA: " + maiu(ex.what());
+        return trf("NON SI CARICA: {}", maiu(ex.what()));
     }
 }
 
@@ -1883,7 +1917,7 @@ SchermataEditor::Uscita SchermataEditor::comandi(const Comandi& c, double dt) {
     if (c.esc) {
         if (!modificato_ || esc_avvisato_) return Uscita::menu;
         esc_avvisato_ = true;
-        messaggio_ = "MODIFICHE NON SALVATE: S SALVA, ESC DI NUOVO ESCE";
+        messaggio_ = tr("MODIFICHE NON SALVATE: S SALVA, ESC DI NUOVO ESCE");
     }
     for (const int k : c.cifre)
         if (k >= 1 && k <= 8) scheda(static_cast<Scheda>(k - 1));
@@ -1893,7 +1927,7 @@ SchermataEditor::Uscita SchermataEditor::comandi(const Comandi& c, double dt) {
         if (l == 'G') {
             bool errori = false;
             for (const auto& a : avvisi_) errori = errori || a.gravita == AvvisoScenario::Gravita::errore;
-            if (errori) messaggio_ = "PRIMA CORREGGI GLI ERRORI (SCHEDA PROVA)";
+            if (errori) messaggio_ = tr("PRIMA CORREGGI GLI ERRORI (SCHEDA PROVA)");
             else if (salva()) return Uscita::gioca;
         }
         if (l == 'X') {
@@ -2035,20 +2069,21 @@ void SchermataEditor::disegna(Tela& t, const Font& f) const {
     const auto scrivi = [&](int x, int y, const std::string& testo, std::uint8_t col) {
         g.scrivi(t, x, y, testo, col, 1, g.formato() == 2 ? g.spazio_predefinito() : 1, g.formato() != 2);
     };
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA PIANI - EDITOR DI MISSIONE");
-    const std::string teatro = std::string(NOMI_TEATRI[indice(TEATRI, s_.teatro)]) + (s_.alfa ? " - ALFA" : " - 688");
-    std::string titolo = maiu(s_.titolo[0]) + (modificato_ ? " *" : "");
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA PIANI - EDITOR DI MISSIONE"));
+    const std::string teatro = std::string(tr(NOMI_TEATRI[indice(TEATRI, s_.teatro)])) + (s_.alfa ? " - ALFA" : " - 688");
+    std::string titolo = maiu(bil(s_.titolo[0], s_.titolo[1])) + (modificato_ ? " *" : "");
     while (!titolo.empty() && largo(titolo) > 392 - 30 - largo(teatro)) titolo.pop_back();
     q::schermo(t, {u.x, u.y, 392, 424 - u.y}, g, titolo, teatro);
     disegna_carta(t, f);
-    static const char* const NOMI_LUNGHI[] = {"LA MISSIONE", "LE UNITA'", "LE ROTTE", "LE ZONE", "GLI OBIETTIVI", "LE REGOLE", "IL BRIEFING", "LA PROVA"};
-    const Rettangolo a = q::schermo(t, {u.x + 396, u.y, u.w - 396, 424 - u.y}, g, "SCHEDA " + std::to_string(static_cast<int>(scheda_) + 1),
-                                    NOMI_LUNGHI[static_cast<int>(scheda_)]);
+    static const char* const NOMI_LUNGHI[] = {N_("LA MISSIONE"), N_("LE UNITA'"), N_("LE ROTTE"), N_("LE ZONE"), N_("GLI OBIETTIVI"), N_("LE REGOLE"),
+                                              N_("IL BRIEFING"), N_("LA PROVA")};
+    const Rettangolo a = q::schermo(t, {u.x + 396, u.y, u.w - 396, 424 - u.y}, g, trf("SCHEDA {}", std::to_string(static_cast<int>(scheda_) + 1)),
+                                    tr(NOMI_LUNGHI[static_cast<int>(scheda_)]));
     // le linguette su due righe (e dove sono, per i clic: come quadro::linguette)
     linguette_.clear();
     for (int riga_l = 0; riga_l < 2; ++riga_l) {
         std::vector<std::string> nomi;
-        for (int k = 4 * riga_l; k < 4 * riga_l + 4; ++k) nomi.push_back(std::to_string(k + 1) + " " + NOMI_SCHEDE[k]);
+        for (int k = 4 * riga_l; k < 4 * riga_l + 4; ++k) nomi.push_back(std::to_string(k + 1) + " " + tr(NOMI_SCHEDE[k]));
         const int y = SCHEDE_Y + riga_l * SCHEDA_H;
         int x = a.x + 2;
         for (const auto& n : nomi) {
@@ -2112,20 +2147,20 @@ void SchermataEditor::disegna(Tela& t, const Font& f) const {
     t.linea_orizzontale(a.x + 2, a.x + a.w - 3, VERIFICA_Y - 3, fosforo(2));
     lamiera::spia_voce(t, {a.x + 3, VERIFICA_Y - 1, 12, 9},
                        errori ? ColoreLampada::rossa : avvisi_.empty() ? ColoreLampada::verde : ColoreLampada::ambra, true);
-    scrivi(a.x + 20, VERIFICA_Y, std::to_string(errori) + " ERRORI, " + std::to_string(avvisi_.size() - static_cast<std::size_t>(errori)) + " ATTENZIONI",
+    scrivi(a.x + 20, VERIFICA_Y, trf("{} ERRORI, {} ATTENZIONI", std::to_string(errori), std::to_string(avvisi_.size() - static_cast<std::size_t>(errori))),
            fosforo(6));
     // il campo di testo aperto
     if (campo_) {
         const Rettangolo r{40, 180, 560, 50};
         pannello(t, r, false, true);
-        f.scrivi(t, r.x + 8, r.y + 8, campo_->etichetta + " (INVIO CONFERMA, ESC ANNULLA)", colori::CIANO_CHIARO, 1);
+        f.scrivi(t, r.x + 8, r.y + 8, campo_->etichetta + tr(" (INVIO CONFERMA, ESC ANNULLA)"), colori::CIANO_CHIARO, 1);
         f.scrivi(t, r.x + 8, r.y + 26, taglia(f, maiu(campo_->buffer) + "_", r.w - 16), colori::BIANCO, 1);
     }
     // il piede comune: i messaggi dell'editor al posto della riga d'aiuto
     lamiera::piede(t, f, PIEDE_Y,
-                   messaggio_.empty() ? std::string("1-8 SCHEDE  CLIC SCEGLIE  TRASCINA SPOSTA  DESTRO AGGIUNGE  I O SCALA") : taglia(f, messaggio_, 600),
-                   {{"ESC  INDIETRO", ColoreLampada::rossa}, {"S  SALVA", ColoreLampada::ambra}, {"E  ESPORTA", ColoreLampada::ambra},
-                    {"G  PROVA IN MARE", ColoreLampada::verde}},
+                   messaggio_.empty() ? std::string(tr("1-8 SCHEDE  CLIC SCEGLIE  TRASCINA SPOSTA  DESTRO AGGIUNGE  I O SCALA")) : taglia(f, messaggio_, 600),
+                   {{tr("ESC  INDIETRO"), ColoreLampada::rossa}, {tr("S  SALVA"), ColoreLampada::ambra}, {tr("E  ESPORTA"), ColoreLampada::ambra},
+                    {tr("G  PROVA IN MARE"), ColoreLampada::verde}},
                    3);
 }
 

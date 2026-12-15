@@ -11,6 +11,7 @@
 #include "grafica/quadro.hpp"
 #include "grafica/palette.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -102,8 +103,8 @@ void disegna_ecoscandaglio(Tela& t, const Font& f, Rettangolo r, const QuadroFon
     t.rettangolo_pieno(r.x, r.y, r.w, r.h, carta);
     cornice(t, r, smalto(4));
     char riga[96];
-    std::snprintf(riga, sizeof riga, "%s  %s  %s", s.nome.c_str(), s.periodo_min > 0.0 ? ("OGNI " + std::to_string(static_cast<int>(s.periodo_min)) + " MIN").c_str() : "A COMANDO",
-                  s.potenza_piena ? "POTENZA PIENA" : "POTENZA BASSA");
+    std::snprintf(riga, sizeof riga, "%s  %s  %s", s.nome.c_str(), s.periodo_min > 0.0 ? trf("OGNI {} MIN", static_cast<int>(s.periodo_min)).c_str() : tr("A COMANDO"),
+                  s.potenza_piena ? tr("POTENZA PIENA") : tr("POTENZA BASSA"));
     f.scrivi(t, r.x + 4, r.y + 3, riga, nero, 1);
     const Rettangolo p{r.x + 34, r.y + 14, r.w - 38, r.h - 28};
     const double t0 = tempo - finestra_s;
@@ -141,9 +142,9 @@ void disegna_ecoscandaglio(Tela& t, const Font& f, Rettangolo r, const QuadroFon
     t.imposta_ritaglio(prima);
     // in fondo l'ultima lettura
     const Sondaggio* ultimo = visti.empty() ? nullptr : visti.back();
-    if (!ultimo) std::snprintf(riga, sizeof riga, "NESSUN SONDAGGIO NEGLI ULTIMI %d MIN", static_cast<int>(finestra_s / 60.0));
-    else if (!ultimo->eco) std::snprintf(riga, sizeof riga, "ULTIMO PING: NESSUN ECO");
-    else std::snprintf(riga, sizeof riga, "SOTTO LA CHIGLIA %s   FONDO %s", metri(ultimo->sotto_chiglia_m).c_str(), metri(ultimo->fondo_m).c_str());
+    if (!ultimo) std::snprintf(riga, sizeof riga, "%s", trf("NESSUN SONDAGGIO NEGLI ULTIMI {} MIN", static_cast<int>(finestra_s / 60.0)).c_str());
+    else if (!ultimo->eco) std::snprintf(riga, sizeof riga, "%s", tr("ULTIMO PING: NESSUN ECO"));
+    else std::snprintf(riga, sizeof riga, "%s", trf("SOTTO LA CHIGLIA {}   FONDO {}", metri(ultimo->sotto_chiglia_m), metri(ultimo->fondo_m)).c_str());
     f.scrivi(t, r.x + 4, r.y + r.h - 11, riga, nero, 1);
 }
 
@@ -153,7 +154,7 @@ void disegna_sezione_prua(Tela& t, const Font& f, Rettangolo r, const QuadroFond
     t.rettangolo_pieno(r.x, r.y, r.w, r.h, fosforo(0));
     cornice(t, r, fosforo(2));
     char riga[96];
-    std::snprintf(riga, sizeof riga, "SEZIONE DI PRUA  %.0f KM", lunghezza_m / 1000.0);
+    std::snprintf(riga, sizeof riga, "%s  %.0f KM", tr("SEZIONE DI PRUA"), lunghezza_m / 1000.0);
     f.scrivi(t, r.x + 4, r.y + 3, riga, fosforo(6), 1);
     const Rettangolo p{r.x + 34, r.y + 14, r.w - 38, r.h - 18};
     const auto prof = q.profilo(pos, rotta, lunghezza_m, lunghezza_m / std::max(8, p.w / 4), tempo);
@@ -205,9 +206,9 @@ void disegna_ritorni_prospettiva(Tela& t, const Font& f, Rettangolo r, const Qua
     t.rettangolo_pieno(r.x, r.y, r.w, r.h, fosforo(0));
     cornice(t, r, fosforo(2));
     char riga[96];
-    std::snprintf(riga, sizeof riga, "RITORNI E QUADRO  %.0f KM", lunghezza_m / 1000.0);
+    std::snprintf(riga, sizeof riga, "%s  %.0f KM", tr("RITORNI E QUADRO"), lunghezza_m / 1000.0);
     f.scrivi(t, r.x + 4, r.y + 3, riga, fosforo(6), 1);
-    f.scrivi(t, r.x + 4, r.y + r.h - 11, "PIENO: MISURATO   A TRATTI: DA CARTA", fosforo(4), 1);
+    f.scrivi(t, r.x + 4, r.y + r.h - 11, tr("PIENO: MISURATO   A TRATTI: DA CARTA"), fosforo(4), 1);
     // la camera: dietro e sopra il battello; la profondita' esagerata 4 volte, l'orizzonte a un quarto dell'altezza
     constexpr int N = 20, M = 16;
     constexpr double ESAGERA = 4.0;
@@ -350,7 +351,7 @@ void volta_a_prua(Tela& t, const Font& f, Rettangolo a, const QuadroVolta& v, co
         if (etichette < 3 && std::none_of(righe_usate.begin(), righe_usate.end(), [&](int r) { return std::abs(r - y0) < 10; })) {
             righe_usate.push_back(y0);
             ++etichette;
-            f.scrivi(t, x0 + l + 4, y0, "LIBERA " + eta_minuti(k.eta_s) + "  " + std::to_string(k.libere) + "/" + std::to_string(k.misure),
+            f.scrivi(t, x0 + l + 4, y0, trf("LIBERA {}", eta_minuti(k.eta_s)) + "  " + std::to_string(k.libere) + "/" + std::to_string(k.misure),
                      colori::CIANO_CHIARO, 1);
         }
     }
@@ -362,15 +363,15 @@ void volta_a_prua(Tela& t, const Font& f, Rettangolo a, const QuadroVolta& v, co
     for (const AvvisoVolta& x : v.avvisi(b.pos, b.chiglia_m, b.rotta, b.velocita_kn, tempo)) {
         char riga[64];
         switch (x.tipo) {
-            case AvvisoVolta::Tipo::volta_bassa: std::snprintf(riga, sizeof riga, "VOLTA BASSA: %.0f M", x.valore); break;
-            case AvvisoVolta::Tipo::volta_in_discesa: std::snprintf(riga, sizeof riga, "VOLTA IN DISCESA: %.0f M", x.valore); break;
-            case AvvisoVolta::Tipo::chiglia_a_prua: std::snprintf(riga, sizeof riga, "CHIGLIA A PRUA A %.1f KM", x.valore / 1000.0); break;
-            case AvvisoVolta::Tipo::velocita_eccessiva: std::snprintf(riga, sizeof riga, "VELOCITA' SICURA %.0f KN", x.valore); break;
+            case AvvisoVolta::Tipo::volta_bassa: std::snprintf(riga, sizeof riga, "%s %.0f M", tr("VOLTA BASSA:"), x.valore); break;
+            case AvvisoVolta::Tipo::volta_in_discesa: std::snprintf(riga, sizeof riga, "%s %.0f M", tr("VOLTA IN DISCESA:"), x.valore); break;
+            case AvvisoVolta::Tipo::chiglia_a_prua: std::snprintf(riga, sizeof riga, "%s %.1f KM", tr("CHIGLIA A PRUA A"), x.valore / 1000.0); break;
+            case AvvisoVolta::Tipo::velocita_eccessiva: std::snprintf(riga, sizeof riga, "%s %.0f KN", tr("VELOCITA' SICURA"), x.valore); break;
         }
         f.scrivi(t, a.x + 4, y, riga, x.tipo == AvvisoVolta::Tipo::velocita_eccessiva ? fosforo(6) : std::uint8_t{12}, 1);
         y += 11;
     }
-    f.scrivi(t, a.x + a.w - 4 - f.larghezza("ROSSO: SOTTO LA VELA", 1), a.y + 2, "ROSSO: SOTTO LA VELA", fosforo(3), 1);
+    f.scrivi(t, a.x + a.w - 4 - f.larghezza(tr("ROSSO: SOTTO LA VELA"), 1), a.y + 2, tr("ROSSO: SOTTO LA VELA"), fosforo(3), 1);
     t.imposta_ritaglio(prima);
 }
 
@@ -382,7 +383,7 @@ void carta_volta_fondo(Tela& t, const Font& f, Rettangolo r, const QuadroVolta& 
     const Rettangolo prima = t.ritaglio();
     t.rettangolo_pieno(r.x, r.y, r.w, r.h, carta);
     cornice(t, r, smalto(4));
-    f.scrivi(t, r.x + 4, r.y + 3, "VOLTA E FONDO  " + std::to_string(static_cast<int>(finestra_s / 60.0)) + " MIN", nero, 1);
+    f.scrivi(t, r.x + 4, r.y + 3, trf("VOLTA E FONDO  {} MIN", static_cast<int>(finestra_s / 60.0)), nero, 1);
     const Rettangolo p{r.x + 30, r.y + 14, r.w - 34, r.h - 28};
     const auto& storia = v.storia();   // gli ultimi 30 minuti del sondatore alto
     const double t0 = tempo - finestra_s;
@@ -441,8 +442,8 @@ void carta_volta_fondo(Tela& t, const Font& f, Rettangolo r, const QuadroVolta& 
     for (const auto& s : storia)
         if (s.t >= t0 && s.t <= tempo) t.pixel(x_di(s.t), y_di(s.quota_m), colori::VERDE);
     t.rettangolo_pieno(p.x + p.w - 3, y_di(b.chiglia_m) - 1, 3, 3, colori::VERDE);
-    if (storia.empty()) f.scrivi(t, p.x + 4, p.y + 4, "SONDATORE ALTO: NESSUNA MISURA", nero, 1);
-    f.scrivi(t, r.x + 4, r.y + r.h - 11, "SU: SONDATORE ALTO   GIU': BQN-17", nero, 1);
+    if (storia.empty()) f.scrivi(t, p.x + 4, p.y + 4, tr("SONDATORE ALTO: NESSUNA MISURA"), nero, 1);
+    f.scrivi(t, r.x + 4, r.y + r.h - 11, tr("SU: SONDATORE ALTO   GIU': BQN-17"), nero, 1);
     t.imposta_ritaglio(prima);
 }
 
@@ -535,8 +536,8 @@ void sezione_volta(Tela& t, const Font& f, Rettangolo a, const QuadroVolta& v, c
     const double portata = dietro_m + PORTATA_CHIGLIA_M;
     for (int y = static_cast<int>(p.y); y < p.y + p.h; y += 3) t.pixel(static_cast<int>(x_di(portata)), y, fosforo(3));
     t.imposta_ritaglio(prima);
-    f.scrivi(t, static_cast<int>(x_di(portata)) + 3, p.y + 2, "PORTATA BQS-15", fosforo(3), 1);
-    const std::string vela = "VELA - " + std::to_string(static_cast<int>(b.margine_m)) + " M";
+    f.scrivi(t, static_cast<int>(x_di(portata)) + 3, p.y + 2, tr("PORTATA BQS-15"), fosforo(3), 1);
+    const std::string vela = trf("VELA - {} M", static_cast<int>(b.margine_m));
     // sopra la linea, ma dentro lo schermo (a quota periscopica la linea e' sulla superficie)
     f.scrivi(t, p.x + p.w - 4 - f.larghezza(vela, 1), std::max(p.y + 12, static_cast<int>(y_di(soglia)) - 9), vela, colori::GIALLO, 1);
 }
@@ -547,13 +548,13 @@ void disegna_pagina_volta(Tela& t, const Font& f, const QuadroVolta& volta, cons
                           double tempo) {
     constexpr int VISTA_H = 360;   // la parte di sopra della stazione; sotto resta il pannello
     lamiera::lamiera(t, {0, 0, LARGHEZZA_TELA, VISTA_H}, 7, 6);
-    const Rettangolo a = qd::schermo(t, {4, 4, 400, 214}, f, "VOLTA A PRUA  BQS-15  2,5 KM",
-                                     "QUADRO " + std::to_string(static_cast<int>(volta.cella_m())) + " M");
+    const Rettangolo a = qd::schermo(t, {4, 4, 400, 214}, f, tr("VOLTA A PRUA  BQS-15  2,5 KM"),
+                                     trf("QUADRO {} M", static_cast<int>(volta.cella_m())));
     volta_a_prua(t, f, a, volta, b, tempo);
     carta_volta_fondo(t, f, {412, 6, 222, 214}, volta, fondale, b, tempo);
     char destra[48];
-    std::snprintf(destra, sizeof destra, "VELA A %.0f M", b.cima_vela_m);
-    const Rettangolo c = qd::schermo(t, {4, 222, LARGHEZZA_TELA - 8, VISTA_H - 224}, f, "SEZIONE DI PRUA  -2 / +8 KM", destra);
+    std::snprintf(destra, sizeof destra, "%s %.0f M", tr("VELA A"), b.cima_vela_m);
+    const Rettangolo c = qd::schermo(t, {4, 222, LARGHEZZA_TELA - 8, VISTA_H - 224}, f, tr("SEZIONE DI PRUA  -2 / +8 KM"), destra);
     sezione_volta(t, f, c, volta, fondale, b, tempo);
 }
 
@@ -609,7 +610,7 @@ void disegna_volta_carta(Tela& t, const VistaCarta& v, const Font& f, const Quad
             for (int i = 0; i < 48; ++i)
                 t.pixel(static_cast<int>(std::lround(s.x + r * std::cos(i * 0.1309))), static_cast<int>(std::lround(s.y + r * std::sin(i * 0.1309))),
                         static_cast<std::uint8_t>(col));
-        const std::string e = "LIBERA " + eta_minuti(k.eta_s);
+        const std::string e = trf("LIBERA {}", eta_minuti(k.eta_s));
         f.scrivi(t, static_cast<int>(s.x) + 12, static_cast<int>(s.y) - 2, e, colori::NERO, 1);
         f.scrivi(t, static_cast<int>(s.x) + 11, static_cast<int>(s.y) - 3, e, colori::CIANO_CHIARO, 1);
     }
@@ -617,14 +618,14 @@ void disegna_volta_carta(Tela& t, const VistaCarta& v, const Font& f, const Quad
     const Rettangolo l{v.x + 12, v.y + 10, 196, 54};
     t.rettangolo_pieno(l.x, l.y, l.w, l.h, colori::BIANCO);
     cornice(t, l, colori::NERO);
-    f.scrivi(t, l.x + 6, l.y + 4, "VOLTA MISURATA", colori::NERO, 1);
+    f.scrivi(t, l.x + 6, l.y + 4, tr("VOLTA MISURATA"), colori::NERO, 1);
     t.rettangolo_pieno(l.x + 6, l.y + 17, 4, 5, colori::BIANCO), t.linea_orizzontale(l.x + 6, l.x + 9, l.y + 17, colori::NERO);
     t.rettangolo_pieno(l.x + 11, l.y + 17, 4, 5, colori::GRIGIO), t.rettangolo_pieno(l.x + 16, l.y + 17, 4, 5, colori::NERO);
-    f.scrivi(t, l.x + 24, l.y + 16, "SOTTILE / SPESSA / CHIGLIA", colori::NERO, 1);
+    f.scrivi(t, l.x + 24, l.y + 16, tr("SOTTILE / SPESSA / CHIGLIA"), colori::NERO, 1);
     t.rettangolo_pieno(l.x + 6, l.y + 28, 14, 5, colori::CIANO_CHIARO);
-    f.scrivi(t, l.x + 24, l.y + 27, "ACQUA LIBERA (ETA')", colori::NERO, 1);
+    f.scrivi(t, l.x + 24, l.y + 27, tr("ACQUA LIBERA (ETA')"), colori::NERO, 1);
     t.rettangolo_pieno(l.x + 6, l.y + 39, 14, 5, colori::ROSSO);
-    f.scrivi(t, l.x + 24, l.y + 38, "CHIGLIA SOTTO LA VELA", colori::NERO, 1);
+    f.scrivi(t, l.x + 24, l.y + 38, tr("CHIGLIA SOTTO LA VELA"), colori::NERO, 1);
     t.imposta_ritaglio(prima);
 }
 

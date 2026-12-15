@@ -10,6 +10,7 @@
 
 #include "grafica/font.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -112,8 +113,8 @@ constexpr int S_CALC = static_cast<int>(Sistema::calcolatore_sonar), S_SCHIERA =
 Allestimento allestimento_688() {
     Allestimento a;
     a.ponti = {{"C1", {-6.9, -3.6, -0.6}}, {"C2", {-7.4, -0.4}}, {"C3", {-6.9, -2.9}}};
-    a.nomi = {{"C1", "PRUA: COMANDO, ALLOGGI, SILURI"}, {"C2", "REATTORE"}, {"C3", "MACCHINE"},
-              {"Z_PRUA", "ZAVORRA"}, {"Z_POPPA", "ZAVORRA"}};
+    a.nomi = {{"C1", N_("PRUA: COMANDO, ALLOGGI, SILURI")}, {"C2", N_("REATTORE")}, {"C3", N_("MACCHINE")},
+              {"Z_PRUA", N_("ZAVORRA")}, {"Z_POPPA", N_("ZAVORRA")}};
     using T = Tipo;
     a.elementi = {
         // prua: sfera del sonar BQQ-5 nella cupola allagabile
@@ -218,12 +219,12 @@ Allestimento allestimento_generico(const DatiScafo& sc) {
     using T = Tipo;
     bool inerziale = false;
     for (const auto& c : sc.celle) {
-        if (c.uso == "zavorra") { a.nomi[c.nome] = "ZAVORRA"; continue; }
+        if (c.uso == "zavorra") { a.nomi[c.nome] = N_("ZAVORRA"); continue; }
         const double f = zr - r + 1.25, m = zr - 0.25 * r, u = zr + 0.35 * r, top = zr + 0.8 * r;
         const double L = c.x1 - c.x0;
         if (c.uso == "reattore") {
             a.ponti[c.nome] = {f - 0.5, zr + 0.55 * r};
-            a.nomi[c.nome] = "REATTORE";
+            a.nomi[c.nome] = N_("REATTORE");
             const double xc = 0.5 * (c.x0 + c.x1);
             a.elementi.push_back({T::reattore, xc - 1.7, xc + 1.7, f - 0.5, zr + 0.45 * r, S_PROP});
             a.elementi.push_back({T::vapore, xc - 3.4, xc - 2.3, f - 0.2, zr + 0.45 * r, S_PROP});
@@ -231,7 +232,7 @@ Allestimento allestimento_generico(const DatiScafo& sc) {
             a.elementi.push_back({T::tunnel, c.x0, c.x1, zr + 0.55 * r, top, -1});
         } else if (c.uso == "macchine") {
             a.ponti[c.nome] = {f, m + 0.4};
-            a.nomi[c.nome] = "MACCHINE";
+            a.nomi[c.nome] = N_("MACCHINE");
             a.elementi.push_back({T::turbina, c.x0 + 0.3 * L, c.x0 + 0.75 * L, m + 0.4, u + 0.6, S_MOTORI});
             a.elementi.push_back({T::condensatore, c.x0 + 0.3 * L, c.x0 + 0.72 * L, f, m, S_MOTORI});
             a.elementi.push_back({T::riduttore, c.x0 + 0.12 * L, c.x0 + 0.28 * L, f, u, S_MOTORI});
@@ -239,7 +240,7 @@ Allestimento allestimento_generico(const DatiScafo& sc) {
             a.elementi.push_back({T::generatore, c.x0 + 0.78 * L, c.x1 - 0.6, f, m - 0.3, S_MOTORI});
         } else {
             a.ponti[c.nome] = {f, m, u - 0.3};
-            a.nomi[c.nome] = c.uso == "batterie" ? "BATTERIE" : "PRUA: COMANDO, ALLOGGI, SILURI";
+            a.nomi[c.nome] = c.uso == "batterie" ? N_("BATTERIE") : N_("PRUA: COMANDO, ALLOGGI, SILURI");
             a.elementi.push_back({T::siluri, c.x0 + 0.45 * L, c.x1 - 2.0, f, m - 0.1, -1});
             a.elementi.push_back({T::tubi, c.x1 - 2.2, c.x1 + 6.5, f + 0.8, m - 0.3, -1});
             a.elementi.push_back({T::cuccette, c.x0 + 0.55 * L, c.x1 - 1.0, m, u - 0.6, -1});
@@ -1586,7 +1587,7 @@ void Spaccato::disegna_didascalie(Tela& t, const Font& f, Rettangolo r, Rettango
         t.linea_verticale(b, d.y, d.y + 3, METALLO + 5);
         const CompartimentoBattello* cb = s.compartimenti && ci < static_cast<int>(s.compartimenti->size()) ? &(*s.compartimenti)[static_cast<std::size_t>(ci)] : nullptr;
         const auto it = dd.all.nomi.find(c.nome);
-        std::string nome = it != dd.all.nomi.end() ? it->second : c.nome;
+        std::string nome = it != dd.all.nomi.end() ? tr(it->second) : c.nome;
         const int largo = b - a - 2;
         nome = adatta(f, nome, largo);
         int y = d.y + 5;
@@ -1607,11 +1608,11 @@ void Spaccato::disegna_didascalie(Tela& t, const Font& f, Rettangolo r, Rettango
         std::string stato;
         int col = TAGLIO + 1;
         if (cb) {
-            if (cb->imploso) { stato = "IMPLOSO"; col = ACCENTO + ROSSO; }
-            else if (cb->distrutto) { stato = "PERSO"; col = ACCENTO + ROSSO; }
-            else if (cb->fuoco > 0) { stato = "FUOCO"; col = ACCENTO + AMBRA; }
-            else if (cb->fumo >= 0.95) { stato = "FUMO"; col = FUMO + 7; }
-            else if (pieno > 0.5) { stato = "ALLAGATO"; col = ACQUA + 6; }
+            if (cb->imploso) { stato = tr("IMPLOSO"); col = ACCENTO + ROSSO; }
+            else if (cb->distrutto) { stato = tr("PERSO"); col = ACCENTO + ROSSO; }
+            else if (cb->fuoco > 0) { stato = tr("FUOCO"); col = ACCENTO + AMBRA; }
+            else if (cb->fumo >= 0.95) { stato = tr("FUMO"); col = FUMO + 7; }
+            else if (pieno > 0.5) { stato = tr("ALLAGATO"); col = ACQUA + 6; }
             if (cb->ossigeno < 0.17 && !cb->distrutto) {
                 char o2[24];
                 std::snprintf(o2, sizeof o2, "%sO2 %.0f", stato.empty() ? "" : "  ", cb->ossigeno * 100.0);

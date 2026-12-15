@@ -8,6 +8,7 @@
 #include "grafica/font.hpp"
 #include "grafica/palette.hpp"
 #include "grafica/spaccato.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -51,14 +52,12 @@ void cornice(Tela& t, Rettangolo r, std::uint8_t c) {
 
 std::string stato_porta(const PortaOtsek& p, bool alfa) {
     switch (p.stato) {
-        case PortaOtsek::Stato::aperto: return alfa ? "OTKRYT" : "APERTO";
-        case PortaOtsek::Stato::comando: return alfa ? "POST" : "COMANDO";
-        case PortaOtsek::Stato::chiuso: return alfa ? "ZAKRYT" : "CHIUSO";
+        case PortaOtsek::Stato::aperto: return alfa ? "OTKRYT" : tr("APERTO");
+        case PortaOtsek::Stato::comando: return alfa ? "POST" : tr("COMANDO");
+        case PortaOtsek::Stato::chiuso: return alfa ? "ZAKRYT" : tr("CHIUSO");
         case PortaOtsek::Stato::in_chiusura: break;
     }
-    char b[24];
-    std::snprintf(b, sizeof b, "FUORI %d S", p.conto_s);
-    return b;
+    return trf("FUORI {} S", p.conto_s);
 }
 
 std::uint8_t colore_porta(PortaOtsek::Stato s) {
@@ -79,8 +78,8 @@ void disegna_pagina_squadre(Tela& t, const Font& f, Rettangolo r, const DatiPagi
     t.linea_verticale(r.x + LARGO_SISTEMI, r.y + 1, r.y + r.h - 2, colori::GRIGIO_SCURO);
 
     // i sistemi: quelli guasti in bianco, gli altri restano indietro
-    titolo(t, f, r.x + 4, r.y + 3, d.alfa ? "OCHERED REMONTA" : "ORDINE DI RIPARAZIONE", d.alfa);
-    titolo(t, f, r.x + X_SQUADRA, r.y + 3, d.alfa ? "PARTIJA" : "SQUADRA", d.alfa);
+    titolo(t, f, r.x + 4, r.y + 3, d.alfa ? "OCHERED REMONTA" : tr("ORDINE DI RIPARAZIONE"), d.alfa);
+    titolo(t, f, r.x + X_SQUADRA, r.y + 3, d.alfa ? "PARTIJA" : tr("SQUADRA"), d.alfa);
     if (d.cursore >= 0 && d.cursore < static_cast<int>(d.righe.size()))   // il fondo prima delle scritte: la riga sopra ci scende
         t.rettangolo_pieno(r.x + 1, r.y + PRIMA_RIGA + d.cursore * PASSO_RIGA - 1, LARGO_SISTEMI - 1, PASSO_RIGA, colori::BLU);
     for (std::size_t i = 0; i < d.righe.size(); ++i) {
@@ -92,12 +91,12 @@ void disegna_pagina_squadre(Tela& t, const Font& f, Rettangolo r, const DatiPagi
         f.scrivi(t, r.x + X_NOME, y, maiuscolo(s.nome), su_di_lui || guasto ? colori::BIANCO : colori::GRIGIO, 1);
         barra(t, r.x + X_BARRA, y + 1, LARGO_BARRA, s.efficienza, s.massimo);
         f.scrivi(t, r.x + X_VALORE, y, std::to_string(static_cast<int>(std::lround(s.efficienza * 100))), guasto ? colore_efficienza(s.efficienza) : colori::GRIGIO, 1);
-        if (s.squadre > 0) f.scrivi(t, r.x + X_SQUADRA, y, (d.alfa ? "PARTIJA " : "SQ ") + std::to_string(s.squadre), colori::GIALLO, 1);
+        if (s.squadre > 0) f.scrivi(t, r.x + X_SQUADRA, y, (d.alfa ? "PARTIJA " : tr("SQ ")) + std::to_string(s.squadre), colori::GIALLO, 1);
     }
 
     // i compartimenti: nome e porte, poi acqua, fuoco, ossigeno; quello scelto col Tab ha la cornice gialla
     const int x_porte = r.x + LARGO_SISTEMI + 5, largo_porte = r.w - LARGO_SISTEMI - 9;
-    titolo(t, f, x_porte, r.y + 3, d.alfa ? "OTSEKI" : "COMPARTIMENTI", d.alfa);
+    titolo(t, f, x_porte, r.y + 3, d.alfa ? "OTSEKI" : tr("COMPARTIMENTI"), d.alfa);
     const int n = std::max(static_cast<int>(d.porte.size()), 1);
     const int passo = std::min(24, (r.h - 28) / n);
     for (int i = 0; i < static_cast<int>(d.porte.size()); ++i) {
@@ -111,16 +110,20 @@ void disegna_pagina_squadre(Tela& t, const Font& f, Rettangolo r, const DatiPagi
         const auto voce = [&](const char* nome, double v, std::uint8_t c) {
             x = f.scrivi(t, x, y + 9, std::string(nome) + " " + std::to_string(static_cast<int>(std::lround(v * 100))) + "  ", c, 1);
         };
-        if (p.acqua >= 0.005) voce(d.alfa ? "VODA" : "ACQUA", p.acqua, colori::CIANO_CHIARO);
-        if (p.fuoco >= 0.005) voce(d.alfa ? "OGON" : "FUOCO", p.fuoco, colori::GIALLO);
+        if (p.acqua >= 0.005) voce(d.alfa ? "VODA" : tr("ACQUA"), p.acqua, colori::CIANO_CHIARO);
+        if (p.fuoco >= 0.005) voce(d.alfa ? "OGON" : tr("FUOCO"), p.fuoco, colori::GIALLO);
         if (p.ossigeno < 0.195) voce("O2", p.ossigeno, p.ossigeno < 0.12 ? ROSSO_ACCESO : colori::GIALLO);
         std::string dx;
-        if (p.uomini_dentro > 0) dx = std::to_string(p.uomini_dentro) + (d.alfa ? " V OTSEKE" : " DENTRO");
-        else if (p.squadre > 0) dx = (d.alfa ? "PARTIJA " : "SQ ") + std::to_string(p.squadre);
+        if (p.uomini_dentro > 0) dx = std::to_string(p.uomini_dentro) + (d.alfa ? " V OTSEKE" : tr(" DENTRO"));
+        else if (p.squadre > 0) dx = (d.alfa ? "PARTIJA " : tr("SQ ")) + std::to_string(p.squadre);
         if (!dx.empty()) f.scrivi(t, x_porte + largo_porte - f.larghezza(dx, 1) - 1, y + 9, dx, p.uomini_dentro > 0 ? ROSSO_ACCESO : colori::GIALLO, 1);
     }
-    char riga[48];
-    std::snprintf(riga, sizeof riga, d.alfa ? "PARTII %d, SVOBODNY %d" : "SQUADRE %d, LIBERE %d", d.squadre, d.libere);
+    std::string riga = trf("SQUADRE {}, LIBERE {}", d.squadre, d.libere);
+    if (d.alfa) {
+        char b[48];
+        std::snprintf(b, sizeof b, "PARTII %d, SVOBODNY %d", d.squadre, d.libere);
+        riga = b;
+    }
     f.scrivi(t, x_porte, r.y + r.h - 11, riga, d.libere > 0 ? colori::VERDE_CHIARO : colori::GIALLO, 1);
 }
 
@@ -128,17 +131,17 @@ int disegna_tasti_squadre(Tela& t, const Font& f, int destra, int y, const DatiP
     // il primo dice che cosa fa adesso sul compartimento scelto
     const PortaOtsek::Stato st = d.scelto >= 0 && d.scelto < static_cast<int>(d.porte.size()) ? d.porte[static_cast<std::size_t>(d.scelto)].stato
                                                                                              : PortaOtsek::Stato::comando;
-    const char* isola = st == PortaOtsek::Stato::chiuso         ? (d.alfa ? "OTKRYT" : "RIAPRI")
-                        : st == PortaOtsek::Stato::in_chiusura  ? (d.alfa ? "ZAKRYT NEMEDLENNO" : "CHIUDI SUBITO")
-                        : st == PortaOtsek::Stato::comando      ? (d.alfa ? "POST" : "NON SI ISOLA")
-                                                                : (d.alfa ? "GERMETIZ." : "ISOLA");
+    const char* isola = st == PortaOtsek::Stato::chiuso         ? (d.alfa ? "OTKRYT" : tr("RIAPRI"))
+                        : st == PortaOtsek::Stato::in_chiusura  ? (d.alfa ? "ZAKRYT NEMEDLENNO" : tr("CHIUDI SUBITO"))
+                        : st == PortaOtsek::Stato::comando      ? (d.alfa ? "POST" : tr("NON SI ISOLA"))
+                                                                : (d.alfa ? "GERMETIZ." : tr("ISOLA"));
     std::vector<std::pair<int, std::string>> tasti = {{1, isola}};
     if (pagina_aperta) {
-        tasti.push_back({2, d.alfa ? "VVERKH" : "SU"});
-        tasti.push_back({3, d.alfa ? "VNIZ" : "GIU'"});
-        tasti.push_back({4, d.alfa ? "V NACHALO" : "IN CIMA"});
+        tasti.push_back({2, d.alfa ? "VVERKH" : tr("SU")});
+        tasti.push_back({3, d.alfa ? "VNIZ" : tr("GIU'")});
+        tasti.push_back({4, d.alfa ? "V NACHALO" : tr("IN CIMA")});
     }
-    tasti.push_back({5, pagina_aperta ? (d.alfa ? "RAZREZ" : "SPACCATO") : (d.alfa ? "PARTII" : "SQUADRE")});
+    tasti.push_back({5, pagina_aperta ? (d.alfa ? "RAZREZ" : tr("SPACCATO")) : (d.alfa ? "PARTII" : tr("SQUADRE"))});
     int x = destra;
     for (auto q = tasti.rbegin(); q != tasti.rend(); ++q) {
         const int w = f.larghezza(q->second, 1) + 18;
@@ -169,8 +172,8 @@ void disegna_porte_spaccato(Tela& t, const Font& f, const Spaccato& s, Rettangol
             t.linea_verticale(b - k, r.y + 18, r.y + r.h - 12, c);
         }
         // la targa in alto al compartimento
-        std::string uno = p.stato == PortaOtsek::Stato::chiuso ? (d.alfa ? "ZAKRYT" : "CHIUSO") : "FUORI " + std::to_string(p.conto_s) + " S";
-        std::string due = p.uomini_dentro > 0 ? std::to_string(p.uomini_dentro) + (d.alfa ? " V OTSEKE" : " DENTRO") : "";
+        std::string uno = p.stato == PortaOtsek::Stato::chiuso ? std::string(d.alfa ? "ZAKRYT" : tr("CHIUSO")) : trf("FUORI {} S", p.conto_s);
+        std::string due = p.uomini_dentro > 0 ? std::to_string(p.uomini_dentro) + (d.alfa ? " V OTSEKE" : tr(" DENTRO")) : "";
         const int w = std::max(f.larghezza(uno, 1), f.larghezza(due, 1)) + 6, h = due.empty() ? 11 : 20;
         const int x = std::clamp((a + b) / 2 - w / 2, r.x, r.x + r.w - w);
         const int y = r.y + 20;

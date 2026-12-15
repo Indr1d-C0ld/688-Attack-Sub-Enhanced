@@ -7,6 +7,7 @@
 
 #include "grafica/cerimonia.hpp"
 #include "grafica/lamiera.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <stdexcept>
 #include <toml.hpp>
@@ -48,14 +49,14 @@ std::string numero(double v) {
     for (std::size_t i = 0; i < s.size(); ++i) {
         out += s[i];
         const std::size_t resto = s.size() - 1 - i;
-        if (resto && resto % 3 == 0) out += '.';
+        if (resto && resto % 3 == 0) out += inglese() ? ',' : '.';   // in inglese 3,500
     }
     return out;
 }
 
-std::string elenco(const std::vector<std::string>& v) {
+std::string elenco(const std::vector<std::string>& v, bool traduci = false) {   // traduci: le voci in italiano (armi, sensori)
     std::string s;
-    for (const auto& x : v) s += (s.empty() ? "" : ", ") + x;
+    for (const auto& x : v) s += (s.empty() ? "" : ", ") + (traduci ? tr(x) : x);
     return s;
 }
 
@@ -73,20 +74,20 @@ struct Parola {
     const char* testo;
 };
 constexpr Parola VOCABOLARIO[] = {
-    {"ponte_volo", "PONTE DI VOLO"}, {"hangar", "HANGAR"},          {"lanciatori", "LANCIATORI"},
-    {"torri", "TORRI"},              {"un_fumaiolo", "UN FUMAIOLO"}, {"piu_fumaioli", "PIU' FUMAIOLI"},
-    {"nessun_fumaiolo", "NESSUN FUMAIOLO"}, {"radomi", "RADOMI"},    {"gru_bighi", "GRU E BIGHI"},
-    {"container", "CONTAINER"},      {"plancia_prua", "PLANCIA A PRUA"}, {"plancia_centro", "PLANCIA AL CENTRO"},
-    {"plancia_poppa", "PLANCIA A POPPA"}, {"portali", "PORTALI"},    {"vela", "VELA"},
-    {"vela_prua", "VELA A PRUA"},    {"vela_centro", "VELA AL CENTRO"}, {"vela_arretrata", "VELA ARRETRATA"},
-    {"vela_alta", "VELA ALTA"},      {"vela_bassa", "VELA BASSA"},   {"vela_raccordata", "VELA RACCORDATA"},
-    {"timoni_vela", "TIMONI SULLA VELA"}, {"bulbo_timone", "BULBO SUL TIMONE"},
-    {"vela_corta", "VELA CORTA"},    {"vela_lunga", "VELA LUNGA"},   {"vela_squadrata", "VELA SQUADRATA"},
-    {"vela_spiovente", "VELA SPIOVENTE A POPPA"},
-    {"turboeliche", "TURBOELICHE"},  {"reattori", "REATTORI"},       {"quattro_motori", "QUATTRO MOTORI"},
-    {"due_motori", "DUE MOTORI"},    {"ali_a_freccia", "ALI A FRECCIA"}, {"anfibio", "ANFIBIO"},
-    {"coda_mad", "CODA DEL MAD"},    {"rotore_singolo", "ROTORE SINGOLO"}, {"rotori_coassiali", "ROTORI COASSIALI"},
-    {"rotori_tandem", "ROTORI IN TANDEM"},
+    {"ponte_volo", N_("PONTE DI VOLO")}, {"hangar", N_("HANGAR")},          {"lanciatori", N_("LANCIATORI")},
+    {"torri", N_("TORRI")},              {"un_fumaiolo", N_("UN FUMAIOLO")}, {"piu_fumaioli", N_("PIU' FUMAIOLI")},
+    {"nessun_fumaiolo", N_("NESSUN FUMAIOLO")}, {"radomi", N_("RADOMI")},    {"gru_bighi", N_("GRU E BIGHI")},
+    {"container", N_("CONTAINER")},      {"plancia_prua", N_("PLANCIA A PRUA")}, {"plancia_centro", N_("PLANCIA AL CENTRO")},
+    {"plancia_poppa", N_("PLANCIA A POPPA")}, {"portali", N_("PORTALI")},    {"vela", N_("VELA")},
+    {"vela_prua", N_("VELA A PRUA")},    {"vela_centro", N_("VELA AL CENTRO")}, {"vela_arretrata", N_("VELA ARRETRATA")},
+    {"vela_alta", N_("VELA ALTA")},      {"vela_bassa", N_("VELA BASSA")},   {"vela_raccordata", N_("VELA RACCORDATA")},
+    {"timoni_vela", N_("TIMONI SULLA VELA")}, {"bulbo_timone", N_("BULBO SUL TIMONE")},
+    {"vela_corta", N_("VELA CORTA")},    {"vela_lunga", N_("VELA LUNGA")},   {"vela_squadrata", N_("VELA SQUADRATA")},
+    {"vela_spiovente", N_("VELA SPIOVENTE A POPPA")},
+    {"turboeliche", N_("TURBOELICHE")},  {"reattori", N_("REATTORI")},       {"quattro_motori", N_("QUATTRO MOTORI")},
+    {"due_motori", N_("DUE MOTORI")},    {"ali_a_freccia", N_("ALI A FRECCIA")}, {"anfibio", N_("ANFIBIO")},
+    {"coda_mad", N_("CODA DEL MAD")},    {"rotore_singolo", N_("ROTORE SINGOLO")}, {"rotori_coassiali", N_("ROTORI COASSIALI")},
+    {"rotori_tandem", N_("ROTORI IN TANDEM")},
 };
 
 bool ha(const std::vector<std::string>& v, const std::string& x) { return std::find(v.begin(), v.end(), x) != v.end(); }
@@ -199,17 +200,17 @@ bool pagina(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, const Voc
     if (filtro && filtro->attivo()) {   // la striscia del filtro al posto della sezione
         striscia(t, {x0 - 2, y - 2, w + 4, piccolo.righe() + 3}, piccolo, *filtro, num);
     } else {
-        scrivi(t, piccolo, x0, y, v.sezione, INCHIOSTRO);
+        scrivi(t, piccolo, x0, y, tr(v.sezione), INCHIOSTRO);
         scrivi(t, piccolo, x0 + w - largo(piccolo, num), y, num, INCHIOSTRO);
     }
     y += pp + 1;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
     y += 4;
-    std::string nome = v.nome;   // il nome che non entra si tronca: la pagina non si allarga
+    std::string nome = tr(v.nome);   // il nome che non entra si tronca: la pagina non si allarga
     while (nome.size() > 1 && largo(f, nome) > w) nome.pop_back();
     scrivi(t, f, x0, y, nome, INCHIOSTRO);
     y += f.righe() + 2;
-    std::string sotto = v.sottotitolo;
+    std::string sotto = tr(v.sottotitolo);
     while (sotto.size() > 1 && largo(piccolo, sotto) > w) sotto.pop_back();
     scrivi(t, piccolo, x0, y, sotto, INCHIOSTRO);
     y += pp + 2;
@@ -224,17 +225,17 @@ bool pagina(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, const Voc
         const Rettangolo rv{x0 + i * cw, y, cw - 2, 32};
         galleggiamento(t, rv, 3);
         if (sagome[static_cast<std::size_t>(i + 1)]) incolla(t, *sagome[static_cast<std::size_t>(i + 1)], rv, 3);
-        const std::string a = std::string(angoli[i]) + " GR.";
+        const std::string a = std::string(angoli[i]) + tr(" GR.");
         scrivi(t, piccolo, rv.x + (rv.w - largo(piccolo, a)) / 2, rv.y + rv.h + 1, a, GRIGIO);
     }
-    scrivi(t, piccolo, x0, rp.y, "90 GR.", GRIGIO);
+    scrivi(t, piccolo, x0, rp.y, tr("90 GR."), GRIGIO);
     y += 32 + pp + 2;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
     y += 4;
     // i numeri: dislocamento e lunghezza; l'albero nel riquadro, perche' e' quello che serve al telemetro
     std::string dati;
-    if (v.dislocamento_t > 0) dati += "DISL. " + numero(v.dislocamento_t) + " T   ";
-    if (v.lunghezza_m > 0) dati += "LUNGH. " + numero(v.lunghezza_m) + " M";
+    if (v.dislocamento_t > 0) dati += tr("DISL. ") + numero(v.dislocamento_t) + " T   ";
+    if (v.lunghezza_m > 0) dati += tr("LUNGH. ") + numero(v.lunghezza_m) + " M";
     scrivi(t, piccolo, x0, y, dati, INCHIOSTRO);
     y += pp + 2;
     char alb[64];
@@ -245,26 +246,28 @@ bool pagina(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, const Voc
         std::snprintf(b, sizeof b, "%.1f", s);
         std::string out = b;
         for (auto& c : out) if (c == '.') c = ',';
-        return out;
+        return decimali(out);
     };
     // gli aerei e gli elicotteri (dal 31/10/2026): niente albero ne' telemetro, solo i segni per riconoscerli
     if (v.tipo != "aereo" && v.tipo != "elicottero") {
-        std::snprintf(alb, sizeof alb, "ALBERO %.0f M +- %s", v.albero_m, incertezza(v.albero_sigma_m).c_str());
+        char m[24];
+        std::snprintf(m, sizeof m, "%.0f", v.albero_m);
+        std::snprintf(alb, sizeof alb, "%s", trf("ALBERO {} M +- {}", m, incertezza(v.albero_sigma_m)).c_str());
         const int wa = largo(f, alb) + 8;
         t.rettangolo_pieno(x0, y, wa, f.righe() + 5, INCHIOSTRO);
         scrivi(t, f, x0 + 4, y + 3, alb, CARTA);
         // sotto, a che cosa serve: e' l'altezza che il telemetro prende quando si identifica questa classe
         y += f.righe() + 7;
         if (v.sovietico) {   // il telemetro a reticolo non ha quadrante: l'altezza va al calcolo, le divisioni le conta l'occhio
-            for (const auto& riga : lamiera::a_capo(piccolo, "CON IDENTIFICA VA AL TELEMETRO: CONTA LE DIVISIONI DEL RETICOLO", w))
+            for (const auto& riga : lamiera::a_capo(piccolo, tr("CON IDENTIFICA VA AL TELEMETRO: CONTA LE DIVISIONI DEL RETICOLO"), w))
                 scrivi(t, piccolo, x0, y, riga, INCHIOSTRO), y += pp;
         } else if (v.riferimento_nome.empty()) {
-            for (const auto& riga : lamiera::a_capo(piccolo, "CON IDENTIFICA VA AL TELEMETRO", w))
+            for (const auto& riga : lamiera::a_capo(piccolo, tr("CON IDENTIFICA VA AL TELEMETRO"), w))
                 scrivi(t, piccolo, x0, y, riga, INCHIOSTRO), y += pp;
         } else {   // l'albero non sta nel quadrante: al telemetro va il riferimento, nel riquadro a filo
-            scrivi(t, piccolo, x0, y, "OLTRE IL QUADRANTE, AL TELEMETRO", INCHIOSTRO);
+            scrivi(t, piccolo, x0, y, tr("OLTRE IL QUADRANTE, AL TELEMETRO"), INCHIOSTRO);
             y += pp + 1;
-            std::snprintf(alb, sizeof alb, "%s %.0f M +- %s", v.riferimento_nome.c_str(), v.riferimento_m, incertezza(v.riferimento_sigma_m).c_str());
+            std::snprintf(alb, sizeof alb, "%s %.0f M +- %s", tr(v.riferimento_nome).c_str(), v.riferimento_m, incertezza(v.riferimento_sigma_m).c_str());
             std::string rif = alb;
             while (rif.size() > 1 && largo(piccolo, rif) > w - 8) rif.pop_back();
             const int wr = largo(piccolo, rif) + 8, hr = piccolo.righe() + 5;
@@ -295,9 +298,9 @@ bool pagina(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, const Voc
         }
         y += 1;
     };
-    blocco("SEGNI:", v.segni, INCHIOSTRO);
-    blocco("ARMI:", elenco(v.armi), INCHIOSTRO);
-    blocco("SENSORI:", elenco(v.sensori), INCHIOSTRO);
+    blocco(tr("SEGNI:"), tr(v.segni), INCHIOSTRO);
+    blocco(tr("ARMI:"), elenco(v.armi, true), INCHIOSTRO);
+    blocco(tr("SENSORI:"), elenco(v.sensori, true), INCHIOSTRO);
     blocco("RADAR:", elenco(v.emettitori), PENNA);
     // il piede: il rimando al museo e la classifica
     const int yp = r.y + r.h - 13;
@@ -305,7 +308,7 @@ bool pagina(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, const Voc
     if (v.sovietico) {
         scrivi(t, piccolo, x0, yp, "ALBOM SILUETOV", GRIGIO);
     } else if (!v.voce_museo.empty()) {   // «MUSEO: KRIVAK2», senza la sezione, e mai sopra la classifica
-        std::string m = "MUSEO: " + v.voce_museo.substr(v.voce_museo.find('.') == std::string::npos ? 0 : v.voce_museo.find('.') + 1);
+        std::string m = tr("MUSEO: ") + v.voce_museo.substr(v.voce_museo.find('.') == std::string::npos ? 0 : v.voce_museo.find('.') + 1);
         for (auto& c : m) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
         while (m.size() > 1 && largo(piccolo, m) > w - largo(piccolo, v.classifica) - 6) m.pop_back();
         scrivi(t, piccolo, x0, yp, m, GRIGIO);
@@ -387,8 +390,8 @@ std::string testo_maiuscolo(const std::string& s) {
 
 std::string testo_etichetta(const std::string& etichetta) {
     for (const auto& p : VOCABOLARIO)
-        if (etichetta == p.id) return p.testo;
-    return testo_maiuscolo(etichetta);
+        if (etichetta == p.id) return tr(p.testo);
+    return tr(testo_maiuscolo(etichetta));   // parte e tipo del libretto (dati)
 }
 
 int righe_filtro(const std::vector<Voce>& voci) { return 2 + static_cast<int>(etichette(voci).size()); }
@@ -430,8 +433,8 @@ void striscia(Tela& t, Rettangolo r, const Font& piccolo, const Filtro& filtro, 
     const int y = r.y + (r.h - piccolo.righe() + 1) / 2;
     const int wd = destra.empty() ? 0 : largo(piccolo, destra) + 6;
     // «FILTRO:» davanti se ci sta tutto; se no la fascia nera basta a dirlo, e il posto va alle scelte
-    if (s.empty()) s = "FILTRO: TUTTE LE TAVOLE";
-    else if (largo(piccolo, "FILTRO: " + s) <= r.w - 4 - wd) s = "FILTRO: " + s;
+    if (s.empty()) s = tr("FILTRO: TUTTE LE TAVOLE");
+    else if (largo(piccolo, tr("FILTRO: ") + s) <= r.w - 4 - wd) s = tr("FILTRO: ") + s;
     scrivi(t, piccolo, r.x + 2, y, tronca(piccolo, s, r.w - 4 - wd), CARTA);
     if (!destra.empty()) scrivi(t, piccolo, r.x + r.w - 2 - largo(piccolo, destra), y, destra, CARTA);
 }
@@ -444,8 +447,8 @@ void scheda_filtro(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, co
     int y = r.y + 6;
     // la testata: il titolo e quante tavole passano
     const int passano = static_cast<int>(filtra(voci, filtro).size());
-    const std::string quante = std::to_string(passano) + (passano == 1 ? " TAVOLA" : " TAVOLE");
-    scrivi(t, f, x0, y, tronca(f, "FILTRO DELLE TAVOLE", w - largo(piccolo, quante) - 6), INCHIOSTRO);
+    const std::string quante = std::to_string(passano) + (passano == 1 ? tr(" TAVOLA") : tr(" TAVOLE"));
+    scrivi(t, f, x0, y, tronca(f, tr("FILTRO DELLE TAVOLE"), w - largo(piccolo, quante) - 6), INCHIOSTRO);
     scrivi(t, piccolo, x0 + w - largo(piccolo, quante), y + f.righe() - piccolo.righe(), quante, passano ? INCHIOSTRO : ROSSO);
     y += f.righe() + 3;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
@@ -463,8 +466,8 @@ void scheda_filtro(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, co
         scrivi(t, piccolo, x0 + 44, y, tronca(piccolo, v, w - 44), valore.empty() && c == INCHIOSTRO ? GRIGIO : c);
         y += pp;
     };
-    scelta(0, "PARTE", filtro.parte, "TUTTE");
-    scelta(1, "TIPO", filtro.tipo, "TUTTI");
+    scelta(0, tr("PARTE"), filtro.parte, tr("TUTTE"));
+    scelta(1, tr("TIPO"), filtro.tipo, tr("TUTTI"));
     y += 1;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
     y += 4;
@@ -480,11 +483,11 @@ void scheda_filtro(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, co
     }
     const int ultimo = std::min(n, primo + posti);
     if (primo > 0) {
-        scrivi(t, piccolo, x0, y, "COSA VEDO", GRIGIO);
-        const std::string sopra = "ALTRE " + std::to_string(primo) + " SOPRA";
+        scrivi(t, piccolo, x0, y, tr("COSA VEDO"), GRIGIO);
+        const std::string sopra = trf("ALTRE {} SOPRA", primo);
         scrivi(t, piccolo, x0 + w - largo(piccolo, sopra), y, sopra, GRIGIO);
     } else {
-        scrivi(t, piccolo, x0, y, "COSA VEDO (TUTTO QUELLO SEGNATO)", GRIGIO);
+        scrivi(t, piccolo, x0, y, tr("COSA VEDO (TUTTO QUELLO SEGNATO)"), GRIGIO);
     }
     y += pp;
     for (int i = primo; i < ultimo; ++i) {
@@ -505,7 +508,7 @@ void scheda_filtro(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, co
         y += pp;
     }
     if (ultimo < n) {
-        const std::string sotto = "ALTRE " + std::to_string(n - ultimo) + " SOTTO";
+        const std::string sotto = trf("ALTRE {} SOTTO", n - ultimo);
         scrivi(t, piccolo, x0 + w - largo(piccolo, sotto), y, sotto, GRIGIO);
     }
     // il piede: i tasti, a capo nella larghezza, al massimo tre righe
@@ -616,7 +619,7 @@ bool pagina_luci(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, cons
     bool tutte = true;
     int y = r.y + 6;
     const std::string num = std::to_string(numero_pagina) + "/" + std::to_string(pagine);
-    scrivi(t, piccolo, x0, y, "LUCI DI NAVIGAZIONE", INCHIOSTRO);
+    scrivi(t, piccolo, x0, y, tr("LUCI DI NAVIGAZIONE"), INCHIOSTRO);
     scrivi(t, piccolo, x0 + w - largo(piccolo, num), y, num, INCHIOSTRO);
     y += pp + 1;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
@@ -631,21 +634,21 @@ bool pagina_luci(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, cons
         const char* testo;
     };
     const Schema schemi[] = {
-        {"mercantile", luci::Stato::moto, Vista::prora, "DA PRORA", "VERDE E ROSSO: VIENE A TE"},
-        {"mercantile", luci::Stato::moto, Vista::dritta, "DA DRITTA", "VERDE; BIANCO BASSO A PRUA"},
-        {"mercantile", luci::Stato::moto, Vista::poppa, "DA POPPA", "UN BIANCO SOLO, BASSO"},
-        {"mercantile", luci::Stato::fonda, Vista::dritta, "ALLA FONDA", "ALTO A PRUA, BASSO A POPPA"},
-        {"peschereccio", luci::Stato::pesca, Vista::dritta, "IN PESCA", "VERDE SU BIANCO (ROSSO: ALTRE)"},
-        {"mercantile", luci::Stato::manovra_limitata, Vista::dritta, "MANOVRA LIMITATA", "ROSSO, BIANCO, ROSSO"},
-        {"mercantile", luci::Stato::non_governa, Vista::dritta, "SENZA GOVERNO", "DUE ROSSI: NON GOVERNA"},
-        {"los_angeles", luci::Stato::moto, Vista::dritta, "SOTTOMARINO USA", "AMBRA: 3 LAMPI, 3 S DI BUIO"},
+        {"mercantile", luci::Stato::moto, Vista::prora, N_("DA PRORA"), N_("VERDE E ROSSO: VIENE A TE")},
+        {"mercantile", luci::Stato::moto, Vista::dritta, N_("DA DRITTA"), N_("VERDE; BIANCO BASSO A PRUA")},
+        {"mercantile", luci::Stato::moto, Vista::poppa, N_("DA POPPA"), N_("UN BIANCO SOLO, BASSO")},
+        {"mercantile", luci::Stato::fonda, Vista::dritta, N_("ALLA FONDA"), N_("ALTO A PRUA, BASSO A POPPA")},
+        {"peschereccio", luci::Stato::pesca, Vista::dritta, N_("IN PESCA"), N_("VERDE SU BIANCO (ROSSO: ALTRE)")},
+        {"mercantile", luci::Stato::manovra_limitata, Vista::dritta, N_("MANOVRA LIMITATA"), N_("ROSSO, BIANCO, ROSSO")},
+        {"mercantile", luci::Stato::non_governa, Vista::dritta, N_("SENZA GOVERNO"), N_("DUE ROSSI: NON GOVERNA")},
+        {"los_angeles", luci::Stato::moto, Vista::dritta, N_("SOTTOMARINO USA"), N_("AMBRA: 3 LAMPI, 3 S DI BUIO")},
     };
     const int colonna = (w - 6) / 2, alto_box = 34;
     const int riga = pp + alto_box + 2 * pp + 6;
     for (std::size_t k = 0; k < std::size(schemi); ++k) {
         const auto& v = schemi[k];
         const int bx = x0 + static_cast<int>(k % 2) * (colonna + 6), by = y + static_cast<int>(k / 2) * riga;
-        scrivi(t, piccolo, bx, by, tronca(piccolo, v.titolo, colonna), INCHIOSTRO);
+        scrivi(t, piccolo, bx, by, tronca(piccolo, tr(v.titolo), colonna), INCHIOSTRO);
         const Rettangolo b{bx, by + pp, colonna, alto_box};
         const auto it = configurazioni.find(v.classe);
         if (it == configurazioni.end()) {
@@ -656,7 +659,7 @@ bool pagina_luci(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, cons
         }
         int yy = b.y + b.h + 2;
         int n = 0;
-        for (const auto& rr : lamiera::a_capo(piccolo, v.testo, colonna)) {
+        for (const auto& rr : lamiera::a_capo(piccolo, tr(v.testo), colonna)) {
             if (n++ == 2) break;
             scrivi(t, piccolo, bx, yy, rr, INCHIOSTRO);
             yy += pp;
@@ -665,7 +668,7 @@ bool pagina_luci(Tela& t, Rettangolo r, const Font& f, const Font& piccolo, cons
     // il piede: la regola e da dove vengono gli schemi
     const int yp = r.y + r.h - 13;
     t.linea_orizzontale(x0, x0 + w - 1, yp - 3, GRIGIO);
-    scrivi(t, piccolo, x0, yp, tronca(piccolo, "COLREG, REGOLE 21-30", w), GRIGIO);
+    scrivi(t, piccolo, x0, yp, tronca(piccolo, tr("COLREG, REGOLE 21-30"), w), GRIGIO);
     return tutte;
 }
 
@@ -676,22 +679,22 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
     const int pp = piccolo.righe() + 1;
     int y = r.y + 6;
     const std::string num = std::to_string(numero_pagina) + "/" + std::to_string(pagine);
-    scrivi(t, piccolo, x0, y, "LUCI DI NAVIGAZIONE", INCHIOSTRO);
+    scrivi(t, piccolo, x0, y, tr("LUCI DI NAVIGAZIONE"), INCHIOSTRO);
     scrivi(t, piccolo, x0 + w - largo(piccolo, num), y, num, INCHIOSTRO);
     y += pp + 1;
     t.linea_orizzontale(x0, x0 + w - 1, y, INCHIOSTRO);
     y += 3;
-    scrivi(t, f, x0, y, tronca(f, "AOB DALLE LUCI", w), INCHIOSTRO);
+    scrivi(t, f, x0, y, tronca(f, tr("AOB DALLE LUCI"), w), INCHIOSTRO);
     y += f.righe() + 4;
     // i laterali: quale colore si vede, da che parte guarda la nave
     struct Riga {
         std::vector<std::uint8_t> punti;
         const char* testo;
     };
-    const Riga righe[] = {{{10}, "SOLO VERDE: AOB A DRITTA"},
-                          {{12}, "SOLO ROSSO: AOB A SINISTRA"},
-                          {{12, 10}, "ROSSO E VERDE: DI PRORA"},
-                          {{15}, "UN BIANCO SOLO: DI POPPA"}};
+    const Riga righe[] = {{{10}, N_("SOLO VERDE: AOB A DRITTA")},
+                          {{12}, N_("SOLO ROSSO: AOB A SINISTRA")},
+                          {{12, 10}, N_("ROSSO E VERDE: DI PRORA")},
+                          {{15}, N_("UN BIANCO SOLO: DI POPPA")}};
     for (const auto& rr : righe) {
         t.rettangolo_pieno(x0, y - 1, 16, pp + 1, INCHIOSTRO);
         int px = x0 + 4;
@@ -699,7 +702,7 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
             t.rettangolo_pieno(px, y + pp / 2 - 2, 3, 3, col);
             px += 6;
         }
-        scrivi(t, piccolo, x0 + 20, y, tronca(piccolo, rr.testo, w - 20), INCHIOSTRO);
+        scrivi(t, piccolo, x0 + 20, y, tronca(piccolo, tr(rr.testo), w - 20), INCHIOSTRO);
         y += pp + 3;
     }
     y += 2;
@@ -707,11 +710,11 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
     y += 4;
     // i due bianchi d'albero del mercantile, visti a 0, 20, 45 e 90 gradi a dritta
     bool c_e = true;
-    scrivi(t, piccolo, x0, y, tronca(piccolo, "I DUE BIANCHI D'ALBERO, A DRITTA", w), INCHIOSTRO);
+    scrivi(t, piccolo, x0, y, tronca(piccolo, tr("I DUE BIANCHI D'ALBERO, A DRITTA"), w), INCHIOSTRO);
     y += pp + 2;
     const int colonna = (w - 6) / 2, alto_box = 34;
     const double angoli[] = {0.0, 20.0, 45.0, 90.0};
-    const char* didascalie[] = {"0: IN LINEA", "20 DR: VICINI", "45 DR: APERTI", "90 DR: LONTANI"};
+    const char* didascalie[] = {N_("0: IN LINEA"), N_("20 DR: VICINI"), N_("45 DR: APERTI"), N_("90 DR: LONTANI")};
     const auto it = configurazioni.find("mercantile");
     for (int k = 0; k < 4; ++k) {
         const int bx = x0 + (k % 2) * (colonna + 6), by = y + (k / 2) * (alto_box + pp + 6);
@@ -722,7 +725,7 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
         } else {
             schema(t, b, it->second, luci::Stato::moto, Vista::angolo, 0.0, angoli[k]);
         }
-        scrivi(t, piccolo, bx, by + alto_box + 2, tronca(piccolo, didascalie[k], colonna), INCHIOSTRO);
+        scrivi(t, piccolo, bx, by + alto_box + 2, tronca(piccolo, tr(didascalie[k]), colonna), INCHIOSTRO);
     }
     y += 2 * (alto_box + pp + 6) + 2;
     // la regola: lo scarto fra i due bianchi su quanto distano gli alberi
@@ -736,11 +739,10 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
         }
         if (a && p) l = std::abs(xa - xp);
     }
-    char riga[96];
-    std::snprintf(riga, sizeof riga, "AOB = ARCSEN(D / L): D LO SCARTO FRA I DUE BIANCHI, L FRA GLI ALBERI (MERCANTILE %.0f M).",
-                  l > 0 ? l : 100.0);
-    std::string testo = riga;
-    testo += " IL BIANCO BASSO E' A PRUA: DA QUELLA PARTE VA LA NAVE.";
+    char lm[24];
+    std::snprintf(lm, sizeof lm, "%.0f", l > 0 ? l : 100.0);
+    std::string testo = trf("AOB = ARCSEN(D / L): D LO SCARTO FRA I DUE BIANCHI, L FRA GLI ALBERI (MERCANTILE {} M).", lm);
+    testo += tr(" IL BIANCO BASSO E' A PRUA: DA QUELLA PARTE VA LA NAVE.");
     for (const auto& rr : lamiera::a_capo(piccolo, testo, w)) {
         if (y + pp > r.y + r.h - 16) break;
         scrivi(t, piccolo, x0, y, rr, INCHIOSTRO);
@@ -748,7 +750,7 @@ bool pagina_luci_aob(Tela& t, Rettangolo r, const Font& f, const Font& piccolo,
     }
     const int yp = r.y + r.h - 13;
     t.linea_orizzontale(x0, x0 + w - 1, yp - 3, GRIGIO);
-    scrivi(t, piccolo, x0, yp, tronca(piccolo, "Z X L'AOB, SPAZIO ALLA TMA", w), GRIGIO);
+    scrivi(t, piccolo, x0, yp, tronca(piccolo, tr("Z X L'AOB, SPAZIO ALLA TMA"), w), GRIGIO);
     return c_e;
 }
 

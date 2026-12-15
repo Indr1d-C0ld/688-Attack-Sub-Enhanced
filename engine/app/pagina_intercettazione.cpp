@@ -9,6 +9,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/simboli_carta.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -24,18 +25,19 @@ void area(int x, int y, int w, int h, std::string comando) {
 
 const char* classe_breve(TipoEmissione t) {
     switch (t) {
-        case TipoEmissione::scafo: return "SCAFO";
-        case TipoEmissione::immersione: return "IMMERSIONE";
-        case TipoEmissione::boa: return "BOA";
-        case TipoEmissione::testa: return "TESTA";
-        case TipoEmissione::ricerca_hf: return "ALTA FREQ.";
-        case TipoEmissione::ignoto: return "IGNOTO";
+        case TipoEmissione::scafo: return tr("SCAFO");
+        case TipoEmissione::immersione: return tr("IMMERSIONE");
+        case TipoEmissione::boa: return tr("BOA");
+        case TipoEmissione::testa: return tr("TESTA");
+        case TipoEmissione::ricerca_hf: return tr("ALTA FREQ.");
+        case TipoEmissione::ignoto: return tr("IGNOTO");
     }
     return "?";
 }
 
-std::string virgola(std::string s) {
-    for (char& c : s) if (c == '.') c = ',';
+std::string virgola(std::string s) {   // la virgola decimale in italiano, il punto in inglese
+    if (!inglese())
+        for (char& c : s) if (c == '.') c = ',';
     return s;
 }
 
@@ -120,19 +122,21 @@ void PaginaIntercettazione::disegna(Tela& t, const Font& f, Rettangolo a, const 
     lampada_rettangolare(t, {a.x + 6, a.y + 5, 26, 10}, ColoreLampada::ambra, allarme != Allarme::nessuno);
     lampada_rettangolare(t, {a.x + 36, a.y + 5, 26, 10}, ColoreLampada::rossa, allarme == Allarme::siluro_in_acquisizione);
     if (!r) {
-        f.scrivi(t, a.x + 72, a.y + 6, "NESSUN INTERCETTATORE A BORDO", static_cast<std::uint8_t>(tenue), 1);
+        f.scrivi(t, a.x + 72, a.y + 6, tr("NESSUN INTERCETTATORE A BORDO"), static_cast<std::uint8_t>(tenue), 1);
         t.togli_ritaglio();
         aree_ = nullptr;
         return;
     }
-    f.scrivi(t, a.x + 72, a.y + 6, allarme == Allarme::nessuno ? std::string("NESSUN ALLARME") : nome_allarme(allarme),
+    f.scrivi(t, a.x + 72, a.y + 6, allarme == Allarme::nessuno ? std::string(tr("NESSUN ALLARME")) : tr(nome_allarme(allarme)),
              static_cast<std::uint8_t>(colore_allarme(allarme, tenue)), 1);
     const auto& tracce = r->tracce();
     const int vive = static_cast<int>(std::count_if(tracce.begin(), tracce.end(), [&](const TracciaIntercetto& x) { return viva(x, ora); }));
     std::string nome = r->dati().id;
     std::transform(nome.begin(), nome.end(), nome.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
-    std::snprintf(buf, sizeof buf, "INTERCETTATORE %s   TRACCE VIVE %d", nome.c_str(), vive);
-    f.scrivi(t, a.x + a.w - 8 - f.larghezza(buf, 1), a.y + 6, buf, static_cast<std::uint8_t>(tenue), 1);
+    {
+        const std::string s_ric = trf("INTERCETTATORE {}   TRACCE VIVE {}", nome, vive);
+        f.scrivi(t, a.x + a.w - 8 - f.larghezza(s_ric, 1), a.y + 6, s_ric, static_cast<std::uint8_t>(tenue), 1);
+    }
     t.linea_orizzontale(a.x, a.x + a.w - 1, a.y + ALTO_ALLARME, colori::GRIGIO_SCURO);
 
     // la rosa dei rilevamenti, a sinistra: le tracce vive come raggi, prua in alto, lunghi col livello
@@ -159,7 +163,7 @@ void PaginaIntercettazione::disegna(Tela& t, const Font& f, Rettangolo a, const 
             }
         }
         pn.stendi(t, false);
-        f.scrivi(t, static_cast<int>(c.x) - f.larghezza("PRUA", 1) / 2, a.y + ALTO_ALLARME + 3, "PRUA", static_cast<std::uint8_t>(tenue), 1);
+        f.scrivi(t, static_cast<int>(c.x) - f.larghezza(tr("PRUA"), 1) / 2, a.y + ALTO_ALLARME + 3, tr("PRUA"), static_cast<std::uint8_t>(tenue), 1);
     }
 
     // la cascata frequenza-tempo, a destra
@@ -181,9 +185,9 @@ void PaginaIntercettazione::disegna(Tela& t, const Font& f, Rettangolo a, const 
     }
     std::snprintf(buf, sizeof buf, "-%d MIN", finestra_min());
     f.scrivi(t, c.x, c.y + c.h + 4, buf, static_cast<std::uint8_t>(tenue), 1);
-    f.scrivi(t, c.x + c.w - f.larghezza("ADESSO", 1), c.y + c.h + 4, "ADESSO", static_cast<std::uint8_t>(tenue), 1);
+    f.scrivi(t, c.x + c.w - f.larghezza(tr("ADESSO"), 1), c.y + c.h + 4, tr("ADESSO"), static_cast<std::uint8_t>(tenue), 1);
     {
-        std::snprintf(buf, sizeof buf, "FINESTRA %d MIN", finestra_min());
+        std::snprintf(buf, sizeof buf, "%s", trf("FINESTRA {} MIN", finestra_min()).c_str());
         const int wl = f.larghezza(buf, 1), xm = c.x + c.w - wl - 40, y = a.y + ALTO_ALLARME + 3;
         f.scrivi(t, xm - 16, y, "<", static_cast<std::uint8_t>(tenue), 1);
         area(xm - 18, y - 2, 12, 11, "intercetto_finestra_meno");
@@ -243,8 +247,8 @@ void PaginaIntercettazione::disegna(Tela& t, const Font& f, Rettangolo a, const 
     const int y_lista = a.y + ALTO_ALLARME + ALTO_CENTRO + 4;
     t.linea_orizzontale(a.x, a.x + a.w - 1, y_lista - 3, colori::GRIGIO_SCURO);
     static constexpr int COL[] = {6, 30, 66, 126, 172, 222, 290, 334, 368, 432, 520};
-    static constexpr const char* TITOLI[] = {"N", "BRG", "FREQ", "DUR", "PRI", "DERIVA", "LIV", "MOD", "DOPPLER", "CLASSE", "ETA'"};
-    for (int i = 0; i < 11; ++i) f.scrivi(t, a.x + COL[i], y_lista, TITOLI[i], static_cast<std::uint8_t>(tenue), 1);
+    static constexpr const char* TITOLI[] = {"N", "BRG", "FREQ", "DUR", "PRI", N_("DERIVA"), N_("LIV"), "MOD", "DOPPLER", N_("CLASSE"), N_("ETA'")};
+    for (int i = 0; i < 11; ++i) f.scrivi(t, a.x + COL[i], y_lista, tr(TITOLI[i]), static_cast<std::uint8_t>(tenue), 1);
     const int righe = (a.y + a.h - y_lista - RIGA_LISTA - 2) / RIGA_LISTA;
     // le righe attorno alla scelta, se la lista e' lunga
     int primo = 0;
@@ -263,7 +267,7 @@ void PaginaIntercettazione::disegna(Tela& t, const Font& f, Rettangolo a, const 
         for (int k = 0; k < 11; ++k) f.scrivi(t, a.x + COL[k], y, celle[k], static_cast<std::uint8_t>(col), 1);
         area(a.x, y - 1, a.w, RIGA_LISTA, "intercetto_riga_" + std::to_string(i));
     }
-    if (tracce.empty()) f.scrivi(t, a.x + 6, y_lista + RIGA_LISTA, "NESSUN IMPULSO INTERCETTATO", static_cast<std::uint8_t>(tenue), 1);
+    if (tracce.empty()) f.scrivi(t, a.x + 6, y_lista + RIGA_LISTA, tr("NESSUN IMPULSO INTERCETTATO"), static_cast<std::uint8_t>(tenue), 1);
     t.togli_ritaglio();
     aree_ = nullptr;
 }

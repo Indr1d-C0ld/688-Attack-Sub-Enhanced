@@ -8,11 +8,14 @@
 //   vista, sotto l'intestazione di 14 righe, radio ed ESM coi 9 pulsanti della sala radio nelle 88 righe delle stazioni
 //   e la riga del messaggio
 
+#include <filesystem>
+#include <cstdlib>
 #include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
 
+#include "nucleo/lingua.hpp"
 #include "grafica/consolle.hpp"
 #include "grafica/font.hpp"
 #include "grafica/palette.hpp"
@@ -28,6 +31,11 @@ int main(int argc, char** argv) {
         return 2;
     }
     const std::string dati = argv[1], uscita = argv[2];
+    // la lingua delle figure del manuale (traduzione inglese): M688_LINGUA=en carica il catalogo dei dati
+    if (const char* l = std::getenv("M688_LINGUA"); l && std::string(l) == "en") {
+        m688::imposta_lingua(m688::Lingua::en);
+        m688::carica_catalogo(std::filesystem::path(dati) / "lingua" / "en");
+    }
     const bool alfa = argc > 3 && std::string(argv[3]) == "alfa";
     const std::string l = argc > 4 ? argv[4] : "bianca";
     TemaStazione tema{alfa ? BattelloTema::alfa : BattelloTema::usa688,
@@ -127,12 +135,14 @@ int main(int argc, char** argv) {
             a.tubi.push_back(tb);
         }
         a.selezionato = 0;
-        a.schermo = alfa ? std::vector<std::string>{"(DAL LANCIO) [ROTTA 000] PASSIVO VEL. ALTA, QUOTA 100 M, FILO", "CEL 1  PELENG 045",
+        // le scritte di prova dei pannelli, nella lingua della figura
+        const std::string prova = m688::tr("(DAL LANCIO) [ROTTA 000] PASSIVO VEL. ALTA");
+        a.schermo = alfa ? std::vector<std::string>{prova + m688::tr(", QUOTA 100 M, FILO"), "CEL 1  PELENG 045",
                                                     "DIST 12 KM  KURS 270", "SKOR 8 UZ"}
-                         : std::vector<std::string>{"TUBE 1  MK48  WIRE  (DAL LANCIO) [ROTTA 000] PASSIVO VEL. ALTA", "BRG 045  RNG 12.4 KYD",
+                         : std::vector<std::string>{"TUBE 1  MK48  WIRE  " + prova, "BRG 045  RNG 12.4 KYD",
                                                     "SPD 40  DEP 150 FT", "ENABLE RUN 3000 YD"};
         a.bersagli_akkord = 2; a.bersaglio_scelto = 0;
-        a.slot_akkord = {"B 4,2 NM", "D 9,8 NM"};
+        a.slot_akkord = {m688::decimali("B 4,2 NM"), m688::decimali("D 9,8 NM")};
         Tela t;
         t.riempi(colori::NERO);
         std::vector<AreaPulto> aree;

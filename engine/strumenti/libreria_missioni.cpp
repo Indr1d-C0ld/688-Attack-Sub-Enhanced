@@ -376,7 +376,7 @@ ScenarioMissione ombra_lunga(const DatiScenario& d) {
         "Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 3 ore."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: LONG SHADOW",
-        "21 June 1989, 1100Z. Theatre: Faroes and Norwegian Sea.",
+        "21 June 1989, 1100Z. Theater: Faroes and Norwegian Sea.",
         "NATO is bringing a carrier into the Norwegian Sea for its summer exercise: the gift intelligence has been waiting two years for.",
         "Slip inside the escort screen, record the Nimitz's propellers at close range and identify her beyond doubt.",
         "Then return to the recovery area without Norfolk ever knowing you were there.",
@@ -515,7 +515,7 @@ ScenarioMissione corsa_al_relitto(const DatiScenario& d) {
         "Regole d'ingaggio: tempo di pace. Armi trattenute.", "Tempo a disposizione: 2 ore e 40 minuti."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: RACE TO THE WRECK",
-        "2 August 1989, 1640Z. Theatre: Celtic Shelf margin.",
+        "2 August 1989, 1640Z. Theater: Celtic Shelf margin.",
         "One of our submarines sank three days ago on the Goban Spur slope, with her codes and a shut-down reactor.",
         "Guard the wreck until the rescue ship arrives, in two and a half hours. The position we give is uncertain by six miles: find it by sonar.",
         "The Americans heard the explosion on SOSUS. One of their submarines may already be on the slope, and an 'oceanographic' ship is coming from the west.",
@@ -601,7 +601,7 @@ ScenarioMissione vestfjord(const DatiScenario& d) {
         "Nota storica: ispirata alle esercitazioni NATO degli anni Ottanta e alle portaerei nascoste nei fiordi norvegesi; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: NORTHERN WEDDING '88 - VESTFJORD",
-        "14 September 1988, 0800Z. Theatre: Faroes and Norwegian Sea. Exercise.",
+        "14 September 1988, 0800Z. Theater: Faroes and Norwegian Sea. Exercise.",
         "NATO is trying a new idea: hiding a carrier in a fjord, where Soviet radars cannot see her and missiles cannot find her.",
         "Before she goes in, the fjord must be swept. Somewhere between the rock walls a British Trafalgar is playing the Soviet, 'Orange', with orders to wait for the carrier at the entrance.",
         "Find her, classify her and 'hit' her before the group reaches the entrance. The carrier is due at 0945Z.",
@@ -684,8 +684,8 @@ ScenarioMissione nave_mineraria(const DatiScenario& d) {
         "Nota storica: ispirata al progetto Azorian (1974) e alla nave sovietica rimasta a duecento iarde; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBPAC", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: MINING SHIP",
-        "4 July 1989, 0530Z. Theatre: Kuril Basin, Sea of Okhotsk.",
-        "The 'Deep Harvest' has been stopped for nine days over the deepest part of the Kuril Basin. Officially she is looking for manganese nodules with a steel arm three miles long.",
+        "4 July 1989, 0530Z. Theater: Kuril Basin, Sea of Okhotsk.",
+        "The 'Deep Harvest' has been stopped for nine days over the deepest part of the Kuril Basin. Officially she is looking for manganese nodules with a steel arm five kilometers long.",
         "Protect her without being seen: nobody must know an American submarine is here, nor what is coming up from the bottom.",
         "A Soviet survey ship is expected at dawn. If you make yourself heard, others will come to take a closer look.",
         "The arm will be aboard around 0720Z.",
@@ -786,8 +786,8 @@ ScenarioMissione campane_d_edera(const DatiScenario& d) {
         "Nota storica: ispirata all'operazione Ivy Bells degli anni Settanta; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBPAC", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: IVY BELLS",
-        "20 October 1989, 0200Z. Theatre: Yekaterina Strait and Sea of Okhotsk.",
-        "On the floor of the Sea of Okhotsk, at four hundred feet, runs a military telephone cable the Soviets believe is safe. One of our devices has been listening to it for years.",
+        "20 October 1989, 0200Z. Theater: Yekaterina Strait and Sea of Okhotsk.",
+        "On the floor of the Sea of Okhotsk, at a hundred and twenty meters, runs a military telephone cable the Soviets believe is safe. One of our devices has been listening to it for years.",
         "Pass the Yekaterina Strait unheard, settle over the cable, almost on the bottom, and stay there motionless for two hours while the divers change the tapes.",
         "Then leave the Kurils the way you came. A Krivak guards the strait; aircraft and helicopters patrol the Okhotsk.",
         "The forecast says the weather is getting worse.",
@@ -883,13 +883,13 @@ ScenarioMissione tappo(const DatiScenario& d) {
         "Nota storica: missione inedita sullo schema del minamento offensivo, con l'idea dei porti minati degli anni Ottanta come dottrina; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: CORK",
-        "2 February 1989, 0300Z. Theatre: Barents Sea, Kola approaches. Polar night.",
+        "2 February 1989, 0300Z. Theater: Barents Sea, Kola approaches. Polar night.",
         "The war begins at dawn. If the Kola channel stays open, by evening the missile submarines will be in their bastions.",
         "You have ten Mk 67 mines in the torpedo room. Close to eight miles from the inlet and launch them along the channel: at least six must settle in the field.",
         "Then get to the withdrawal point before they arm and the Northern Fleet wakes up: within two hours.",
         "Two Krivaks and a Kara guard the channel, an Il-38 flies overhead.",
         "Rules of engagement: war. Weapons free.", "Time available: 2 hours 30 minutes.",
-        "Historical note: an original mission on the offensive minelaying pattern, with the mined harbours of the 1980s as doctrine; names and units are fictional."};
+        "Historical note: an original mission on the offensive minelaying pattern, with the mined harbors of the 1980s as doctrine; names and units are fictional."};
     return s;
 }
 
@@ -980,7 +980,7 @@ ScenarioMissione valona(const DatiScenario& d) {
         "Nota storica: ispirata alla ritirata sovietica da Valona (1961) e ai quattro sottomarini trattenuti, trasposta al 1989; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: 5TH ESKADRA HQ", "TO: K-463 (PROJECT 705)", "SUBJ: VALONA",
-        "26 May 1989, 0500Z. Theatre: Strait of Otranto, Bay of Valona.",
+        "26 May 1989, 0500Z. Theater: Strait of Otranto, Bay of Valona.",
         "The host country has broken with Moscow, and the Pasha Liman base is finished. The port troops will not let everyone go: four submarines stay at the piers, detained.",
         "Take the tender and the other four Foxtrots out of the bay, in column, as far as the Strait of Otranto.",
         "Outside, a NATO submarine and an Orion are watching. Nobody wants to shoot, and everyone has weapons ready.",
@@ -1069,7 +1069,7 @@ ScenarioMissione aport(const DatiScenario& d) {
         "Nota storica: ispirata all'operazione Aport (1985); nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: APORT",
-        "18 May 1985, 2100Z. Theatre: Iceland-Faroe Ridge.",
+        "18 May 1985, 2100Z. Theater: Iceland-Faroe Ridge.",
         "The Northern Fleet is sending five attack submarines out together: we want to know where the American missile boats patrol, and how many contacts NATO can track at once.",
         "Cross the ridge under SOSUS and reach the patrol area to the south without anyone getting a fix on you.",
         "You are the fastest boat, and the noisiest when you run. Every sprint is a report on its way to Keflavík, and an Orion over the spot an hour later: sprint and drift, under the layer, and let the datum go stale.",
@@ -1173,7 +1173,7 @@ ScenarioMissione tenete_il_confine(const DatiScenario& d) {
         "Nota storica: ispirata all'incaglio del sottomarino U-137 (1981), con un paese neutrale di fantasia; l'inchiesta e le versioni contrastanti restano aperte; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: BALTIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: HOLD THE LINE",
-        "28 October 1989, 0700Z. Theatre: Baltic Sea, off Bornholm.",
+        "28 October 1989, 0700Z. Theater: Baltic Sea, off Bornholm.",
         "One of our diesel submarines has run aground on the rocks, inside the waters of a neutral country. The country will not release her until its inspections are over; then one of its tugs will bring her out.",
         "Its ships are circling her, and a NATO submarine is watching from a distance.",
         "Stay just outside the twelve-mile line, ready and unseen. When the tugs bring her out, cover her to the rendezvous.",
@@ -1251,9 +1251,9 @@ ScenarioMissione gruppo_cacciatore(const DatiScenario& d) {
         "Nota storica: ispirata alla dottrina dei gruppi cacciatori e del sottomarino che ribalta la caccia (1971), senza bandiere ne' navi di quei paesi; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: 5TH ESKADRA HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE HUNTER GROUP",
-        "9 December 1989, 1930Z. Theatre: Strait of Otranto. Night.",
+        "9 December 1989, 1930Z. Theater: Strait of Otranto. Night.",
         "Two frigates and a helicopter have been looking for you for six hours. They have an old datum and plenty of patience.",
-        "Your orders are to survive and, if you can, to break the hunt: sink at least one frigate, then get out of the area toward deep water, to the south-east.",
+        "Your orders are to survive and, if you can, to break the hunt: sink at least one frigate, then get out of the area toward deep water, to the southeast.",
         "Sooner or later a frigate will make a mistake. But the opportunity may be bait: as soon as you fire, the other will rush in and the helicopter will dip its sonar on the spot.",
         "Rules of engagement: war. Weapons free.", "Time available: 1 hour 30 minutes.",
         "Historical note: inspired by the doctrine of hunter groups and of the submarine that turns the hunt (1971), without the flags or ships of those countries; names and units are fictional."};
@@ -1358,7 +1358,7 @@ ScenarioMissione guardiano_del_cavo(const DatiScenario& d) {
         "Nota storica: ispirata al lato sovietico dell'operazione Ivy Bells; quando e come il dispositivo fu scoperto resta incerto; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE CABLE GUARD",
-        "22 October 1989, 0600Z. Theatre: Sea of Okhotsk.",
+        "22 October 1989, 0600Z. Theater: Sea of Okhotsk.",
         "Information from very far away says there is something on our Okhotsk cable that should not be there.",
         "A rescue ship is going to inspect it. Escort her to the site and keep intruders away.",
         "If the intruder is there, he will be stopped on the bottom: no passive sonar can hear him. Use active sonar.",
@@ -1463,7 +1463,7 @@ ScenarioMissione balena_di_ferro(const DatiScenario& d) {
         "Nota storica: missione inedita, nello spirito dei pedinamenti degli anni Ottanta; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: THE IRON WHALE",
-        "3 March 1989, 0440Z. Theatre: Iceland-Faroe Ridge.",
+        "3 March 1989, 0440Z. Theater: Iceland-Faroe Ridge.",
         "For three days Keflavík SOSUS has been tracking a contact that matches nothing on file: a quiet single screw coming down the ridge at six knots. In Norfolk they call it 'the iron whale'.",
         "Find it, classify it and stay on it until the file is full: at least forty minutes of contact.",
         "Without it knowing it has company. And if someone gets behind you, shake him off before coming home.",
@@ -1572,7 +1572,7 @@ ScenarioMissione pescatore_di_teriberka(const DatiScenario& d) {
         "Nota storica: missione inedita; le navi spia travestite da pescherecci sono un tema dell'epoca, ma qui nessun fatto preciso; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE TERIBERKA FISHERMAN",
-        "12 December 1989, 1030Z. Theatre: Barents Sea, off the bastion. Polar night.",
+        "12 December 1989, 1030Z. Theater: Barents Sea, off the bastion. Polar night.",
         "A Typhoon is coming home after ninety days under the ice. For a week a Norwegian trawler, the 'Havørn', has been fishing right on the entry route, with a cable astern too heavy for a net.",
         "Escort the Typhoon to the inlet entrance and identify the trawler. There is also an American submarine in the area: nobody knows where. Find it.",
         "Give NATO no pretext: no weapons against neutrals.",
@@ -1690,7 +1690,7 @@ ScenarioMissione ponte_di_ekaterina(const DatiScenario& d) {
         "Nota storica: missione inedita; la dottrina del bastione e' reale; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE YEKATERINA BRIDGE",
-        "30 October 1989, 0650Z. Theatre: Yekaterina Strait and Sea of Okhotsk.",
+        "30 October 1989, 0650Z. Theater: Yekaterina Strait and Sea of Okhotsk.",
         "The Sea of Okhotsk is the Pacific bastion. The Americans are sending two attack submarines to force the Yekaterina Strait, covered by an Orion from Misawa.",
         "Hold the strait: nothing must get into the bastion. Sink at least one of the intruders.",
         "An Il-38 will help from above. But whoever holds a gate cannot chase those who run, and whoever chases leaves the gate open.",
@@ -1782,7 +1782,7 @@ ScenarioMissione sotto_il_bastione(const DatiScenario& d) {
         "Nota storica: missione inedita; le intrusioni americane nel Mare di Barents sono reali, questo episodio no; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: UNDER THE BASTION",
-        "15 January 1989, 0900Z. Theatre: Barents Sea, inlet approaches. Polar night.",
+        "15 January 1989, 0900Z. Theater: Barents Sea, inlet approaches. Polar night.",
         "A satellite has photographed a new ship, with a bow dome no analyst can read: perhaps a low-frequency sonar of a new generation.",
         "Go in, photograph her as she comes out for sea trials and record as much of her sonar as you can. Then get out of Soviet waters undetected.",
         "Once it is switched on, that sonar may see you out to thirty miles: stay below the layer.",
@@ -1898,7 +1898,7 @@ ScenarioMissione quarantena(const DatiScenario& d) {
         "Nota storica: ispirata ai Foxtrot dell'operazione Kama nella crisi dei missili (1962); il racconto controverso del siluro nucleare resta fuori; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: CINCLANTFLT", "TO: USS LOS ANGELES (SSN 688)", "SUBJ: QUARANTINE",
-        "27 October 1989, 1300Z. Theatre: abyssal plain west of the Celtic Shelf.",
+        "27 October 1989, 1300Z. Theater: abyssal plain west of the Celtic Shelf.",
         "The blockade has been in force for four days and Moscow has sent diesel submarines south. Washington does not want them sunk: it wants them to surface, in front of everyone.",
         "Latch on to one and never let go. A submerged diesel lives on her battery, and the battery runs out.",
         "This one has been hunted for four days: her battery is nearly flat. If nobody holds her for ten minutes, she will snorkel and recharge.",
@@ -1993,7 +1993,7 @@ ScenarioMissione petroliere(const DatiScenario& d) {
         "Nota storica: ispirata alla guerra delle petroliere (1987-1988), senza bandiere reali; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: CINCLANTFLT", "TO: USS LOS ANGELES (SSN 688)", "SUBJ: TANKERS",
-        "24 July 1989, 2300Z. Theatre: Strait of Gibraltar, at night.",
+        "24 July 1989, 2300Z. Theater: Strait of Gibraltar, at night.",
         "Three reflagged tankers, a strait, a war nobody has declared. The frigates escort them from above; you from below.",
         "South of the track a darkened merchant lies stopped, not answering the radio. Nobody admits to having mines in these waters.",
         "Keep an eye on her and report. Do not fire without orders.",
@@ -2051,7 +2051,7 @@ ScenarioMissione cavo_della_fregata(const DatiScenario& d) {
     regola(s, "crazy_ivan", {quando(C::tempo, 3600.0)}, {vai(1, ivan, 18.0)});
     regola(s, "cavo", {su(C::vicino_al_cavo, 1, 50.0)},
            {fine(41, {"Il cavo della schiera e' a meno di cinquanta metri dallo scafo: la fregata vi sente, e l'elica sta per prenderlo.",
-                      "The array cable is less than fifty metres from the hull: the frigate can hear you, and the screw is about to foul it."}, "fallimento")});
+                      "The array cable is less than fifty meters from the hull: the frigate can hear you, and the screw is about to foul it."}, "fallimento")});
     regola(s, "copertura", {quando(C::tempo, 0.0)}, {imposta(5, "=", 1)});
     regola(s, "registra", {su(C::vicino_al_cavo, 1, 5000.0)}, {imposta(4, "+", 10)}, false);
     for (int perry_id = 1; perry_id <= 2; ++perry_id)
@@ -2072,8 +2072,8 @@ ScenarioMissione cavo_della_fregata(const DatiScenario& d) {
         "Nota storica: ispirata al K-324 e alla schiera della fregata McCloy (1983); nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE FRIGATE'S CABLE",
-        "31 October 1989, 1500Z. Theatre: Atlantic, west of the Celtic Shelf.",
-        "The American frigate is towing a new sonar, an array almost a kilometre long at the end of a steel cable.",
+        "31 October 1989, 1500Z. Theater: Atlantic, west of the Celtic Shelf.",
+        "The American frigate is towing a new sonar, an array almost a kilometer long at the end of a steel cable.",
         "Slip into the deaf cone astern of her and record her for half an hour, within 5 km of the array. Moscow wants the signature.",
         "If the frigate classifies you, the operation is blown.",
         "Without getting too close: the cable is back there, and a screw that catches it is a boat that will not get home on her own.",
@@ -2162,7 +2162,7 @@ ScenarioMissione porta_di_ercole(const DatiScenario& d) {
     s.obiettivi.push_back(vivo());
     AzioneScenario clic = azione(A::messaggio);
     clic.testo = {"Il sonarista sente i clic degli idrofoni: mine CAPTOR nel canale, Comandante.",
-                  "Sonar hears hydrophone clicks: CAPTOR mines in the channel, Captain."};
+                  "Sonar hears hydrophone clicks: CAPTOR mines in the channel, Comrade Captain."};
     regola(s, "campo_rivelato", {in_zona("campo")}, {clic});
     regola(s, "sosus", {quando(C::giocatore_sopra_nodi, 20.0)}, {azione(A::entra, 6), cue(canale, 15000.0)});
     regola(s, "fuori", {in_zona("cadice")},
@@ -2177,7 +2177,7 @@ ScenarioMissione porta_di_ercole(const DatiScenario& d) {
         "Nota storica: missione inedita; nomi e unita' sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: 5TH ESKADRA HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE GATE OF HERCULES",
-        "7 July 1989, 2210Z. Theatre: Strait of Gibraltar.",
+        "7 July 1989, 2210Z. Theater: Strait of Gibraltar.",
         "The war began thirty-six hours ago and the Mediterranean is already a trap. Get out into the Atlantic before NATO shuts the gate: reach the Gulf of Cadiz within three hours.",
         "The strait is patrolled by frigates, helicopters and a P-3C out of Rota. SOSUS will hear every sprint above twenty knots.",
         "You have one card: a container ship is about to pass the strait westbound, at sixteen knots. Under her screws an Alfa can sound like nothing.",
@@ -2199,7 +2199,7 @@ ScenarioMissione lupo_ferito(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I07_LUPO_FERITO";
-    s.titolo = {"Lupo ferito", "Wounded wolf"};
+    s.titolo = {"Lupo ferito", "Wounded Wolf"};
     s.teatro = "celtica";
     s.giorno = 9;
     s.mese = 11;
@@ -2322,11 +2322,11 @@ ScenarioMissione lupo_ferito(const DatiScenario& d) {
         "Nota: inedita; unita' e luoghi sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: RETURN TO BREST",
-        "9 November 1989, 1920Z. Theatre: Celtic shelf. War.",
-        "You sank a Victor III a hundred miles from here. Her last torpedo exploded two hundred metres off your stern.",
+        "9 November 1989, 1920Z. Theater: Celtic Shelf. War.",
+        "You sank a Victor III a hundred miles from here. Her last torpedo exploded two hundred meters off your stern.",
         "There is water in the engine room, the shaft vibrates above twelve knots and the towed array is lost. Two Mk 48s are left in the tubes.",
         "Brest is two hundred and forty miles away. A barrier of Krivaks and a Kara, with helicopters and a Tu-142, lies between you and the shelf; a French frigate waits at its edge.",
-        "The westerly gale is torture at periscope depth; at three hundred metres it is your ally.",
+        "The westerly gale is torture at periscope depth; at three hundred meters it is your ally.",
         "Rules of engagement: weapons free. Do not exceed twelve knots unless to save the boat.", "Time available: 4 hours.",
         "Note: original; units and places are fictional."};
     return s;
@@ -2430,7 +2430,7 @@ ScenarioMissione outlaw_shark(const DatiScenario& d) {
         "Nota storica: ispirata alle prove OUTLAW SHARK e del TASM degli anni '70-'80; nomi e unita' di fantasia, l'Ionio al posto del Mediterraneo orientale."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSIXTHFLT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: OUTLAW SHARK - TASM FIRING",
-        "12 May 1987, 1500Z. Theatre: Ionian and southern Adriatic. Exercise.",
+        "12 May 1987, 1500Z. Theater: Ionian and southern Adriatic. Exercise.",
         "The Sixth Fleet is testing over-the-horizon anti-ship fire again. An old towed hulk, the 'target', plays a Soviet cruiser about a hundred miles away, in the middle of Adriatic traffic.",
         "The data comes from an E-2 through the shore chain: twenty minutes late, one update every half hour, starting at 1510Z.",
         "Launch an inert TASM and show that the missile can find the right ship. The hulk carries Soviet radar simulators; the ferries and merchants do not.",
@@ -2451,7 +2451,7 @@ ScenarioMissione disertore(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I05_IL_DISERTORE";
-    s.titolo = {"Il disertore", "The defector"};
+    s.titolo = {"Il disertore", "The Defector"};
     s.teatro = "otranto";
     s.giorno = 22;
     s.mese = 4;
@@ -2538,7 +2538,7 @@ ScenarioMissione disertore(const DatiScenario& d) {
         "Nota: inedita; la nave e i suoi uomini sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBMED", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: EKVATOR - ESCORT",
-        "22 April 1989, 0315Z. Theatre: Strait of Otranto. Crisis.",
+        "22 April 1989, 0315Z. Theater: Strait of Otranto. Crisis.",
         "At two in the morning the Soviet survey ship 'Ekvator', of the 5th Eskadra, left her Ionian anchorage without orders and turned her bow toward Brindisi.",
         "Her captain asked for asylum for himself and thirty-eight men, by radio, in clear. Moscow answered by sending a Krivak II after her, and who knows what else.",
         "Washington wants the Ekvator in Italian waters, but does not want a war to get there. Follow her to twelve miles off Brindisi.",
@@ -2562,7 +2562,7 @@ ScenarioMissione acque_basse(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I03_ACQUE_BASSE";
-    s.titolo = {"Acque basse, nervi tesi", "Shallow water, taut nerves"};
+    s.titolo = {"Acque basse, nervi tesi", "Shallow Water, Taut Nerves"};
     s.teatro = "baltico";
     s.giorno = 18;
     s.mese = 9;
@@ -2661,7 +2661,7 @@ ScenarioMissione acque_basse(const DatiScenario& d) {
     fondo.se_evento = "incaglio";
     r.messaggi = {fondo, radio("INTRUSO", -1.0, "flash", "COMSUBLANT", "EXERCISE TURNED HUNT", "SECRET",
                                {"LE UNITA' DELL'ESERCITAZIONE CERCANO UN SOTTOMARINO. SITUAZIONE DI CRISI: ARMI TRATTENUTE, LASCIATE L'AREA SE SCOPERTI.",
-                                "THE EXERCISE UNITS ARE HUNTING A SUBMARINE. CRISIS: WEAPONS TIGHT, LEAVE THE AREA IF DETECTED."})};
+                                "THE EXERCISE UNITS ARE HUNTING A SUBMARINE. CRISIS: WEAPONS HOLD, LEAVE THE AREA IF DETECTED."})};
     s.radio = r;
     s.briefing[0] = {
         "ORDINI DI MISSIONE", "DA: COMSUBLANT", "A: USS LOS ANGELES (SSN-688)", "OGG.: ESERCITAZIONE DEL BALTICO - SORVEGLIANZA",
@@ -2673,11 +2673,11 @@ ScenarioMissione acque_basse(const DatiScenario& d) {
         "Nota: inedita; unita' e procedure sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: BALTIC EXERCISE - SURVEILLANCE",
-        "18 September 1989, 1400Z. Theatre: Baltic, Bay of Mecklenburg. Peace.",
+        "18 September 1989, 1400Z. Theater: Baltic, Bay of Mecklenburg. Peace.",
         "The Volksmarine and the Baltic Fleet are holding their autumn exercise north of Rostock-Warnemuende: corvettes, a Krivak II, a brand-new Kilo.",
         "Record their procedures: active sonar frequencies, hunting tactics, communications. Classify at least four units and stay ninety minutes in the area.",
-        "The water here is twenty-five metres deep and the Los Angeles's sail alone measures nine. Every turn must be thought twice; every Soviet ping bounces between bottom and surface.",
-        "Rules of engagement: weapons tight. Do not get detected and do not touch bottom.", "Time available: 2 hours.",
+        "The water here is twenty-five meters deep and the Los Angeles's sail alone measures nine. Every turn must be thought twice; every Soviet ping bounces between bottom and surface.",
+        "Rules of engagement: weapons hold. Do not get detected and do not touch bottom.", "Time available: 2 hours.",
         "Note: original; units and procedures are fictional."};
     return s;
 }
@@ -2695,7 +2695,7 @@ ScenarioMissione finestra_di_lancio(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I12_FINESTRA_DI_LANCIO";
-    s.titolo = {"Finestra di lancio", "Launch window"};
+    s.titolo = {"Finestra di lancio", "Launch Window"};
     s.teatro = "barents";
     s.giorno = 17;
     s.mese = 1;
@@ -2777,7 +2777,7 @@ ScenarioMissione finestra_di_lancio(const DatiScenario& d) {
         "Nota: inedita; bersagli e missioni sono di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: STRIKE - KOLA EARLY WARNING",
-        "17 January 1989, 0200Z. Theatre: Barents Sea. War. Polar night, snow.",
+        "17 January 1989, 0200Z. Theater: Barents Sea. War. Polar night, snow.",
         "You have been at sea nineteen days; the last reliable fix was five days ago.",
         "Your library holds two TLAM missions against the early-warning radars of the Kola peninsula, 0521 and 0522. Command will execute them tonight, at a time not yet given, and wants the missiles on target within ten minutes of the set time.",
         "The 0521 launch point is forty miles away, where a Krivak and an Il-38 patrol. A fix costs exposure; without one you may be two miles off, and TERCOM does not forgive.",
@@ -2801,7 +2801,7 @@ ScenarioMissione primo_eco(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I11_IL_PRIMO_ECO";
-    s.titolo = {"Il primo eco", "The first echo"};
+    s.titolo = {"Il primo eco", "The First Echo"};
     s.teatro = "faroe";
     s.giorno = 6;
     s.mese = 3;
@@ -2898,7 +2898,7 @@ ScenarioMissione primo_eco(const DatiScenario& d) {
         "Nota: inedita; unita' e nomi di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: ANTI-SURFACE STRIKE - GIUK GAP",
-        "6 March 1989, 1030Z. Theatre: Faroes. War. Sea state 4, patchy visibility.",
+        "6 March 1989, 1030Z. Theater: Faroes. War. Sea state 4, patchy visibility.",
         "A Soviet surface group, a Slava with two Krivaks, is coming down from the Norwegian Sea to open the gap for the submarines. An Icelandic P-3 spotted it at dawn and reports its position every half hour.",
         "The group is sixty miles away: close enough for a Harpoon, too far to see.",
         "On the same track are a Norwegian ferry and the Faroese fishing boats nobody called home. The Harpoon seeker takes the first echo it finds.",
@@ -3097,19 +3097,19 @@ ScenarioMissione sagome_nello_stretto(const DatiScenario& d, bool levante, bool 
             "Tempo a disposizione: 1 ora e 30.", "Nota: inedita; unita' e nomi di fantasia."};
         s.briefing[1] = {
             "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: NIGHT RECOGNITION EXERCISE - GIBRALTAR",
-            "3 June 1989, 2330Z. Theatre: Strait of Gibraltar. Peace. Moonless night, calm sea, visibility 15 km.",
+            "3 June 1989, 2330Z. Theater: Strait of Gibraltar. Peace. Moonless night, calm sea, visibility 15 km.",
             "After the day and the fog, the hardest test: recognition at night, when the periscope shows only lights. The American group enters the Strait with its running lights on, as the rules require.",
             "The 5th Eskadra does not: the Kara cruiser and the spy ship run darkened close to the NATO group, against the rules. They show only as silhouettes against the sky, and only at close range. The sonar hears them first.",
             "Fishing boats work between the coasts, lit by their deck lights: at night they look like a fleet. Green over white is a trawler; all-round whites, a ship at anchor.",
-            "Identify five warships by sight. Estimate the course of three units from their lights: a red sidelight is the port side, green the starboard; the alignment of the masthead lights tells how much the ship is heading towards you. With the stadimeter, range three units on the masthead light.",
-            "Stay undetected: the darkened Kara is listening. At periscope depth the boat shows no lights; surfaced with its lights on it can be seen from afar. A collision ends the exercise. Rules of engagement: weapons tight.",
+            "Identify five warships by sight. Estimate the course of three units from their lights: a red sidelight is the port side, green the starboard; the alignment of the masthead lights tells how much the ship is heading toward you. With the stadimeter, range three units on the masthead light.",
+            "Stay undetected: the darkened Kara is listening. At periscope depth the boat shows no lights; surfaced with its lights on it can be seen from afar. A collision ends the exercise. Rules of engagement: weapons hold.",
             "Time available: 1 hour 30.", "Note: original; units and names are fictional."};
         return s;
     }
     const std::string quando_it = levante ? "13 giugno 1989, ore 0630Z. Teatro: Stretto di Gibilterra. Pace. Levante: nebbia, visibilita' 1-2 km."
                                           : "12 giugno 1989, ore 1500Z. Teatro: Stretto di Gibilterra. Pace. Mare calmo, visibilita' 20 km.";
-    const std::string quando_en = levante ? "13 June 1989, 0630Z. Theatre: Strait of Gibraltar. Peace. Levanter: fog, visibility 1-2 km."
-                                          : "12 June 1989, 1500Z. Theatre: Strait of Gibraltar. Peace. Calm sea, visibility 20 km.";
+    const std::string quando_en = levante ? "13 June 1989, 0630Z. Theater: Strait of Gibraltar. Peace. Levanter: fog, visibility 1-2 km."
+                                          : "12 June 1989, 1500Z. Theater: Strait of Gibraltar. Peace. Calm sea, visibility 20 km.";
     s.briefing[0] = {
         "ORDINI DI MISSIONE", "DA: COMSUBLANT", "A: USS LOS ANGELES (SSN-688)", "OGG.: ESERCITAZIONE DI RICONOSCIMENTO VISIVO - GIBILTERRA", quando_it,
         "Prima del Mediterraneo orientale, il comandante deve saper riconoscere a vista quello che incontrera'. Nello Stretto passa di tutto: un gruppo americano che entra, la 5a Eskadra sovietica che lo aspetta, una fregata algerina, mercantili e pescherecci.",
@@ -3121,10 +3121,10 @@ ScenarioMissione sagome_nello_stretto(const DatiScenario& d, bool levante, bool 
         "Tempo a disposizione: 1 ora e 30.", "Nota: inedita; unita' e nomi di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: VISUAL RECOGNITION EXERCISE - GIBRALTAR", quando_en,
-        "Before the eastern Mediterranean, the captain must be able to recognise by sight whatever he meets. Everything passes through the Strait: an American group coming in, the Soviet 5th Eskadra waiting for it, an Algerian frigate, merchants and fishing boats.",
+        "Before the eastern Mediterranean, the captain must be able to recognize by sight whatever he meets. Everything passes through the Strait: an American group coming in, the Soviet 5th Eskadra waiting for it, an Algerian frigate, merchants and fishing boats.",
         "Identify every warship with the recognition book. Range three units with the stadimeter and estimate their angle on the bow. Photograph the Soviet spy ship.",
         "Beware of look-alikes: Kidd and Spruance share the same hull; the spy ship has a trawler's hull; the Algerian Koni is Soviet-built.",
-        "Exercise torpedoes, no warheads: the firing solution may be tried on identified warships. Rules of engagement: weapons tight.",
+        "Exercise torpedoes, no warheads: the firing solution may be tried on identified warships. Rules of engagement: weapons hold.",
         levante ? "Stay undetected: the spy ship and the cruiser carry ESM. In the fog the traffic runs in line: a collision ends the exercise."
                 : "Stay undetected: the spy ship and the cruiser carry ESM.",
         "Time available: 1 hour 30.", "Note: original; units and names are fictional."};
@@ -3220,8 +3220,7 @@ ScenarioMissione bastione_bianco(const DatiScenario& d) {
     MessaggioScenario intel = radio("intel", 120.0, "immediate", "COMSUBPAC", "SSBN LOCATION", "SECRET",
                                     {"Fonti nazionali: un SSBN classe Delta III in pattuglia a nord dello Stretto di Ekaterina, sotto il pack. "
                                      "Posizione approssimata, errore 5 miglia. Probabile scorta.",
-                                     "National sources: a Delta III class SSBN on patrol north of Ekaterina Strait, under the pack. "
-                                     "Approximate position, error 5 miles. Escort probable."});
+                                     "National sources: a Delta III class SSBN on patrol north of Yekaterina Strait, under the pack. Approximate position, error 5 miles. Escort probable."});
     intel.contatto = {1};
     intel.contatto_errore_m = 9000.0;
     r.messaggi.push_back(intel);
@@ -3259,11 +3258,11 @@ ScenarioMissione bastione_bianco(const DatiScenario& d) {
         "Nota: il bastione di Okhotsk e le operazioni americane in quel mare sono reali; questo episodio e' inedito, unita' e nomi di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBPAC", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: SSBN TRAIL - SEA OF OKHOTSK",
-        "14 March 1989, 0100Z (local noon). Theatre: southern Kurils, Sea of Okhotsk. Peace. The March pack covers the Okhotsk side.",
+        "14 March 1989, 0100Z (local noon). Theater: southern Kurils, Sea of Okhotsk. Peace. The March pack covers the Okhotsk side.",
         "The Pacific Fleet's Delta IIIs patrol the Okhotsk bastion under the ice. We want to know how: courses, depths, speeds, and whether the escort follows them under the pack.",
-        "Go in from the Pacific through Ekaterina Strait, find the Delta, trail her for three quarters of an hour, then report. Return to the Pacific undetected.",
+        "Go in from the Pacific through Yekaterina Strait, find the Delta, trail her for three quarters of an hour, then report. Return to the Pacific undetected.",
         "Under the ice there is no periscope depth, no mast, no fix: only ELF on the wire. To transmit you need open water: a wide polynya, looked at through the periscope before coming up.",
-        "First-year pack has keels down to about twenty metres: above 30 m use the upward sounder and the BQS-15. Los Angeles cannot break through the ice.",
+        "First-year pack has keels down to about twenty meters: above 30 m use the upward sounder and the BQS-15. Los Angeles cannot break through the ice.",
         "Rules of engagement: peacetime. Weapons hold; fire only to save the boat. Time available: 4 hours.",
         "Note: the Okhotsk bastion and American operations in that sea are real; this episode is original, units and names are fictional."};
     return s;
@@ -3338,7 +3337,7 @@ ScenarioMissione ancoraggio(const DatiScenario& d) {
     a.zona = ancora;
     a.raggio = 15000.0;
     s.aerei_asw.push_back(a);
-    zona(s, "largo", {"il largo, a sud-ovest", "the open sea, to the south-west"}, largo, 5000.0);
+    zona(s, "largo", {"il largo, a sud-ovest", "the open sea, to the southwest"}, largo, 5000.0);
     // la svolta: la bomba a mano e la partenza; i fanali di fonda diventano di moto da soli
     regola(s, "bomba", {quando(C::tempo, 3600.0)},
            {imposta(1, "=", 1), [] { AzioneScenario r = azione(A::rumore, 2); return r; }(),
@@ -3411,13 +3410,13 @@ ScenarioMissione ancoraggio(const DatiScenario& d) {
         "Nota storica: ispirata alla crisi navale dell'ottobre 1973 fra la 5a Eskadra e la Sesta Flotta; l'ancoraggio sta al posto del «punto» di Citera. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: CTF 69", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: SOVIET ANCHORAGE SURVEILLANCE",
-        "26 October 1989, 2300Z. Theatre: Strait of Otranto, on the bank 20 miles offshore, in international waters. Crisis. Clear night, near-calm sea.",
+        "26 October 1989, 2300Z. Theater: Strait of Otranto, on the bank 20 miles offshore, in international waters. Crisis. Clear night, near-calm sea.",
         "Two fleets within firing range, and nobody shoots. Tonight the Soviet squadron is at anchor: the Sixth Fleet wants to know who is there and, above all, whether anyone sails.",
         "At the anchorage, showing anchor lights: a Kara cruiser, a Krivak II, the Ugra submarine tender with a Charlie II alongside, a tanker, the spy ship. Patrolling darkened, a second Krivak with her variable-depth sonar down: the layer will not hide you.",
         "Identify at least four units by sight. If the squadron sails, send a contact report and head for the open sea. With the stadimeter, on the masthead light, three ranges; from the running lights, the course of those sailing.",
-        "Avoid being classified or held: if the squadron finds you, the crisis escalates. Rules of engagement: weapons tight, fire only if fired upon.",
+        "Avoid being classified or held: if the squadron finds you, the crisis escalates. Rules of engagement: weapons hold, fire only if fired upon.",
         "Time available: 3 hours.",
-        "Historical note: inspired by the October 1973 naval standoff between the 5th Eskadra and the Sixth Fleet; the anchorage stands in for the Kithira «point». Names and units are fictional."};
+        "Historical note: inspired by the October 1973 naval standoff between the 5th Eskadra and the Sixth Fleet; the anchorage stands in for the Kithira 'point'. Names and units are fictional."};
     return s;
 }
 // LIB-S14 «Il pedinatore in attesa» (docs/17 §2f, approvata il 30/10/2026): di notte l'Alfa aspetta, fermo a quota
@@ -3558,8 +3557,8 @@ ScenarioMissione pedinatore_in_attesa(const DatiScenario& d) {
         "Nota storica: ispirata al sottomarino sovietico in attesa fuori da Holy Loch e alla collisione con la James Madison (3 novembre 1974). Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE WAITING TRAILER",
-        "3 November 1989, 2130Z. Theatre: Atlantic, on the edge of the Celtic Shelf. Peace. Night, light haze, visibility 12 km.",
-        "Tonight an American SSBN sails on patrol. She comes on the surface from the north-east and dives at the shelf edge, on the 100-fathom line; the time is unknown.",
+        "3 November 1989, 2130Z. Theater: Atlantic, on the edge of the Celtic Shelf. Peace. Night, light haze, visibility 12 km.",
+        "Tonight an American SSBN sails on patrol. She comes on the surface from the northeast and dives at the shelf edge, on the 100-fathom line; the time is unknown.",
         "Wait for her at periscope depth. At night you see only lights: the ferry, the fishing boats, the merchantmen. The submarine on the surface shows running lights and a flashing amber light. Identify her with the book and range her with the stadimeter.",
         "When she dives, pick her up and record her for half an hour, within 5 km. Moscow wants the signature, the point and the course.",
         "Ahead of her a Knox frigate sweeps the exit, with her sonar below the layer and her helicopter. If she finds you, the signature is worthless. Watch the diving track: in 1974 a waiting boat ran into one.",
@@ -3584,7 +3583,7 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
     ScenarioMissione s;
     base(s, d, f);
     s.id = "LIB_I17_SOGLIA_DI_EKATERINA";
-    s.titolo = {"La soglia di Ekaterina", "The Ekaterina Sill"};
+    s.titolo = {"La soglia di Ekaterina", "The Yekaterina Sill"};
     s.teatro = "kunashir";
     s.alfa = true;
     s.giorno = 20;
@@ -3717,8 +3716,8 @@ ScenarioMissione soglia_di_ekaterina(const DatiScenario& d) {
         "Tempo a disposizione: 3 ore.",
         "Nota: inedita, sullo sfondo dei bastioni di Okhotsk e dei battelli americani nell'Okhotsk degli anni '70 e '80. Nomi e unita' di fantasia."};
     s.briefing[1] = {
-        "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE EKATERINA SILL",
-        "20 March 1989, 1800Z (5 in the morning). Theatre: Ekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.",
+        "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE YEKATERINA SILL",
+        "20 March 1989, 1800Z (5 in the morning). Theater: Yekaterina Strait, between Kunashir and Iturup, Okhotsk side. Peace. First-year pack.",
         "In two hours a Delta III returns to the bastion from the Pacific, through the strait. SOSUS and an Il-38 report an American submarine circling for days under the edge of the pack, north of the sill.",
         "Clear the sill: find him, classify him, hold him, and report before the Delta passes the gap. Under the ice only ELF gets through: to transmit you need open water, a polynya or the ice edge.",
         "In the deep channel of the strait lies our rocket-mine barrier, safed in peacetime, with a 2.5 km gap on the Kunashir side: it is on the chart. The American is a Sturgeon: her ice sonar watches the canopy, not mines. To get out she will follow the deep channel, and the channel runs through the gap. You know where she will pass.",
@@ -3877,12 +3876,12 @@ ScenarioMissione scala_norvegese(const DatiScenario& d) {
         "Nota storica: ispirata agli incidenti nei fiordi norvegesi (Hardangerfjord, aprile 1983) e alla scala d'escalation adottata dopo. Chi fossero gli intrusi resta conteso. Paese, nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: THE LADDER",
-        "27 April 1989, 0400Z, dawn. Theatre: a fjord of a neutral country in the North Atlantic. Crisis. Calm sea, low cloud, visibility 6 km.",
+        "27 April 1989, 0400Z, dawn. Theater: a fjord of a neutral country in the North Atlantic. Crisis. Calm sea, low cloud, visibility 6 km.",
         "At the head of the fjord a support ship lies at anchor that the command wants to see. Go in, photograph her from within 2 km and come out.",
         "The coastal state has an escalation ladder, and applies it: if they find you, first the signal to surface; after five minutes signal charges, one every two minutes; after a quarter of an hour an attack with ASW rockets. Never torpedoes.",
         "If you surface, the ladder stops and they escort you out: the boat is safe, the mission is not. In the fjord the water is narrow and the walls are rock.",
         "Rules of engagement: weapons hold. Do not return fire.", "Time available: 2 hours.",
-        "Historical note: inspired by the incidents in the Norwegian fjords (Hardangerfjord, April 1983) and the escalation ladder adopted afterwards. Who the intruders were remains disputed. Country, names and units are fictional."};
+        "Historical note: inspired by the incidents in the Norwegian fjords (Hardangerfjord, April 1983) and the escalation ladder adopted afterward. Who the intruders were remains disputed. Country, names and units are fictional."};
     return s;
 }
 
@@ -3987,7 +3986,7 @@ ScenarioMissione sotto_la_prora(const DatiScenario& d) {
         "Nota storica: ispirata al K-314 e alla Kitty Hawk (21 marzo 1984, Mar del Giappone, esercitazione Team Spirit). Il Mar del Giappone nel gioco non c'e': la missione e' sul lato Pacifico delle Curili. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: UNDER THE BOW",
-        "21 March 1989, 1100Z (22:00 local). Theatre: Pacific, east of the Kurils. Peace. Night, March sea, strong wind.",
+        "21 March 1989, 1100Z (22:00 local). Theater: Pacific, east of the Kurils. Peace. Night, March sea, strong wind.",
         "For three days you have trailed an American carrier group on exercise, which is trying to shake you off: zigzags, radio silence, speed changes. In the heavy sea contact has been lost.",
         "Find it again, hold the carrier for an hour and report with a contact report from periscope depth.",
         "Careful when you come up: the group may be coming at you at 15 knots, and a carrier does not stop. Do not come within 1000 m of her.",
@@ -4143,12 +4142,12 @@ ScenarioMissione arcipelago(const DatiScenario& d) {
         "Nota storica: ispirata alle incursioni negli arcipelaghi svedesi (Hårsfjärden, ottobre 1982) e alle regole adottate dopo. Chi fossero gli intrusi e' molto conteso. Paese, nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: ARCHIPELAGO RECONNAISSANCE",
-        "1 October 1989, 2100Z. Theatre: Baltic, the archipelago of a neutral country. Crisis with that country. Night, calm sea, haze, visibility 4 km.",
+        "1 October 1989, 2100Z. Theater: Baltic, the archipelago of a neutral country. Crisis with that country. Night, calm sea, haze, visibility 4 km.",
         "At the head of the archipelago lies a naval base. Photograph it, the moored corvette from within 3 km, and come out. The water is shallow: 30 to 45 m in the outer part, less inside.",
         "The country has zoned rules of engagement. In the outer waters, if they find you, they warn you and chase you out with sonar, without firing. In the inner waters they close the area: the entrance mines pass to a shore station that fires them under whoever passes over, and the corvettes fire to damage or sink.",
         "If you surface in the outer waters, they escort you out: the boat is safe, the mission is not.",
         "Rules of engagement: weapons hold. Do not return fire.", "Time available: 2 hours 30.",
-        "Historical note: inspired by the incursions into the Swedish archipelagos (Hårsfjärden, October 1982) and the rules adopted afterwards. Who the intruders were is much disputed. Country, names and units are fictional."};
+        "Historical note: inspired by the incursions into the Swedish archipelagos (Hårsfjärden, October 1982) and the rules adopted afterward. Who the intruders were is much disputed. Country, names and units are fictional."};
     return s;
 }
 
@@ -4246,12 +4245,12 @@ ScenarioMissione pietra_santa(const DatiScenario& d) {
         "Nota storica: ispirata alle pattuglie Holy Stone e alla collisione fra il Gato e il K-19 (15 novembre 1969, Mare di Barents). La costa di Kola e' fuori dal teatro: le 12 miglia sono una zona sul margine sud. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: HOLY STONE PATROL",
-        "15 November 1989, 0400Z, polar night. Theatre: Barents Sea. Peace. Winter has mixed the sea: no layer.",
+        "15 November 1989, 0400Z, polar night. Theater: Barents Sea. Peace. Winter has mixed the sea: no layer.",
         "A Soviet SSBN is heading north to her patrol sector. Get under her tail and record her signature: forty minutes within 4 km.",
         "Stay outside the 12-mile limit. The ASW corvettes ping at random, and a patrol aircraft is up.",
         "The SSBN clears her baffles: now and then she turns and comes back down her wake. If you are on her track at her depth then, you hit her. Never within 500 m.",
         "Rules of engagement: peacetime. Weapons hold.", "Time available: 3 hours.",
-        "Historical note: inspired by the Holy Stone patrols and the collision between Gato and K-19 (15 November 1969, Barents Sea). The Kola coast is outside the theatre: the 12-mile limit is a zone on the southern edge. Names and units are fictional."};
+        "Historical note: inspired by the Holy Stone patrols and the collision between Gato and K-19 (15 November 1969, Barents Sea). The Kola coast is outside the theater: the 12-mile limit is a zone on the southern edge. Names and units are fictional."};
     return s;
 }
 
@@ -4342,7 +4341,7 @@ ScenarioMissione cinquecento_iarde(const DatiScenario& d) {
         "Nota storica: ispirata alla collisione dell'Augusta nell'ottobre 1986. Con chi resta conteso: per i sovietici il K-219 al largo delle Bermuda, per gli autori americani il K-279. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: SSBN TRAIL - EASTERN ATLANTIC",
-        "20 October 1989, 0200Z, night. Theatre: Atlantic, on the edge of the Celtic Shelf. Peace. Autumn sea.",
+        "20 October 1989, 0200Z, night. Theater: Atlantic, on the edge of the Celtic Shelf. Peace. Autumn sea.",
         "A Soviet SSBN is patrolling her sector. The command wants the cleanest possible signature and her patrol pattern.",
         "The signature comes fast from close in: within 2 km it is gold, within 5 km it will do. Inside 500 yards the risk grows, and nobody knows where she will turn. An escort may be about.",
         "Also estimate her course three times, with the TMA on the MATE. Rules of engagement: peacetime. Weapons hold.",
@@ -4506,7 +4505,7 @@ ScenarioMissione ombra_del_boomer(const DatiScenario& d) {
         "Nota storica: ispirata al K-219, lo Yankee che il 3 ottobre 1986, a circa 1090 km dalle Bermuda, emerse dopo un'esplosione in un tubo dei missili; il rimorchio falli' e il battello affondo' il 6 ottobre. Morirono quattro uomini. Secondo i sovietici una collisione con l'USS Augusta; la US Navy e il comandante del K-219 lo hanno sempre negato. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: COMSUBLANT", "TO: USS LOS ANGELES (SSN-688)", "SUBJ: SSBN TRAIL - WESTERN ATLANTIC",
-        "10 October 1989, 0400Z. Theatre: Atlantic, on the abyssal plain. Peace. Autumn sea.",
+        "10 October 1989, 0400Z. Theater: Atlantic, on the abyssal plain. Peace. Autumn sea.",
         "A Soviet SSBN is heading down to her patrol sector. Get in her baffles, hold her and record her without being heard.",
         "Range: beyond 1000 yards. In case of any unusual event on the SSBN, report at once with a situation report and await orders.",
         "Rules of engagement: peacetime. Weapons hold. Time available: 6 hours.",
@@ -4651,8 +4650,8 @@ ScenarioMissione rotta_lunga(const DatiScenario& d) {
         "Nota storica: ispirata all'operazione Atrina (marzo-maggio 1987), con cinque Victor III. Per gli autori russi un trionfo, per le fonti occidentali almeno quattro battelli su cinque furono seguiti. Nessun Alfa vi prese parte: qui l'Alfa ha il ruolo di uno di loro. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: ATRINA",
-        "20 April 1989, 0600Z. Theatre: Atlantic, south-west of the Celtic Shelf. Peace.",
-        "Five attack submarines have sailed together and taken the long way round, around Greenland, to stay off the SOSUS. Now you are in the open Atlantic, on five parallel tracks heading south-west.",
+        "20 April 1989, 0600Z. Theater: Atlantic, southwest of the Celtic Shelf. Peace.",
+        "Five attack submarines have sailed together and taken the long way round, around Greenland, to stay off the SOSUS. Now you are in the open Atlantic, on five parallel tracks heading southwest.",
         "The command wants to know whether NATO finds you again, and whether an American missile boat patrols the sector.",
         "The other four count as much as you do: at least three boats out of five must reach the end with nobody on their tail.",
         "Rules of engagement: peacetime. Weapons hold.", "Time available: 4 hours.",
@@ -4792,6 +4791,13 @@ ScenarioMissione acqua_a_due_gradi(const DatiScenario& d) {
              " picked them up after almost an hour: fifteen men are alive."},
             {"5", {variabile(11, ">", 4800.0)}, 5, " e' arrivato troppo tardi per quasi tutti: cinque uomini sono vivi.",
              " arrived too late for almost all of them: five men are alive."}};
+        // «la nave norvegese e' arrivata»: il participio accordato (prima restava «arrivato», segnalato da D il 14/12/2026)
+        const auto testo_it = [&](const char* resto) {
+            std::string t = std::string(chi_it) + resto;
+            if (nave == 7)
+                if (const auto k = t.find(" e' arrivato "); k != std::string::npos) t.replace(k, 13, " e' arrivata ");
+            return t;
+        };
         for (std::size_t k = 0; k < fasce.size(); ++k) {
             const Fascia& x = fasce[k];
             std::vector<CondizioneScenario> q = {unita_in(nave, "luogo")};
@@ -4801,7 +4807,7 @@ ScenarioMissione acqua_a_due_gradi(const DatiScenario& d) {
             salvati.valore = x.salvati;
             salvati.indice = 40;
             regola(s, "salvati_" + n + "_" + x.id, q,
-                   {imposta(5, "=", x.salvati), salvati, fine(codice, {std::string(chi_it) + x.it, std::string(chi_en) + x.en})});
+                   {imposta(5, "=", x.salvati), salvati, fine(codice, {testo_it(x.it), std::string(chi_en) + x.en})});
         }
     }
     s.obiettivi.push_back(obiettivo_variabile("arrivato", 2, 1, {"Arrivare entro 2 km dal battello in 90 minuti", "Reach 2 km from the boat within 90 minutes"}));
@@ -4835,12 +4841,12 @@ ScenarioMissione acqua_a_due_gradi(const DatiScenario& d) {
         "Nota storica: ispirata alla K-278 Komsomolets, che il 7 aprile 1989 emerse in fiamme a sud-ovest dell'Isola dell'Orso e affondo' circa quattro ore dopo. Le zattere lanciate dagli aerei furono inutilizzabili; il peschereccio Aleksej Chlobystov arrivo' 81 minuti dopo l'affondamento. Si salvarono 27 uomini su 69. Un Orion norvegese guardava; il comando non chiese aiuto alla Norvegia. Qui battello e uomini sono di fantasia; l'Alfa ha il ruolo dei soccorritori."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: NORTHERN FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: RESCUE",
-        "18 April 1989, 0900Z. Theatre: Barents Sea. Peace. Sea state 5, low cloud, water at two degrees.",
+        "18 April 1989, 0900Z. Theater: Barents Sea. Peace. Sea state 5, low cloud, water at two degrees.",
         "An experimental boat has a fire aft and has surfaced on emergency air. Her reactor is shut down, the fire goes on. You are the nearest boat, 60 km to the south.",
         "The ships are far away: a factory trawler has been diverted, but she has a wrong position. Get on scene, close within 5 km and send a situation report: the exact position will gain her an hour.",
         "Two Il-38s are taking off from Kola. A Norwegian aircraft is already over the area.",
         "Rules of engagement: peacetime. Weapons hold. Time available: 4 hours 30.",
-        "Historical note: inspired by K-278 Komsomolets, which on 7 April 1989 surfaced on fire south-west of Bear Island and sank about four hours later. The rafts dropped by the aircraft were unusable; the trawler Aleksey Khlobystov arrived 81 minutes after the sinking. 27 men of 69 survived. A Norwegian Orion was watching; the command did not ask Norway for help. Here the boat and the men are fictional; the Alfa plays the rescuers."};
+        "Historical note: inspired by K-278 Komsomolets, which on 7 April 1989 surfaced on fire southwest of Bear Island and sank about four hours later. The rafts dropped by the aircraft were unusable; the trawler Aleksey Khlobystov arrived 81 minutes after the sinking. 27 men of 69 survived. A Norwegian Orion was watching; the command did not ask Norway for help. Here the boat and the men are fictional; the Alfa plays the rescuers."};
     return s;
 }
 
@@ -4933,7 +4939,7 @@ ScenarioMissione quota_zero(const DatiScenario& d) {
         "Nota storica: ispirata al Tautog e al K-108 (20 giugno 1970, al largo di Petropavlovsk-Kamcatskij). Il sottomarino americano pedinava l'Echo II senza poterne sentire la quota; il K-108 gli urto' la falsa torre, perse un'elica e rientro'. Nessun morto; i due paesi negarono, il fatto usci' nel 1991. Qui l'Alfa ha il ruolo del K-108. Nomi e unita' di fantasia."};
     s.briefing[1] = {
         "MISSION ORDERS", "FM: PACIFIC FLEET HQ", "TO: K-463 (PROJECT 705)", "SUBJ: EXERCISE",
-        "20 June 1989, 0200Z. Theatre: Pacific, south-east of the Kurils. Peace. Summer fog.",
+        "20 June 1989, 0200Z. Theater: Pacific, southeast of the Kurils. Peace. Summer fog.",
         "Attack exercise: one exercise torpedo on the target ship, an old freighter circling 18 km to the east. Weapons inert.",
         "The command suspects an American submarine is trailing the exercise units. If she is there, she is in your baffles: clear your stern, hear her, classify her, report her and drive her off with active sonar. Sonar will give you her bearing, not her depth.",
         "No physical contact. Rules of engagement: peacetime. Time available: 2 hours.",

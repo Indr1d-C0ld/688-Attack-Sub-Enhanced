@@ -6,7 +6,8 @@ libretto, l'AOB, i fanali e la Luna dell'IA, il pedinamento ravvicinato, le armi
 imbarcato, i missili dell'IA, il sonarista senza la parte vera, lo specchio della schiera, i danni ai sensori, il varco
 fra le mine, l'anticipo del siluro (prima, 30/10: la rivalutazione del sonarista, il LOFAR della schiera, le mine viste,
 il VDS delle navi). Stato: bozza, riletta dal runtime il 03/11/2026 sui punti nuovi, confrontati col codice (l'ultima
-revisione completa è del runtime, 27/10/2026). Curatore: kit.*
+revisione completa è del runtime, 27/10/2026). Aggiornamento del 19/11/2026: la perdita dei raggi del sensore per il
+sonarista dell'IA (§2.4). Curatore: kit.*
 
 ## 1. A che serve
 

@@ -1,4 +1,5 @@
 #include "nucleo/periscopi.hpp"
+#include "nucleo/lingua.hpp"
 
 #include "nucleo/meteo.hpp"
 #include "nucleo/onde.hpp"
@@ -107,7 +108,7 @@ ModoVista miglior_notte(const DatiPeriscopio* p, ModoVista m = ModoVista::giorno
 DatiPeriscopio type2_di_riserva() {
     DatiPeriscopio p;
     p.id = "type2";
-    p.nome = "Type 2 (attacco)";
+    p.nome = N_("Type 2 (attacco)");   // come il nome di periscopi.toml: a schermo tr()
     p.ingrandimenti = {1.5, 6.0};
     p.campi_gradi = {32.0, 8.0};
     p.elevazione_max = 74.5;

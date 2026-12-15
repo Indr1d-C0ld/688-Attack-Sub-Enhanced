@@ -8,10 +8,15 @@ Le tabelle che vengono da data/motore non si scrivono a mano: nei capitoli c'è 
 e questo script mette fra i due segni la tabella NOME, rifatta dai dati. Quello che c'era fra i segni si sostituisce;
 il resto del file non si tocca. Rifarlo con gli stessi dati dà gli stessi file.
 
-Uso: manuale.py [--controlla] [--foto] [cartella del manuale] [cartella dei dati]
+Uso: manuale.py [--controlla] [--foto] [--lingua it|en] [cartella del manuale] [cartella dei dati]
   --controlla  non scrive: esce con 1 se qualche tabella non è aggiornata, o se un tasto del codice delle schermate
                manca nell'appendice A (manuale_tasti.py), per le prove
   --foto       prepara prima le foto ridotte dei crediti dell'enciclopedia in figure/foto
+  --lingua en  le tabelle in inglese (docs/traduzione_en/convenzioni.md): i testi fissi dal catalogo
+               (tools/lingua/catalogo.py, T/Tf; i testi dei generatori in tools/lingua/*.tsv), quelli dei dati dai
+               campi _en (bil) o dal catalogo; la cartella predefinita diventa docs/manuale_enhanced_en, le figure che
+               non ci sono si cercano in docs/manuale_enhanced, gli episodi in docs/traduzione_en/episodi_23_en.md
+               (se manca, il dossier 23 italiano). Predefinita: it
 
 Le immagini in gioco delle schede del volume 3 (figure/unita/<voce>_<k>.png) vengono da
 engine/build/anteprima_enciclopedia <dati> --manuale <cartella>, ritagliate a 380x240.
@@ -25,12 +30,15 @@ RADICE = pathlib.Path(__file__).resolve().parents[2]
 # i moduli delle aree (manuale_<area>.py) stanno accanto: anche con python -I (la regressione), che non mette la
 # cartella dello script nel percorso
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+# il catalogo della traduzione (la lingua dei generatori: T, Tf, bil, num), come i moduli fratelli
+sys.path.insert(1, str(RADICE / 'tools' / 'lingua'))
+from catalogo import T, Tf, bil, imposta_lingua, inglese, num  # noqa: E402
 SEGNO = re.compile(r'(<!-- generato: ([a-z0-9_]+) -->\n)(.*?)(<!-- fine: \2 -->)', re.S)
 
 
 def tasti(dati):
     """I tasti predefiniti, coi commenti del file come spiegazione, nell'ordine del file"""
-    righe = ['| Comando | Tasti | Che cosa fa |', '|---|---|---|']
+    righe = [T('| Comando | Tasti | Che cosa fa |'), '|---|---|---|']
     testo = (dati / 'tasti_predefiniti.toml').read_text(encoding='utf-8')
     valori = tomllib.loads(testo)['tasti']
     for linea in testo.splitlines():
@@ -39,14 +47,15 @@ def tasti(dati):
             continue
         v = valori[m[1]]
         v = [v] if isinstance(v, str) else v
-        tasti_ = ', '.join(f'`{t}`' for t in v if t) or '(nessuno)'
-        righe.append(f'| `{m[1]}` | {tasti_} | {accenti(m[2].strip())} |')
+        from manuale_tasti import nome_tasto   # i nomi inglesi dei tasti, in inglese
+        tasti_ = ', '.join(f'`{nome_tasto(t)}`' for t in v if t) or T('(nessuno)')
+        righe.append(f'| `{m[1]}` | {tasti_} | {accenti(T(m[2].strip()))} |')
     return '\n'.join(righe) + '\n'
 
 
 def numero(v, cifre=0):
-    """Numero all'italiana: virgola decimale"""
-    return f'{v:.{cifre}f}'.replace('.', ',')
+    """Numero all'italiana, virgola decimale; in inglese col punto (catalogo.num). Senza separatore delle migliaia"""
+    return num(v, cifre)
 
 
 def scafi(dati):
@@ -55,21 +64,21 @@ def scafi(dati):
     out = []
     for f in sorted((dati / 'scafi').glob('*.toml')):
         s = tomllib.loads(f.read_text(encoding='utf-8'))
-        out.append((f.stem, classi.get(f.stem, {}).get('nome', f.stem), s))
+        out.append((f.stem, T(classi.get(f.stem, {}).get('nome', f.stem)), s))
     return out
 
 
 def scafi_sottomarini(dati):
     """Gli scafi dei sottomarini: dislocamenti, quote, riserva di spinta, intercapedine, squadre"""
-    righe = ['| Classe | Scafo | Dislocamento in emersione / immersione (t) | Collaudo / collasso previsto (m) | '
-             'Riserva di spinta | Intercapedine (m) | Squadre | Compartimenti |',
+    righe = [T('| Classe | Scafo | Dislocamento in emersione / immersione (t) | Collaudo / collasso previsto (m) | '
+               'Riserva di spinta | Intercapedine (m) | Squadre | Compartimenti |'),
              '|---|---|---|---|---|---|---|---|']
     for _, nome, s in scafi(dati):
         sm = s.get('sottomarino')
         if not sm:
             continue
         comp = sum(1 for c in s.get('cella', []) if c['uso'] != 'zavorra')
-        righe.append(f"| {nome} | {sm['scafo']} | {numero(sm['dislocamento_emersione_t'])} / "
+        righe.append(f"| {nome} | {T(sm['scafo'])} | {numero(sm['dislocamento_emersione_t'])} / "
                      f"{numero(sm['dislocamento_immersione_t'])} | {numero(sm['quota_collaudo_m'])} / "
                      f"{numero(sm['quota_collasso_m'])} | {numero(sm['riserva_spinta'], 2)} | "
                      f"{numero(sm['intercapedine_m'], 2)} | {s['nave']['squadre']} | {comp} |")
@@ -78,31 +87,32 @@ def scafi_sottomarini(dati):
 
 def compartimenti_battelli(dati):
     """I compartimenti dello scafo resistente del 688 e dell'Alfa, da prua a poppa; le casse zavorra contate a parte"""
-    righe = ['| Battello | Compartimento | Uso | Da x a x (m) | Permeabilità |', '|---|---|---|---|---|']
+    righe = [T('| Battello | Compartimento | Uso | Da x a x (m) | Permeabilità |'), '|---|---|---|---|---|']
     for stem, nome, s in scafi(dati):
         if stem not in ('los_angeles', 'alfa'):
             continue
         celle = s.get('cella', [])
         for c in sorted((c for c in celle if c['uso'] != 'zavorra'), key=lambda c: -c['x1']):
-            uso = c['uso'] + (f" ({c['deposito']})" if c.get('deposito') else '')
-            righe.append(f"| {nome} | {c['nome']} | {uso} | {numero(c['x1'], 1)} … {numero(c['x0'], 1)} | "
+            uso = T(c['uso']) + (f" ({T(c['deposito'])})" if c.get('deposito') else '')
+            righe.append(f"| {nome} | {T(c['nome'])} | {uso} | {numero(c['x1'], 1)} … {numero(c['x0'], 1)} | "
                          f"{numero(c['permeabilita'], 2)} |")
         casse = sum(1 for c in celle if c['uso'] == 'zavorra')
-        righe.append(f'| {nome} | (casse zavorra) | zavorra | {casse} celle, alle estremità o fra i due scafi | 0,98 |')
+        righe.append(f"| {nome} | {T('(casse zavorra)')} | {T('zavorra')} | "
+                     f"{Tf('{} celle, alle estremità o fra i due scafi', casse)} | {numero(0.98, 2)} |")
     return '\n'.join(righe) + '\n'
 
 
 def scafi_navi(dati):
     """Gli scafi delle navi di superficie: dimensioni, stabilità, controllo danni, trave, celle stagne"""
-    righe = ['| Classe | Tipo | Dislocamento (t) | Lunghezza × larghezza (m) | GM (m) | Squadre | Qualità del CD | '
-             'Resistenza della trave | Celle stagne |',
+    righe = [T('| Classe | Tipo | Dislocamento (t) | Lunghezza × larghezza (m) | GM (m) | Squadre | Qualità del CD | '
+               'Resistenza della trave | Celle stagne |'),
              '|---|---|---|---|---|---|---|---|---|']
     for _, nome, s in scafi(dati):
         n = s['nave']
         if 'sottomarino' in s:
             continue
         celle = s.get('cella', [])
-        righe.append(f"| {nome} | {n['tipo']} | {numero(n['dislocamento_pubblicato_t'])} | "
+        righe.append(f"| {nome} | {T(n['tipo'])} | {numero(n['dislocamento_pubblicato_t'])} | "
                      f"{numero(n['lunghezza_m'], 1)} × {numero(n['larghezza_m'], 1)} | {numero(n['GM_m'], 2)} | "
                      f"{n['squadre']} | {numero(n['qualita_controllo_danni'], 2)} | {numero(n['resistenza_trave'], 2)} | "
                      f"{len(celle)} |")
@@ -116,58 +126,88 @@ def sistemi_navigazione(dati):
     """I sistemi di navigazione per classe (navigazione.toml): deriva dell'inerziale, fonte e confidenza"""
     nav = tomllib.loads((dati / 'navigazione.toml').read_text(encoding='utf-8'))
     classi = tomllib.loads((dati / 'classi.toml').read_text(encoding='utf-8'))
-    righe = ['| Classe | Sistema | Deriva (nm al giorno, 1σ) | Fonte | Confidenza |', '|---|---|---|---|---|']
+    righe = [T('| Classe | Sistema | Deriva (nm al giorno, 1σ) | Fonte | Confidenza |'), '|---|---|---|---|---|']
     for classe, chiave in nav['classi'].items():
         s = nav['sistemi'][chiave]
-        nome = classi.get(classe, {}).get('nome', VARIANTI.get(classe, classe))
-        deriva = numero(s['deriva_nm_giorno'], 2) if s['deriva_nm_giorno'] > 0 else 'la corrente non nota'
-        righe.append(f"| {nome} | {s['nome']} | {deriva} | {s['fonte']} | {s['confidenza']} |")
+        nome = T(classi.get(classe, {}).get('nome', VARIANTI.get(classe, classe)))
+        deriva = numero(s['deriva_nm_giorno'], 2) if s['deriva_nm_giorno'] > 0 else T('la corrente non nota')
+        righe.append(f"| {nome} | {T(s['nome'])} | {deriva} | {T(s['fonte'])} | {T(s['confidenza'])} |")
     return '\n'.join(righe) + '\n'
 
 
 def punti_nave(dati):
     """I punti nave (navigazione.toml): precisione, condizioni, marina, confidenza"""
     nav = tomllib.loads((dati / 'navigazione.toml').read_text(encoding='utf-8'))
-    righe = ['| Punto nave | Precisione (nm, 1σ) | Durata (s) | Condizioni | Marina, dal | Confidenza |',
+    righe = [T('| Punto nave | Precisione (nm, 1σ) | Durata (s) | Condizioni | Marina, dal | Confidenza |'),
              '|---|---|---|---|---|---|']
     for p in nav['punti'].values():
         cond = []
         if p['quota_max_m'] < 1000:
-            cond.append(f"entro {numero(p['quota_max_m'])} m")
+            cond.append(Tf('entro {} m', numero(p['quota_max_m'])))
         if p['velocita_max_kn'] < 1000:
-            cond.append(f"sotto {numero(p['velocita_max_kn'])} kn")
-        cond += [t for k, t in (('albero', 'albero fuori'), ('filo', 'filo galleggiante'), ('emissione', 'emette'),
-                                ('cielo', 'cielo sereno'), ('notte', 'notte o crepuscolo'), ('carta', 'carta')) if p[k]]
+            cond.append(Tf('sotto {} kn', numero(p['velocita_max_kn'])))
+        cond += [t for k, t in (('albero', T('albero fuori')), ('filo', T('filo galleggiante')), ('emissione', T('emette')),
+                                ('cielo', T('cielo sereno')), ('notte', T('notte o crepuscolo')), ('carta', T('carta')))
+                 if p[k]]
         if p['costa_km'] > 0:
-            cond.append(f"entro {numero(p['costa_km'])} km dalla costa")
+            cond.append(Tf('entro {} km dalla costa', numero(p['costa_km'])))
         if p['teatri']:
-            cond.append('teatri: ' + ', '.join(TEATRI.get(x, x) for x in p['teatri']))
+            cond.append(T('teatri:') + ' ' + ', '.join(teatro(x) for x in p['teatri']))
         if p['opzione']:
-            cond.append(f"opzione «{p['opzione']}»")
+            cond.append(Tf('opzione «{}»', p['opzione']))
         prec = numero(p['sigma_min'], 2) + ('' if p['sigma_max'] == p['sigma_min'] else f"-{numero(p['sigma_max'], 2)}")
         if p['per_kn'] > 0:
-            prec += f" + {numero(p['per_kn'], 2)} per nodo d'incertezza"
+            prec += ' + ' + Tf("{} per nodo d'incertezza", numero(p['per_kn'], 2))
         if p['frazione_isobate'] > 0:
-            prec = f"{numero(p['frazione_isobate'], 2)} della spaziatura delle isobate"
-        righe.append(f"| {p['nome']} | {prec} | {numero(p['durata_s'])} | {'; '.join(cond) or '-'} | "
-                     f"{p['marina']}, {numero(p['anno_dal']) if p['anno_dal'] > 0 else 'sempre'} | {p['confidenza']} |")
+            prec = Tf('{} della spaziatura delle isobate', numero(p['frazione_isobate'], 2))
+        righe.append(f"| {T(p['nome'])} | {prec} | {numero(p['durata_s'])} | {'; '.join(cond) or '-'} | "
+                     f"{T(p['marina'])}, {numero(p['anno_dal']) if p['anno_dal'] > 0 else T('sempre')} | {T(p['confidenza'])} |")
     return '\n'.join(righe) + '\n'
 
 
 def teatri_navigazione(dati):
     """Per teatro la latitudine di riferimento e la corrente non nota che la stima accumula (navigazione.toml)"""
     nav = tomllib.loads((dati / 'navigazione.toml').read_text(encoding='utf-8'))
-    righe = ['| Teatro | Latitudine | Corrente non nota (kn) |', '|---|---|---|']
-    for teatro, v in nav['teatri'].items():
-        righe.append(f"| {TEATRI.get(teatro, teatro)} | {numero(v['latitudine'], 1)}° N | {numero(v['corrente_kn'], 1)} |")
+    righe = [T('| Teatro | Latitudine | Corrente non nota (kn) |'), '|---|---|---|']
+    for chiave, v in nav['teatri'].items():
+        righe.append(f"| {teatro(chiave)} | {numero(v['latitudine'], 1)}° N | {numero(v['corrente_kn'], 1)} |")
     return '\n'.join(righe) + '\n'
 
 
 # --- schede delle unita' del volume 3, dall'enciclopedia (data/motore/enciclopedia.toml) ---------------------------
 
 MANUALE = RADICE / 'docs' / 'manuale_enhanced'   # main() la sostituisce con la cartella data
-NAZIONI = {'usa': 'Stati Uniti', 'urss': 'Unione Sovietica', 'uk': 'Regno Unito', 'nato': 'NATO', 'jp': 'Giappone',
-           'entrambe': 'entrambe le parti', 'neutrale': 'neutrale'}
+MANUALE_IT = RADICE / 'docs' / 'manuale_enhanced'
+
+
+def nazione(k):
+    """Il nome della nazione di una voce dell'enciclopedia; una chiave senza nome resta la chiave (in inglese, dal catalogo)"""
+    nomi = {'usa': T('Stati Uniti'), 'urss': T('Unione Sovietica'), 'uk': T('Regno Unito'), 'nato': T('NATO'),
+            'jp': T('Giappone'), 'entrambe': T('entrambe le parti'), 'neutrale': T('neutrale')}
+    return nomi.get(k) or T(k)
+
+
+def figura(*parti):
+    """Una figura del manuale (MANUALE/figure/...), o None. In inglese, se la cartella inglese non l'ha, quella
+    italiana: il link resta ../figure/..., e il PDF inglese prende l'italiana quando manca (B1)"""
+    f = MANUALE.joinpath('figure', *parti)
+    if f.exists():
+        return f
+    if inglese() and (g := MANUALE_IT.joinpath('figure', *parti)).exists():
+        return g
+    return None
+
+
+def en(d, campo, it=None):
+    """Il campo di un dato nella lingua scelta: in italiano d[campo] (o d[it]); in inglese d[campo_en] se c'è, se no
+    il catalogo sul testo italiano"""
+    v = d.get(it or campo, '')
+    if not inglese():
+        return v
+    altro = d.get(campo.removesuffix('_it') + '_en')
+    if isinstance(v, list):
+        return altro if altro else [T(x) for x in v]
+    return altro or (T(v) if isinstance(v, str) else v)
 LARGHEZZA_FOTO = 560
 
 
@@ -214,7 +254,10 @@ GLOSSARIO = [
 
 
 def glossario(t):
-    """Il testo coi termini del glossario e gli accenti veri; i link [..](..) e il codice `..` restano come sono"""
+    """Il testo coi termini del glossario e gli accenti veri; i link [..](..) e il codice `..` restano come sono.
+    Regole dell'italiano: in inglese il testo resta com'e'"""
+    if inglese():
+        return t
     pezzi = re.split(r'(\[[^\]]*\]\([^)]*\)|`[^`]*`)', t)
     out = []
     for p in pezzi:
@@ -228,10 +271,11 @@ def glossario(t):
 
 
 def _riga_scheda(r):
-    gioco = r.get('gioco_testo_it', '')
-    valore = r.get('testo_lat') or r['testo_it']   # il cirillico traslitterato, come nel Museo
-    return (f"| {r['nome_it']} | {valore} | {gioco.replace('nel gioco: ', '') if gioco else '-'} | "
-            f"{r.get('conf', '')} | {r.get('fonte', '')} |")
+    gioco = en(r, 'gioco_testo_it')
+    valore = r.get('testo_lat') or en(r, 'testo_it')   # il cirillico traslitterato, come nel Museo
+    gioco = re.sub(r'^in the game: ', '', gioco) if inglese() else gioco.replace('nel gioco: ', '')
+    return (f"| {en(r, 'nome_it')} | {valore} | {gioco if gioco else '-'} | "
+            f"{T(r.get('conf', ''))} | {en(r, 'fonte')} |")
 
 
 def unita(categorie):
@@ -242,38 +286,40 @@ def unita(categorie):
         scelte = sorted(((k, v) for k, v in voci.items() if v['categoria'] in categorie), key=lambda kv: kv[1]['nome'])
         out = []
         for chiave, v in scelte:
-            out.append(f"### {v.get('nome_lat') or v['nome']}\n")
-            out.append(f"*{v['gruppo']} · {NAZIONI.get(v['nazione'], v['nazione'])}*\n")
-            figure = [f for k in (0, 1) if (f := MANUALE / 'figure' / 'unita' / f'{chiave}_{k}.png').exists() and _immagine_utile(f)]
+            nome_voce = v.get('nome_lat') or en(v, 'nome')
+            out.append(f"### {nome_voce}\n")
+            out.append(f"*{en(v, 'gruppo')} · {nazione(v['nazione'])}*\n")
+            figure = [f for k in (0, 1) if (f := figura('unita', f'{chiave}_{k}.png')) and _immagine_utile(f)]
             for f in figure:
-                out.append(f"![{glossario(v.get('nome_lat') or v['nome'])}](../figure/unita/{f.name})\n")
+                out.append(f"![{glossario(nome_voce)}](../figure/unita/{f.name})\n")
             if v.get('testo_it'):
-                out.append(v['testo_it'] + '\n')
+                out.append(en(v, 'testo_it') + '\n')
             if v.get('uso_it'):
-                out.append(f"**In partita.** {v['uso_it']}\n")
+                out.append(f"**{T('In partita.')}** {en(v, 'uso_it')}\n")
             if v.get('scheda'):
-                out.append('| Dato | Valore | Nel gioco | Confidenza | Fonte |\n|---|---|---|---|---|')
+                out.append(T('| Dato | Valore | Nel gioco | Confidenza | Fonte |') + '\n|---|---|---|---|---|')
                 out.append('\n'.join(_riga_scheda(r) for r in v['scheda']) + '\n')
             rel = {}
             for r in v.get('riferimenti', []):
                 altra = voci.get(r['voce'], {})
-                nome = altra.get('nome_lat') or altra.get('nome') or indice.get(r['voce'], {}).get('nome', r['voce'])
-                rel.setdefault(r['relazione'], []).append(nome)
+                nome = altra.get('nome_lat') or (en(altra, 'nome') if altra.get('nome') else '') or \
+                    T(indice.get(r['voce'], {}).get('nome', r['voce']))
+                rel.setdefault(T(r['relazione']), []).append(nome)
             for relazione, nomi in rel.items():
                 out.append(f"**{relazione[0].upper() + relazione[1:]}:** {', '.join(nomi)}.\n")
             if v.get('armi_tipiche_altre'):
-                out.append(f"**Altre armi tipiche:** {'; '.join(v['armi_tipiche_altre'])}.\n")
+                out.append(f"**{T('Altre armi tipiche:')}** {'; '.join(en(v, 'armi_tipiche_altre'))}.\n")
             if v.get('fonti'):
-                out.append(f"**Fonti:** {'; '.join(v['fonti'])}.\n")
+                out.append(f"**{T('Fonti:')}** {'; '.join(en(v, 'fonti'))}.\n")
             foto = []
             for n, c in enumerate(v.get('crediti', [])):
-                f = MANUALE / 'figure' / 'foto' / f'{chiave}_{n}.jpg'
+                f = figura('foto', f'{chiave}_{n}.jpg')
                 autore = c.get('autore', '').strip()
                 credito = f"[{c['titolo'].removeprefix('File:')}]({c['url']})" + (f", {autore}" if autore else '') + f", {c['licenza']}"
-                if f.exists():
-                    foto.append(f"![{c['titolo'].removeprefix('File:')}](../figure/foto/{f.name})\n\n*Foto: {credito}.*\n")
+                if f:
+                    foto.append(f"![{c['titolo'].removeprefix('File:')}](../figure/foto/{f.name})\n\n*{T('Foto:')} {credito}.*\n")
                 else:
-                    foto.append(f"*Foto: {credito}.*\n")
+                    foto.append(f"*{T('Foto:')} {credito}.*\n")
             out.extend(foto)
         return glossario('\n'.join(out))
     return genera
@@ -286,17 +332,41 @@ LIBRERIA_EPISODI = {'E30': ('LIB-S01', 'Vestfjord'), 'E03': ('LIB-S02', 'Nave mi
                     'E09': ('LIB-S07', 'Tappo'), 'E01': ('LIB-S08', 'Valona'), 'E21': ('LIB-S09', 'Aport'),
                     'E19': ('LIB-S10', 'Il cavo della fregata'), 'E14': ('LIB-S11', 'Tenete il confine'),
                     'E10': ('LIB-S12', 'Il gruppo cacciatore')}
-TEATRI = {'faroe': 'Fær Øer e varco GIUK', 'barents': 'Mare di Barents', 'gibilterra': 'Stretto di Gibilterra',
-          'otranto': "Canale d'Otranto", 'kunashir': 'Curili e Mare di Okhotsk', 'celtica': 'Mar Celtico',
-          'baltico': 'Mar Baltico'}
-VOCI_EPISODIO = {'Dove': 'Dove', 'Unità': 'Unità', 'Fatti': 'Che cosa accadde', 'Noto / conteso': 'Che cosa è certo',
-                 'Esito': 'Esito', 'Perché giocarlo': 'Perché conta'}
+# in inglese la fonte e' la traduzione di B3, con le stesse chiavi del parser (titoli e voci in italiano)
+EPISODI_EN = RADICE / 'docs' / 'traduzione_en' / 'episodi_23_en.md'
+
+
+def teatri():
+    """chiave del teatro del gioco -> il nome per il lettore"""
+    return {'faroe': T('Fær Øer e varco GIUK'), 'barents': T('Mare di Barents'), 'gibilterra': T('Stretto di Gibilterra'),
+            'otranto': T("Canale d'Otranto"), 'kunashir': T('Curili e Mare di Okhotsk'), 'celtica': T('Mar Celtico'),
+            'baltico': T('Mar Baltico')}
+
+
+def teatro(k):
+    return teatri().get(k, k)
+
+
+def voci_episodio():
+    return {'Dove': T('Dove'), 'Unità': T('Unità'), 'Fatti': T('Che cosa accadde'), 'Noto / conteso': T('Che cosa è certo'),
+            'Esito': T('Esito'), 'Perché giocarlo': T('Perché conta')}
+
+
+def titolo_libreria(codice):
+    """Il titolo di una missione della libreria (LIB-S01) nella lingua scelta, dal suo file Lua"""
+    for f in sorted((RADICE / 'data' / 'missioni' / 'libreria').glob(codice.replace('-', '_') + '_*.lua')):
+        m = re.search(r'titolo\s*=\s*\{\s*it\s*=\s*"([^"]*)"\s*,\s*en\s*=\s*"([^"]*)"', f.read_text(encoding='utf-8'))
+        if m:
+            return bil(m[1], m[2])
+    return codice
 
 
 def episodi(dati):
     """Le schede degli episodi (docs/ricerca/23, §2) per il lettore: senza la giocabilità e i rimandi alle classi del
-    gioco, col rimando alla missione della libreria che ne nasce"""
-    testo = (RADICE / 'docs' / 'ricerca' / '23_episodi_guerra_fredda.md').read_text(encoding='utf-8')
+    gioco, col rimando alla missione della libreria che ne nasce. In inglese da EPISODI_EN, se c'e'"""
+    fonte = EPISODI_EN if inglese() and EPISODI_EN.exists() else RADICE / 'docs' / 'ricerca' / '23_episodi_guerra_fredda.md'
+    testo = fonte.read_text(encoding='utf-8')
+    VOCI_EPISODIO = voci_episodio()
     catalogo = testo.split('## 2. Catalogo degli episodi', 1)[1].split('\n## 3.', 1)[0]
     out = []
     for blocco in re.split(r'\n(?=### E\d\d )', catalogo)[1:]:
@@ -311,7 +381,7 @@ def episodi(dati):
                 t = '\n'.join(testo_voce).strip()
                 if voce == 'Dove':   # il teatro del gioco e le note sul riquadro, dopo la freccia
                     t = re.sub(r'\s*→.*', '', t, flags=re.S).rstrip(' ,;')
-                    t = re.sub(r'\*\*`([a-z]+)`\*\*', lambda m: TEATRI.get(m[1], m[1]), t)   # solo i teatri del gioco
+                    t = re.sub(r'\*\*`([a-z]+)`\*\*', lambda m: teatro(m[1]), t)   # solo i teatri del gioco
                     t = t if t.endswith('.') else t + '.'
                 elif voce == 'Unità':   # le classi del gioco, dopo la freccia, fino alle fonti
                     t = re.sub(r'\s*→.*?(?=\s*`\[|$)', '', t, flags=re.S)
@@ -329,23 +399,32 @@ def episodi(dati):
         chiudi()
         if codice in LIBRERIA_EPISODI:
             cod, nome = LIBRERIA_EPISODI[codice]
-            out.append(f'**Nella libreria:** {cod}, {nome} (volume 1, capitolo 11).\n')
+            rif = f'{cod}, {nome}'
+            if inglese():   # i titoli inglesi dai file delle missioni
+                rif = '; '.join(f'{c}, {titolo_libreria(c)}' for c in re.findall(r'LIB-S\d+', rif))
+            out.append(f"**{T('Nella libreria:')}** {rif} ({T('volume 1, capitolo 11')}).\n")
     return glossario('\n'.join(out))
 
 
 # --- gradi, decorazioni e comandanti storici per il volume 3 (carriera.toml, albo_onore_storico.toml) ------------------
 
-MARINE = {'usn': 'US Navy', 'vmf': 'Marina sovietica (VMF)'}
-TIPI_DECORAZIONE = {'personale': 'personale', 'reparto': 'di reparto', 'servizio': 'di servizio', 'distintivo': 'distintivo'}
+def marina(k):
+    return {'usn': T('US Navy'), 'vmf': T('Marina sovietica (VMF)')}.get(k, k)
+
+
+def tipo_decorazione(k):
+    return {'personale': T('personale', contesto='decorazione'), 'reparto': T('di reparto', contesto='decorazione'),
+            'servizio': T('di servizio', contesto='decorazione'), 'distintivo': T('distintivo', contesto='decorazione')
+            }.get(k, k)
 
 
 def gradi(dati):
     """I gradi delle due marine, dal piu' basso (carriera.toml [gradi])"""
     c = tomllib.loads((dati / 'carriera.toml').read_text(encoding='utf-8'))
-    righe = ['| Marina | Sigla | Grado | In italiano | Codice NATO |', '|---|---|---|---|---|']
-    for marina, gg in c['gradi'].items():
+    righe = [T('| Marina | Sigla | Grado | In italiano | Codice NATO |'), '|---|---|---|---|---|']
+    for chiave, gg in c['gradi'].items():
         for g in sorted(gg.values(), key=lambda g: g['ordine']):
-            righe.append(f"| {MARINE.get(marina, marina)} | {g['sigla']} | {g['nome']} | {g['nome_it']} | {g['nato']} |")
+            righe.append(f"| {marina(chiave)} | {g['sigla']} | {g['nome']} | {T(g['nome_it'])} | {g['nato']} |")
     return '\n'.join(righe) + '\n'
 
 
@@ -353,22 +432,26 @@ def decorazioni(dati):
     """Le decorazioni delle due marine in ordine di precedenza, con la medaglia disegnata dal gioco"""
     c = tomllib.loads((dati / 'carriera.toml').read_text(encoding='utf-8'))
     out = []
-    for marina in ('usn', 'vmf'):
-        out.append(f'### {MARINE[marina]}\n')
-        voci = sorted(((k, v) for k, v in c['decorazioni'].items() if v['marina'] == marina), key=lambda kv: kv[1]['precedenza'])
+    for chiave_marina in ('usn', 'vmf'):
+        out.append(f'### {marina(chiave_marina)}\n')
+        voci = sorted(((k, v) for k, v in c['decorazioni'].items() if v['marina'] == chiave_marina),
+                      key=lambda kv: kv[1]['precedenza'])
         for chiave, v in voci:
-            nome = v['nome'] if v['nome'] == v['nome_it'] else f"{v['nome_it']} ({v['nome']})"
+            # in inglese il nome inglese (il campo nome); in italiano anche l'originale, se diverso
+            nome = v['nome'] if v['nome'] == v['nome_it'] or inglese() else f"{v['nome_it']} ({v['nome']})"
             out.append(f"#### {nome}\n")
-            f = MANUALE / 'figure' / 'decorazioni' / f'{chiave}.png'
-            if f.exists():
-                out.append(f'![{v["nome_it"]}](../figure/decorazioni/{f.name})\n')
-            out.append(f"Decorazione {TIPI_DECORAZIONE.get(v['tipo'], v['tipo'])}, precedenza {v['precedenza']}. "
-                       f"Fonte: dossier 13 {v['fonte']} (confidenza {v['confidenza']}).\n")
+            if f := figura('decorazioni', f'{chiave}.png'):
+                out.append(f'![{bil(v["nome_it"], v["nome"])}](../figure/decorazioni/{f.name})\n')
+            out.append(Tf('Decorazione {}, precedenza {}.', tipo_decorazione(v['tipo']), v['precedenza']) + ' ' +
+                       Tf('Fonte: dossier 13 {} (confidenza {}).', T(v['fonte']), T(v['confidenza'])) + '\n')
     return '\n'.join(out)
 
 
 def accenti(t):
-    """Gli accenti scritti con l'apostrofo nei file di dati (piu', perche', e') tornano accenti veri; «un po'» resta"""
+    """Gli accenti scritti con l'apostrofo nei file di dati (piu', perche', e') tornano accenti veri; «un po'» resta.
+    Regola dell'italiano: in inglese il testo resta com'e'"""
+    if inglese():
+        return t
     t = re.sub(r"\b(perch|poich|ben|affinch|giacch)e'", r'\1é', t)
 
     def accento(m):
@@ -384,12 +467,13 @@ def comandanti_storici(dati):
     st = tomllib.loads((dati / 'albo_onore_storico.toml').read_text(encoding='utf-8'))['storici']
     out = []
     for v in sorted(st.values(), key=lambda v: (v['marina'] != 'usn', v['anno'])):
-        chi = f", comandante {v['comandante']}" if v.get('comandante') else ''
+        chi = ', ' + Tf('comandante {}', v['comandante']) if v.get('comandante') else ''
         out.append(f"### {v['anno']}, {v['battello']}\n")
-        out.append(f"*{MARINE.get(v['marina'], v['marina'])}{chi}*\n")
-        out.append(f"**L'impresa.** {accenti(v['impresa_it'])}.\n")
-        out.append(f"**La decorazione.** {accenti(v['decorazione_it'])}.\n")
-        out.append(f"*Fonte: {v['fonte']} (confidenza {v['confidenza']}).*\n")
+        out.append(f"*{marina(v['marina'])}{chi}*\n")
+        impresa = T("L'impresa.")
+        out.append(f"**{impresa}** {bil(accenti(v['impresa_it']), v.get('impresa_en'))}.\n")
+        out.append(f"**{T('La decorazione.')}** {bil(accenti(v['decorazione_it']), v.get('decorazione_en'))}.\n")
+        out.append('*' + Tf('Fonte: {} (confidenza {}).', T(v['fonte']), T(v['confidenza'])) + '*\n')
     return '\n'.join(out)
 
 
@@ -425,26 +509,30 @@ def progetto_in_numeri(dati):
     font = list((dati / 'font').glob('*.fnt'))
     manuale = [f for f in MANUALE.rglob('*.md')]
     parole = sum(len(f.read_text(encoding='utf-8').split()) for f in manuale)
+    def migliaia(n):   # 12.345 in italiano, 12,345 in inglese
+        return f'{n:,}' if inglese() else f'{n:,}'.replace(',', '.')
     righe = [
-        ('Righe di C++ del motore e delle prove', f"{sum(_righe(f) for f in cpp):,}".replace(',', '.'), f'{len(cpp)} file'),
-        ('Righe di Python degli strumenti', f"{sum(_righe(f) for f in py):,}".replace(',', '.'), f'{len(py)} file'),
-        ('Righe di Lua delle missioni', f"{sum(_righe(f) for f in lua):,}".replace(',', '.'), f'{len(lua)} file'),
-        ('Casi di prova automatici', str(prove), 'doctest'),
-        ('Dossier di ricerca', str(len(dossier)), '`docs/ricerca`'),
-        ('Voci dell\'enciclopedia', str(len(enc['voci'])), 'il Museo'),
-        ('Classi di unità', str(len(classi)), '`classi.toml`'),
-        ('Modelli 3D', str(len(list((dati / 'modelli').glob('*.mdl')))), 'dal kit, con le foto'),
-        ('Scafi per la fisica dei danni', str(len(list((dati / 'scafi').glob('*.toml')))), ''),
-        ('Teatri', str(len(teatri)), f'{len(carte)} carte d\'epoca'),
-        ('Missioni originali convertite', str(len(originali)), 'scene, 10 missioni'),
-        ('Missioni della libreria', str(len(libreria)), ''),
-        ('Riconoscimenti (achievement)', str(n_ach), ''),
-        ('Decorazioni', str(len(car['decorazioni'])), 'due marine'),
-        ('Font', str(len(font)), 'l\'originale e quelli delle stazioni'),
-        ('Parole di questo manuale', f"{parole:,}".replace(',', '.'), f'{len(manuale)} file'),
+        (T('Righe di C++ del motore e delle prove'), migliaia(sum(_righe(f) for f in cpp)), Tf('{} file', len(cpp))),
+        (T('Righe di Python degli strumenti'), migliaia(sum(_righe(f) for f in py)), Tf('{} file', len(py))),
+        (T('Righe di Lua delle missioni'), migliaia(sum(_righe(f) for f in lua)), Tf('{} file', len(lua))),
+        (T('Casi di prova automatici'), str(prove), 'doctest'),
+        (T('Dossier di ricerca'), str(len(dossier)), '`docs/ricerca`'),
+        (T("Voci dell'enciclopedia"), str(len(enc['voci'])), T('il Museo')),
+        (T('Classi di unità'), str(len(classi)), '`classi.toml`'),
+        (T('Modelli 3D'), str(len(list((dati / 'modelli').glob('*.mdl')))), T('dal kit, con le foto')),
+        (T('Scafi per la fisica dei danni'), str(len(list((dati / 'scafi').glob('*.toml')))), ''),
+        (T('Teatri'), str(len(teatri)), Tf("{} carte d'epoca", len(carte))),
+        (T('Missioni originali convertite'), str(len(originali)), T('scene, 10 missioni')),
+        (T('Missioni della libreria'), str(len(libreria)), ''),
+        (T('Riconoscimenti (achievement)'), str(n_ach), ''),
+        (T('Decorazioni'), str(len(car['decorazioni'])), T('due marine')),
+        (T('Font'), str(len(font)), T("l'originale e quelli delle stazioni")),
+        (T('Parole di questo manuale'), migliaia(parole), Tf('{} file', len(manuale))),
     ]
-    out = [f"*Contati il {datetime.date.today().strftime('%d/%m/%Y')} da `tools/pipeline/manuale.py`.*\n",
-           '| | Quanti | Note |', '|---|---|---|']
+    oggi = datetime.date.today()
+    data = f"{oggi.strftime('%B')} {oggi.day}, {oggi.year}" if inglese() else oggi.strftime('%d/%m/%Y')
+    out = ['*' + Tf('Contati il {} da `tools/pipeline/manuale.py`.', data) + '*\n',
+           T('| | Quanti | Note |'), '|---|---|---|']
     out += [f'| {a} | {b} | {c} |' for a, b, c in righe]
     return '\n'.join(out) + '\n'
 
@@ -490,12 +578,22 @@ def rifai(testo, dati, controlla=False):
 
 def main():
     # un'opzione sconosciuta (anche --help) mostra l'uso e non tocca il manuale: prima lo rigenerava
-    if any(a.startswith('-') and a not in ('--controlla', '--foto') for a in sys.argv[1:]):
-        print(__doc__.split('Uso:', 1)[1].split('\n\n')[0].join(['Uso:', '']) if 'Uso:' in __doc__ else __doc__)
-        sys.exit(2)
-    argomenti = [a for a in sys.argv[1:] if not a.startswith('--')]
+    lingua, argomenti, args = 'it', [], sys.argv[1:]
+    while args:
+        a = args.pop(0)
+        if a == '--lingua' and args and args[0] in ('it', 'en'):
+            lingua = args.pop(0)
+        elif a.startswith('--lingua=') and a.split('=', 1)[1] in ('it', 'en'):
+            lingua = a.split('=', 1)[1]
+        elif a.startswith('-') and a not in ('--controlla', '--foto'):
+            print(__doc__.split('Uso:', 1)[1].split('\n\n')[0].join(['Uso:', '']) if 'Uso:' in __doc__ else __doc__)
+            sys.exit(2)
+        elif not a.startswith('--'):
+            argomenti.append(a)
+    imposta_lingua(lingua)
     controlla = '--controlla' in sys.argv
-    manuale = pathlib.Path(argomenti[0]) if argomenti else RADICE / 'docs' / 'manuale_enhanced'
+    predefinita = 'manuale_enhanced_en' if lingua == 'en' else 'manuale_enhanced'
+    manuale = pathlib.Path(argomenti[0]) if argomenti else RADICE / 'docs' / predefinita
     dati = pathlib.Path(argomenti[1]) if len(argomenti) > 1 else RADICE / 'data' / 'motore'
     global MANUALE
     MANUALE = manuale

@@ -11,6 +11,7 @@
 #include "grafica/tema_stazioni.hpp"
 #include "nucleo/geometria.hpp"
 #include "replay.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -46,12 +47,7 @@ std::string ore_minuti(double s) {   // le durate lunghe delle cumulate
 }
 
 std::string numero(double v, int decimali = 0) {
-    char b[32];
-    std::snprintf(b, sizeof b, "%.*f", decimali, v);
-    std::string s = b;
-    for (auto& c : s)
-        if (c == '.') c = ',';
-    return s;
+    return num(v, decimali);   // la virgola in italiano, il punto in inglese
 }
 
 std::string maiu(std::string s) {
@@ -77,9 +73,9 @@ void voce(Tela& t, const Font& f, int x, int y, int w, const std::string& etiche
 }
 
 std::string come_scoperti(const std::string& come) {
-    if (come == "avvistato") return "CI HA AVVISTATI";
-    if (come == "fix_radiogoniometria") return "FIX RADIOGONIOMETRICO DOPO UNA TRASMISSIONE";
-    if (come == "ping_subito") return "CI HA TROVATI COL SONAR ATTIVO";
+    if (come == "avvistato") return tr("CI HA AVVISTATI");
+    if (come == "fix_radiogoniometria") return tr("FIX RADIOGONIOMETRICO DOPO UNA TRASMISSIONE");
+    if (come == "ping_subito") return tr("CI HA TROVATI COL SONAR ATTIVO");
     return maiu(come);
 }
 
@@ -168,13 +164,13 @@ void disegna_heatmap(Tela& t, const Font& f, Rettangolo r, const Fondale* fondal
     t.linea_orizzontale(carta.x, carta.x + carta.w - 1, carta.y + carta.h, colori::GRIGIO_SCURO);
     // la legenda: la rampa, il massimo, il lato della cella
     const int yl = carta.y + carta.h + 4;
-    f.scrivi(t, r.x, yl, "POCO", colori::GRIGIO, 1);
-    const int xr = r.x + f.larghezza("POCO ", 1);
+    f.scrivi(t, r.x, yl, tr("POCO"), colori::GRIGIO, 1);
+    const int xr = r.x + f.larghezza(std::string(tr("POCO")) + " ", 1);
     for (int k = 0; k < N_CALORE; ++k) t.rettangolo_pieno(xr + 6 * k, yl, 6, 7, static_cast<std::uint8_t>(CALORE + k));
-    f.scrivi(t, xr + 6 * N_CALORE + 4, yl, "MOLTO", colori::GRIGIO, 1);
-    const std::string mx = h.empty() ? "NESSUN DATO" : "MAX " + orologio(smax);
+    f.scrivi(t, xr + 6 * N_CALORE + 4, yl, tr("MOLTO"), colori::GRIGIO, 1);
+    const std::string mx = h.empty() ? std::string(tr("NESSUN DATO")) : "MAX " + orologio(smax);
     f.scrivi(t, r.x + r.w - f.larghezza(mx, 1), yl, mx, colori::GRIGIO, 1);
-    f.scrivi(t, r.x, yl + RIGA + 1, taglia(f, "CELLE DI " + numero(cella / 1000.0) + " KM, " + sotto, r.w), colori::GRIGIO, 1);
+    f.scrivi(t, r.x, yl + RIGA + 1, taglia(f, trf("CELLE DI {} KM, {}", numero(cella / 1000.0), sotto), r.w), colori::GRIGIO, 1);
 }
 
 // --- la pagina «IMPRESE» (le voci di docs/26 §3 e del secondo giro del 31/10/2026: ghiaccio, notte, coda, mine, ASW
@@ -200,44 +196,44 @@ std::pair<Imprese, Imprese> imprese_di(const S& s, double in_coda_s, double erro
     const int classi = static_cast<int>(s.classi_giuste.size());
     Imprese a, b;
     const auto verde = [](int n) { return n > 0 ? std::uint8_t{colori::VERDE_CHIARO} : std::uint8_t{0}; };
-    a.push_back({"GHIACCIO", "SOTTO LA BANCHISA", cumulate ? ore_minuti(s.sotto_banchisa_s) : orologio(s.sotto_banchisa_s)});
-    a.push_back({"GHIACCIO", "URTI COL GHIACCIO", std::to_string(s.urti_ghiaccio), s.urti_ghiaccio ? std::uint8_t{12} : std::uint8_t{0}});
-    a.push_back({"GHIACCIO", "EMERSIONI NEL GHIACCIO", std::to_string(s.emersioni_ghiaccio)});
-    a.push_back({"GHIACCIO", "AVVISI DELLA CHIGLIA", std::to_string(s.avvisi_chiglia)});
-    a.push_back({"NOTTE", "IDENTIFICATI AI SOLI FANALI", std::to_string(s.visive_notte_fanali), verde(s.visive_notte_fanali)});
-    a.push_back({"NOTTE", "IDENTIFICATI A LUCI SPENTE", std::to_string(s.visive_luci_spente), verde(s.visive_luci_spente)});
-    a.push_back({"NOTTE", "LE TUE LUCI ACCESE", cumulate ? ore_minuti(s.luci_accese_s) : orologio(s.luci_accese_s)});
-    a.push_back({"PEDINAMENTO", cumulate ? "IN CODA PIU' A LUNGO (PRIMATO)" : "IN CODA PIU' A LUNGO", orologio(in_coda_s),
+    a.push_back({tr("GHIACCIO"), tr("SOTTO LA BANCHISA"), cumulate ? ore_minuti(s.sotto_banchisa_s) : orologio(s.sotto_banchisa_s)});
+    a.push_back({tr("GHIACCIO"), tr("URTI COL GHIACCIO"), std::to_string(s.urti_ghiaccio), s.urti_ghiaccio ? std::uint8_t{12} : std::uint8_t{0}});
+    a.push_back({tr("GHIACCIO"), tr("EMERSIONI NEL GHIACCIO"), std::to_string(s.emersioni_ghiaccio)});
+    a.push_back({tr("GHIACCIO"), tr("AVVISI DELLA CHIGLIA"), std::to_string(s.avvisi_chiglia)});
+    a.push_back({tr("NOTTE"), tr("IDENTIFICATI AI SOLI FANALI"), std::to_string(s.visive_notte_fanali), verde(s.visive_notte_fanali)});
+    a.push_back({tr("NOTTE"), tr("IDENTIFICATI A LUCI SPENTE"), std::to_string(s.visive_luci_spente), verde(s.visive_luci_spente)});
+    a.push_back({tr("NOTTE"), tr("LE TUE LUCI ACCESE"), cumulate ? ore_minuti(s.luci_accese_s) : orologio(s.luci_accese_s)});
+    a.push_back({tr("PEDINAMENTO"), cumulate ? tr("IN CODA PIU' A LUNGO (PRIMATO)") : tr("IN CODA PIU' A LUNGO"), orologio(in_coda_s),
                  cumulate && in_coda_s > 0.0 ? std::uint8_t{colori::GIALLO} : std::uint8_t{0}});
-    a.push_back({"PEDINAMENTO", "SOTTOMARINO STRANIERO PIU' VICINO", metri_o_trattino(s.distanza_min_sottomarino_m),
+    a.push_back({tr("PEDINAMENTO"), tr("SOTTOMARINO STRANIERO PIU' VICINO"), metri_o_trattino(s.distanza_min_sottomarino_m),
                  s.distanza_min_sottomarino_m > 0.0 && s.distanza_min_sottomarino_m < 1000.0 ? std::uint8_t{colori::GIALLO} : std::uint8_t{0}});
-    a.push_back({"PEDINAMENTO", "CLASSIFICATI DA UN SOTTOMARINO", std::to_string(s.classificati_da_sottomarini),
+    a.push_back({tr("PEDINAMENTO"), tr("CLASSIFICATI DA UN SOTTOMARINO"), std::to_string(s.classificati_da_sottomarini),
                  s.classificati_da_sottomarini ? std::uint8_t{colori::GIALLO} : std::uint8_t{0}});
-    a.push_back({"SOCCORSO", "UOMINI SALVATI", std::to_string(s.salvati), verde(s.salvati)});
-    a.push_back({"RICONOSCIMENTO", "CLASSI DIVERSE RICONOSCIUTE", std::to_string(classi), verde(classi)});
-    a.push_back({"RICONOSCIMENTO", "A VISTA (GIUSTE / ERRATE)", su(s.visive_giuste, s.visive_errate)});
-    a.push_back({"RICONOSCIMENTO", "TELEMETRO (MISURE, ERRORE)", std::to_string(s.misure_telemetro) + ", " + numero(errore_telemetro_pct, 1) + " %"});
-    a.push_back({"RICONOSCIMENTO", "AOB (OSSERVAZIONI, ERRORE)", std::to_string(s.osservazioni_aob) + ", " + numero(errore_aob_deg, 1) + " GRADI"});
+    a.push_back({tr("SOCCORSO"), tr("UOMINI SALVATI"), std::to_string(s.salvati), verde(s.salvati)});
+    a.push_back({tr("RICONOSCIMENTO"), tr("CLASSI DIVERSE RICONOSCIUTE"), std::to_string(classi), verde(classi)});
+    a.push_back({tr("RICONOSCIMENTO"), tr("A VISTA (GIUSTE / ERRATE)"), su(s.visive_giuste, s.visive_errate)});
+    a.push_back({tr("RICONOSCIMENTO"), tr("TELEMETRO (MISURE, ERRORE)"), std::to_string(s.misure_telemetro) + ", " + numero(errore_telemetro_pct, 1) + " %"});
+    a.push_back({tr("RICONOSCIMENTO"), tr("AOB (OSSERVAZIONI, ERRORE)"), trf("{}, {} GRADI", s.osservazioni_aob, numero(errore_aob_deg, 1))});
     int mine = 0;
     for (const auto& [x, n] : s.mine_per_sensore) mine += n;
-    b.push_back({"MINE", "SCOPERTE", std::to_string(std::max(mine, s.mine_scoperte))});
-    for (const auto& [sensore, n] : s.mine_per_sensore) b.push_back({"MINE", "  CON " + sensore_mine(sensore), std::to_string(n)});
-    b.push_back({"MINE", "ORMEGGIATE / DI FONDO", su(s.mine_ormeggiate, s.mine_di_fondo)});
-    b.push_back({"MINE", "AGGIRATE", std::to_string(s.mine_aggirate), verde(s.mine_aggirate)});
-    b.push_back({"MINE", "ATTRAVERSAMENTI DI UN CAMPO", std::to_string(s.attraversamenti_mine)});
-    b.push_back({"ASW AEREO", "SORVOLI DI ELICOTTERI / AEREI", su(s.sorvoli_elicotteri, s.sorvoli_aerei)});
-    b.push_back({"ASW AEREO", "SILURI AEREI EVITATI", std::to_string(s.siluri_aerei_evitati), verde(s.siluri_aerei_evitati)});
-    b.push_back({"ASW AEREO", "ALLARMI SILURO / EVITATI", su(s.allarmi_siluro, s.siluri_evitati_allarme)});
-    b.push_back({"ARMI E NAVIGAZIONE", "MISSILI LANCIATI / A SEGNO", su(s.missili_lanciati, s.missili_a_segno)});
-    b.push_back({"ARMI E NAVIGAZIONE", "NEUTRALI NELLA SCATOLA", std::to_string(s.neutrali_in_scatola),
+    b.push_back({tr("MINE"), tr("SCOPERTE"), std::to_string(std::max(mine, s.mine_scoperte))});
+    for (const auto& [sensore, n] : s.mine_per_sensore) b.push_back({tr("MINE"), trf("  CON {}", sensore_mine(sensore)), std::to_string(n)});
+    b.push_back({tr("MINE"), tr("ORMEGGIATE / DI FONDO"), su(s.mine_ormeggiate, s.mine_di_fondo)});
+    b.push_back({tr("MINE"), tr("AGGIRATE"), std::to_string(s.mine_aggirate), verde(s.mine_aggirate)});
+    b.push_back({tr("MINE"), tr("ATTRAVERSAMENTI DI UN CAMPO"), std::to_string(s.attraversamenti_mine)});
+    b.push_back({tr("ASW AEREO"), tr("SORVOLI DI ELICOTTERI / AEREI"), su(s.sorvoli_elicotteri, s.sorvoli_aerei)});
+    b.push_back({tr("ASW AEREO"), tr("SILURI AEREI EVITATI"), std::to_string(s.siluri_aerei_evitati), verde(s.siluri_aerei_evitati)});
+    b.push_back({tr("ASW AEREO"), tr("ALLARMI SILURO / EVITATI"), su(s.allarmi_siluro, s.siluri_evitati_allarme)});
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("MISSILI LANCIATI / A SEGNO"), su(s.missili_lanciati, s.missili_a_segno)});
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("NEUTRALI NELLA SCATOLA"), std::to_string(s.neutrali_in_scatola),
                  s.neutrali_in_scatola ? std::uint8_t{12} : std::uint8_t{0}});
-    b.push_back({"ARMI E NAVIGAZIONE", "PUNTI NAVE (ERRORE MEDIO)", std::to_string(s.punti_nave) + ", " + metri_o_trattino(errore_navigazione_m)});
-    b.push_back({"ARMI E NAVIGAZIONE", "PING DELL'ECOSCANDAGLIO", std::to_string(s.ping_ecoscandaglio)});
-    for (const auto& [sensore, n] : s.spazzate_sonar) b.push_back({"ARMI E NAVIGAZIONE", "SPAZZATE DEL " + sensore_mine(sensore), std::to_string(n)});
-    b.push_back({"ARMI E NAVIGAZIONE", "VERIFICHE RADIO / FALSI SCOPERTI", su(s.verifiche_radio, s.non_autentici)});
-    b.push_back({"ARMI E NAVIGAZIONE", "COLLISIONI / SFIORATE", su(s.collisioni, s.quasi_collisioni),
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("PUNTI NAVE (ERRORE MEDIO)"), std::to_string(s.punti_nave) + ", " + metri_o_trattino(errore_navigazione_m)});
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("PING DELL'ECOSCANDAGLIO"), std::to_string(s.ping_ecoscandaglio)});
+    for (const auto& [sensore, n] : s.spazzate_sonar) b.push_back({tr("ARMI E NAVIGAZIONE"), trf("SPAZZATE DEL {}", sensore_mine(sensore)), std::to_string(n)});
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("VERIFICHE RADIO / FALSI SCOPERTI"), su(s.verifiche_radio, s.non_autentici)});
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("COLLISIONI / SFIORATE"), su(s.collisioni, s.quasi_collisioni),
                  s.collisioni ? std::uint8_t{12} : std::uint8_t{0}});
-    b.push_back({"ARMI E NAVIGAZIONE", "COLPI D'ARTIGLIERIA SUBITI", std::to_string(s.colpi_artiglieria),
+    b.push_back({tr("ARMI E NAVIGAZIONE"), tr("COLPI D'ARTIGLIERIA SUBITI"), std::to_string(s.colpi_artiglieria),
                  s.colpi_artiglieria ? std::uint8_t{12} : std::uint8_t{0}});
     return {a, b};
 }
@@ -269,7 +265,7 @@ void disegna_imprese(Tela& t, const Font& targa, const Font& g, const std::strin
     };
     const int meta = (u.w - 4) / 2;
     schermo({u.x, u.y, meta, 424 - u.y}, titolo, destra, v.first);
-    schermo({u.x + meta + 4, u.y, u.w - meta - 4, 424 - u.y}, "MINE, AEREI, ARMI E NAVIGAZIONE", {}, v.second);
+    schermo({u.x + meta + 4, u.y, u.w - meta - 4, 424 - u.y}, tr("MINE, AEREI, ARMI E NAVIGAZIONE"), {}, v.second);
 }
 
 void palette_statistiche(Palette& p) {
@@ -341,15 +337,15 @@ void SchermataStatistiche::palette(Palette& p) const {
 
 void SchermataStatistiche::disegna(Tela& t, const Font& f) const {
     if (pagina_ == 1) {   // le imprese, nella variante C
-        disegna_imprese(t, targa_ ? *targa_ : f, fosforo_ ? *fosforo_ : f, "SALA ANALISI - IMPRESE",
-                        "LA MISSIONE - " + maiu(r_.missione.empty() ? tr_.missione : r_.missione), orologio(r_.durata_s),
+        disegna_imprese(t, targa_ ? *targa_ : f, fosforo_ ? *fosforo_ : f, tr("SALA ANALISI - IMPRESE"),
+                        trf("LA MISSIONE - {}", maiu(r_.missione.empty() ? tr_.missione : r_.missione)), orologio(r_.durata_s),
                         imprese_di(r_, r_.in_coda_s, r_.errore_telemetro_pct, r_.errore_aob_deg, r_.errore_navigazione_medio_m, false), false);
-        lamiera::piede(t, f, 428, "TAB IL REPORT DELLA MISSIONE   ESC O INVIO: INDIETRO",
-                       {{"TAB  REPORT", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+        lamiera::piede(t, f, 428, tr("TAB IL REPORT DELLA MISSIONE   ESC O INVIO: INDIETRO"),
+                       {{"TAB  REPORT", ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
         return;
     }
     t.riempi(colori::NERO);
-    std::string titolo = "STATISTICHE - " + maiu(r_.missione.empty() ? tr_.missione : r_.missione);
+    std::string titolo = trf("STATISTICHE - {}", maiu(r_.missione.empty() ? tr_.missione : r_.missione));
     if (const auto it = tr_.metadati.find("comandante"); it != tr_.metadati.end()) titolo += " - " + maiu(it->second);
     f.scrivi(t, 6, 3, taglia(f, titolo, 380), colori::GIALLO, 1);
     const std::string destra = maiu(r_.classe) + (teatro_.empty() ? "" : "  " + maiu(teatro_)) + "  " + orologio(r_.durata_s);
@@ -358,17 +354,17 @@ void SchermataStatistiche::disegna(Tela& t, const Font& f) const {
     disegna_quota(t, f, {SX, 20, SW, 112});
     disegna_livello(t, f, {SX, 138, SW, 112});
     disegna_armi(t, f, {SX, 256, SW, 118});
-    titolo_riquadro(t, f, {DX, 20, DW, 10}, "DOVE SEI STATO");
+    titolo_riquadro(t, f, {DX, 20, DW, 10}, tr("DOVE SEI STATO"));
     disegna_heatmap(t, f, {DX, 32, DW, 230}, fondale_.get(), vga_, r_.heatmap, CELLA_MISSIONE_M,
-                    numero(r_.distanza_nm, 1) + " MIGLIA PERCORSE");
+                    trf("{} MIGLIA PERCORSE", numero(r_.distanza_nm, 1)));
     disegna_scoperta(t, f, {DX, 268, DW, 106});
     disegna_tempi(t, f, {SX, 380, LARGHEZZA_TELA - 2 * SX, 80});
-    f.scrivi(t, 6, 468, "LIVELLO: PING IN CIANO, TRASMISSIONI IN ROSSO.   TAB: LE IMPRESE.   ESC O INVIO: INDIETRO", colori::GRIGIO, 1);
+    f.scrivi(t, 6, 468, tr("LIVELLO: PING IN CIANO, TRASMISSIONI IN ROSSO.   TAB: LE IMPRESE.   ESC O INVIO: INDIETRO"), colori::GRIGIO, 1);
 }
 
 void SchermataStatistiche::disegna_quota(Tela& t, const Font& f, Rettangolo r) const {
-    titolo_riquadro(t, f, r, "QUOTA NEL TEMPO");
-    const std::string sopra = "MEDIA " + numero(r_.quota_media_m) + " M  MAX " + numero(r_.quota_max_m) + " M";
+    titolo_riquadro(t, f, r, tr("QUOTA NEL TEMPO"));
+    const std::string sopra = trf("MEDIA {} M  MAX {} M", numero(r_.quota_media_m), numero(r_.quota_max_m));
     f.scrivi(t, r.x + r.w - f.larghezza(sopra, 1), r.y, sopra, colori::GRIGIO, 1);
     const Rettangolo g{r.x + 30, r.y + 14, r.w - 32, r.h - 26};
     double massima = 50.0;
@@ -382,7 +378,7 @@ void SchermataStatistiche::disegna_quota(Tela& t, const Font& f, Rettangolo r) c
     for (int y = y_peri0; y <= y_peri1; ++y)
         for (int x = g.x; x < g.x + g.w; ++x)
             if ((x + y) % 2 == 0) t.pixel(x, y, colori::BLU);
-    f.scrivi(t, g.x + 2, y_peri1 + 1, "PERISCOPICA", colori::GRIGIO_SCURO, 1);
+    f.scrivi(t, g.x + 2, y_peri1 + 1, tr("PERISCOPICA"), colori::GRIGIO_SCURO, 1);
     for (double tc : termoclini_)
         if (tc < massima) linea(t, {static_cast<double>(g.x), y_di(tc)}, {static_cast<double>(g.x + g.w - 1), y_di(tc)}, colori::CIANO, 3);
     for (double q : {0.0, massima / 2.0, massima}) {
@@ -396,15 +392,15 @@ void SchermataStatistiche::disegna_quota(Tela& t, const Font& f, Rettangolo r) c
 }
 
 void SchermataStatistiche::disegna_livello(Tela& t, const Font& f, Rettangolo r) const {
-    titolo_riquadro(t, f, r, "LIVELLO IRRADIATO (DB)");
+    titolo_riquadro(t, f, r, tr("LIVELLO IRRADIATO (DB)"));
     const Rettangolo g{r.x + 30, r.y + 14, r.w - 32, r.h - 26};
     const auto& lv = r_.livello_irradiato;
     if (lv.empty()) {
-        f.scrivi(t, g.x, g.y + g.h / 2 - 4, "SENZA LA FIRMA DELLA CLASSE", colori::GRIGIO, 1);
+        f.scrivi(t, g.x, g.y + g.h / 2 - 4, tr("SENZA LA FIRMA DELLA CLASSE"), colori::GRIGIO, 1);
         cornice_grafico(t, g);
         return;
     }
-    const std::string sopra = "MEDIO " + numero(r_.livello_medio_db) + "  MAX " + numero(r_.livello_max_db);
+    const std::string sopra = trf("MEDIO {}  MAX {}", numero(r_.livello_medio_db), numero(r_.livello_max_db));
     f.scrivi(t, r.x + r.w - f.larghezza(sopra, 1), r.y, sopra, colori::GRIGIO, 1);
     double lo = lv.front().second, hi = lo;
     for (const auto& [s, l] : lv) {
@@ -431,30 +427,30 @@ void SchermataStatistiche::disegna_livello(Tela& t, const Font& f, Rettangolo r)
 }
 
 void SchermataStatistiche::disegna_armi(Tela& t, const Font& f, Rettangolo r) const {
-    titolo_riquadro(t, f, r, "ARMI");
-    const std::string sopra = std::to_string(r_.lanci) + (r_.lanci == 1 ? " LANCIO, " : " LANCI, ") + std::to_string(r_.colpi) +
-                              " A SEGNO, " + std::to_string(r_.affondati_ostili) + (r_.affondati_ostili == 1 ? " OSTILE AFFONDATO" : " OSTILI AFFONDATI");
+    titolo_riquadro(t, f, r, tr("ARMI"));
+    const std::string sopra = std::to_string(r_.lanci) + (r_.lanci == 1 ? tr(" LANCIO, ") : tr(" LANCI, ")) + std::to_string(r_.colpi) +
+                              tr(" A SEGNO, ") + std::to_string(r_.affondati_ostili) + (r_.affondati_ostili == 1 ? tr(" OSTILE AFFONDATO") : tr(" OSTILI AFFONDATI"));
     f.scrivi(t, r.x + r.w - f.larghezza(sopra, 1), r.y, taglia(f, sopra, r.w - 40), colori::GRIGIO, 1);
     int y = r.y + 14;
     const int meta = r.x + r.w / 2;
-    f.scrivi(t, r.x, y, "PER CLASSE", colori::BIANCO, 1);
-    f.scrivi(t, meta + 4, y, "PER BERSAGLIO", colori::BIANCO, 1);
+    f.scrivi(t, r.x, y, tr("PER CLASSE"), colori::BIANCO, 1);
+    f.scrivi(t, meta + 4, y, tr("PER BERSAGLIO"), colori::BIANCO, 1);
     y += RIGA + 2;
     int ya = y;
-    if (r_.per_arma.empty()) f.scrivi(t, r.x, ya, "NESSUN LANCIO", colori::GRIGIO, 1);
+    if (r_.per_arma.empty()) f.scrivi(t, r.x, ya, tr("NESSUN LANCIO"), colori::GRIGIO, 1);
     for (const auto& [arma, c] : r_.per_arma) {
         if (ya > r.y + r.h - RIGA) break;
-        voce(t, f, r.x, ya, r.w / 2 - 6, arma.empty() ? std::string("ARMA SCONOSCIUTA") : maiu(arma),
+        voce(t, f, r.x, ya, r.w / 2 - 6, arma.empty() ? std::string(tr("ARMA SCONOSCIUTA")) : maiu(arma),
              std::to_string(c.lanci) + " / " + std::to_string(c.colpi),
              c.colpi ? colori::VERDE_CHIARO : colori::BIANCO);
         ya += RIGA;
     }
     int yb = y;
-    if (r_.per_bersaglio.empty()) f.scrivi(t, meta + 4, yb, "NESSUNO COLPITO", colori::GRIGIO, 1);
+    if (r_.per_bersaglio.empty()) f.scrivi(t, meta + 4, yb, tr("NESSUNO COLPITO"), colori::GRIGIO, 1);
     for (const auto& [id, b] : r_.per_bersaglio) {
         if (yb > r.y + r.h - RIGA) break;
-        voce(t, f, meta + 4, yb, r.w / 2 - 4, maiu(b.classe.empty() ? "UNITA' " + std::to_string(id) : b.classe),
-             (b.affondato ? "AFFONDATO" : std::to_string(b.colpi) + (b.colpi == 1 ? " COLPO" : " COLPI")),
+        voce(t, f, meta + 4, yb, r.w / 2 - 4, maiu(b.classe.empty() ? trf("UNITA' {}", id) : b.classe),
+             (b.affondato ? std::string(tr("AFFONDATO")) : std::to_string(b.colpi) + (b.colpi == 1 ? tr(" COLPO") : tr(" COLPI"))),
              b.affondato ? colori::ROSSO : colori::GIALLO);
         yb += RIGA;
     }
@@ -462,31 +458,31 @@ void SchermataStatistiche::disegna_armi(Tela& t, const Font& f, Rettangolo r) co
 }
 
 void SchermataStatistiche::disegna_scoperta(Tela& t, const Font& f, Rettangolo r) const {
-    titolo_riquadro(t, f, r, "LA PRIMA VOLTA CHE IL NEMICO TI HA TROVATO");
+    titolo_riquadro(t, f, r, tr("LA PRIMA VOLTA CHE IL NEMICO TI HA TROVATO"));
     int y = r.y + 14;
     if (!r_.prima_scoperta) {
-        f.scrivi(t, r.x, y, "MAI: NESSUN AVVISTAMENTO, FIX O PING SUBITO", colori::VERDE_CHIARO, 1);
+        f.scrivi(t, r.x, y, tr("MAI: NESSUN AVVISTAMENTO, FIX O PING SUBITO"), colori::VERDE_CHIARO, 1);
         y += RIGA + 4;
     } else {
         const auto& s = *r_.prima_scoperta;
-        voce(t, f, r.x, y, r.w, "QUANDO", orologio(s.tempo), colori::GIALLO);
-        voce(t, f, r.x, y += RIGA, r.w, "CHI", maiu(s.classe.empty() ? std::string("SCONOSCIUTO") : s.classe), colori::GIALLO);
-        voce(t, f, r.x, y += RIGA, r.w, "COME", taglia(f, come_scoperti(s.come), r.w - 40), colori::GIALLO);
-        voce(t, f, r.x, y += RIGA, r.w, "A CHE DISTANZA",
+        voce(t, f, r.x, y, r.w, tr("QUANDO"), orologio(s.tempo), colori::GIALLO);
+        voce(t, f, r.x, y += RIGA, r.w, tr("CHI"), maiu(s.classe.empty() ? std::string(tr("SCONOSCIUTO")) : s.classe), colori::GIALLO);
+        voce(t, f, r.x, y += RIGA, r.w, tr("COME"), taglia(f, come_scoperti(s.come), r.w - 40), colori::GIALLO);
+        voce(t, f, r.x, y += RIGA, r.w, tr("A CHE DISTANZA"),
              s.distanza_m > 0.0 ? numero(s.distanza_m / 1000.0, 1) + " KM (" + numero(s.distanza_m / MIGLIO, 1) + " NM)" : std::string("-"),
              colori::GIALLO);
         y += RIGA + 4;
     }
-    voce(t, f, r.x, y, r.w, "SCOPERTE NEMICHE IN TUTTO", std::to_string(r_.scoperte_nemiche));
-    voce(t, f, r.x, y += RIGA, r.w, "CONTATTI / CLASSIFICATI", std::to_string(r_.contatti) + " / " + std::to_string(r_.classificati));
-    voce(t, f, r.x, y += RIGA, r.w, "CLASSIFICAZIONI GIUSTE / ERRATE", std::to_string(r_.giuste) + " / " + std::to_string(r_.errate),
+    voce(t, f, r.x, y, r.w, tr("SCOPERTE NEMICHE IN TUTTO"), std::to_string(r_.scoperte_nemiche));
+    voce(t, f, r.x, y += RIGA, r.w, tr("CONTATTI / CLASSIFICATI"), std::to_string(r_.contatti) + " / " + std::to_string(r_.classificati));
+    voce(t, f, r.x, y += RIGA, r.w, tr("CLASSIFICAZIONI GIUSTE / ERRATE"), std::to_string(r_.giuste) + " / " + std::to_string(r_.errate),
          r_.errate ? colori::GIALLO : colori::BIANCO);
     if (r_.tempo_classificazione_s > 0.0)
-        voce(t, f, r.x, y += RIGA, r.w, "TEMPO MEDIO PER CLASSIFICARE", orologio(r_.tempo_classificazione_s));
+        voce(t, f, r.x, y += RIGA, r.w, tr("TEMPO MEDIO PER CLASSIFICARE"), orologio(r_.tempo_classificazione_s));
 }
 
 void SchermataStatistiche::disegna_tempi(Tela& t, const Font& f, Rettangolo r) const {
-    titolo_riquadro(t, f, r, "TEMPI ED ESPOSIZIONI");
+    titolo_riquadro(t, f, r, tr("TEMPI ED ESPOSIZIONI"));
     const int w = (r.w - 24) / 3;
     const auto colonna = [&](int k, const std::vector<std::pair<std::string, std::string>>& v) {
         int y = r.y + 14;
@@ -496,24 +492,24 @@ void SchermataStatistiche::disegna_tempi(Tela& t, const Font& f, Rettangolo r) c
         }
     };
     const double d = r_.durata_s;
-    colonna(0, {{"DURATA", orologio(d)},
-                {"DISTANZA", numero(r_.distanza_nm, 1) + " NM"},
-                {"VELOCITA' MEDIA", numero(r_.velocita_media_kn, 1) + " KN"},
-                {"VELOCITA' MAX", numero(r_.velocita_max_kn, 1) + " KN"},
-                {"CAVITAZIONE", orologio(r_.cavitazione_s)}});
-    colonna(1, {{"IN SUPERFICIE", orologio(r_.superficie_s)},
-                {"A QUOTA PERISCOPICA", orologio(r_.periscopica_s)},
-                {"QUOTA MEDIA", numero(r_.quota_media_m) + " M"},
-                {"QUOTA MAX", numero(r_.quota_max_m) + " M"},
-                {"LIVELLO MEDIO", r_.livello_medio_db > 0.0 ? numero(r_.livello_medio_db) + " DB" : "-"}});
+    colonna(0, {{tr("DURATA"), orologio(d)},
+                {tr("DISTANZA"), numero(r_.distanza_nm, 1) + " NM"},
+                {tr("VELOCITA' MEDIA"), numero(r_.velocita_media_kn, 1) + " KN"},
+                {tr("VELOCITA' MAX"), numero(r_.velocita_max_kn, 1) + " KN"},
+                {tr("CAVITAZIONE"), orologio(r_.cavitazione_s)}});
+    colonna(1, {{tr("IN SUPERFICIE"), orologio(r_.superficie_s)},
+                {tr("A QUOTA PERISCOPICA"), orologio(r_.periscopica_s)},
+                {tr("QUOTA MEDIA"), numero(r_.quota_media_m) + " M"},
+                {tr("QUOTA MAX"), numero(r_.quota_max_m) + " M"},
+                {tr("LIVELLO MEDIO"), r_.livello_medio_db > 0.0 ? numero(r_.livello_medio_db) + " DB" : "-"}});
     int spazzate = 0;   // le spazzate del sonar per mine e ghiaccio (BQS-15, BQS-8, MG-70, MG-24)
     for (const auto& [x, n] : r_.spazzate_sonar) spazzate += n;
-    colonna(2, {{"PERISCOPIO ALZATO", orologio(r_.periscopio_s)},
-                {"ANTENNA ALZATA", orologio(r_.antenna_s)},
-                {"SCHIERA FILATA", orologio(r_.schiera_s)},
-                {"TRASMISSIONI", std::to_string(r_.trasmissioni)},
-                spazzate > 0 ? std::pair<std::string, std::string>{"PING / SPAZZATE SONAR", std::to_string(r_.ping) + " / " + std::to_string(spazzate)}
-                             : std::pair<std::string, std::string>{"PING ATTIVI", std::to_string(r_.ping)}});
+    colonna(2, {{tr("PERISCOPIO ALZATO"), orologio(r_.periscopio_s)},
+                {tr("ANTENNA ALZATA"), orologio(r_.antenna_s)},
+                {tr("SCHIERA FILATA"), orologio(r_.schiera_s)},
+                {tr("TRASMISSIONI"), std::to_string(r_.trasmissioni)},
+                spazzate > 0 ? std::pair<std::string, std::string>{tr("PING / SPAZZATE SONAR"), std::to_string(r_.ping) + " / " + std::to_string(spazzate)}
+                             : std::pair<std::string, std::string>{tr("PING ATTIVI"), std::to_string(r_.ping)}});
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -599,15 +595,15 @@ void SchermataStatisticheCumulate::disegna(Tela& t, const Font& f) const {
     namespace q = quadro;
     const Font& g = fosforo_ ? *fosforo_ : f;
     const bool vuote = s_.missioni == 0;
-    const std::string destra = std::to_string(s_.missioni) + (s_.missioni == 1 ? " MISSIONE" : " MISSIONI");
+    const std::string destra = std::to_string(s_.missioni) + (s_.missioni == 1 ? tr(" MISSIONE") : tr(" MISSIONI"));
     if (pagina_ == 1) {   // le imprese: i totali, e i primati del pedinamento e della distanza
-        disegna_imprese(t, targa_ ? *targa_ : f, g, "SALA ANALISI - IMPRESE", maiu(chi_), destra,
+        disegna_imprese(t, targa_ ? *targa_ : f, g, tr("SALA ANALISI - IMPRESE"), maiu(chi_), destra,
                         imprese_di(s_, s_.in_coda_max_s, s_.errore_telemetro_pct(), s_.errore_aob_deg(), s_.errore_navigazione_m(), true), vuote);
-        lamiera::piede(t, f, 428, "1 STATISTICHE   2 IMPRESE",
-                       {{"TAB  STATISTICHE", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+        lamiera::piede(t, f, 428, tr("1 STATISTICHE   2 IMPRESE"),
+                       {{tr("TAB  STATISTICHE"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
         return;
     }
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - STATISTICHE GLOBALI");
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - STATISTICHE GLOBALI"));
     const Rettangolo a = q::schermo(t, {u.x, u.y, 300, 424 - u.y}, g, taglia_q(g, maiu(chi_), 300 - 30 - largo_q(g, destra)), destra);
     const double d = s_.durata_s;
     const int n = std::max(1, s_.missioni);
@@ -624,43 +620,43 @@ void SchermataStatisticheCumulate::disegna(Tela& t, const Font& f) const {
         else scrivi_q(t, g, a.x + 206, y, taglia_q(g, v, a.w - 210), col ? col : fosforo(6));
         y += 10;
     };
-    sezione("TOTALI");
-    riga("IN MARE", ore_minuti(d));
-    riga("MIGLIA PERCORSE", numero(s_.distanza_nm, 1));
-    riga("IN SUPERFICIE", ore_minuti(s_.superficie_s));
-    riga("A QUOTA PERISCOPICA", ore_minuti(s_.periscopica_s));
-    riga("IN CAVITAZIONE", ore_minuti(s_.cavitazione_s));
-    riga("QUOTA MEDIA", numero(s_.quota_media_m()) + " M");
-    riga("PERISCOPIO / ANTENNA", ore_minuti(s_.periscopio_s) + " / " + ore_minuti(s_.antenna_s));
-    riga("TRASMISSIONI / PING", std::to_string(s_.trasmissioni) + " / " + std::to_string(s_.ping));
-    riga("LANCI / A SEGNO", std::to_string(s_.lanci) + " / " + std::to_string(s_.colpi));
-    riga("OSTILI AFFONDATI", std::to_string(s_.affondati_ostili), s_.affondati_ostili ? std::uint8_t{colori::VERDE_CHIARO} : std::uint8_t{0});
+    sezione(tr("TOTALI"));
+    riga(tr("IN MARE"), ore_minuti(d));
+    riga(tr("MIGLIA PERCORSE"), numero(s_.distanza_nm, 1));
+    riga(tr("IN SUPERFICIE"), ore_minuti(s_.superficie_s));
+    riga(tr("A QUOTA PERISCOPICA"), ore_minuti(s_.periscopica_s));
+    riga(tr("IN CAVITAZIONE"), ore_minuti(s_.cavitazione_s));
+    riga(tr("QUOTA MEDIA"), numero(s_.quota_media_m()) + " M");
+    riga(tr("PERISCOPIO / ANTENNA"), ore_minuti(s_.periscopio_s) + " / " + ore_minuti(s_.antenna_s));
+    riga(tr("TRASMISSIONI / PING"), std::to_string(s_.trasmissioni) + " / " + std::to_string(s_.ping));
+    riga(tr("LANCI / A SEGNO"), std::to_string(s_.lanci) + " / " + std::to_string(s_.colpi));
+    riga(tr("OSTILI AFFONDATI"), std::to_string(s_.affondati_ostili), s_.affondati_ostili ? std::uint8_t{colori::VERDE_CHIARO} : std::uint8_t{0});
     y += 4;
-    sezione("MEDIE PER MISSIONE");
-    riga("DURATA", orologio(d / n));
-    riga("MIGLIA", numero(s_.distanza_nm / n, 1));
-    riga("LANCI", numero(static_cast<double>(s_.lanci) / n, 1));
+    sezione(tr("MEDIE PER MISSIONE"));
+    riga(tr("DURATA"), orologio(d / n));
+    riga(tr("MIGLIA"), numero(s_.distanza_nm / n, 1));
+    riga(tr("LANCI"), numero(static_cast<double>(s_.lanci) / n, 1));
     y += 4;
-    sezione("RILEVAMENTI");
-    riga("MISSIONI IN CUI TI HANNO TROVATO", std::to_string(s_.missioni_scoperti) + " SU " + std::to_string(s_.missioni),
+    sezione(trc("scoperte", "RILEVAMENTI"));
+    riga(tr("MISSIONI IN CUI TI HANNO TROVATO"), trf("{} SU {}", s_.missioni_scoperti, s_.missioni),
          s_.missioni_scoperti ? std::uint8_t{colori::GIALLO} : std::uint8_t{colori::VERDE_CHIARO});
     for (const auto& [come, v] : s_.scoperte_per_modo)
         riga("  " + come_scoperti(come), std::to_string(v.first) + ", " + numero(v.second / std::max(1, v.first) / 1000.0, 1) + " KM");
-    riga("CLASSIFICATI (GIUSTE / ERRATE)", std::to_string(s_.classificati) + " (" + std::to_string(s_.giuste) + " / " + std::to_string(s_.errate) + ")");
-    if (s_.tempo_classificazione_s() > 0.0) riga("TEMPO MEDIO PER CLASSIFICARE", orologio(s_.tempo_classificazione_s()));
+    riga(tr("CLASSIFICATI (GIUSTE / ERRATE)"), std::to_string(s_.classificati) + " (" + std::to_string(s_.giuste) + " / " + std::to_string(s_.errate) + ")");
+    if (s_.tempo_classificazione_s() > 0.0) riga(tr("TEMPO MEDIO PER CLASSIFICARE"), orologio(s_.tempo_classificazione_s()));
     y += 4;
-    sezione("PRIMATI");
-    riga("QUOTA MASSIMA", numero(s_.quota_max_m) + " M", colori::GIALLO);
-    riga("VELOCITA' MASSIMA", numero(s_.velocita_max_kn, 1) + " KN", colori::GIALLO);
-    riga("MISSIONE PIU' LUNGA", orologio(s_.missione_piu_lunga_s), colori::GIALLO);
+    sezione(tr("PRIMATI"));
+    riga(tr("QUOTA MASSIMA"), numero(s_.quota_max_m) + " M", colori::GIALLO);
+    riga(tr("VELOCITA' MASSIMA"), numero(s_.velocita_max_kn, 1) + " KN", colori::GIALLO);
+    riga(tr("MISSIONE PIU' LUNGA"), orologio(s_.missione_piu_lunga_s), colori::GIALLO);
     if (s_.scoperta_piu_lontana_m > 0.0)
-        riga("SCOPERTI PIU' LONTANO / VICINO",
+        riga(tr("SCOPERTI PIU' LONTANO / VICINO"),
              numero(s_.scoperta_piu_lontana_m / 1000.0, 1) + " / " + numero(s_.scoperta_piu_vicina_m / 1000.0, 1) + " KM", colori::GIALLO);
-    if (vuote) scrivi_q(t, g, a.x + 4, a.y + a.h - 12, "I NUMERI ARRIVANO DOPO IL PRIMO DEBRIEFING", fosforo(4));
+    if (vuote) scrivi_q(t, g, a.x + 4, a.y + a.h - 12, tr("I NUMERI ARRIVANO DOPO IL PRIMO DEBRIEFING"), fosforo(4));
     // a destra: la carta del teatro scelto, la scala, poi armi e affondati
-    const std::string quanti = teatri_.empty() ? std::string("-") : "TEATRO " + std::to_string(scelto_ + 1) + "/" + std::to_string(teatri_.size());
+    const std::string quanti = teatri_.empty() ? std::string("-") : trf("TEATRO {}/{}", scelto_ + 1, teatri_.size());
     const Rettangolo b = q::schermo(t, {u.x + 304, u.y, u.w - 304, 424 - u.y}, g,
-                                    teatri_.empty() ? std::string("DOVE SEI STATO") : "DOVE SEI STATO - " + maiu(teatro()), quanti);
+                                    teatri_.empty() ? std::string(tr("DOVE SEI STATO")) : trf("DOVE SEI STATO - {}", maiu(teatro())), quanti);
     carta_ = {b.x + 4, b.y + 4, b.w - 8, 230};
     const auto it = s_.heatmap.find(teatro());
     if (vuote || teatri_.empty()) {   // la griglia spenta e lo stato vuoto
@@ -668,38 +664,38 @@ void SchermataStatisticheCumulate::disegna(Tela& t, const Font& f) const {
             for (int xx = carta_.x; xx < carta_.x + carta_.w; xx += 2) t.pixel(xx, yy, fosforo(1));
         for (int xx = carta_.x; xx < carta_.x + carta_.w; xx += 12)
             for (int yy = carta_.y; yy < carta_.y + carta_.h; yy += 2) t.pixel(xx, yy, fosforo(1));
-        q::stato_vuoto(t, carta_, g, "NESSUNA MISSIONE ANCORA",
-                       {"LA CARTA DEL TEATRO SI COLORA DOVE PORTI", "IL BATTELLO, A CELLE DI 2 KM.", "TAB: GLI ALTRI TEATRI"});
+        q::stato_vuoto(t, carta_, g, tr("NESSUNA MISSIONE ANCORA"),
+                       {tr("LA CARTA DEL TEATRO SI COLORA DOVE PORTI"), tr("IL BATTELLO, A CELLE DI 2 KM."), tr("TAB: GLI ALTRI TEATRI")});
     } else {   // la heatmap di oggi nella carta; la sua legenda la copre la scala del fosforo
         disegna_heatmap(t, f, {carta_.x, carta_.y, carta_.w, carta_.h + 24}, fondale_.get(), vga_, it == s_.heatmap.end() ? Heatmap{} : it->second,
                         CELLA_CUMULATA_M, {});
         t.rettangolo_pieno(b.x, carta_.y + carta_.h + 1, b.w, 24, fosforo(0));
     }
     int yd = carta_.y + carta_.h + 6;
-    scrivi_q(t, g, b.x + 4, yd, "POCO", fosforo(4));
+    scrivi_q(t, g, b.x + 4, yd, tr("POCO"), fosforo(4));
     for (int c = 0; c < 8; ++c)
         t.rettangolo_pieno(b.x + 34 + 12 * c, yd, 11, 7, vuote ? fosforo(1 + c % 2) : static_cast<std::uint8_t>(CALORE + c * 2 + 1));
-    scrivi_q(t, g, b.x + 34 + 12 * 8 + 4, yd, "MOLTO", fosforo(4));
-    if (!vuote) scrivi_q(t, g, b.x + b.w - 4 - largo_q(g, numero(s_.distanza_nm, 1) + " MIGLIA"), yd, numero(s_.distanza_nm, 1) + " MIGLIA", fosforo(5));
+    scrivi_q(t, g, b.x + 34 + 12 * 8 + 4, yd, tr("MOLTO"), fosforo(4));
+    if (!vuote) scrivi_q(t, g, b.x + b.w - 4 - largo_q(g, trf("{} MIGLIA", numero(s_.distanza_nm, 1))), yd, trf("{} MIGLIA", numero(s_.distanza_nm, 1)), fosforo(5));
     yd += 16;
-    yd += q::intestazione(t, b, yd, g, "ARMI (LANCI / A SEGNO)", {150}, {"AFFONDATI"});
+    yd += q::intestazione(t, b, yd, g, tr("ARMI (LANCI / A SEGNO)"), {150}, {tr("AFFONDATI")});
     int ya = yd, yb = yd;
-    if (s_.per_arma.empty()) scrivi_q(t, g, b.x + 4, ya, "NESSUN LANCIO", fosforo(3));
+    if (s_.per_arma.empty()) scrivi_q(t, g, b.x + 4, ya, tr("NESSUN LANCIO"), fosforo(3));
     for (const auto& [arma, c] : s_.per_arma) {
         if (ya + 10 > b.y + b.h) break;
-        scrivi_q(t, g, b.x + 4, ya, taglia_q(g, arma.empty() ? std::string("SCONOSCIUTA") : maiu(arma), 90), fosforo(4));
+        scrivi_q(t, g, b.x + 4, ya, taglia_q(g, arma.empty() ? std::string(tr("SCONOSCIUTA")) : maiu(arma), 90), fosforo(4));
         scrivi_q(t, g, b.x + 96, ya, std::to_string(c.lanci) + " / " + std::to_string(c.colpi), fosforo(6));
         ya += 10;
     }
-    if (s_.affondati_per_classe.empty()) scrivi_q(t, g, b.x + 150, yb, "NESSUNO", fosforo(3));
+    if (s_.affondati_per_classe.empty()) scrivi_q(t, g, b.x + 150, yb, tr("NESSUNO"), fosforo(3));
     for (const auto& [classe, n_aff] : s_.affondati_per_classe) {
         if (yb + 10 > b.y + b.h) break;
         scrivi_q(t, g, b.x + 150, yb, taglia_q(g, maiu(classe), b.w - 180), fosforo(4));
         scrivi_q(t, g, b.x + b.w - 4 - largo_q(g, std::to_string(n_aff)), yb, std::to_string(n_aff), 12);
         yb += 10;
     }
-    lamiera::piede(t, f, 428, "TAB ALTRO TEATRO   CLIC SULLA CARTA: IL TEATRO SEGUENTE   2 IMPRESE",
-                   {{"TAB  ALTRO TEATRO", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+    lamiera::piede(t, f, 428, tr("TAB ALTRO TEATRO   CLIC SULLA CARTA: IL TEATRO SEGUENTE   2 IMPRESE"),
+                   {{tr("TAB  ALTRO TEATRO"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
 }
 
 }  // namespace m688
@@ -710,8 +706,8 @@ namespace m688 {
 
 namespace {
 
-const char* const LINGUETTE[] = {"1 RIEPILOGO", "2 SCOPERTE", "3 ARMI", "4 REAZIONI E TMA", "5 ESPOSIZIONE"};
-const char* const LINGUETTE_BREVI[] = {"1 RIEPILOGO", "2 SCOPERTE", "3 ARMI", "4 REAZIONI", "5 ESPOSIZ."};   // nello schermo stretto
+const char* const LINGUETTE[] = {N_("1 RIEPILOGO"), N_("2 SCOPERTE"), N_("3 ARMI"), N_("4 REAZIONI E TMA"), N_("5 ESPOSIZIONE")};
+const char* const LINGUETTE_BREVI[] = {N_("1 RIEPILOGO"), N_("2 SCOPERTE"), N_("3 ARMI"), N_("4 REAZIONI"), N_("5 ESPOSIZ.")};   // nello schermo stretto
 constexpr int PIEDE_Y = 428;                     // il piede comune: i due tasti a 450-476, larghi 308 da x 8 e 324
 constexpr int RIGA_Q = 11;                       // le righe sul fosforo
 
@@ -726,7 +722,19 @@ std::string km(double m) { return m < 0.0 ? std::string("-") : numero(m / 1000.0
 std::string metri(std::optional<double> m) { return m ? numero(*m) + " M" : std::string("-"); }
 std::string gradi(std::optional<double> g) { return g ? numero(*g) : std::string("-"); }
 // 0x18: la parte del luogo (M7, unita' con schieramento = 'luogo'), una terza parte armata solo nell'Enhanced
-std::string nome_parte(int p) { return p == 0x08 ? "NATO" : p == 0x10 ? "PATTO" : p == 0x18 ? "LUOGO" : "NEUTRALI"; }
+// l'esito di un'arma: in italiano come maiu(nome_esito(e))
+std::string esito_arma(ArmaLanciata::Esito e) {
+    switch (e) {
+        case ArmaLanciata::Esito::a_segno: return tr("A SEGNO");
+        case ArmaLanciata::Esito::uccisione: return tr("UCCISIONE");
+        case ArmaLanciata::Esito::esca: return tr("ESCA");
+        case ArmaLanciata::Esito::mancata: return tr("MANCATA");
+        case ArmaLanciata::Esito::esaurita: return tr("ESAURITA");
+        case ArmaLanciata::Esito::in_corsa: return tr("IN CORSA");
+    }
+    return maiu(nome_esito(e));
+}
+std::string nome_parte(int p) { return p == 0x08 ? "NATO" : p == 0x10 ? tr("PATTO") : p == 0x18 ? tr("LUOGO") : tr("NEUTRALI"); }
 
 }  // namespace
 
@@ -772,7 +780,7 @@ void SchermataStatisticheSandbox::prepara(const Traccia&) {
         colonne_[0] = {6, 230, 360, 490};
         std::vector<const StatParte*> parti;
         for (const auto& [k, v] : s_.parti) parti.push_back(&v);
-        std::vector<std::string> testa{"PER PARTE"};
+        std::vector<std::string> testa{tr("PER PARTE")};
         for (const auto* x : parti) testa.push_back(nome_parte(x->parte));
         p.push_back(titolo(testa));
         const auto voce = [&](const char* etichetta, auto valore) {
@@ -780,21 +788,21 @@ void SchermataStatisticheSandbox::prepara(const Traccia&) {
             for (const auto* x : parti) c.push_back(valore(*x));
             p.push_back(riga(c));
         };
-        voce("UNITA'", [](const StatParte& x) { return std::to_string(x.unita); });
-        voce("PERSE / INFLITTE", [](const StatParte& x) { return std::to_string(x.perse) + " / " + std::to_string(x.inflitte); });
-        voce("SCAMBIO", [](const StatParte& x) { return numero(x.scambio, 1); });
-        voce("SCOPERTE FATTE / SUBITE", [](const StatParte& x) { return std::to_string(x.scoperte) + " / " + std::to_string(x.scoperte_subite); });
-        voce("RITARDO MEDIO DI SCOPERTA", [](const StatParte& x) { return secondi(x.ritardo_medio_s); });
-        voce("DISTANZA MEDIA DI SCOPERTA", [](const StatParte& x) { return km(x.distanza_media_m); });
-        voce("LANCI / A SEGNO", [](const StatParte& x) { return std::to_string(x.lanci) + " / " + std::to_string(x.a_segno); });
-        voce("ESCHE / EFFICACI", [](const StatParte& x) { return std::to_string(x.esche) + " / " + std::to_string(x.esche_efficaci); });
-        voce("SCOPERTA - ALLERTA", [](const StatParte& x) { return secondi(x.reazione_media_s); });
-        voce("SCOPERTA - INGAGGIO", [](const StatParte& x) { return secondi(x.ingaggio_medio_s); });
-        voce("TEMPO ALLA SOLUZIONE", [](const StatParte& x) { return secondi(x.soluzione_media_s); });
-        voce("ERRORE AL LANCIO", [](const StatParte& x) {
+        voce(tr("UNITA'"), [](const StatParte& x) { return std::to_string(x.unita); });
+        voce(tr("PERSE / INFLITTE"), [](const StatParte& x) { return std::to_string(x.perse) + " / " + std::to_string(x.inflitte); });
+        voce(tr("SCAMBIO"), [](const StatParte& x) { return numero(x.scambio, 1); });
+        voce(tr("SCOPERTE FATTE / SUBITE"), [](const StatParte& x) { return std::to_string(x.scoperte) + " / " + std::to_string(x.scoperte_subite); });
+        voce(tr("RITARDO MEDIO DI SCOPERTA"), [](const StatParte& x) { return secondi(x.ritardo_medio_s); });
+        voce(tr("DISTANZA MEDIA DI SCOPERTA"), [](const StatParte& x) { return km(x.distanza_media_m); });
+        voce(tr("LANCI / A SEGNO"), [](const StatParte& x) { return std::to_string(x.lanci) + " / " + std::to_string(x.a_segno); });
+        voce(tr("ESCHE / EFFICACI"), [](const StatParte& x) { return std::to_string(x.esche) + " / " + std::to_string(x.esche_efficaci); });
+        voce(tr("SCOPERTA - ALLERTA"), [](const StatParte& x) { return secondi(x.reazione_media_s); });
+        voce(tr("SCOPERTA - INGAGGIO"), [](const StatParte& x) { return secondi(x.ingaggio_medio_s); });
+        voce(tr("TEMPO ALLA SOLUZIONE"), [](const StatParte& x) { return secondi(x.soluzione_media_s); });
+        voce(tr("ERRORE AL LANCIO"), [](const StatParte& x) {
             return x.errore_lancio_medio_m < 0.0 ? std::string("-") : numero(x.errore_lancio_medio_m) + " M";
         });
-        p.push_back(titolo({"PK PER ARMA (A SEGNO / LANCIATE)"}));
+        p.push_back(titolo({tr("PK PER ARMA (A SEGNO / LANCIATE)")}));
         std::map<std::string, std::vector<std::string>> pk;
         for (std::size_t k = 0; k < parti.size(); ++k)
             for (const auto& [arma, v] : parti[k]->pk) {
@@ -807,13 +815,13 @@ void SchermataStatisticheSandbox::prepara(const Traccia&) {
             cel.insert(cel.end(), c.begin(), c.end());
             p.push_back(riga(cel));
         }
-        if (!s_.complete) p.push_back(riga({"TRACCIA SENZA I FATTI DELL'IA: STATISTICHE PARZIALI"}, -1.0, colori::GIALLO));
+        if (!s_.complete) p.push_back(riga({tr("TRACCIA SENZA I FATTI DELL'IA: STATISTICHE PARZIALI")}, -1.0, colori::GIALLO));
     }
     // 2. catene di scoperta, in ordine di contatto
     {
         auto& p = pagine_[1];
         colonne_[1] = {6, 120, 234, 312, 362, 412, 462, 530, 584};
-        p.push_back(titolo({"OSSERVATORE", "BERSAGLIO", "SENSORE", "POSS.", "CONT.", "SOLIDO", "CLASS.", "DIST.", "RITARDO"}));
+        p.push_back(titolo({tr("OSSERVATORE"), tr("BERSAGLIO"), tr("SENSORE"), "POSS.", "CONT.", tr("SOLIDO"), "CLASS.", "DIST.", tr("RITARDO")}));
         auto v = s_.catene;
         std::sort(v.begin(), v.end(), [](const CatenaScoperta& a, const CatenaScoperta& b) { return a.t_contatto < b.t_contatto; });
         for (const auto& c : v)
@@ -826,40 +834,40 @@ void SchermataStatisticheSandbox::prepara(const Traccia&) {
     {
         auto& p = pagine_[2];
         colonne_[2] = {6, 92, 206, 320, 372, 424, 476, 548};
-        p.push_back(titolo({"ARMA", "LANCIATORE", "BERSAGLIO", "LANCIO", "DURATA", "FILO", "ESITO", "VITTIMA"}));
+        p.push_back(titolo({tr("ARMA"), tr("LANCIATORE"), tr("BERSAGLIO"), tr("LANCIO"), trc("arma", "DURATA"), tr("FILO"), tr("ESITO"), tr("VITTIMA")}));
         for (const auto& a : s_.armi) {
             const bool colpo = a.esito == ArmaLanciata::Esito::a_segno || a.esito == ArmaLanciata::Esito::uccisione;
             p.push_back(riga({maiu(a.classe), nome(a.lanciatore), nome(a.bersaglio), tempo_breve(a.t_lancio), secondi(a.durata_s),
-                              secondi(a.filo_s), maiu(nome_esito(a.esito)), a.vittima >= 0 ? nome(a.vittima) : "-"},
+                              secondi(a.filo_s), esito_arma(a.esito), a.vittima >= 0 ? nome(a.vittima) : "-"},
                              a.t_lancio, colpo ? colori::ROSSO : colori::BIANCO));
         }
-        if (s_.armi.empty()) p.push_back(riga({"NESSUN LANCIO"}, -1.0, colori::GRIGIO));
+        if (s_.armi.empty()) p.push_back(riga({tr("NESSUN LANCIO")}, -1.0, colori::GRIGIO));
     }
     // 4. reazioni e TMA
     {
         auto& p = pagine_[3];
         colonne_[3] = {6, 120, 234, 300, 366, 432, 498, 564};
-        p.push_back(titolo({"UNITA'", "SU", "SCOP.", "ALLERTA", "INGAGGIO", "LANCIO", "MINACCIA", "EVASIONE"}));
+        p.push_back(titolo({trc("colonna", "UNITA'"), tr("SU"), tr("SCOP."), tr("ALLERTA"), tr("INGAGGIO"), tr("LANCIO"), tr("MINACCIA"), tr("EVASIONE")}));
         for (const auto& r : s_.reazioni)
             p.push_back(riga({nome(r.unita), nome(r.su), tempo_breve(r.t_scoperta), secondi(r.allerta_s), secondi(r.ingaggio_s), secondi(r.lancio_s),
                               tempo_breve(r.minaccia_t), secondi(r.evasione_s)},
                              r.t_scoperta));
         p.push_back(riga({""}));
-        p.push_back(titolo({"UNITA'", "BERSAGLIO", "GAMBE", "SOLUZ.", "E. DIST.", "E. ROTTA", "E. VEL.", "RINUNCIA"}));
+        p.push_back(titolo({trc("colonna", "UNITA'"), tr("BERSAGLIO"), tr("GAMBE"), tr("SOLUZ."), tr("E. DIST."), tr("E. ROTTA"), tr("E. VEL."), tr("RINUNCIA")}));
         for (const auto& m : s_.tma)
             p.push_back(riga({nome(m.unita), nome(m.bersaglio), std::to_string(m.gambe), secondi(m.soluzione_s), metri(m.errore_distanza_m),
-                              gradi(m.errore_rotta_gradi), gradi(m.errore_velocita_kn), m.rinuncia ? "SI" : "NO"}));
+                              gradi(m.errore_rotta_gradi), gradi(m.errore_velocita_kn), m.rinuncia ? tr("SI") : "NO"}));
     }
     // 5. esposizione e navigazione
     {
         auto& p = pagine_[4];
         colonne_[4] = {6, 130, 205, 280, 355, 430, 475, 530, 575};
-        p.push_back(titolo({"UNITA'", "PERISCOPIO", "ANTENNA", "SCHIERA", "RADAR", "PING", "SONAR", "RADIO", "CONTRO"}));
+        p.push_back(titolo({trc("colonna", "UNITA'"), tr("PERISCOPIO"), tr("ANTENNA"), tr("SCHIERA"), "RADAR", "PING", "SONAR", "RADIO", tr("CONTRO")}));
         for (const auto& e : s_.esposizione)
             p.push_back(riga({nome(e.unita), secondi(e.periscopio_s), secondi(e.antenna_s), secondi(e.schiera_s), secondi(e.radar_s), std::to_string(e.ping),
                               std::to_string(e.sonar), std::to_string(e.radio), std::to_string(e.contro_scoperte)}));
         p.push_back(riga({""}));
-        p.push_back(titolo({"UNITA'", "ERRORE MEDIO", "ERRORE MASSIMO", "PUNTI NAVE", "MANCATI"}));
+        p.push_back(titolo({trc("colonna", "UNITA'"), tr("ERRORE MEDIO"), tr("ERRORE MASSIMO"), tr("PUNTI NAVE"), tr("MANCATI")}));
         for (const auto& n : s_.navigazione)
             p.push_back(riga({nome(n.unita), numero(n.errore_medio_m) + " M", numero(n.errore_max_m) + " M", std::to_string(n.punti_nave),
                               std::to_string(n.punti_mancati)}));
@@ -909,7 +917,7 @@ void SchermataStatisticheSandbox::disegna(Tela& t, const Font& f) const {
     // schermo per la tabella (nel riepilogo stretto, coi numeri in figura nel secondo schermo) e il piede comune
     namespace q = quadro;
     const Font& g = fosforo_ ? *fosforo_ : f;
-    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - STATISTICHE DELLA SANDBOX");
+    const Rettangolo u = q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - STATISTICHE DELLA SANDBOX"));
     const bool riepilogo = pagina_ == 0;
     const int largo_schermo = riepilogo ? 384 : u.w;
     const std::string titolo = maiu(missione_.empty() ? std::string("SANDBOX") : missione_);
@@ -920,7 +928,7 @@ void SchermataStatisticheSandbox::disegna(Tela& t, const Font& f) const {
     int y = a.y + 2;
     {
         std::vector<std::string> nomi;
-        for (int k = 0; k < PAGINE; ++k) nomi.emplace_back(riepilogo ? LINGUETTE_BREVI[k] : LINGUETTE[k]);
+        for (int k = 0; k < PAGINE; ++k) nomi.emplace_back(tr(riepilogo ? LINGUETTE_BREVI[k] : LINGUETTE[k]));
         linguette_.clear();
         int x = a.x + 2;   // come quadro::linguette
         for (const auto& n : nomi) {
@@ -977,9 +985,9 @@ void SchermataStatisticheSandbox::disegna(Tela& t, const Font& f) const {
     }
     if (scorri_ > 0) scrivi_q(t, g, a.x + a.w - 10, a.y + 2, "^", fosforo(7));
     if (scorri_ + visibili_ < static_cast<int>(righe_p.size())) scrivi_q(t, g, a.x + a.w - 10, fine - g.righe(), "V", fosforo(7));
-    if (riepilogo) disegna_figura(t, g, q::schermo(t, {u.x + 388, u.y, u.w - 388, PIEDE_Y - 4 - u.y}, g, "IN FIGURA"));
-    lamiera::piede(t, f, PIEDE_Y, "TAB PAGINA   FRECCE SCORRONO   CLIC SU UNA RIGA: IL REPLAY DA LI'",
-                   {{"TAB  PAGINA SEGUENTE", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+    if (riepilogo) disegna_figura(t, g, q::schermo(t, {u.x + 388, u.y, u.w - 388, PIEDE_Y - 4 - u.y}, g, tr("IN FIGURA")));
+    lamiera::piede(t, f, PIEDE_Y, tr("TAB PAGINA   FRECCE SCORRONO   CLIC SU UNA RIGA: IL REPLAY DA LI'"),
+                   {{tr("TAB  PAGINA SEGUENTE"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
 }
 
 void SchermataStatisticheSandbox::disegna_figura(Tela& t, const Font& g, Rettangolo b) const {
@@ -989,7 +997,7 @@ void SchermataStatisticheSandbox::disegna_figura(Tela& t, const Font& g, Rettang
     int y = b.y + 4;
     const int x0 = b.x + 52, w0 = b.w - 52 - 28;   // le barre: dopo il nome della parte, col numero in fondo
     // le scoperte fatte (piene) e subite (spente), in scala comune
-    y += q::intestazione(t, b, y, g, "SCOPERTE FATTE E SUBITE");
+    y += q::intestazione(t, b, y, g, tr("SCOPERTE FATTE E SUBITE"));
     int massimo = 1;
     for (const auto* p : parti) massimo = std::max({massimo, p->scoperte, p->scoperte_subite});
     const auto barra = [&](int yy, int n, int scala, std::uint8_t c) {
@@ -1004,34 +1012,34 @@ void SchermataStatisticheSandbox::disegna_figura(Tela& t, const Font& g, Rettang
         y += 26;
     }
     t.rettangolo_pieno(b.x + 4, y, 10, 6, fosforo(6));
-    scrivi_q(t, g, b.x + 18, y, "FATTE", fosforo(4));
+    scrivi_q(t, g, b.x + 18, y, tr("FATTE"), fosforo(4));
     t.rettangolo_pieno(b.x + 74, y, 10, 6, fosforo(3));
-    scrivi_q(t, g, b.x + 88, y, "SUBITE", fosforo(4));
+    scrivi_q(t, g, b.x + 88, y, tr("SUBITE"), fosforo(4));
     y += 20;
     // i lanci e le esche, a parole
-    y += q::intestazione(t, b, y, g, "LANCI E ESCHE");
+    y += q::intestazione(t, b, y, g, tr("LANCI E ESCHE"));
     for (const auto* p : parti) {
         if (y + RIGA_Q > b.y + b.h) break;
         std::string s = nome_parte(p->parte) + ": ";
-        s += p->lanci ? std::to_string(p->lanci) + (p->lanci == 1 ? " LANCIO, " : " LANCI, ") + std::to_string(p->a_segno) + " A SEGNO"
-                      : std::string("NESSUN LANCIO");
-        if (p->esche) s += ", " + std::to_string(p->esche) + (p->esche == 1 ? " ESCA" : " ESCHE");
+        s += p->lanci ? std::to_string(p->lanci) + (p->lanci == 1 ? tr(" LANCIO, ") : tr(" LANCI, ")) + std::to_string(p->a_segno) + tr(" A SEGNO")
+                      : std::string(tr("NESSUN LANCIO"));
+        if (p->esche) s += ", " + std::to_string(p->esche) + (p->esche == 1 ? tr(" ESCA") : tr(" ESCHE"));
         scrivi_q(t, g, b.x + 4, y, taglia_q(g, s, b.w - 8), fosforo(6));
         y += RIGA_Q;
     }
     y += 10;
     // i tempi medi di reazione per parte, in scala comune (almeno 60 s)
-    y += q::intestazione(t, b, y, g, "TEMPI MEDI DALLA SCOPERTA (S)");
+    y += q::intestazione(t, b, y, g, tr("TEMPI MEDI DALLA SCOPERTA (S)"));
     double scala = 60.0;
     for (const auto* p : parti) scala = std::max({scala, p->reazione_media_s, p->soluzione_media_s, p->ingaggio_medio_s});
     for (const auto* p : parti) {
         if (y + 4 * 12 > b.y + b.h) break;
         scrivi_q(t, g, b.x + 4, y, nome_parte(p->parte), fosforo(5));
         y += 11;
-        const struct { const char* n; double s; } tempi[] = {{"ALLERTA", p->reazione_media_s}, {"SOLUZIONE", p->soluzione_media_s},
-                                                             {"INGAGGIO", p->ingaggio_medio_s}};
+        const struct { const char* n; double s; } tempi[] = {{N_("ALLERTA"), p->reazione_media_s}, {N_("SOLUZIONE"), p->soluzione_media_s},
+                                                             {N_("INGAGGIO"), p->ingaggio_medio_s}};
         for (const auto& x : tempi) {
-            scrivi_q(t, g, b.x + 10, y, x.n, fosforo(4));
+            scrivi_q(t, g, b.x + 10, y, tr(x.n), fosforo(4));
             if (x.s < 0.0) {
                 scrivi_q(t, g, b.x + 70, y, "-", fosforo(3));
             } else {
@@ -1043,7 +1051,7 @@ void SchermataStatisticheSandbox::disegna_figura(Tela& t, const Font& g, Rettang
         }
         y += 4;
     }
-    if (parti.empty()) scrivi_q(t, g, b.x + 4, y, "NESSUNA PARTE IN GIOCO", fosforo(3));
+    if (parti.empty()) scrivi_q(t, g, b.x + 4, y, tr("NESSUNA PARTE IN GIOCO"), fosforo(3));
 }
 
 }  // namespace m688

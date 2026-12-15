@@ -12,7 +12,7 @@ return {
   { id = "ROTTA", dopo_s = 60, precedenza = "priority", da = "CTF 74", oggetto = "BOOMER TRANSIT",
     classifica = "SECRET",
     testo = { it = "INTELLIGENCE: IL TYPHOON LASCIA IL BASTIONE DEL MARE DI OCHOTSK E PUNTA AL PACIFICO PER LO STRETTO DI EKATERINA, FRA KUNASHIR E ITURUP. E' IL PASSO.",
-              en = "INTELLIGENCE: THE TYPHOON IS LEAVING THE SEA OF OKHOTSK BASTION FOR THE PACIFIC THROUGH THE EKATERINA STRAIT, BETWEEN KUNASHIR AND ITURUP. THAT IS THE PASS." } },
+              en = "INTELLIGENCE: THE TYPHOON IS LEAVING THE SEA OF OKHOTSK BASTION FOR THE PACIFIC THROUGH THE YEKATERINA STRAIT, BETWEEN KUNASHIR AND ITURUP. THAT IS THE PASS." } },
   { id = "LAMPS1", dopo_s = 300, precedenza = "immediate", da = "CTF 74", oggetto = "BOOMER POSIT",
     classifica = "SECRET",
     testo = { it = "LAMPS: SOTTOMARINO LANCIAMISSILI CLASSE TYPHOON PRESO CON LE BOE A SUD DEL PASSO. DATO INCERTO.",
@@ -31,7 +31,7 @@ return {
   { id = "METEO", dopo_s = 1200, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX KURILS",
     classifica = "UNCLASSIFIED",
     testo = { it = "CURILI MERIDIONALI: VENTO DA NORD-OVEST 25 NODI, MARE 5, NEBBIA A BANCHI. STRATO TERMICO A 60 METRI.",
-              en = "SOUTHERN KURILS: WIND NORTHWEST 25 KNOTS, SEA STATE 5, PATCHY FOG. LAYER AT 200 FEET." } },
+              en = "SOUTHERN KURILS: WIND NORTHWEST 25 KNOTS, SEA STATE 5, PATCHY FOG. LAYER AT 60 METERS." } },
   -- legati agli eventi (E6): vanno in onda la prima volta che la condizione e' vera
   { id = "AFFONDATO", se = { unita_fuori = { 2 } }, precedenza = "immediate", da = "CTF 74", oggetto = "BOOMER DOWN",
     classifica = "SECRET",

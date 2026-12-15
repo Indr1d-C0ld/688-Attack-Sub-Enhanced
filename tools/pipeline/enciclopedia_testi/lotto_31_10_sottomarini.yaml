@@ -51,24 +51,25 @@ sottomarino.victor1:
 
 sottomarino.delta3:
   it: >-
-    Il Progetto 667BDR «Kal'mar», Delta III per la NATO, è un sottomarino lanciamissili balistici sovietico lungo circa
-    156 metri, da 13.700 tonnellate in immersione. Dietro la vela, che porta i timoni orizzontali, la gobba dei silos
-    custodisce 16 missili SS-N-18; due reattori VM-4S muovono due eliche a 5 pale, disegnate per un rumore più basso, e
-    in immersione arriva a 24 nodi. Il sonar è l'MGK-400 «Rubikon», tranne su un battello che conserva il vecchio
-    MGK-100 «Kerch»; la sua boa «Paravan» serve a ricevere le comunicazioni ELF e non è un sonar. Negli studi di
-    Miasnikov sta fra 125 e 130 dB a circa 4 nodi: meno dei Delta I e II, più del Delta IV. Con missili di portata
-    intercontinentale non ha bisogno di uscire in oceano: come gli altri SSBN sovietici, in guerra avrebbe atteso nei
-    «bastioni» del Barents e dell'Artico o del Mare di Ochotsk, difeso da sottomarini d'attacco, navi, aerei e mine.
+    Il Progetto 667BDR «Kal'mar», Delta III per la NATO, è un sottomarino lanciamissili balistici sovietico lungo
+    circa 156 metri, da 13.700 tonnellate in immersione. Dietro la vela, che porta i timoni orizzontali, la gobba dei
+    silos custodisce 16 missili SS-N-18; due reattori VM-4S muovono due eliche a 5 pale, disegnate per un rumore più
+    basso, e in immersione arriva a 24 nodi. Il sonar è l'MGK-400 «Rubikon», tranne su un battello che conserva il
+    vecchio MGK-100 «Kerch»; la sua boa rimorchiata «Paravan» serve a ricevere le comunicazioni radio, con ogni
+    probabilità in VLF (per l'ELF c'è un'antenna rimorchiata a parte), e non è un sonar. Negli studi di Miasnikov sta
+    fra 125 e 130 dB a circa 4 nodi: meno dei Delta I e II, più del Delta IV. Con missili di portata intercontinentale
+    non ha bisogno di uscire in oceano: come gli altri SSBN sovietici, in guerra avrebbe atteso nei «bastioni» del
+    Barents e dell'Artico o del Mare di Ochotsk, difeso da sottomarini d'attacco, navi, aerei e mine.
   en: >-
     Project 667BDR «Kal'mar», NATO's Delta III, is a Soviet ballistic-missile submarine about 156 metres long,
     displacing 13,700 tonnes submerged. Behind the sail, which carries the diving planes, the hump of the silos holds
     16 SS-N-18 missiles; two VM-4S reactors drive two 5-blade propellers designed for lower noise, and submerged it
     reaches 24 knots. Its sonar is the MGK-400 «Rubikon», except on one boat that keeps the old MGK-100 «Kerch»; its
-    «Paravan» buoy is for receiving ELF communications and is not a sonar. In Miasnikov's studies it lies between 125
-    and 130 dB at about 4 knots: less than the Delta I and II, more than the Delta IV. With intercontinental-range
-    missiles it has no need to go out into the ocean: like the other Soviet SSBNs, in wartime it would have waited in
-    the «bastions» of the Barents and the Arctic or of the Sea of Okhotsk, guarded by attack submarines, ships,
-    aircraft and mines.
+    «Paravan» towed buoy is for receiving radio traffic, most probably on VLF (ELF has a separate towed antenna), and
+    is not a sonar. In Miasnikov's studies it lies between 125 and 130 dB at about 4 knots: less than the Delta I and
+    II, more than the Delta IV. With intercontinental-range missiles it has no need to go out into the ocean: like the
+    other Soviet SSBNs, in wartime it would have waited in the «bastions» of the Barents and the Arctic or of the Sea
+    of Okhotsk, guarded by attack submarines, ships, aircraft and mines.
   uso_it: >-
     A velocità silenziosa fa circa 127 dB, quanto l'Alfa e un po' più del Typhoon, con le righe di rete a 50 Hz; i due
     assi con eliche a 5 pale lo distinguono al conteggio delle pale, e lo scafo lungo dà un'eco forte di traverso. Non
@@ -84,7 +85,8 @@ sottomarino.delta3:
   fonti: ['dossier 31 §0 (Miasnikov) e §2 [dewiki Projekt_667BDR] [navypedia ru_ss_k424]',
           'dossier 01 §3.1 (Miasnikov, tabella A2)', 'dossier 02 §7.3 [CIA-bastion] [NSL-bastion]',
           'dossier 23 E31 [CIMSEC-DIS] [NSL-BAS]', 'extracted/navi/delta3/RAPPORTO.md',
-          'acustica.toml (firme.delta3, suite.delta3, intercettatori.rubikon)', 'scafi/delta3.toml (collaudo)']
+          'acustica.toml (firme.delta3, suite.delta3, intercettatori.rubikon)', 'scafi/delta3.toml (collaudo)',
+          'dossier 08 (Paravan, VLF) [HIS] [RUSNAVY] [ONL]; ru.wikipedia «Podvodnye lodki proekta 667BDR» (antenne Paravan e Lastochka)']
   armi_tipiche:
     voci: []
     altre: ['16 missili balistici SS-N-18', 'siluri da 533 mm da 4 tubi (tipi non precisati nei dossier)']
@@ -256,18 +258,20 @@ siluro.tp42:
     range, warhead and homing head remain unknown in open sources. In the Swedish navy it is carried by the Hkp 4
     helicopter, the naval Vertol 107, which takes two and hunts submarines with the HS-73 dipping sonar.
   uso_it: >-
-    Nel gioco lo sgancia l'Hkp 4, che non posa boe: prima cala l'HS-73 sul datum e pinga attorno ai 10 kHz, e quel ping
-    è l'allarme. Le cifre sono tutte stime: corre a 30 nodi per 10 km o a 20 nodi per 20 km, non è filoguidato,
+    Nel gioco lo sgancia l'Hkp 4, che non posa boe: prima cala l'HS-73 sul datum e pinga attorno ai 10 kHz, e quel
+    ping è l'allarme. Le cifre sono tutte stime: corre a 30 nodi per 10 km o a 20 nodi per 20 km, non è filoguidato,
     aggancia entro 500 m in attivo e 800 m in passivo con una testa che guarda 40 gradi per lato, e non segue oltre i
     200 metri; non lo si sgancia dove il fondale è sotto i 15 metri. La difesa: esca, virata stretta e tutta forza,
-    perché a 32 nodi il 688 è più veloce del siluro; dove il fondale lo permette, scendere sotto i 200 metri. La
-    testata è piccola, 45 kg, quasi quanto quella del Mk 46.
+    perché a 32 nodi il 688 è più veloce del siluro; dove il fondale lo permette, scendere sotto i 200 metri. Il peso
+    della testata non è pubblicato: nel gioco è di 45 kg (STIMA), come quella del Mk 46 (44 kg).
   uso_en: >-
     In the game it is dropped by the Hkp 4, which lays no buoys: first it lowers the HS-73 on the datum and pings at
     around 10 kHz, and that ping is the alarm. The figures are all estimates: it runs at 30 knots for 10 km or at 20
-    knots for 20 km, it is not wire-guided, it acquires within 500 m active and 800 m passive with a head that looks 40
-    degrees to each side, and it does not follow below 200 metres; it is not dropped where the bottom is shallower than
-    15 metres. The defence: decoy, hard turn and full speed, because at 32 knots the 688 is faster than the torpedo;
-    where the bottom allows, go below 200 metres. The warhead is small, 45 kg, about as much as the Mk 46's.
+    knots for 20 km, it is not wire-guided, it acquires within 500 m active and 800 m passive with a head that looks
+    40 degrees to each side, and it does not follow below 200 metres; it is not dropped where the bottom is shallower
+    than 15 metres. The defence: decoy, hard turn and full speed, because at 32 knots the 688 is faster than the
+    torpedo; where the bottom allows, go below 200 metres. The warhead weight is not published: in the game it is 45
+    kg (ESTIMATE), like the Mk 46's (44 kg).
   fonti: ["dossier 35 §5 [Jane's, in sintesi] [Military Periscope]", 'dossier 35 §1-2 [AEROSEUM-HKP4] [AVROSYS-HKP4]',
-          'siluri.toml (siluri.tp42)', 'asw_aereo.toml (mezzi.hkp4)']
+          'siluri.toml (siluri.tp42)', 'asw_aereo.toml (mezzi.hkp4)',
+          'dossier 01 §6.2 (Mk 46: testata di 44 kg) [FASMk46]']

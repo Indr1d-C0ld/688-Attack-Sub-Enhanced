@@ -3,6 +3,8 @@
 // libretto (grafica/libretto, 210x340) come si vede nel terzo destro della vista. Stampa l'altezza vera del modello
 // accanto a quella dell'intelligence, per il controllo.
 // Uso: libretto_tavole <dati> <cartella d'uscita> [classe...]
+#include <filesystem>
+#include <cstdlib>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -11,6 +13,7 @@
 
 #include <toml.hpp>
 
+#include "nucleo/lingua.hpp"
 #include "grafica/font.hpp"
 #include "grafica/libretto.hpp"
 #include "grafica/modello.hpp"
@@ -49,16 +52,16 @@ void tavola(Tela& t, const Font& f, const Font& p, const lb::Voce& v, const Mode
     scrivi(t, p, 20, 20, "OFFICE OF NAVAL INTELLIGENCE - RECOGNITION PLATE", 0);
     scrivi(t, p, 620 - largo(p, v.classifica), 20, v.classifica, 4);
     scrivi(t, f, 20, 34, v.nome, 0);
-    scrivi(t, p, 20, 46, v.sottotitolo + "   " + v.sezione, 0);
+    scrivi(t, p, 20, 46, m688::tr(v.sottotitolo) + "   " + m688::tr(v.sezione), 0);
     const double scala = std::min(580.0 / std::max<double>(m.lunghezza_m(), 1.0), 130.0 / std::max<double>(m.quota_max_m(), 1.0));
     const Sprite profilo = adatta(m, 90.0, scala, 590, rampa, v.sottomarino);
     const int base1 = 70 + static_cast<int>(m.quota_max_m() * scala) + 8;
     incolla(t, profilo, 320, base1);
     for (int x = 24; x < 616; ++x) if (x % 3) t.pixel(x, base1, 8);
-    scrivi(t, p, 24, base1 + 4, "PROFILO, DRITTA (90 GR.)", 8);
+    scrivi(t, p, 24, base1 + 4, m688::tr("PROFILO, DRITTA (90 GR.)"), 8);
     const double s2 = v.sottomarino ? scala * 0.6 : std::min(scala * 0.6, 180.0 / (0.8 * std::max<double>(m.lunghezza_m(), 1.0)));
     const int base2 = base1 + 16 + static_cast<int>(m.quota_max_m() * s2) + 8;
-    const struct { double aob; const char* nome; int cx; } viste[] = {{0, "PRUA (0 GR.)", 110}, {45, "TRE QUARTI (45 GR.)", 320}, {135, "TRE QUARTI (135 GR.)", 530}};
+    const struct { double aob; const char* nome; int cx; } viste[] = {{0, m688::tr("PRUA (0 GR.)"), 110}, {45, m688::tr("TRE QUARTI (45 GR.)"), 320}, {135, m688::tr("TRE QUARTI (135 GR.)"), 530}};
     for (const auto& x : viste) {
         incolla(t, adatta(m, x.aob, s2, 190, rampa, v.sottomarino), x.cx, base2);
         for (int k = x.cx - 95; k < x.cx + 95; ++k) if (k % 3) t.pixel(k, base2, 8);
@@ -68,12 +71,12 @@ void tavola(Tela& t, const Font& f, const Font& p, const lb::Voce& v, const Mode
     t.linea_orizzontale(20, 619, y, 0);
     y += 6;
     char riga[160];
-    std::snprintf(riga, sizeof riga, "LUNGHEZZA %.1f M    ALBERO %.0f M +- %.1f (INTELLIGENCE 1989)", v.lunghezza_m, v.albero_m, v.albero_sigma_m);
+    std::snprintf(riga, sizeof riga, m688::tr("LUNGHEZZA %.1f M    ALBERO %.0f M +- %.1f (INTELLIGENCE 1989)"), v.lunghezza_m, v.albero_m, v.albero_sigma_m);
     scrivi(t, f, 20, y, riga, 0);
     y += f.righe() + 6;
     const auto blocco = [&](const std::string& et, const std::vector<std::string>& v2) {
         std::string s;
-        for (const auto& x : v2) s += (s.empty() ? "" : ", ") + x;
+        for (const auto& x : v2) s += (s.empty() ? "" : ", ") + m688::tr(x);
         if (s.empty()) return;
         scrivi(t, p, 20, y, et, 0);
         int yy = y;
@@ -86,9 +89,9 @@ void tavola(Tela& t, const Font& f, const Font& p, const lb::Voce& v, const Mode
         if (!r.empty()) scrivi(t, p, 96, yy, r, 0), yy += p.righe() + 2;
         y = yy + 3;
     };
-    blocco("SEGNI", {v.segni});
-    blocco("ARMI", v.armi);
-    blocco("SENSORI", v.sensori);
+    blocco(m688::trc("tavola", "SEGNI"), {v.segni});
+    blocco(m688::trc("tavola", "ARMI"), v.armi);
+    blocco(m688::trc("tavola", "SENSORI"), v.sensori);
     blocco("RADAR", v.emettitori);
 }
 
@@ -107,6 +110,11 @@ int main(int argc, char** argv) {
         return 2;
     }
     const std::string dati = argv[1], fuori = argv[2];
+    // la lingua delle figure del manuale (traduzione inglese): M688_LINGUA=en carica il catalogo dei dati
+    if (const char* l = std::getenv("M688_LINGUA"); l && std::string(l) == "en") {
+        m688::imposta_lingua(m688::Lingua::en);
+        m688::carica_catalogo(std::filesystem::path(dati) / "lingua" / "en");
+    }
     const Palette giorno = Palette::carica(dati + "/palette/giorno.pal");
     const auto rampa = rampa_grigi(giorno);
     const Font f = Font::carica(dati + "/font/originale.fnt"), p = Font::carica(dati + "/font/fosforo688_5x7.fnt");
@@ -150,12 +158,12 @@ int main(int argc, char** argv) {
     }
     Tela scheda(640, 480);
     scheda.riempi(TRASPARENTE);
-    lb::scheda_filtro(scheda, {422, 8, 210, 340}, f, p, voci, esempio, 4, "SU E GIU' LA RIGA, SINISTRA E DESTRA LA SCELTA, SPAZIO SEGNA, ESC CHIUDE");
+    lb::scheda_filtro(scheda, {422, 8, 210, 340}, f, p, voci, esempio, 4, m688::tr("SU E GIU' LA RIGA, SINISTRA E DESTRA LA SCELTA, SPAZIO SEGNA, ESC CHIUDE"));
     scheda.salva_bmp(fuori + "/pagina_filtro.bmp", giorno);
     // la scheda che scorre: senza filtro, il cursore sulle etichette dei sottomarini in fondo all'elenco
     scheda.riempi(TRASPARENTE);
     lb::scheda_filtro(scheda, {422, 8, 210, 340}, f, p, voci, {"", "sottomarino", {"vela_prua"}}, lb::righe_filtro(voci) - 2,
-                      "SU E GIU' LA RIGA, SINISTRA E DESTRA LA SCELTA, SPAZIO SEGNA, ESC CHIUDE");
+                      m688::tr("SU E GIU' LA RIGA, SINISTRA E DESTRA LA SCELTA, SPAZIO SEGNA, ESC CHIUDE"));
     scheda.salva_bmp(fuori + "/pagina_filtro_scorre.bmp", giorno);
     // la tavola «luci» (docs/27): gli schemi del COLREG dalle configurazioni di luci.toml
     scheda.riempi(TRASPARENTE);

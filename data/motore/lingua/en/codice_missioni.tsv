@@ -1,0 +1,321 @@
+# codice_missioni: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+transito	transit
+pattuglia	patrol
+tma	tma
+attacco	attack
+difesa	defense
+punto_nave	fix
+ritirata	withdrawal
+radio	radio
+mine	mines
+scorta	escort
+pedinamento	trailing
+seminare	evasion
+attesa	hold
+attacco_terra	land attack
+piano della missione: {}	mission plan: {}
+posa delle mine da {} km	laying mines, {} km out
+piano: {}	plan: {}
+verso l'area dell'obiettivo	heading for the objective area
+pattuglia sul posto	patrolling on station
+siluro in arrivo: fuga e cambio di quota	torpedo inbound: evading and changing depth
+fine della fuga	evasion complete
+colpiti: rientro	hit: returning to base
+senza siluri: rientro	out of torpedoes: returning to base
+attesa sul posto, come da ordini	holding on station, as ordered
+missile sulla nave	missile on the ship
+avvicinamento alla distanza di lancio	closing to firing range
+lancio sulla soluzione	firing on the solution
+la stima e' cresciuta: punto nave	position uncertainty grown: taking a fix
+mine posate	mines laid
+pattuglia nell'area	patrolling the area
+TMA a gambe sul contatto	TMA legs on the contact
+seminare: scatto oltre lo strato	evasion: sprint across the layer
+pulizia del cono: scatto	clearing baffles: sprint
+seminare: deriva silenziosa	evasion: silent drift
+Tomahawk da quota periscopica	Tomahawk from periscope depth
+arrivati all'uscita	reached the exit point
+missili lanciati: verso l'uscita	missiles away: heading for the exit
+transito sui punti del piano	transiting the plan waypoints
+verso l'uscita	heading for the exit
+lento e silenzioso	slow and quiet
+verso la stazione davanti al convoglio	heading for station ahead of the convoy
+in stazione davanti al convoglio	on station ahead of the convoy
+contatto perso: verso l'ultima posizione	contact lost: heading for last known position
+pedinamento: avvicinamento	trailing: closing
+pedinamento: in coda	trailing: in the wake
+rapporto di contatto: quota periscopica	contact report: going to periscope depth
+ascolto del broadcast	copying the broadcast
+CACCIATORPEDINIERE CLASSE FORREST SHERMAN	FORREST SHERMAN CLASS DESTROYER
+NAVE MERCANTILE	MERCHANT SHIP
+NAVE DA CARICO	CARGO SHIP
+INCROCIATORE LANCIAMISSILI CLASSE KARA	KARA CLASS GUIDED MISSILE CRUISER
+KIROV	KIROV
+FREGATA CLASSE KRIVAK II	KRIVAK II CLASS FRIGATE
+FREGATA CLASSE KONI	KONI CLASS FRIGATE
+INCROCIATORE CLASSE SLAVA	SLAVA CLASS CRUISER
+PORTAEREI CLASSE NIMITZ	NIMITZ CLASS AIRCRAFT CARRIER
+CORAZZATA CLASSE IOWA	IOWA CLASS BATTLESHIP
+CACCIATORPEDINIERE LANCIAMISSILI CLASSE KIDD	KIDD CLASS GUIDED MISSILE DESTROYER
+FREGATA CLASSE OLIVER HAZARD PERRY	OLIVER HAZARD PERRY CLASS FRIGATE
+RIFORNITRICE CLASSE SACRAMENTO	SACRAMENTO CLASS OILER
+BERSAGLIO PER MISSILI DA CROCIERA	CRUISE MISSILE TARGET
+PETROLIERA	TANKER
+ELICOTTERO KAMOV KA-25 HORMONE	KAMOV KA-25 HORMONE HELICOPTER
+ELICOTTERO SEAHAWK SH-60B LAMPS III	SEAHAWK SH-60B LAMPS III HELICOPTER
+MSS	MSS
+SOTTOMARINO D'ATTACCO USA CLASSE 688	U.S. 688 CLASS ATTACK SUB
+SOTTOMARINO D'ATTACCO SOVIETICO CLASSE ALFA	SOVIET ALFA CLASS ATTACK SUB
+SILURO MK 48	MK 48 TORPEDO
+SOTTOMARINO D'ATTACCO CLASSE VICTOR III	VICTOR III CLASS ATTACK SUB
+AEREO P-3C ORION	P-3C ORION AIRCRAFT
+BIOLOGICO	BIOLOGIC
+SOTTOMARINO CLASSE STURGEON (SSN 676)	STURGEON CLASS SUB (SSN 676)
+SOTTOMARINO LANCIAMISSILI CLASSE OSCAR (SSGN)	OSCAR CLASS CRUISE MISSILE SUB (SSGN)
+SOTTOMARINO D'ATTACCO CLASSE AKULA	AKULA CLASS ATTACK SUB
+SOTTOMARINO LANCIAMISSILI CLASSE CHARLIE II	CHARLIE II CLASS CRUISE MISSILE SUB
+SOTTOMARINO BALISTICO CLASSE TYPHOON	TYPHOON CLASS BALLISTIC MISSILE SUB
+SOTTOMARINO DIESEL CLASSE KILO	KILO CLASS DIESEL SUB
+SOTTOMARINO DIESEL CLASSE FOXTROT	FOXTROT CLASS DIESEL SUB
+SOTTOMARINO D'ATTACCO CLASSE TRAFALGAR	TRAFALGAR CLASS ATTACK SUB
+MISSILE TOMAHAWK	TOMAHAWK MISSILE
+SILURO SEA LANCE	SEA LANCE
+SILURO DA 533 MM	533 MM TORPEDO
+SILURO DA 450 MM	450 MM TORPEDO
+SILURO SPEARFISH	SPEARFISH TORPEDO
+MISSILE SS-N-19	SS-N-19 MISSILE
+MISSILE HARPOON	HARPOON MISSILE
+ESCA ACUSTICA	NOISEMAKER
+BOA MARCATRICE SONAR	SONAR TARGET MARKER
+SILURO MK 50	MK 50 TORPEDO
+SILURO DA 650 MM	650 MM TORPEDO
+danni della missione	mission damage
+intatta	intact
+degradata	degraded
+bloccata	jammed
+cieca	blind
+colpo d'artiglieria sul periscopio di ricerca, testa {}	shell hit on the search periscope, head {}
+colpo d'artiglieria sul periscopio d'attacco, testa {}	shell hit on the attack periscope, head {}
+colpo d'artiglieria sull'antenna radio	shell hit on the radio mast
+colpo d'artiglieria: timoni della falsatorre bloccati	shell hit: fairwater planes jammed
+Cavo nell'elica	Cable fouled in the screw
+Timone danneggiato dalle rocce	Rudder damaged on the rocks
+Cupola del sonar danneggiata dalle rocce	Sonar dome damaged on the rocks
+Prese a mare intasate dal fango: raffreddamento in avaria	Sea suctions clogged with mud: cooling casualty
+GUASTI	FAILURES
+AMBIENTE	ENVIRONMENT
+INGANNO	DECEPTION
+Periscopio danneggiato dalla velocità	Periscope damaged by excessive speed
+impossibile aprire {}	cannot open {}
+non e' un pacchetto dell'editor: manca il blocco 'pacchetto'	not a mission editor package: the 'pacchetto' block is missing
+impronta sbagliata: il file e' rovinato o e' stato modificato	wrong checksum: the file is damaged or has been altered
+il pacchetto non si carica: {}	the package does not load: {}
+formato del pacchetto {}: serve una versione piu' nuova del gioco	package format {}: a newer version of the game is needed
+formato della missione {} sconosciuto	unknown mission format {}
+formato dell'editor {}: serve una versione piu' nuova del gioco	editor format {}: a newer version of the game is needed
+lo scenario non si legge: {}	the scenario cannot be read: {}
+il pacchetto non contiene lo scenario dell'editor	the package does not contain the editor scenario
+id della missione non valido: {}	invalid mission id: {}
+teatro sconosciuto: {}	unknown theater: {}
+classi sconosciute: {}	unknown classes: {}
+il fondale del teatro e' diverso da quello di chi l'ha creata: le unita' potrebbero essere sulla terra	the theater's sea floor differs from the author's: units may end up on land
+i modelli delle classi sono diversi da quelli di chi l'ha creata	the class models differ from the author's
+i comandi del giocatore sono di un'altra versione: la missione si rigenera con questi	the player's commands are from another version: the mission is regenerated with these
+lo scenario non si scrive: {}	the scenario cannot be written: {}
+funzioni m688 sconosciute: {} (il pacchetto e' stato modificato a mano)	unknown m688 functions: {} (the package was edited by hand)
+il codice del pacchetto e' diverso da quello che scrive questo gioco: si usa quello rigenerato	the package code differs from what this game writes: the regenerated code is used
+da correggere nell'editor: {}	to fix in the editor: {}
+impossibile scrivere {}	cannot write {}
+inizio	start
+fine	end
+scoperta	detection
+classificazione	classification
+lancio_giocatore	own launch
+lancio_nemico	enemy launch
+colpo	hit
+affondamento	sinking
+emersione_emergenza	emergency surface
+siluro_evitato	torpedo evaded
+esca_sedotta	decoy seduced
+danno_subito	damage taken
+danno_domato	damage controlled
+scram	scram
+camera_di_lancio_persa	torpedo room lost
+messaggio_ricevuto	message received
+messaggio_perso	message missed
+compito_scaduto	task expired
+sessione_mancata	missed sked
+ordine_ricevuto	order received
+trasmissione	transmission
+infrazione_roe	roe violation
+ingresso_zona	zone entry
+fix_radiogoniometria	df fix
+avvistato	sighted
+esm_rischio_alto	esm high risk
+ping_attivo	active ping
+ping_subito	pinged
+transitorio_proprio	own transient
+boa_vicina	buoy close
+incaglio	grounding
+fuoco_amico	friendly fire
+mina_posata	mine laid
+mina_esplosa	mine detonated
+aereo_in_sorvolo	aircraft overhead
+ping_sonar_immersione	dipping sonar ping
+marcatore_avvistato	marker sighted
+attacco_simulato	simulated attack
+foto_periscopio	periscope photo
+esposizione_lunga	long exposure
+scambio_tracce	track swap
+artiglieria_salva	gunfire salvo
+artiglieria_colpo	gunfire hit
+artiglieria_vicino	gunfire near miss
+collisione	collision
+quasi_collisione	near collision
+emersione_forzata	forced surfacing
+cavo_impigliato	cable fouled
+cavo_toccato	cable touched
+mina_scoperta	mine detected
+avaria_ia	ai casualty
+rimorchio	tow
+acque_territoriali	territorial waters
+colpo_esercitazione	exercise hit
+lancio_ia	ai launch
+scoperta_ia	ai detection
+ingaggio_ia	ai engagement
+evasione_ia	ai evasion
+artiglieria_ia	ai gunfire
+collisione_ia	ai collision
+classificazione_ia	ai classification
+allerta_forza	force alert
+messaggio_ia	ai message
+provocazione	provocation
+fuoco_amico_ia	ai friendly fire
+esca_ia	ai decoy
+ritirata_ia	ai withdrawal
+tma_ia	ai tma
+reazione_ia	ai reaction
+incsea	incsea
+comandante_ia	ai captain
+esito_tlam	tlam result
+fine_missile	missile end
+misura_telemetro	stadimeter reading
+osservazione_aob	aob observation
+ping_ecoscandaglio	fathometer ping
+allarme_siluro	torpedo alarm
+attraversamento_mine	minefield crossing
+verifica_radio	radio authentication
+luci	lights
+punto_nave_ia	ai fix
+sonar_traino	towed sonar
+intervento	intervention
+posti_di_combattimento	battle stations
+caccia	hunt
+ricognizione	reconnaissance
+minamento	minelaying
+evasione	evasion
+manca il modello classico di {}	no Classic model for {}
+regola: zona sconosciuta {}	rule: unknown area {}
+regola: regola sconosciuta {}	rule: unknown rule {}
+regola: unita' sconosciuta {}	rule: unknown unit {}
+scenario senza il giocatore come prima unita'	scenario without the player as the first unit
+scenario: formato dell'editor {}, piu' nuovo di questo gioco	scenario: editor format {}, newer than this game
+missione per due giocatori: si gioca col 688	two-player mission: played with the 688
+variante {} di {}, la piu' probabile	variant {} of {}, the most likely
+unita' {} ({}) lasciata fuori: senza modello per l'editor	unit {} ({}) left out: no model for the editor
+secondo giocatore (unita' {}) diventato un'unita' dell'IA	second player (unit {}) turned into an AI unit
+obiettivo «{}» lasciato fuori: dipende dagli script originali	objective "{}" left out: it depends on the original scripts
+obiettivo «{}» lasciato fuori: le sue unita' non sono in questa variante	objective "{}" left out: its units are not in this variant
+situazione sconosciuta: {}	unknown situation: {}
+situazione col luogo sconosciuta: {}	unknown situation with the local side: {}
+paranoia fuori da 0-3	paranoia outside 0-3
+difficolta' fuori da 1-5	difficulty outside 1-5
+la missione dura meno di 10 minuti	the mission lasts less than 10 minutes
+nessun tubo di lancio	no launch tubes
+il battello del giocatore deve essere la prima unita'	the player's boat must be the first unit
+due unita' con l'id {}	two units with id {}
+classe senza modello del livello classico: {}	class without a Classic-level model: {}
+categoria sconosciuta: {}	unknown category: {}
+comportamento sconosciuto: {}	unknown behavior: {}
+{} {} sulla terra o in acqua troppo bassa	{} {} on land or in water too shallow
+la rotta di {} {} passa sulla terra o nel bassofondo	the route of {} {} crosses land or shoal water
+unita' di riserva con una regola sconosciuta: {}	reserve unit with an unknown rule: {}
+il giocatore non puo' essere di riserva	the player cannot be held in reserve
+stato sconosciuto: {} (avaria, incagliata o relitto)	unknown state: {} (avaria, incagliata or relitto)
+il battello del giocatore non parte in avaria	the player's boat cannot start disabled
+EMCON sconosciuto: {} (silenzio, navigazione, ricerca, intermittente, ingaggio)	unknown EMCON: {} (silenzio, navigazione, ricerca, intermittente, ingaggio)
+luci sconosciute: {} (moto, fonda, pesca, manovra_limitata, non_governa, spente)	unknown lights: {} (moto, fonda, pesca, manovra_limitata, non_governa, spente)
+cisterne sconosciute: {} (zavorra, zavorra_inerte; vuoto: cariche)	unknown cargo tanks: {} (zavorra, zavorra_inerte; empty: laden)
+le cisterne contano solo per le petroliere	cargo tanks matter only for tankers
+l'id 1 e' del secondo giocatore dell'originale: meglio partire da 2	id 1 belongs to the original's second player: better start from 2
+nessun battello del giocatore	no player boat
+piu' di un battello del giocatore	more than one player boat
+il battello del giocatore non e' della parte scelta	the player's boat is not of the chosen side
+obiettivo di tipo sconosciuto: {}	objective of unknown type: {}
+l'obiettivo {} ha una taglia sconosciuta: {}	objective {} has an unknown size: {}
+l'obiettivo {} nomina la missione TLAM {} che non e' in libreria	objective {} names TLAM mission {}, which is not in the library
+l'obiettivo {} nomina l'unita' {} che non c'e'	objective {} names unit {}, which does not exist
+l'obiettivo {} non ha unita'	objective {} has no units
+l'obiettivo {} non ha la zona ne' l'unita' con la distanza	objective {} has neither an area nor a unit with a distance
+l'obiettivo {} non ha la zona	objective {} has no area
+l'obiettivo {} ha una parte sconosciuta: {}	objective {} has an unknown side: {}
+l'obiettivo {} non dice quanti minuti	objective {} does not say how many minutes
+l'obiettivo {} non dice l'errore massimo	objective {} does not give the maximum error
+l'obiettivo {}: l'errore del telemetro e' una frazione (0,1 = 10%)	objective {}: the rangefinder error is a fraction (0.1 = 10%)
+l'obiettivo {}: l'errore sulla rotta oltre 90 gradi non distingue niente	objective {}: a course error over 90 degrees tells nothing apart
+l'obiettivo {} ha minimo 0: e' gia' raggiunto	objective {} has minimum 0: it is already achieved
+l'obiettivo {} non dice quale variabile	objective {} does not say which variable
+la zona dell'obiettivo {} e' fuori dalla carta	the area of objective {} is off the chart
+il campo minato {} e' in acqua troppo bassa per le mine	minefield {} is in water too shallow for mines
+la voce ASW {} non e' un aereo	ASW entry {} is not an aircraft
+nave madre sconosciuta	unknown mother ship
+aereo ASW senza base: parte dalla sua posizione	ASW aircraft without a base: it starts from its own position
+due zone con l'id {}	two areas with id {}
+la zona {} e' fuori dalla carta	area {} is off the chart
+la zona {} ha un tipo radio sconosciuto: {} (azione, libera_asw, protetta)	area {} has an unknown radio type: {} (azione, libera_asw, protetta)
+la zona {} e' della radio, ma la missione non ha la radio	area {} is a radio area, but the mission has no radio
+due regole con l'id {}	two rules with id {}
+la regola {} non fa niente	rule {} does nothing
+la regola {} usa la zona sconosciuta {}	rule {} uses unknown area {}
+la regola {} usa l'unita' sconosciuta {}	rule {} uses unknown unit {}
+la regola {} osserva l'unita' sconosciuta {}	rule {} watches unknown unit {}
+la regola {} usa il confronto sconosciuto {} (=, >, <)	rule {} uses unknown comparison {} (=, >, <)
+la regola {} aspetta la trasmissione sconosciuta {}	rule {} waits for unknown transmission {}
+la regola {} aspetta l'evento sconosciuto {}	rule {} waits for unknown event {}
+la regola {} aspetta la regola sconosciuta {}	rule {} waits for unknown rule {}
+la regola {} aspetta l'obiettivo sconosciuto {}	rule {} waits for unknown objective {}
+la regola {} guarda unita' diverse (zone o stato del giocatore): dividila in due	rule {} watches different units (areas or player state): split it in two
+la regola {} muove l'unita' sconosciuta {}	rule {} moves unknown unit {}
+la regola {} salva {} uomini su {} (0 <= salvati <= in acqua, in acqua > 0)	rule {} rescues {} men out of {} (0 <= rescued <= in the water, in the water > 0)
+la regola {} fa attaccare un'unita' sconosciuta o se stessa	rule {} makes a unit attack an unknown unit or itself
+la regola {} fa tirare un missile su un'unita' sconosciuta o su se stessa	rule {} fires a missile at an unknown unit or at itself
+la regola {} comanda mine che non ci sono (gruppo «{}»)	rule {} commands mines that do not exist (group "{}")
+la regola {} rimorchia un'unita' sconosciuta o se stessa	rule {} tows an unknown unit or itself
+la regola {} fa entrare l'unita' {}, che non e' di riserva	rule {} brings in unit {}, which is not in reserve
+la regola {} sposta la zona sconosciuta {}	rule {} moves unknown area {}
+il pedinamento c'e' solo nella libreria 2	trailing exists only in library 2
+gli esiti delle regole vanno da 30 a 99	rule outcomes go from 30 to 99
+la regola {} manda il messaggio radio sconosciuto {}	rule {} sends unknown radio message {}
+la regola {} cambia la situazione fra parti sconosciute o uguali	rule {} changes the situation between unknown or identical sides
+la regola {} cambia la situazione in {}	rule {} changes the situation to {}
+i messaggi di bordo vanno da 0 a 99	onboard messages go from 0 to 99
+le variabili dell'autore vanno da 0 a 99	author variables go from 0 to 99
+la regola {} non fa entrare l'unita' {}	rule {} does not bring in unit {}
+mina di tipo sconosciuto: {}	mine of unknown type: {}
+una mina {} e' sulla terra o fuori dalla carta	a {} mine is on land or off the chart
+danni iniziali: sistema sconosciuto {}	initial damage: unknown system {}
+danni iniziali: l'efficienza di {} va da 0 a 1	initial damage: the efficiency of {} goes from 0 to 1
+danni iniziali: una voce senza compartimento o quantita'	initial damage: an entry without compartment or amount
+danni iniziali: l'urto vuole carica e distanza	initial damage: the shock needs a charge and a distance
+sonar speciale senza livello o frequenza	special sonar without source level or frequency
+antenna del sonar speciale sconosciuta: {} (sfera, lineare o scafo)	unknown special sonar array: {} (sfera, lineare or scafo)
+regola d'ingaggio sconosciuta: {} = {}	unknown rule of engagement: {} = {}
+due messaggi radio con l'id {}	two radio messages with id {}
+un messaggio radio senza id	a radio message without id
+precedenza sconosciuta: {}	unknown precedence: {}
+il messaggio {} nomina il messaggio sconosciuto {}	message {} names unknown message {}
+il messaggio {} aspetta l'unita' sconosciuta {}	message {} waits for unknown unit {}
+il messaggio {} non ha testo	message {} has no text
+il messaggio {} nomina la zona {}, che non c'e' o non e' della radio	message {} names area {}, which does not exist or is not a radio area
+la regola {} usa l'esito {} della regola {} con un altro testo: si vedrebbe quello di {}	rule {} uses outcome {} of rule {} with a different text: the one of rule {} would be shown

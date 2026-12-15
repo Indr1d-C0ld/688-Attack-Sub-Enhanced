@@ -188,7 +188,8 @@ scena originale sui semi 1 e 2, più le scene di prova, 7200 s col traffico, con
 Prima della correzione delle corsie c'erano 148 posizioni di navi con meno di 3 m d'acqua; dopo, nessuna, e nessun
 sottomarino sotto il fondo.
 
-`test/prove_traffico_missione.cpp` (`traffico nella missione:`):
+`test/prove_traffico_missione.cpp` (`traffico nella missione:`; «di norma» qui è la `Missione` da sola, che tiene il
+traffico spento finché non la chiama `usa_traffico`: il gioco lo accende in ogni partita, §2.3):
 - «spento di norma, acceso con le navi vere sotto il tetto»;
 - «la chiave traffico = false lo spegne»;
 - «lo stesso seme, le stesse navi».

@@ -1,0 +1,294 @@
+# manuale_en: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+| Comando | Tasti | Che cosa fa |	| Command | Keys | What it does |
+| Classe | Scafo | Dislocamento in emersione / immersione (t) | Collaudo / collasso previsto (m) | Riserva di spinta | Intercapedine (m) | Squadre | Compartimenti |	| Class | Hull | Displacement surfaced / submerged (t) | Test / predicted collapse depth (m) | Reserve buoyancy | Interhull gap (m) | Damage control parties | Compartments |
+| Battello | Compartimento | Uso | Da x a x (m) | Permeabilità |	| Boat | Compartment | Use | From x to x (m) | Permeability |
+| Classe | Tipo | Dislocamento (t) | Lunghezza × larghezza (m) | GM (m) | Squadre | Qualità del CD | Resistenza della trave | Celle stagne |	| Class | Type | Displacement (t) | Length × beam (m) | GM (m) | Damage control parties | DC quality | Hull girder strength | Watertight cells |
+| Classe | Sistema | Deriva (nm al giorno, 1σ) | Fonte | Confidenza |	| Class | System | Drift (nm per day, 1σ) | Source | Confidence |
+| Punto nave | Precisione (nm, 1σ) | Durata (s) | Condizioni | Marina, dal | Confidenza |	| Fix | Accuracy (nm, 1σ) | Duration (s) | Conditions | Navy, since | Confidence |
+| Teatro | Latitudine | Corrente non nota (kn) |	| Theater | Latitude | Unknown current (kn) |
+Stati Uniti	United States
+Unione Sovietica	Soviet Union
+Regno Unito	United Kingdom
+Giappone	Japan
+entrambe le parti	both sides
+neutrale	neutral
+Fær Øer e varco GIUK	Faroe Islands and the GIUK gap
+Mare di Barents	Barents Sea
+Stretto di Gibilterra	Strait of Gibraltar
+Canale d'Otranto	Strait of Otranto
+Curili e Mare di Okhotsk	Kurils and Sea of Okhotsk
+Mar Celtico	Celtic Sea
+Mar Baltico	Baltic Sea
+Dove	Where
+Unità	Units
+Che cosa accadde	What happened
+Che cosa è certo	What is certain
+Esito	Outcome
+Perché conta	Why it matters
+| Marina | Sigla | Grado | In italiano | Codice NATO |	| Navy | Abbreviation | Rank | In English | NATO code |
+L'impresa.	The feat.
+| | Quanti | Note |	| | How many | Notes |
+(nessuno)	(none)
+la corrente non nota	the unknown current
+{} della spaziatura delle isobate	{} of the depth contour spacing
+Righe di C++ del motore e delle prove	Lines of C++ in the engine and tests
+{} file	{} files
+Righe di Python degli strumenti	Lines of Python in the tools
+Righe di Lua delle missioni	Lines of Lua in the missions
+Casi di prova automatici	Automated test cases
+Dossier di ricerca	Research dossiers
+Voci dell'enciclopedia	Encyclopedia entries
+il Museo	the Museum
+Classi di unità	Unit classes
+Modelli 3D	3D models
+dal kit, con le foto	from the kit, with the photos
+Scafi per la fisica dei danni	Hulls for the damage physics
+Teatri	Theaters
+{} carte d'epoca	{} period charts
+Missioni originali convertite	Original missions converted
+scene, 10 missioni	scenes, 10 missions
+Missioni della libreria	Library missions
+Riconoscimenti (achievement)	Achievements
+Decorazioni	Decorations
+due marine	two navies
+Font	Fonts
+l'originale e quelli delle stazioni	the original and the stations' fonts
+Parole di questo manuale	Words in this manual
+entro {} m	within {} m
+sotto {} kn	below {} kn
+entro {} km dalla costa	within {} km of the coast
+opzione «{}»	option “{}”
+{} per nodo d'incertezza	{} per knot of uncertainty
+US Navy	US Navy
+Marina sovietica (VMF)	Soviet Navy (VMF)
+personale	personal	decorazione
+di reparto	unit	decorazione
+di servizio	service	decorazione
+distintivo	badge	decorazione
+comandante {}	commanding officer {}
+Contati il {} da `tools/pipeline/manuale.py`.	Counted on {} by `tools/pipeline/manuale.py`.
+(casse zavorra)	(ballast tanks)
+{} celle, alle estremità o fra i due scafi	{} cells, at the ends or between the two hulls
+La decorazione.	The decoration.
+Fonte: {} (confidenza {}).	Source: {} (confidence {}).
+albero fuori	mast raised
+filo galleggiante	floating wire
+emette	transmitting
+cielo sereno	clear sky
+notte o crepuscolo	night or twilight
+carta	chart
+teatri:	theaters:
+sempre	always
+| Dato | Valore | Nel gioco | Confidenza | Fonte |	| Item | Value | In the game | Confidence | Source |
+Nella libreria:	In the library:
+volume 1, capitolo 11	Volume 1, chapter 11
+Fonte: dossier 13 {} (confidenza {}).	Source: dossier 13 {} (confidence {}).
+In partita.	In the game.
+Altre armi tipiche:	Other typical weapons:
+Fonti:	Sources:
+Decorazione {}, precedenza {}.	Type: {} decoration; precedence {}.
+Foto:	Photo:
+BQQ-5, sfera (passivo)	BQQ-5, sphere (passive)
+BQQ-5, sfera (attivo)	BQQ-5, sphere (active)
+TB-16 (schiera)	TB-16 (towed array)
+WLR-9 (intercettatore)	WLR-9 (intercept receiver)
+intercettatore sovietico (Enisej)	Soviet intercept receiver (Enisej)
+sonar di prua delle navi sovietiche	bow sonar of Soviet ships
+MGK-400/503 (terza generazione)	MGK-400/503 (third generation)
+MG-200 Kerch (seconda generazione)	MG-200 Kerch (second generation)
+attivo dei sottomarini sovietici	active sonar of Soviet submarines
+SQS-53 (passivo)	SQS-53 (passive)
+SQS-53 (attivo)	SQS-53 (active)
+SQS-56 (attivo)	SQS-56 (active)
+MG-332 Titan-2 (attivo)	MG-332 Titan-2 (active)
+schiera sovietica (Skat, Pelamida)	Soviet towed array (Skat, Pelamida)
+sottomarino generico	generic submarine
+nave generica	generic ship
+esca ADC Mk 2	ADC Mk 2 decoy
+siluro Mk 48	Mk 48 torpedo
+siluro Mk 48 ADCAP	Mk 48 ADCAP torpedo
+siluro Tigerfish	Tigerfish torpedo
+siluro Spearfish	Spearfish torpedo
+siluro USET-80	USET-80 torpedo
+siluro TEST-71M	TEST-71M torpedo
+siluro 53-65K	53-65K torpedo
+siluro Mk 46	Mk 46 torpedo
+siluro AT-1	AT-1 torpedo
+siluro generico	generic torpedo
+feb	Feb
+mag	May
+ago	Aug
+nov	Nov
+diesel lento, presa diretta	slow-speed diesel, direct drive
+diesel medio, riduttore	medium-speed diesel, reduction gear
+diesel veloce	high-speed diesel
+diesel-elettrico	diesel-electric
+Vento sul mare	Wind on the sea
+Pioggia sul mare	Rain on the sea
+Mercantile	Merchant ship
+USA	USA
+Los Angeles (Flight I)	Los Angeles (Flight I)
+Los Angeles (Flight II)	Los Angeles (Flight II)
+Los Angeles (688I)	Los Angeles (688I)
+dopo le missioni	after the missions
+con la qualifica	with qualification
+con la commissione	with the board
+fine della carriera	end of career
+in una missione	in one mission
+sommato sulle missioni	summed over missions
+dal fascicolo	from the service record
+radar APS-124	APS-124 radar
+radar APS-115	APS-115 radar
+radar APS-116	APS-116 radar
+radar APS-137	APS-137 radar
+radar Sea Spray	Sea Spray radar
+radar Initsiativa-2K	Initsiativa-2K radar
+radar Initsiativa-2KM	Initsiativa-2KM radar
+radar Initsiativa-2B	Initsiativa-2B radar
+radar Wet Eye	Wet Eye radar
+radar Korshun	Korshun radar
+Patto di Varsavia	Warsaw Pact
+Svezia	Sweden
+scarso	poor
+medio	average
+esperto	expert
+| Sensore | Modo | Antenna (m) | Bande (Hz) | Integrazione (s), d | Rumore proprio: macchina / flusso a V₀ (dB, kn) | Velocità max (kn) | Settore cieco | LOFAR: bin (Hz), T (s) |	| Sensor | Mode | Array (m) | Bands (Hz) | Integration (s), d | Self-noise: machinery / flow at V₀ (dB, kn) | Max speed (kn) | Blind sector | LOFAR: bin (Hz), T (s) |
+{} / {} a {}	{} / {} at {}
+| Classe | Sensori |	| Class | Sensors |
+| Teatro | Mese | c in superficie (m/s) | Strato (m) | Asse (m) | Prima CZ (km) | Traffico |	| Theater | Month | Surface c (m/s) | Layer (m) | Axis (m) | First CZ (km) | Traffic |
+| Sorgente | Categoria | Livello (dB, rms) | Teatri | Mesi | Densità (per 1000 nm²) | Fonte | Confidenza |	| Source | Category | Level (dB, rms) | Theaters | Months | Density (per 1,000 nm²) | Reference | Confidence |
+| Firma | Banda larga a 5 / 10 / 20 / 30 kn (dB) | Cavitazione in superficie (kn) | Tonale (Hz, dB) | Elica: pale, assi, giri per nodo | TS prua / traverso (dB) | Fonte |	| Signature | Broadband at 5 / 10 / 20 / 30 kn (dB) | Cavitation at the surface (kn) | Tonal (Hz, dB) | Propeller: blades, shafts, rpm per knot | TS bow / beam (dB) | Source |
+| Firma | Righe: Hz (dB sulla tonale, origine, velocità) |	| Signature | Lines: Hz (dB relative to the tonal, origin, speed) |
+| Tipo | Lunghezza (m) | Servizio (kn) | Cavitazione (kn) | Propulsione | Assi, pale | Giri dell'asse | Individui con la rete a 60 Hz | Fonte | Confidenza |	| Type | Length (m) | Service speed (kn) | Cavitation (kn) | Propulsion | Shafts, blades | Shaft rpm | Ships with 60 Hz grid | Source | Confidence |
+| Transitorio | Categoria | Livello (dB) | Durata (s) | Indizi | Fonte | Confidenza |	| Transient | Category | Level (dB) | Duration (s) | Cues | Source | Confidence |
+| Voce | Registrato al posto della voce | Durata vera (s) | Banda valida (Hz) | Licenza | Attribuzione |	| Entry | Recorded in place of the entry | True duration (s) | Valid band (Hz) | License | Attribution |
+| Arma | Marina | Famiglia | Guida | Velocità (kn), portata (km), testata (kg) | Posti | In servizio | Contro sottomarini / superficie / terra / come mina | Limiti | Fonte, confidenza |	| Weapon | Navy | Family | Guidance | Speed (kn), range (km), warhead (kg) | Slots | In service | Against submarines / surface / land / as a mine | Limits | Source, confidence |
+| Battello | Tubi (calibro) | Rastrelliera | Pozzi verticali | Lanciatori d'esche, esche | Armi in acqua al più | Fonte |	| Boat | Tubes (caliber) | Racks | Vertical launch tubes | Decoy launchers, decoys | Max weapons in the water | Source |
+| Battello | Missione | Nei tubi | In rastrelliera | Nei pozzi |	| Boat | Mission | In the tubes | In the racks | In the VLS tubes |
+| Marina | Grado | Incarico | Missioni | Uscita | Media in zona / sotto zona (punti) |	| Navy | Rank | Billet | Missions | Exit | Average in zone / below zone (points) |
+con il pericolo	with hazard
+solo nelle operazioni speciali	special operations only
+| Marina | Situazione | Punti | Decorazione | Note |	| Navy | Situation | Points | Decoration | Notes |
+| Missione | Situazione | Avversario | Difficoltà | Operazione speciale | Artico |	| Mission | Situation | Opponent | Difficulty | Special operation | Arctic |
+| Da punti | Giudizio |	| From points | Rating |
+| Achievement | Categoria | Che cosa | Livelli | Ambito | Condizioni |	| Achievement | Category | What | Levels | Scope | Conditions |
+| Mezzo | Parte | Sensori | Carico predefinito | Armi | TOS a 0 nm (h) | Equipaggio |	| Aircraft | Side | Sensors | Default load | Weapons | TOS at 0 nm (h) | Crew |
+| Classe | Pale | Rete (Hz) | Cavita oltre, a 30 m | a 150 m | a 300 m |	| Class | Blades | Grid (Hz) | Cavitates above, at 30 m | at 150 m | at 300 m |
+| Classe | Alta / bassa (kn) | Autonomia alta / bassa (km) | Quota max (m) | Testa | Acquisizione attiva / passiva (m) | Filo (km, siluro / battello) | Testata (kg) | Fondale minimo (m) | In servizio |	| Class | High / low (kn) | Range high / low (km) | Max depth (m) | Seeker | Acquisition active / passive (m) | Wire (km, torpedo / boat) | Warhead (kg) | Minimum water depth (m) | In service |
+| Tipo | Che cosa |	| Type | What |
+attivo, SL {} dB, τ {} s	active, SL {} dB, τ {} s
+passivo	passive
+dal {}	from {}
+oro {}	gold {}
+Svezia (neutrale; dal lato NATO nel gioco)	Sweden (neutral; on the NATO side in the game)
+segui-scia	wake-homing
+solo passiva	passive only
+virata oltre {} °/s	turn rate above {} °/s
+al più {} nei primi due anni	at most {} in the first two years
+sonar a immersione {}	dipping sonar {}
+{} tipi, dall'enum `TipoEvento` di `missioni/registro_missione.hpp`, con il commento del codice.	{} types, from the `TipoEvento` enum in `missioni/registro_missione.hpp`, with the code comment.
+{} a 10 kn ({}, {}, {} volte l'asse{})	{} at 10 kn ({}, {}, {} times shaft rate{})
+passo variabile	controllable pitch
+media almeno {}	average at least {}
+valori diversi di «{}»	distinct values of “{}”
+boe ({} canali)	buoys ({} channels)
+boe	buoys
+predefinito	default
+tutti	all
+tutto l’anno	all year
+da {} kn	from {} kn
+pozzo	VLS
+solo nel modo moderno	modern mode only
+con la «V» del combattimento	with the Combat “V”
+sì	yes
+superficie	surface
+nessuna	none
+fino a {} kn	up to {} kn
+pace e crisi	peace and crisis
+bronzo	bronze
+argento	silver
+oro	gold
+attiva	active
+passiva	passive
+Pattuglia	Patrol
+Caccia	Hunt
+Antinave	Antiship
+Scorta	Escort
+Ricognizione	Reconnaissance
+Minamento	Minelaying
+Inserimento	Insertion
+Unità di pregio	High-value units
+Scorte	Escorts
+Sottomarini	Submarines
+Aerei	Aircraft
+Elicotteri	Helicopters
+| Codice | Titolo | Battello | Teatro | Situazione | Difficoltà | Durata |	| Code | Title | Boat | Theater | Situation | Difficulty | Duration |
+| File | Scena | Battello | Teatro | Situazione |	| File | Scene | Boat | Theater | Situation |
+Teatro	Theater
+Battello	Boat
+Parte	Side
+| Vetrino | Che cosa mostra | Durata |	| God's-eye slide | What it shows | Duration |
+in ritaratura: non ancora nella libreria	being recalibrated: not yet in the library
+`Su`, `Giu`	`Up`, `Down`
+`Sinistra`, `Destra`	`Left`, `Right`
+`Maiusc` tenuto	`Shift` held
+`Backspace`	`Backspace`
+la tastiera (si scrive)	the keyboard (typing)
+clic	click
+clic destro	right click
+le lettere	the letters
+Tastierino	Keypad	tasto
+Invio	Enter	tasto
+Maiusc	Shift	tasto
+Spazio	Space	tasto
+Pag Su	Page Up	tasto
+Pag Giu	Page Down	tasto
+Su	Up	tasto
+Giu	Down	tasto
+Sinistra	Left	tasto
+Destra	Right	tasto
+| Tasti | Che cosa fa |	| Keys | What it does |
+(nessun tasto)	(no key)
+688 ATTACK SUB - REMAKE (MELCHIOR): CREDITI	688 ATTACK SUB - REMAKE (MELCHIOR): CREDITS
+1. IL GIOCO ORIGINALE	1. THE ORIGINAL GAME
+2. IL LAVORO DEL PROGETTO	2. THE PROJECT'S WORK
+3. OPERE DI TERZI	3. THIRD-PARTY WORKS
+4. FONTI CONSULTATE	4. SOURCES CONSULTED
+FILE PROPRIETARI: USO PERSONALE, NON DISTRIBUIRE	PROPRIETARY FILES: PERSONAL USE ONLY, DO NOT DISTRIBUTE
+LICENZE E CREDITI	LICENSES AND CREDITS
+3.5 File sotto CC BY-SA	3.5 Files under CC BY-SA
+CREDITI.txt	CREDITS.txt
+PROPRIETARI.txt	OWNERS.txt
+ritagliata e proiettata come tessitura sul modello 3D e negli sprite della classe	cropped and projected as a texture on the 3D model and in the sprites of the class
+ridotta a 320x200 in 16 grigi per il Museo	reduced to 320x200 in 16 grays for the Museum
+Generato da tools/pipeline/licenze.py da data/motore/crediti.toml, che resta nel pacchetto con tutte le voci (anche le fonti solo consultate). Tre categorie: il gioco originale del 1989, proprieta' di Electronic Arts; il lavoro di questo progetto; le opere di terzi, ognuna con la sua licenza. Un file puo' derivare da piu' voci: i suoi obblighi si sommano.	Generated by tools/pipeline/licenze.py from data/motore/crediti.toml, which stays in the package with all its entries (including sources only consulted). Three categories: the original 1989 game, property of Electronic Arts; this project's work; third-party works, each under its own license. A file may derive from several entries: their obligations add up.
+688 Attack Sub, Electronic Arts, 1989 (copyright 1988). Software (c) 1988 John W. Ratcliff; progetto di John W. Ratcliff, Paul Grace e Randall Breen; produttore Paul Grace; grafica di Michael Kosaka e Wilfredo J. Aguilar; effetti sonori e musica dei titoli di Rob Hubbard; manuale di David Luoto. Il remake non e' affiliato a Electronic Arts.	688 Attack Sub, Electronic Arts, 1989 (copyright 1988). Software (c) 1988 John W. Ratcliff; designed by John W. Ratcliff, Paul Grace and Randall Breen; producer Paul Grace; graphics by Michael Kosaka and Wilfredo J. Aguilar; sound effects and title music by Rob Hubbard; manual by David Luoto. The remake is not affiliated with Electronic Arts.
+Motore (bin/melchior688), strumenti della sandbox (bin/serie_sandbox, bin/serie_ab), manuale (manuale/), dati, missioni, modelli 3D, sprite, font, musica FM ed effetti sintetizzati sono fatti da melchior-688. Le musiche FM e i loro timbri sono dichiarati CC0. I numeri dei dati vengono dai dossier di ricerca del progetto, con la fonte campo per campo.	Engine (bin/melchior688), sandbox tools (bin/serie_sandbox, bin/serie_ab), manual (manuale/), data, missions, 3D models, sprites, fonts, FM music and synthesized effects are made by melchior-688. The FM music and its patches are released as CC0. The numbers in the data come from the project's research dossiers, with the source field by field.
+Questi file derivano da opere CC BY-SA: restano sotto la stessa licenza (la versione piu' alta fra le loro fonti, o una successiva), con l'attribuzione qui sopra. Il resto del pacchetto non ne e' toccato.	These files derive from CC BY-SA works: they stay under the same license (the highest version among their sources, or a later one), with the attribution above. The rest of the package is not affected.
+{} foto e disegni sono serviti solo per misure e verifiche: nessun file del pacchetto ne deriva. Sono in data/motore/crediti.toml con uso = "consultata".	{} photos and drawings were used only for measurements and checks: no file in the package derives from them. They are in data/motore/crediti.toml with uso = "consultata".
+{} file ricavati dal gioco originale (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John W. Ratcliff). Sono qui solo per uso personale di chi possiede il gioco: non si ridistribuiscono.	{} files derived from the original game (688 Attack Sub, Electronic Arts, 1989; software (c) 1988 John W. Ratcliff). They are here only for the personal use of those who own the game: they must not be redistributed.
+crediti di tutto il pacchetto: gioco originale, progetto, opere di terzi	credits for the whole package: original game, project, third-party works
+... e altri {}	... and {} more
+I file ricavati dal gioco originale NON sono in questo pacchetto: vanno presi dalla copia del giocatore. Quali sono: data/motore/crediti.toml, voci con categoria = "originale".	The files derived from the original game are NOT in this package: they come from the player's own copy. Which ones: data/motore/crediti.toml, entries with categoria = "originale".
+Questo pacchetto contiene file ricavati dal gioco originale, per uso personale: l'elenco e' in PROPRIETARI.txt.	This package contains files derived from the original game, for personal use: the list is in OWNERS.txt.
+Questo pacchetto NON contiene file del gioco originale ne' brani resi con le ROM MT-32.	This package contains NO files from the original game and no tracks rendered with the MT-32 ROMs.
+Al primo avvio il gioco ricava {} file dalla copia di 688 Attack Sub (DOS, 1989) del giocatore e li scrive nella sua casa, in ~/.local/share/melchior688/originale/ (o $XDG_DATA_HOME/melchior688/originale). Sono per uso personale di chi possiede il gioco: non si ridistribuiscono. Il pacchetto ne porta solo le impronte (data/motore/importazione/attesi.toml) e le traduzioni italiane dei testi, legate all'impronta dell'inglese. Quali sono:	On first start the game derives {} files from the player's copy of 688 Attack Sub (DOS, 1989) and writes them in the player's home, in ~/.local/share/melchior688/originale/ (or $XDG_DATA_HOME/melchior688/originale). They are for the personal use of those who own the game: they must not be redistributed. The package carries only their fingerprints (data/motore/importazione/attesi.toml), the Italian translations of the texts, tied to the fingerprint of the English, and the project's own English texts. Which ones:
+autori: {}	authors: {}
+nota: {}	note: {}
+file:	files:
+nessun file proprietario in questo pacchetto	no proprietary files in this package
+i file del gioco originale e i brani MT-32: uso personale	the original game files and the MT-32 tracks: personal use
+Autore: {}	Author: {}
+Modificato: {}	Modified: {}
+File:	Files:
+Pubblico dominio e CC0 ({} opere): nessun obbligo, si citano per correttezza.	Public domain and CC0 ({} works): no obligations, credited as a courtesy.
+file (nella casa del giocatore, non qui):	files (in the player's home, not here):
+Testo della licenza: {}.	License text: {}.
+Licenza: {}	License: {}
+{} brani, nella cartella data/mt32/ del pacchetto:	{} tracks, in the data/mt32/ folder of the package:
+File: {}	Files: {}
+Uso: {}.	Use: {}.
+Fonte: {}	Source: {}
+Licenza {}.	License {}.
+autore non indicato	author not stated

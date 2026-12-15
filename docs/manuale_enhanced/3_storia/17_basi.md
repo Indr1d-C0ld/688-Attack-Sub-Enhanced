@@ -183,18 +183,18 @@ Base di SSBN della Flotta del Nord sulla costa orientale della penisola di Kola,
 
 ![Hachinohe](../figure/unita/base.hachinohe_0.png)
 
-Base aerea nel nord dello Honshu da cui decollavano i pattugliatori marittimi P-3 giapponesi. Con quelli di Misawa sorvegliavano lo stretto di Sōya, l'uscita dell'Okhotsk verso il Mar del Giappone.
+Base aerea nel nord dello Honshu, presso lo stretto di Tsugaru, dei pattugliatori marittimi della marina giapponese (P-3C dal 1985-86, prima P-2J). Sorvegliavano gli stretti: Tsugaru, fra il Mar del Giappone e il Pacifico, e Sōya, l'uscita dell'Okhotsk verso il Mar del Giappone; a Misawa c'erano i P-3 americani.
 
 **In partita.** Gli aerei di pattuglia alleati arrivano da sud: nel teatro di Kunashir il cielo non è solo sovietico.
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|
-| Ruolo | base dei P-3 giapponesi che pattugliavano lo stretto di Sōya | - | media | dossier 03 §A5 |
+| Ruolo | base dei P-3C giapponesi presso lo stretto di Tsugaru; sorvegliavano Tsugaru e Sōya | - | media | dossier 03 §A5 |
 | Posizione | Honshu settentrionale, fuori dal riquadro del teatro | - | STIMA | coordinate STIMA |
 
 **Teatro:** Passo di Kunashir – Mare di Okhotsk.
 
-**Fonti:** dossier 03 §A5.
+**Fonti:** dossier 03 §A5; Wikipedia EN «JMSDF Hachinohe Air Base»; Wikipedia EN «VP-9» (Misawa).
 
 ### Keflavík
 
@@ -283,18 +283,18 @@ Base aeronavale francese, sede dei pattugliatori Atlantic. Sul margine della pia
 
 ![Misawa](../figure/unita/base.misawa_0.png)
 
-Base aerea nel nord dello Honshu, l'altra sede dei P-3 che sorvegliavano lo stretto di Sōya. Insieme al radar di Wakkanai e agli aerei di Hachinohe teneva d'occhio i passaggi dell'Okhotsk verso sud.
+Base aerea nel nord dello Honshu, vicino allo stretto di Tsugaru, dove si alternavano gli squadroni di P-3 della US Navy. Insieme al radar di Wakkanai e agli aerei giapponesi di Hachinohe teneva d'occhio gli stretti di Tsugaru e di Sōya.
 
 **In partita.** Come Hachinohe: gli aerei di pattuglia alleati arrivano da sud.
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|
-| Ruolo | base da cui partivano i P-3 di sorveglianza dello stretto di Sōya | - | media | dossier 03 §A5 |
+| Ruolo | base degli squadroni P-3 della US Navy presso lo stretto di Tsugaru; sorvegliavano Tsugaru e Sōya | - | media | dossier 03 §A5 |
 | Posizione | Honshu settentrionale, fuori dal riquadro del teatro | - | STIMA | coordinate STIMA |
 
 **Teatro:** Passo di Kunashir – Mare di Okhotsk.
 
-**Fonti:** dossier 03 §A5.
+**Fonti:** dossier 03 §A5; Wikipedia EN «VP-9»; Wikipedia EN «JMSDF Hachinohe Air Base».
 
 ### Mk 25 (fumogeno e fiamma)
 

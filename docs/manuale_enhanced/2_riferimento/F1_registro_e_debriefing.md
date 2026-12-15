@@ -80,7 +80,7 @@ fotografia di ogni unità (`PosaEvento`), così il debriefing disegna anche le u
 | `noto` | il giocatore lo sapeva allora (la «verità» del debriefing) |
 | `pose`, `inquadratura` | le unità coinvolte all'istante; il suggerimento per la minicartolina |
 
-**I tipi.** Sono 72 (`TipoEvento`, da `inizio` a `comandante_ia`; `numero` chiude l'elenco). I tipi nuovi vanno sempre
+**I tipi.** Sono 85 (`TipoEvento`, da `inizio` a `posti_di_combattimento`; `numero` chiude l'elenco). I tipi nuovi vanno sempre
 in coda, perché gli id sono chiavi del replay e dei file. Il registro li scrive così (interesse di base, e le
 aggiunte):
 

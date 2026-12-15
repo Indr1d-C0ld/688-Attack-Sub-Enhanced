@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='440' viewBox='0 0 760 440' font-family='DejaVu Sans, Helvetica, Arial, sans-serif' role='img' aria-label='I quattro livelli dell&#39;IA e i nove strati che decidono la rotta voluta, in ordine'>
+<title>The four AI levels and the nine layers that decide the desired course, in order</title>
+<rect width='760' height='440' fill='#fcfcfb'/>
+<text x='36.0' y='26.0' font-size='16' fill='#0b0b0b' text-anchor='start' font-weight='bold'>The AI levels and who has the rudder</text>
+<text x='36.0' y='46.0' font-size='12' fill='#52514e' text-anchor='start'>Left, who decides what; right, in order, the layers that correct the desired course at every step.</text>
+<rect x='36' y='74' width='300' height='70' rx='6' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'/>
+<text x='50.0' y='98.0' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Doctrine</text>
+<text x='50.0' y='118.0' font-size='11' fill='#0b0b0b' text-anchor='start'>the numbers by navy, class and experience</text>
+<text x='50.0' y='134.0' font-size='11' fill='#52514e' text-anchor='start'>interazioni.toml, carico.toml</text>
+<path d='M186.0,144.0 L186.0,160.0' fill='none' stroke='#898781' stroke-width='2' stroke-linejoin='round'/>
+<rect x='36' y='160' width='300' height='70' rx='6' fill='#fcfcfb' stroke='#eb6834' stroke-width='2'/>
+<text x='50.0' y='184.0' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Mission</text>
+<text x='50.0' y='204.0' font-size='11' fill='#0b0b0b' text-anchor='start'>where it goes, what it looks for, when it engages</text>
+<text x='50.0' y='220.0' font-size='11' fill='#52514e' text-anchor='start'>scripts, the VM, the library</text>
+<path d='M186.0,230.0 L186.0,246.0' fill='none' stroke='#898781' stroke-width='2' stroke-linejoin='round'/>
+<rect x='36' y='246' width='300' height='70' rx='6' fill='#fcfcfb' stroke='#1baf7a' stroke-width='2'/>
+<text x='50.0' y='270.0' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Tactics</text>
+<text x='50.0' y='290.0' font-size='11' fill='#0b0b0b' text-anchor='start'>alert, ROE, reports, reactions, TMA, weapons</text>
+<text x='50.0' y='306.0' font-size='11' fill='#52514e' text-anchor='start'>the Enhanced engine</text>
+<path d='M186.0,316.0 L186.0,332.0' fill='none' stroke='#898781' stroke-width='2' stroke-linejoin='round'/>
+<rect x='36' y='332' width='300' height='70' rx='6' fill='#fcfcfb' stroke='#eda100' stroke-width='2'/>
+<text x='50.0' y='356.0' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Maneuvering</text>
+<text x='50.0' y='376.0' font-size='11' fill='#0b0b0b' text-anchor='start'>course, speed, depth for the step</text>
+<text x='50.0' y='392.0' font-size='11' fill='#52514e' text-anchor='start'>manovra_ia, pilot, dynamics</text>
+<rect x='380' y='82' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='101.0' font-size='12' fill='#0b0b0b' text-anchor='start'>1. the script: destination, pursuit, telegraph</text>
+<rect x='380' y='118' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='137.0' font-size='12' fill='#0b0b0b' text-anchor='start'>2. orders after damage: withdraw, assist</text>
+<rect x='380' y='154' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='173.0' font-size='12' fill='#0b0b0b' text-anchor='start'>3. manovra_ia: defense, reaction, TMA leg</text>
+<rect x='380' y='190' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='209.0' font-size='12' fill='#0b0b0b' text-anchor='start'>4. the bottom pilot</text>
+<rect x='380' y='226' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='245.0' font-size='12' fill='#0b0b0b' text-anchor='start'>5. submarine evasion</text>
+<rect x='380' y='262' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='281.0' font-size='12' fill='#0b0b0b' text-anchor='start'>6. the diesel boat's battery</text>
+<rect x='380' y='298' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='317.0' font-size='12' fill='#0b0b0b' text-anchor='start'>7. the Crazy Ivan</text>
+<rect x='380' y='334' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='353.0' font-size='12' fill='#0b0b0b' text-anchor='start'>8. wire limits: 12 knots, 2°/s</text>
+<rect x='380' y='370' width='344' height='28' rx='4' fill='#e1e0d9' stroke='#c3c2b7'/>
+<text x='392.0' y='389.0' font-size='12' fill='#0b0b0b' text-anchor='start'>9. dynamics (B1) or classic motion</text>
+<text x='552.0' y='420.0' font-size='11' fill='#52514e' text-anchor='middle'>each one can correct the one before</text>
+</svg>

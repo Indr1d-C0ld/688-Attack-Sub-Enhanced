@@ -1,4 +1,5 @@
 #include "schermata_comandi.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <stdexcept>
 
@@ -12,7 +13,7 @@ std::string testo_di(const toml::table& t, const char* k) { return t[k].value_or
 // I tasti di un comando, come cappucci separati da ", "
 std::string tasti_di(const std::string& comando, const MappaTasti& tasti) {
     const auto v = tasti.tasti(comando);
-    if (v.empty()) return "(NESSUN TASTO)";
+    if (v.empty()) return tr("(NESSUN TASTO)");
     std::string out;
     for (const std::string& k : v) {
         // i doppioni si lasciano al manuale: = per il +, il tastierino quando c'e' lo stesso tasto fuori
@@ -93,7 +94,7 @@ std::string scrivi_tasti_voci(const std::vector<std::string>& voci, const MappaT
         if (!out.empty()) out += ", ";
         out += pezzo;
     }
-    return out.empty() ? std::string("(NESSUN TASTO)") : out;
+    return out.empty() ? std::string(tr("(NESSUN TASTO)")) : out;
 }
 
 DatiSchermataComandi TestoComandi::dati(bool enhanced, bool alfa, const MappaTasti& tasti) const {
@@ -101,15 +102,15 @@ DatiSchermataComandi TestoComandi::dati(bool enhanced, bool alfa, const MappaTas
     d.alfa = alfa;
     for (const Scheda& s : schede_) {
         SchedaComandi sc;
-        sc.etichetta = s.etichetta;
+        sc.etichetta = tr(s.etichetta);   // i testi di comandi_schermata.toml: dati_comandi_schermata.tsv
         for (const Consiglio& c : s.consigli)
-            if (riga_per(c.solo, enhanced, alfa)) sc.consigli.push_back(con_tasti(c.testo, tasti));
+            if (riga_per(c.solo, enhanced, alfa)) sc.consigli.push_back(con_tasti(tr(c.testo), tasti));
         for (const Gruppo& g : s.gruppi) {
             if (!riga_per(g.solo, enhanced, alfa)) continue;
             GruppoComandi gc;
-            gc.titolo = g.titolo;
+            gc.titolo = tr(g.titolo);
             for (const Riga& r : g.righe)
-                if (riga_per(r.solo, enhanced, alfa)) gc.righe.push_back({scrivi_tasti_voci(r.tasti, tasti), r.cosa});
+                if (riga_per(r.solo, enhanced, alfa)) gc.righe.push_back({scrivi_tasti_voci(r.tasti, tasti), tr(r.cosa)});
             if (!gc.righe.empty()) sc.gruppi.push_back(std::move(gc));
         }
         d.schede.push_back(std::move(sc));

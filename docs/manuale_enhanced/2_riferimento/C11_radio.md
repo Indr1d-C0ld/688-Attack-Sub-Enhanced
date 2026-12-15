@@ -212,7 +212,7 @@ Il comandante non sa se è stato localizzato: la stazione non lo mostra.
 **I sottomarini dell'IA** (solo Enhanced) sono sotto la stessa regola quando riferiscono un contatto: al più una
 trasmissione al minuto, a quota d'antenna, senza salire apposta. La raffica sovietica ha il 34%; l'UHF degli altri il 2%, o il 24%
 con una nave o un aereo nemico dell'IA entro 50 km. Il fix arriva al teatro nemico e al giocatore di quella parte, come
-contatto d'intelligence con il suo errore (§2.8). Tabella e limiti: capitolo E6 §2.8 e §7.
+contatto d'intelligence con il suo errore (la tabella sopra). Tabella e limiti: capitolo E6 §2.8 e §7.
 
 ### 2.10 L'orologio radio di missione
 

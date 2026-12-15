@@ -1,4 +1,5 @@
 #include "nucleo/navi_civili.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -91,7 +92,7 @@ IndividuoCivile genera_nave_civile(const TipoCivile& t, std::uint64_t seme) {
     f.nave = true;
     f.nazionalita = "civile";
     f.tipo_unita = t.categoria;
-    f.fonte = "generata dal tipo civile " + t.id + " (" + t.fonte + ")";
+    f.fonte = trf("generata dal tipo civile {} ({})", t.id, t.fonte);   // solo per lo schermo (FONTE della libreria)
     f.v_cavitazione_kn = cis;
     f.v_quieto_kn = std::min(cis, n.velocita_servizio_kn);
     // il livello per velocita': ECHO alla V_C come livello di servizio, 6 dB in meno sotto l'innesco, mai oltre 30 dB

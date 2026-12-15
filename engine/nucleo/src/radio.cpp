@@ -1,4 +1,5 @@
 #include "nucleo/radio.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <array>
@@ -42,10 +43,10 @@ constexpr std::array<Modello, 5> FONDO = {{
      "WEATHER BULLETIN. SEA STATE 4. WIND NW 20 KTS. VISIBILITY GOOD."},
     {"INTSUM", "Sintesi d'intelligence: nessuna variazione significativa nell'attivita' navale avversaria nell'area.",
      "INTELLIGENCE SUMMARY. NO SIGNIFICANT CHANGE IN OPPOSING NAVAL ACTIVITY IN AREA."},
-    {"ORDINI", "Nessuna variazione agli ordini in vigore.", "NO CHANGE TO ORDERS IN EFFECT."},
+    {N_("ORDINI"), "Nessuna variazione agli ordini in vigore.", "NO CHANGE TO ORDERS IN EFFECT."},
     {"NAVAREA", "Avviso ai naviganti: esercitazione di tiro nella zona occidentale, tenersi alla larga.",
      "NAVAREA WARNING. GUNNERY EXERCISE IN WESTERN ZONE. KEEP CLEAR."},
-    {"PROVA", "Prova di ricezione del broadcast. Nessuna risposta richiesta.", "BROADCAST TEST. NO REPLY REQUIRED."},
+    {N_("PROVA"), "Prova di ricezione del broadcast. Nessuna risposta richiesta.", "BROADCAST TEST. NO REPLY REQUIRED."},
 }};
 
 }  // namespace
@@ -74,12 +75,12 @@ char sigla_precedenza(Precedenza p) { return "ZOPR"[static_cast<int>(p)]; }
 
 const char* nome_trasmissione(TipoTrasmissione t) {
     switch (t) {
-        case TipoTrasmissione::contatto: return "contatto";
-        case TipoTrasmissione::attacco: return "attacco";
-        case TipoTrasmissione::situazione: return "situazione";
-        case TipoTrasmissione::conferma: return "conferma";
-        case TipoTrasmissione::richiesta: return "richiesta";
-        case TipoTrasmissione::previsione: return "previsione";
+        case TipoTrasmissione::contatto: return N_("contatto");
+        case TipoTrasmissione::attacco: return N_("attacco");
+        case TipoTrasmissione::situazione: return N_("situazione");
+        case TipoTrasmissione::conferma: return N_("conferma");
+        case TipoTrasmissione::richiesta: return N_("richiesta");
+        case TipoTrasmissione::previsione: return N_("previsione");
     }
     return "";
 }
@@ -476,11 +477,11 @@ ParametriRadio parametri_di_missione(double ciclo_s) {
 
 const char* nome_categoria(CategoriaRoe c) {
     switch (c) {
-        case CategoriaRoe::sottomarini: return "sottomarini";
-        case CategoriaRoe::navi: return "navi";
-        case CategoriaRoe::mercantili: return "mercantili";
-        case CategoriaRoe::neutrali: return "neutrali";
-        case CategoriaRoe::aerei: return "aerei";
+        case CategoriaRoe::sottomarini: return N_("sottomarini");
+        case CategoriaRoe::navi: return N_("navi");
+        case CategoriaRoe::mercantili: return N_("mercantili");
+        case CategoriaRoe::neutrali: return N_("neutrali");
+        case CategoriaRoe::aerei: return N_("aerei");
         case CategoriaRoe::numero: break;
     }
     return "";
@@ -488,9 +489,9 @@ const char* nome_categoria(CategoriaRoe c) {
 
 const char* nome_stato_roe(StatoRoe s) {
     switch (s) {
-        case StatoRoe::libero: return "libero";
-        case StatoRoe::stretto: return "stretto";
-        case StatoRoe::trattenuto: return "trattenuto";
+        case StatoRoe::libero: return N_("libero");
+        case StatoRoe::stretto: return N_("stretto");
+        case StatoRoe::trattenuto: return N_("trattenuto");
     }
     return "";
 }

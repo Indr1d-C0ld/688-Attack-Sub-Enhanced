@@ -1,4 +1,5 @@
 #include "nucleo/comando.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <array>
@@ -8,8 +9,8 @@ namespace m688 {
 
 namespace {
 constexpr std::array<double, PostoDiComando::TELEGRAFO_POSIZIONI> POTENZA = {0.0, 0.0, 0.25, 0.5, 0.75, 1.0, 1.09375};
-constexpr std::array<std::string_view, PostoDiComando::TELEGRAFO_POSIZIONI> NOMI = {"INDIETRO", "STOP", "1/3", "2/3",
-                                                                                     "STD", "TUTTA", "MAX"};
+constexpr std::array<std::string_view, PostoDiComando::TELEGRAFO_POSIZIONI> NOMI = {N_("INDIETRO"), "STOP", "1/3", "2/3",
+                                                                                     "STD", N_("TUTTA"), "MAX"};   // chiavi: tr dove si mostrano (Classico: trc("classico", ...))
 }  // namespace
 
 double PostoDiComando::potenza(int posizione) {
@@ -110,7 +111,7 @@ namespace {
 // Campane della marina USA in nodi (avanti 1/3 = 5, 2/3 = 10, standard = 15, tutta = 20, massima = la massima);
 // indietro come frazioni di indietro tutta (giri -0,5)
 constexpr std::array<std::string_view, PostoEnhanced::CAMPANE> NOMI_CAMPANE = {
-    "IND. TUTTA", "IND. 2/3", "IND. 1/3", "STOP", "AV. 1/3", "AV. 2/3", "STANDARD", "TUTTA", "MASSIMA"};
+    N_("IND. TUTTA"), N_("IND. 2/3"), N_("IND. 1/3"), "STOP", N_("AV. 1/3"), N_("AV. 2/3"), N_("STANDARD"), N_("TUTTA"), N_("MASSIMA")};   // tr dove si mostrano
 }  // namespace
 
 PostoEnhanced::PostoEnhanced(std::function<double(double)> giri_per_nodi, double nodi_massimi)

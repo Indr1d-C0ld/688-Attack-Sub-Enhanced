@@ -4,15 +4,17 @@
 #include <cctype>
 #include <map>
 
+#include "nucleo/lingua.hpp"
+
 namespace m688 {
 
 const char* nome_esito(EsitoClassificazione e) {
     switch (e) {
-        case EsitoClassificazione::assente: return "assente";
-        case EsitoClassificazione::giusta: return "giusta";
-        case EsitoClassificazione::famiglia: return "della famiglia";
-        case EsitoClassificazione::solo_categoria: return "solo la categoria";
-        case EsitoClassificazione::sbagliata: return "sbagliata";
+        case EsitoClassificazione::assente: return N_("assente");
+        case EsitoClassificazione::giusta: return N_("giusta");
+        case EsitoClassificazione::famiglia: return N_("della famiglia");
+        case EsitoClassificazione::solo_categoria: return N_("solo la categoria");
+        case EsitoClassificazione::sbagliata: return N_("sbagliata");
     }
     return "";
 }

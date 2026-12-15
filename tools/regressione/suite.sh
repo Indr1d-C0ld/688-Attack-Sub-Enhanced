@@ -4,8 +4,8 @@
 # vanno in $CARTELLA (predefinita: tools/re/prove/suite, nel progetto, perche' /tmp si svuota ai riavvii). Insieme a
 # rilievo_classico.sh e' la regressione del runtime. Scritto il 26/10/2026 (sessione del runtime); il limite di tempo
 # portato a un'ora il 30/10 (oltre mille prove, macchina condivisa).
-R=/home/randolph/Claude/melchior-688
-B=${1:-$R/engine/build/prove}
+R=$(cd "$(dirname "$0")/../.." && pwd)   # la radice di questo progetto (prima un percorso fisso al progetto originale)
+B=${1:-$R/engine/build-principale/prove}
 D=${CARTELLA:-$R/tools/re/prove/suite}
 mkdir -p "$D/tmp" || exit 1
 export TMPDIR=$D/tmp

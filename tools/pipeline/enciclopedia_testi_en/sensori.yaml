@@ -1,0 +1,489 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «sensori»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/sensori.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+boa.ssq41b:
+  nome: 'AN/SSQ-41B (LOFAR)'
+  en: >-
+    The omnidirectional passive (LOFAR) sonobuoy of American anti-submarine aircraft. After splashdown it lowers its
+    hydrophone to about 18 or 300 meters and radios the sound between 10 Hz and 10-20 kHz to the aircraft on one of 31
+    channels, for 1, 3 or 8 hours. It gives no bearing: it only says that a target is inside its listening circle. In
+    1989 a P-3C working a SOSUS contact carries 8-12 of them, an SH-60B 2-4; they are used for barriers and for
+    low-frequency machinery lines.
+  uso_en: >-
+    On its own it only places you in a circle a few kilometers wide: the danger comes next, when the aircraft lays
+    DIFAR buoys around it. A string of splashes at regular intervals is an aircraft laying a barrier: slow down and
+    change course.
+  fonti:
+    - 'dossier 17 §4.1 [FASSSQ41] [HOLLER]'
+    - 'dossier 17 §2.1, §2.4 and §8.3'
+    - 'dossier 02 §7.6'
+    - 'asw_aereo.toml (boe.ssq41b)'
+
+boa.ssq77a:
+  nome: 'AN/SSQ-77A (VLAD)'
+  en: >-
+    The VLAD is a DIFAR buoy with its hydrophones arranged in a vertical array, in service since 1981. The array gains
+    10-15 dB against shipping noise, which arrives almost horizontally, so it hears better in deep, busy waters. It
+    listens at about 150 or 300 meters for 1, 4 or 8 hours and, like every DIFAR, also gives the bearing of the sound.
+    A P-3C working a SOSUS contact carries 4-6.
+  uso_en: >-
+    Merchant noise will not hide you: the VLAD filters it out. Two directional buoys with crossing bearings fix your
+    position, so after the splashes change course and depth and drop below 8 knots.
+  fonti:
+    - 'dossier 17 §4.1 [HOLLER] [FASSSQ77]'
+    - 'dossier 17 §2.4'
+    - 'asw_aereo.toml (boe.ssq77a)'
+
+boa.ssq57a:
+  nome: 'AN/SSQ-57A (calibrated)'
+  en: >-
+    A calibrated passive buoy that does not look for submarines but measures the ambient noise level, with its
+    hydrophone at about 27 or 120 meters. The P-3C crew drops it on arrival in the area, together with the
+    bathythermograph, to learn how noisy the sea is and to tune the search. A P-3C load for a SOSUS contact includes
+    2-4 of them.
+  uso_en: >-
+    It does not hear you, but it means an aircraft is getting ready to hunt right here: listening buoys will follow
+    soon. Now is the time to leave the area, unhurried and quiet.
+  fonti:
+    - 'dossier 17 §4.1 [HOLLER]'
+    - 'dossier 17 §2.4 and §6.2'
+    - 'asw_aereo.toml (boe.ssq57a)'
+
+boa.ssq47b:
+  nome: 'AN/SSQ-47B (active ranging)'
+  en: >-
+    An active buoy that measures range only: it sends a continuous-wave ping every 10 seconds, on a frequency between
+    13 and 19 kHz, with its transducer at about 18 or 245 meters. It works for about half an hour and gives no
+    bearing, which the aircraft must work out by combining several buoys. In 1989 it is still in the US Navy's
+    inventory, alongside the more modern DICASS.
+  uso_en: >-
+    Its regular, high-pitched ping every 10 seconds is unmistakable: the buoy knows your range but not your bearing.
+    Get out of its circle before the aircraft drops another one.
+  fonti:
+    - 'dossier 17 §4.1 [HOLLER]'
+    - 'dossier 17 §8.3'
+    - 'asw_aereo.toml (boe.ssq47b)'
+
+boa.ssq62b:
+  nome: 'AN/SSQ-62B (DICASS)'
+  en: >-
+    The DICASS is the command-activated directional active buoy of American aircraft and helicopters: it transmits
+    only when the aircraft orders it, on one of four frequencies between 6.5 and 9.5 kHz, with CW or FM pulses. It
+    measures range, bearing and Doppler, enough to give attack data even with a single buoy. It starts at about 27
+    meters and can be sent down to 120 or 457 meters, but never back up; in all it has 100 seconds of transmission. A
+    P-3C carries 8-10, an SH-60B 4-6, and they are laid in a diamond around the last fix for final localization.
+  uso_en: >-
+    A DICASS ping means the attack is close: the MAD pass and the Mk 46 torpedo come next. You hear it at about 20 km
+    while the buoy detects you at 2: take the bearing, open the range, change depth and have decoys ready.
+  fonti:
+    - 'dossier 17 §4.1 [FASSSQ62] [U62G]'
+    - 'dossier 17 §6.1, §6.2 and §8.3'
+    - 'dossier 02 §1.5'
+    - 'asw_aereo.toml (boe.ssq62b)'
+
+boa.ssq36:
+  nome: 'AN/SSQ-36 (bathythermograph)'
+  en: >-
+    The bathythermograph buoy: as it sinks it measures water temperature down to 300-800 meters and radios the profile
+    to the aircraft. From that profile the crew derives the sound speed at each depth, and so where the layer lies and
+    how deep to set the listening buoys. It is dropped at the start of a hunt; a P-3C carries 2-3, an SH-60B 1-2. Not
+    everyone used it: a Viking operator recalls skipping it because it made noise.
+  uso_en: >-
+    A lone splash at the start of a hunt may be a bathythermograph: the aircraft is studying the layer to decide where
+    to listen for you. It has not found you yet, but it is searching here.
+  fonti:
+    - 'dossier 17 §4.1 [FASSSQ36]'
+    - 'dossier 17 §2.1, §2.4, §2.5 [TWZS3] and §6.2'
+    - 'dossier 02 §7.6'
+    - 'asw_aereo.toml (boe.ssq36)'
+
+boa.rgb_nm:
+  nome: 'RGB-NM “Chinara”'
+  en: >-
+    The “Chinara” omnidirectional passive buoy of the Be-12 and of the Ka-25 and Ka-27 helicopters, which carry up to
+    36. With its hydrophone at 20 meters it listens between 7 and 10 kHz and transmits only when the signal crosses a
+    threshold, for the operator to judge by ear; it ignores peaks shorter than 10-15 seconds and can wait up to 6
+    hours. Range runs from 0.2 to 5 km (the CIA estimated 2.7 km against a noisy target) and above sea state 3 it
+    becomes useless. In 1966 28% were faulty; later reliability rose to 0.7-0.8.
+  uso_en: >-
+    It only hears close in and at high frequency: slow and quiet, you can pass a few kilometers away without tripping
+    it. Above sea state 3 it is nearly deaf.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Be12] [CIA72]'
+    - 'dossier 17 §3.1 and §3.2'
+    - 'asw_aereo.toml (boe.rgb_nm)'
+
+boa.rgb_nm1:
+  nome: 'RGB-NM-1 “Zheton”'
+  en: >-
+    The “Zheton” is the improved version of the Chinara, used by the same Be-12, Ka-25 and Ka-27. It works the same
+    way, an omnidirectional passive buoy with a threshold and aural listening between 7 and 10 kHz, but the hydrophone
+    depth is chosen on the ground from 20, 40 or 100 meters. It has the same limits: a few kilometers of range and
+    no use above sea state 3.
+  uso_en: >-
+    As with the Chinara, low speed and a few kilometers of distance are usually enough. A buoy that reacts immediately
+    draws a barrier of more buoys ahead of your course: if you hear a series being laid, change course decisively.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Be12] [CIA72]'
+    - 'dossier 17 §6.6'
+    - 'asw_aereo.toml (boe.rgb_nm1)'
+
+boa.rgb1:
+  nome: 'RGB-1'
+  en: >-
+    The omnidirectional passive buoy of the Il-38, which carries 144 of them; the Tu-142 also uses it. An array of
+    five hydrophones goes down to 35 or 70 meters, then the buoy waits and switches on by itself when it hears
+    something; a radar transponder lets the aircraft find it again. In 1965 trials it detected a diesel submarine at
+    6-8 knots, in sea state 1-2, at 1.7-4 km. Up to 30% were already faulty on the ground.
+  uso_en: >-
+    Il-38s lay linear barriers of RGB-1s: when one reacts, the aircraft immediately lays a barrier of directional
+    RGB-2s around you. After a string of splashes slow down and change course, because the next barrier will fall
+    ahead of the course they estimate for you.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Il38] [RW-Il38]'
+    - 'dossier 17 §3.4 and §6.6'
+    - 'asw_aereo.toml (boe.rgb1)'
+
+boa.rgb2:
+  nome: 'RGB-2'
+  en: >-
+    The directional passive buoy of the Il-38 and the Be-12N: a 13-element antenna at 20 meters rotates at 8 rpm and
+    gives the bearing of the sound with a 5-7 degree error. It lasts 40-45 minutes and hears a quiet diesel submarine
+    at 1.5-2 km. It is laid after an omnidirectional buoy has reacted, as a precision barrier; the Il-38 carries 10.
+  uso_en: >-
+    RGB-2s arrive when you have already been heard: they give the bearing, and two buoys are enough to locate you.
+    They last less than an hour and hear out to a couple of kilometers: slipping away quietly is often enough.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Il38] [ART-Be12N]'
+    - 'dossier 17 §3.4 and §6.6'
+    - 'asw_aereo.toml (boe.rgb2)'
+
+boa.rgb75:
+  nome: 'RGB-75 (infrasonic)'
+  en: >-
+    The Tu-142M's infrasonic buoy: it listens continuously between 2 and 60 Hz for up to 5 hours, hunting the lowest
+    lines of submarines. The aircraft carries 66 and lays them in fields with a 10-20 km mesh. Its real range was at
+    most 1 km against a slow target, but 15-20 km at 12 knots; in 1987 a commission judged it ineffective in sea
+    states 3-5. In 1983 it took 4 RGB-75s for each hour of tracking.
+  uso_en: >-
+    It hears propeller lines at very low frequency: against a 688 at 8 knots it reaches under one kilometer, at 12
+    knots about 3, at 20 knots tens of kilometers. Inside a Tu-142 field keep your speed below 8 knots.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Tu142]'
+    - 'dossier 17 §3.5, §6.6 and §8.4'
+    - 'asw_aereo.toml (boe.rgb75)'
+
+boa.rgb15:
+  nome: 'RGB-15'
+  en: >-
+    A broadband passive buoy of the Tu-142M, between 2 and 5,000 Hz, lasting 2 hours; the aircraft carries 44. On its
+    own it hears little, 0.5-1 km, and it is used to replace RGB-75s in the field. Its real job is to receive the echo
+    of MGAB explosive charges: in that role range rises to 5-10 km. In 1987 the method was found to detect nothing in
+    the Barents Sea.
+  uso_en: >-
+    On its own it is no serious threat. It becomes one when the explosions start: the echo off your hull reaches it
+    from kilometers away, so move away from where the charges fall.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Tu142]'
+    - 'dossier 17 §3.5 and §6.6'
+    - 'asw_aereo.toml (boe.rgb15)'
+
+boa.rgb25:
+  nome: 'RGB-25'
+  en: >-
+    The Tu-142M's directional passive buoy, with a hydrophone that goes down to 150 meters; the search-and-attack load
+    includes 10. Open sources say little about its performance. In 1987 the same commission that failed the RGB-75
+    judged it ineffective in sea states 3-5.
+  uso_en: >-
+    If a Tu-142 lays directional buoys near you it wants your bearing: change course and depth. In sea state 3 or
+    higher it is of little use.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Tu142]'
+    - 'dossier 17 §3.5'
+    - 'asw_aereo.toml (boe.rgb25)'
+
+boa.rgb55a:
+  nome: 'RGB-55A (active)'
+  en: >-
+    The command-activated omnidirectional active buoy of the Tu-142M, which carries 10. It transmits on four
+    frequencies for an hour at most and detects a submarine at about 5 km, measuring its range with a 75-100 meter
+    error, plus Doppler. In 1987 it proved unable to detect anything in the Barents Sea.
+  uso_en: >-
+    A ping from a nearby buoy: the Tu-142 wants your range for an attack. You hear it long before the buoy hears you:
+    take the bearing and move away.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Tu142]'
+    - 'dossier 17 §3.5 and §8.3'
+    - 'asw_aereo.toml (boe.rgb55a)'
+
+boa.mgab:
+  nome: 'MGAB (explosive source)'
+  en: >-
+    The MGABs (in OZ, LZ and SZ versions) are 100-800 gram explosive sources that the Tu-142M drops to bounce an echo
+    off the submarine toward RGB-15 buoys. They detonate at 25, 150 or 400 meters; the spiral SZ version produces a
+    train of bangs at 4 Hz. An aircraft can carry up to 240, and a fix takes 2-3 shots at the same spot 3-4 minutes
+    apart. By the Soviets' own account, the explosions stripped the search of all secrecy.
+  uso_en: >-
+    Single explosions or a rapid train of bangs: a Tu-142 is hunting you by echo. After the first shot you have 3-4
+    minutes before the next: use them to get away from the spot.
+  fonti:
+    - 'dossier 17 §4.2 [ART-Tu142]'
+    - 'dossier 17 §3.5, §6.6 and §8.3'
+    - 'asw_aereo.toml (boe.mgab)'
+
+boa.rlb:
+  nome: 'RLB “Poplavok-1A” (radar beacon)'
+  en: >-
+    The “Poplavok-1A” is not an acoustic buoy but a radar beacon: it floats and answers radar to mark a point. The
+    Ka-25 drops it from no higher than 200 meters and carries 3; it works for about 20 minutes. In search-and-attack
+    pairs the search helicopter marks the contact's position this way, and the armed one homes on it by radar.
+  uso_en: >-
+    It does not hear you: it tells the armed helicopter where the search helicopter found you. If you hear its splash
+    after a dip, the attack is on its way: leave the spot quickly.
+  fonti:
+    - 'dossier 17 §4.2 [RW-Ka25]'
+    - 'dossier 17 §3.1'
+    - 'asw_aereo.toml (boe.rlb)'
+
+marcatore.mk58:
+  nome: 'Mk 58 (two candles)'
+  en: >-
+    The long-burning marine marker of American anti-submarine aircraft: in the water it lights two candles that burn
+    for 40-60 minutes and can be seen at 4.5-5 km or more, by day and by night. It marks a contact or an attack point;
+    when it releases a torpedo the P-3C drops a Mk 25 or a Mk 58.
+  uso_en: >-
+    A Mk 58 in sight means the enemy already has a datum on your estimated position: move 2-3 miles away within 15-20
+    minutes.
+  fonti:
+    - 'dossier 17 §4.3 [AUS-MK58]'
+    - 'dossier 17 §6.2 and §8.1'
+    - 'asw_aereo.toml (marcatori.mk58)'
+
+marcatore.mk84:
+  nome: 'Mk 84 SUS (sound signal)'
+  en: >-
+    The Mk 84 SUS is a non-explosive acoustic signal with which an aircraft talks to a submarine: in the water it
+    emits tones at about 3 kHz, with 4-5 different codes, starts within 3 seconds and sounds for 45-120 seconds. In
+    exercises it was also used to simulate a weapon launch against the boat.
+  uso_en: >-
+    Tones at 3 kHz for a minute or two: in an exercise it is a simulated attack on you, otherwise a coded order from a
+    friendly aircraft.
+  fonti:
+    - 'dossier 17 §4.3 [PRC68SUS]'
+    - 'dossier 17 §8.3'
+    - 'asw_aereo.toml (marcatori.mk84)'
+
+marcatore.omab:
+  nome: 'OMAB-25-12D/-8N'
+  en: >-
+    The Soviet OMAB-25-12D and OMAB-25-8N marine markers: the first, for daytime, colors the water with fluorescein;
+    the second, for night, lights an acetylene flame. Anti-submarine aircraft and helicopters carry them, the Ka-25
+    for instance with 4 markers, to mark a contact or a search point.
+  uso_en: >-
+    A colored patch on the water by day or a flame by night: the enemy has marked a point on you. Move a few miles
+    away before it comes back.
+  fonti:
+    - 'dossier 17 §4.3 [RW-Ka25] [ART-Il38]'
+    - 'dossier 17 §3.1 and §8.1'
+    - 'asw_aereo.toml (marcatori.omab)'
+
+sonar.tb16:
+  nome: 'AN/BQR-15 with the TB-16 array'
+  en: >-
+    The “fat line” towed array of every 688, a subsystem of the BQQ-5: 73 meters of hydrophones, 9 cm across and 1,400
+    lb, towed on 731 meters of cable; processing belongs to the BQR-15/BQR-23 family, with at least 64 LOFAR channels
+    and a frequency-azimuth display. It is a narrowband instrument: it hears machinery and propeller lines from far
+    away, out to convergence-zone ranges. Below 3 knots it sags, above 15-18 it is deafened by flow noise, while
+    turning it is blind for a few minutes, and every contact has a mirror image. In 1989 the 688I boats begin to add
+    the longer TB-23.
+  uso_en: >-
+    Streaming it takes about a quarter of an hour; on patrol it stays out and is recovered only for fast transits or
+    shallow water. To listen, stay between 3 and 8 knots, sprinting and drifting if needed; turn gently, because above
+    0.3 degrees per second it goes blind and then takes about 2 minutes to straighten. To resolve the left/right
+    ambiguity turn 20-40 degrees: the true bearing holds, the false one jumps. Ahead, along its own axis, it cannot
+    hear; at 5 knots it rides about 165 meters below the boat, so watch the bottom and never back down with the array
+    out.
+  fonti:
+    - 'dossier 04 §1.1-1.7, §2.3 and §7 [FAS-TB16] [NC-BQR15] [SBIR-074] [FAS-TB23]'
+    - 'dossier 02 §5.2'
+    - 'dossier 09 §1.1'
+    - 'acustica.toml (sensori.tb16)'
+
+sonar.wlr9:
+  nome: 'AN/WLR-9 (acoustic intercept receiver)'
+  en: >-
+    The AN/WLR-9 is the 688's acoustic intercept receiver: it does not search for targets, but warns when someone uses
+    an active sonar or when an acoustic homing torpedo's seeker starts searching. It also picks up transients such as
+    tube doors opening and launches. It works because the ping reaches the target with one-way loss only: the boat
+    usually hears it from 1.5-3 times the range at which the sonar can detect it, against helicopters even 7-12 times.
+    In the 1989 sonar room it was a warning lamp with an alarm.
+  uso_en: >-
+    It works on its own: on the alarm, read bearing and frequency, which tell you who is looking for you. Around 3 kHz
+    is a large ship, 6.5-9.5 kHz a DICASS, around 10 kHz a helicopter's dipping sonar, 13-19 kHz every 10 seconds an
+    SSQ-47B, 20-30 kHz a torpedo seeker: in that case decoys and evasion at once.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688], §3.3 and §7.1'
+    - 'dossier 02 §1.5 and §5.3'
+    - 'dossier 05 §5.1 [WP688]'
+    - 'dossier 17 §8.3'
+    - 'dossier 19 §2.3 [APL]'
+    - 'acustica.toml (sensori.wlr9)'
+
+sonar.sqs53:
+  nome: 'AN/SQS-53'
+  en: >-
+    The big bow sonar of the American destroyers and cruisers of 1989, such as the Kidd class: it descends from the
+    SQS-26CX and works at about 3-3.5 kHz with a nominal 235 dB source level. In active mode it uses the direct path,
+    bottom bounce and the first convergence zone, around 55 km in deep water; in passive mode it gives true bearings.
+    On the direct path it typically covers 10-20 km. It is the sensor of the carrier group's inner defense, together
+    with the SH-3H helicopters.
+  uso_en: >-
+    You hear its low, powerful ping long before it hears you. Stay outside direct-path range and out of the
+    convergence-zone ring; in shallow water bottom reverberation halves its range. If it finds you, the next step is a
+    helicopter flying down the bearing.
+  fonti:
+    - 'dossier 01 §4.1 [FASSQS53]'
+    - 'dossier 02 §1.5 [SQS53] and §7.5'
+    - 'dossier 09 §5.1'
+    - 'dossier 17 §8.4'
+    - 'acustica.toml (sensori.sqs53, sqs53_attivo)'
+
+sonar.sqs56:
+  nome: 'AN/SQS-56'
+  en: >-
+    The medium-frequency hull sonar of the Oliver Hazard Perry frigates, around 7-8 kHz (the exact frequencies are
+    uncertain) with an estimated 220-225 dB source level. It is a small sonar, with a direct-path range of 5-10 km. On
+    the Perrys of 1989 it matters less than the SQR-19 towed array and the two SH-60B helicopters, to which the ship
+    hands its contacts.
+  uso_en: >-
+    The hull sonar is the lesser threat on a Perry: if you hear its ping the frigate is close. The real danger is its
+    towed array, so stay slow, and its helicopter coming to lay buoys along your bearing.
+  fonti:
+    - 'dossier 01 §4.1 and §5.9 (LAMPS III)'
+    - 'dossier 02 §1.5'
+    - 'dossier 17 §2.1'
+    - 'acustica.toml (sensori.sqs56_attivo)'
+
+sonar.titan2:
+  nome: 'MG-332 “Titan-2”'
+  en: >-
+    The low- and medium-frequency hull sonar of the Soviet Kara and Krivak anti-submarine ships, and of the Slava in
+    its Titan-2T version; the dossier calls it MG-332 and gives the MGK-335 designation to the Platina. It works
+    around 3-8 kHz at 220-235 dB (figures not published); on the Karas and Krivaks it is paired with the Vega
+    variable-depth sonar, lowered down to 100 meters. The game estimates a direct-path range of 8-15 km. The ships use
+    it in search-and-attack groups of 2-4 units in line abreast, alternating active search and fast runs.
+  uso_en: >-
+    A line of pinging Soviet ships is a hunting group: you hear it from far off, so stay outside its direct-path
+    range. The layer is not enough: the Vega can listen beneath it. If they get you, expect RBU rockets, SS-N-14
+    missiles or a helicopter.
+  fonti:
+    - 'dossier 01 §4.2 [WPKara] [WPSlava] and §7.3'
+    - 'dossier 02 §1.5 and §7.4'
+    - 'acustica.toml (sensori.titan2_attivo)'
+
+sonar.aqs13b:
+  nome: 'AN/AQS-13B'
+  en: >-
+    The dipping sonar of the SH-3H Sea King helicopter, which defends the heart of the carrier group. From a hover at
+    about 12 meters it lowers the transducer and sends short pulses of at least 211 dB at 9.23, 10 or 10.77 kHz,
+    receiving on 16 beams with a Doppler filter; it also has a passive mode and an underwater telephone. Against an
+    average attack submarine active range is 3-5 thousand yards, up to 8-12 thousand with good propagation below the
+    layer; passive is weak. It also works at night, but on a 40 °C day the helicopter cannot hover and cannot dip.
+  uso_en: >-
+    The cycle is recognizable: the transducer's splash, one to three minutes of silence, pings every 6-10 seconds,
+    recovery, then another splash 5-10 miles further on. You hear it at about 27 km while it detects you at 3-4: run
+    during the jump, when the sonar is out of the water.
+  fonti:
+    - 'dossier 17 §2.2 [MILAQS13B] [RUDZIS]'
+    - 'dossier 17 §6.4 and §8.3'
+    - 'asw_aereo.toml (sonar_immersione.aqs13b)'
+    - 'acustica.toml (sensori.aqs13b)'
+
+sonar.aqs13f:
+  nome: 'AN/AQS-13F'
+  en: >-
+    The version of the AQS-13 for the SH-60F Ocean Hawk, the SH-3H's successor on the carriers, which appears only in
+    1990-91. Compared with the AQS-13B it has a 1,575-foot cable, a longer pulse, more power and a faster winch; the
+    helicopter hovers higher, at about 18 meters, and carries neither radar nor MAD. In 1989 carriers still use the
+    SH-3H.
+  uso_en: >-
+    Same cycle as the AQS-13B, but the transducer goes down to about 440 meters: hiding below the layer is no longer
+    enough. It appears only in missions from 1990 on.
+  fonti:
+    - 'dossier 17 §2.3 [WPAQS13] [SIKS70B]'
+    - 'asw_aereo.toml (sonar_immersione.aqs13f)'
+    - 'acustica.toml (sensori.aqs13f)'
+
+sonar.vgs3:
+  nome: 'VGS-3 “Ros''-V”'
+  en: >-
+    The “Ros'-V” dipping sonar of the Ka-27PL, in service from 1981 as part of the “Osminog” system. The body goes
+    down to 150 meters, forms its beams electronically and has passive listening, echo, stepped active search and
+    tracking modes. In a 1977 Black Sea trial it found a diesel submarine at 8 km passively and 7 km by echo; its
+    frequency remains unknown. Active mode was rarely used because it gave the helicopter away, and at night it was
+    not dipped at all. In 1987, in the Mediterranean, a group of Ka-27s tracked two foreign submarines for 11 hours.
+  uso_en: >-
+    By day the Ka-27s listen silently, in groups, 3-10 minutes per dip and then a 4-6 km jump: against them, what
+    counts is being slow and quiet. If you hear their ping they have a contact or a suspicion: move away and change
+    depth. At night they do not dip, and that is the time to slip through.
+  fonti:
+    - 'dossier 17 §3.2 [ART-Ka27]'
+    - 'dossier 17 §6.5 and §8.3'
+    - 'asw_aereo.toml (sonar_immersione.vgs3)'
+    - 'acustica.toml (sensori.vgs3)'
+
+sonar.vgs2:
+  nome: 'VGS-2 “Oka”'
+  en: >-
+    The “Oka” dipping sonar of the Ka-25PL, the Soviet anti-submarine helicopter that preceded the Ka-27, still aboard
+    Kresta IIs, Karas and Moskvas and some Kievs in 1985-1991. The cable is 125 meters and range reaches about 6 km;
+    the CIA estimated at least 5.5 km active and up to 2.3 km passive, with an accuracy of about 100 yards and 1
+    degree. It was judged unusable at night and in bad weather, and its cycle was about a third slower than the
+    Ka-27's.
+  uso_en: >-
+    Slower and shallower than the VGS-3, and idle at night and in heavy seas. About a quarter of an hour passes
+    between dips: that is your moment to get away.
+  fonti:
+    - 'dossier 17 §3.1 [RW-Ka25] [CIA72] [ART-Ka27]'
+    - 'dossier 17 §6.5'
+    - 'asw_aereo.toml (sonar_immersione.vgs2)'
+    - 'acustica.toml (sensori.vgs2)'
+
+esm.wlr8:
+  nome: 'AN/WLR-8(V)2'
+  en: >-
+    The AN/WLR-8(V)2 is the 688's tactical ESM receiver, with units kept in a pool and moved from boat to boat. It
+    covers from 50 MHz to J band, that is up to about 18-20 GHz, with seven superheterodyne receivers scanning the
+    bands in sequence or together; a modification with instantaneous frequency measurement brings intercept
+    probability close to 100% in SHF. The antennas are on the Type 18 search periscope and on a dedicated mast.
+    Because the radar signal reaches it one way only, it hears an aircraft radar out to the horizon, 5-20 times
+    farther than that radar can see a periscope.
+  uso_en: >-
+    It works only with an antenna out of the water, the Type 18 or the ESM mast. Each sweep of the beam gives band and
+    bearing; after two or three sweeps it proposes the radar's identity, and a rising amplitude says it is closing. If
+    the risk turns to “caution” keep exposures under 10 seconds; at probable counter-detection lower everything and go
+    deep; an aircraft radar appearing at 40-90 miles leaves you only a few minutes.
+  fonti:
+    - 'dossier 11 §4.1 [FASWLR8] [FAS688], §4.3, §4.4 and §6.3'
+    - 'dossier 01 §2.1 [FAS688]'
+    - 'dossier 02 §7.7'
+    - 'emettitori.toml (esm.wlr8)'
+
+esm.bukhta:
+  nome: 'Bukhta'
+  en: >-
+    “Bukhta” is the name of the ESM set of the Soviet Alfa and Akula submarines; sources do not even agree on its
+    type, some giving it as a radar and others as ESM. Band and sensitivity are unknown: the game estimates 2-18 GHz,
+    a warning in I/J band and a coarse bearing, with intercept probability and error worse than the WLR-8's. In the
+    game every Soviet submarine carries it.
+  uso_en: >-
+    A Soviet boat at periscope depth hears your BPS-15 radar well beyond the range at which the radar sees it: switch
+    it on rarely and only when needed. If you play the Alfa it is your own ESM, used like the WLR-8 but less accurate.
+  fonti:
+    - 'dossier 11 §1.5 and §4.2 [DSRM705] [WPAKULA]'
+    - 'dossier 11 §4.3 and §6.3'
+    - 'emettitori.toml (esm.bukhta, esm_di)'

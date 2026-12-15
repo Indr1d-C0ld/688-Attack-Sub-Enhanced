@@ -65,7 +65,7 @@ local missione = {
     ordini = { da = "CINCUSNAVEUR", a = "USS LOS ANGELES (SSN 688)", oggetto = "GULF OF VLORE SURVEILLANCE", classifica = "SECRET", data = { giorno = 14, mese = 5, anno = 1989, ora_utc = 10 } },
     stato_iniziale = { roe = { aerei = "trattenuto", mercantili = "trattenuto", navi = "trattenuto", neutrali = "trattenuto", sottomarini = "trattenuto", } },
     { id = "LUOGO", su_richiesta = true, precedenza = "flash", da = "CINCUSNAVEUR", oggetto = "LOCAL HOSTILITIES", classifica = "SECRET",
-      testo = { it = "LA MARINA DEL LUOGO HA DICHIARATO OSTILI LE UNITA' AMERICANE. EVITATE LE SUE UNITA': ARMI SOLO PER DIFESA.", en = "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENCE ONLY." } },
+      testo = { it = "LA MARINA DEL LUOGO HA DICHIARATO OSTILI LE UNITA' AMERICANE. EVITATE LE SUE UNITA': ARMI SOLO PER DIFESA.", en = "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENSE ONLY." } },
   },
   meteo = { fisso = { stato_mare = 2, visibilita_m = 15000, } },
   situazione_luogo = { usa = "crisi", urss = "pace" },
@@ -110,7 +110,7 @@ local missione = {
         } },
     },
     radio = { ordini = { da = "CINCUSNAVEUR", a = "USS LOS ANGELES (SSN 688)", oggetto = "GULF OF VLORE SURVEILLANCE", classifica = "SECRET" }, roe = { aerei = "trattenuto", mercantili = "trattenuto", navi = "trattenuto", neutrali = "trattenuto", sottomarini = "trattenuto", }, messaggi = {
-      { id = "LUOGO", dopo_s = 0, su_richiesta = true, precedenza = "flash", da = "CINCUSNAVEUR", oggetto = "LOCAL HOSTILITIES", classifica = "SECRET", testo = { it = "LA MARINA DEL LUOGO HA DICHIARATO OSTILI LE UNITA' AMERICANE. EVITATE LE SUE UNITA': ARMI SOLO PER DIFESA.", en = "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENCE ONLY." }, autentico = true, roe = { }, se_evento = "", se_ricevuto = "", se_unita_colpita = {  }, annulla = "" },
+      { id = "LUOGO", dopo_s = 0, su_richiesta = true, precedenza = "flash", da = "CINCUSNAVEUR", oggetto = "LOCAL HOSTILITIES", classifica = "SECRET", testo = { it = "LA MARINA DEL LUOGO HA DICHIARATO OSTILI LE UNITA' AMERICANE. EVITATE LE SUE UNITA': ARMI SOLO PER DIFESA.", en = "THE LOCAL NAVY HAS DECLARED US UNITS HOSTILE. AVOID ITS UNITS: WEAPONS FOR SELF-DEFENSE ONLY." }, autentico = true, roe = { }, se_evento = "", se_ricevuto = "", se_unita_colpita = {  }, annulla = "" },
     } },
     situazione_luogo = { usa = "crisi", urss = "pace" },
     meteo_fisso = { stato_mare = 2, visibilita_m = 15000, nebbia = "" },

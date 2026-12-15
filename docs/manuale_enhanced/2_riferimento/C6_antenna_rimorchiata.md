@@ -492,4 +492,4 @@ Nell'Enhanced, con l'acustica:
 - Ricerca: dossier 04 (tutto, in particolare §1.4-1.7, §2 e §6); dossier 02 §1.2, §2.5 e §5.2; dossier 01 §2.1.
 - Progetto: `docs/07_towed_array.md`; `docs/originale/sensori_e_navigazione.md` §2 e §10.4; `docs/00_ROADMAP.md`
   punto 20; `docs/11_comandi_e_stazioni.md` §10.
-- Volume 1: `1_uso/03_sonar.md` §3.6. Volume 2: capitoli C1, C3, C5, C13, E3, B2.
+- Volume 1: `1_uso/03_sonar.md` §3.6. Volume 2: capitoli B1, B2, B3, C1, C3, C5, C13, E3 ed E10.

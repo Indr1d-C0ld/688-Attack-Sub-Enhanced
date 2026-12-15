@@ -1,4 +1,5 @@
 #include "missioni/registro_missione.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -34,19 +35,19 @@ constexpr double ARTIGLIERIA_VICINA_M = 50.0;   // il primo colpo vicino: un mom
 constexpr int CODICE_VISIVA = 2;                // la classificazione visiva del giocatore (docs/25), come 411 per il sonarista
 
 const char* const NOMI_EVENTO[] = {
-    "inizio", "fine", "scoperta", "classificazione", "lancio_giocatore", "lancio_nemico", "colpo", "affondamento",
-    "emersione_emergenza", "siluro_evitato", "esca_sedotta", "danno_subito", "danno_domato", "scram",
-    "camera_di_lancio_persa", "messaggio_ricevuto", "messaggio_perso", "compito_scaduto", "sessione_mancata",
-    "ordine_ricevuto", "trasmissione", "infrazione_roe", "ingresso_zona", "fix_radiogoniometria", "avvistato",
-    "esm_rischio_alto", "ping_attivo", "ping_subito", "transitorio_proprio", "boa_vicina", "incaglio", "fuoco_amico",
-    "mina_posata", "mina_esplosa", "aereo_in_sorvolo", "ping_sonar_immersione", "marcatore_avvistato",
-    "attacco_simulato", "foto_periscopio", "esposizione_lunga", "scambio_tracce", "artiglieria_salva",
-    "artiglieria_colpo", "artiglieria_vicino", "collisione", "quasi_collisione", "emersione_forzata",
-    "cavo_impigliato", "cavo_toccato", "mina_scoperta", "avaria_ia", "rimorchio", "acque_territoriali", "colpo_esercitazione", "lancio_ia", "scoperta_ia", "ingaggio_ia", "evasione_ia",
-    "artiglieria_ia", "collisione_ia", "classificazione_ia", "allerta_forza", "messaggio_ia", "provocazione", "fuoco_amico_ia",
-    "esca_ia", "ritirata_ia", "tma_ia", "reazione_ia", "incsea", "punto_nave", "comandante_ia", "esito_tlam",
-    "fine_missile", "misura_telemetro", "osservazione_aob", "ping_ecoscandaglio", "allarme_siluro", "attraversamento_mine",
-    "verifica_radio", "luci", "punto_nave_ia", "sonar_traino", "intervento", "posti_di_combattimento",
+    N_("inizio"), N_("fine"), N_("scoperta"), N_("classificazione"), N_("lancio_giocatore"), N_("lancio_nemico"), N_("colpo"), N_("affondamento"),
+    N_("emersione_emergenza"), N_("siluro_evitato"), N_("esca_sedotta"), N_("danno_subito"), N_("danno_domato"), N_("scram"),
+    N_("camera_di_lancio_persa"), N_("messaggio_ricevuto"), N_("messaggio_perso"), N_("compito_scaduto"), N_("sessione_mancata"),
+    N_("ordine_ricevuto"), N_("trasmissione"), N_("infrazione_roe"), N_("ingresso_zona"), N_("fix_radiogoniometria"), N_("avvistato"),
+    N_("esm_rischio_alto"), N_("ping_attivo"), N_("ping_subito"), N_("transitorio_proprio"), N_("boa_vicina"), N_("incaglio"), N_("fuoco_amico"),
+    N_("mina_posata"), N_("mina_esplosa"), N_("aereo_in_sorvolo"), N_("ping_sonar_immersione"), N_("marcatore_avvistato"),
+    N_("attacco_simulato"), N_("foto_periscopio"), N_("esposizione_lunga"), N_("scambio_tracce"), N_("artiglieria_salva"),
+    N_("artiglieria_colpo"), N_("artiglieria_vicino"), N_("collisione"), N_("quasi_collisione"), N_("emersione_forzata"),
+    N_("cavo_impigliato"), N_("cavo_toccato"), N_("mina_scoperta"), N_("avaria_ia"), N_("rimorchio"), N_("acque_territoriali"), N_("colpo_esercitazione"), N_("lancio_ia"), N_("scoperta_ia"), N_("ingaggio_ia"), N_("evasione_ia"),
+    N_("artiglieria_ia"), N_("collisione_ia"), N_("classificazione_ia"), N_("allerta_forza"), N_("messaggio_ia"), N_("provocazione"), N_("fuoco_amico_ia"),
+    N_("esca_ia"), N_("ritirata_ia"), N_("tma_ia"), N_("reazione_ia"), N_("incsea"), N_("punto_nave"), N_("comandante_ia"), N_("esito_tlam"),
+    N_("fine_missile"), N_("misura_telemetro"), N_("osservazione_aob"), N_("ping_ecoscandaglio"), N_("allarme_siluro"), N_("attraversamento_mine"),
+    N_("verifica_radio"), N_("luci"), N_("punto_nave_ia"), N_("sonar_traino"), N_("intervento"), N_("posti_di_combattimento"),
 };
 static_assert(sizeof(NOMI_EVENTO) / sizeof(NOMI_EVENTO[0]) == static_cast<std::size_t>(TipoEvento::numero));
 
@@ -185,7 +186,12 @@ std::string nome_en(const std::string& c) {
     if (c == "esca") return "decoy";
     if (c == "tlam_c") return "land-attack Tomahawk";
     if (c == "missile") return "missile";
-    return nome_classe(c);
+    // il nome della classe in inglese dal catalogo (data/motore/lingua/en, dati_classi.tsv), in tutte e due le lingue:
+    // testo_en e' sempre inglese. Senza catalogo (o senza voce) il nome di classi.toml
+    if (const auto* en = cerca_inglese(c, "classe")) return *en;   // l'id (petroliera, mercantile...): dati_classi.tsv
+    const std::string n = nome_classe(c);
+    if (const auto* en = cerca_inglese(n)) return *en;
+    return n;
 }
 
 std::string miglia(double m) {
@@ -866,7 +872,10 @@ void RegistroMissione::componi(EventoMissione& e) const {
             break;
         case TipoEvento::comandante_ia:
             e.testo_it = "Comandante IA: " + e.classe_arma + ", " + e.classe_creduta + (b.empty() ? "" : " (" + b + ")");
-            e.testo_en = "AI captain: " + e.classe_arma + (be.empty() ? "" : " (" + be + ")");
+            {   // la fase e' una chiave italiana (comandante_ia.cpp, N_): l'inglese dal catalogo
+                const auto* fase_en = cerca_inglese(e.classe_arma);
+                e.testo_en = "AI captain: " + (fase_en ? *fase_en : e.classe_arma) + (be.empty() ? "" : " (" + be + ")");
+            }
             q.soggetto = e.giocatore; q.secondo = e.altra; q.distanza_m = 500.0; q.elevazione_deg = 10.0; break;
         case TipoEvento::punto_nave: {
             const std::string nm = std::to_string(static_cast<int>(std::lround(e.valore / 185.2))), dec = nm.size() > 1 ? nm.substr(0, nm.size() - 1) + "," + nm.back() : "0," + nm;

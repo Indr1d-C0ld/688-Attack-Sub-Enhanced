@@ -23,7 +23,7 @@ return {
   { id = "METEO", dopo_s = 1080, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX BAY OF BISCAY",
     classifica = "UNCLASSIFIED",
     testo = { it = "APPROCCI DI BISCAGLIA: VENTO DA SUD-OVEST 25 NODI, MARE 5, PIOGGIA. STRATO TERMICO A 70 METRI.",
-              en = "BISCAY APPROACHES: WIND SOUTHWEST 25 KNOTS, SEA STATE 5, RAIN. LAYER AT 230 FEET." } },
+              en = "BISCAY APPROACHES: WIND SOUTHWEST 25 KNOTS, SEA STATE 5, RAIN. LAYER AT 70 METERS." } },
   -- legati agli eventi (E6): vanno in onda la prima volta che la condizione e' vera
   { id = "MISSILI", se = { evento = "lancio_nemico" }, precedenza = "flash", da = "CINCLANTFLT", oggetto = "MISSILE ATTACK",
     classifica = "SECRET",

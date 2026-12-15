@@ -175,9 +175,9 @@ intermedia, cilindrica) col parametro di salto `H = sqrt((strato + fondale) / 3)
 - dove non arriva nessun raggio la perdita è al più la sferica più 25 dB;
 - `CampoPerdita::tl(f, r, zr)` aggiunge l'assorbimento alla frequenza.
 
-I raggi trovano quello che le formule perdono: il canale sotto il termoclino del Mediterraneo d'estate (asse a 95 m)
+I raggi trovano quello che le formule perdono: il canale sotto il termoclino del Mediterraneo d'estate (asse a 75 m)
 e l'ombra vera vicino alla superficie. Spostano anche la zona di convergenza con le quote. Alle Fær Øer in febbraio
-la formula la mette a 51 km per tutti; con i raggi il picco cade fra 46 e 52 km per sorgente e ricevitore fra 50 e
+la formula la mette a 54,9 km per tutti; con i raggi il picco cade fra 46 e 52 km per sorgente e ricevitore fra 50 e
 400 m, e a 38,5 km se stanno entrambi a 400 m, sotto lo strato.
 
 **Acqua bassa d'estate** (correzione del 27/10/2026).
@@ -206,35 +206,36 @@ Con il sole e il vento debole, nei primi metri si forma un microtermoclino che p
 
 Perdite a 1 kHz dal motore (`tools/manuale/esempi_acustica.cpp`); fra parentesi il percorso.
 
-Fær Øer, febbraio (strato 250 m, asse 650 m, prima CZ a 51 km):
+Fær Øer, febbraio (strato 225 m, asse 600 m, prima CZ a 54,9 km):
 
 | Distanza | Livello A, 150 m → 150 m | Livello A, 150 m → 400 m | Raggi, 150 m → 400 m |
 |---|---|---|---|
-| 1 km | 57,1 (diretto) | 61,3 (diretto) | 59,1 |
-| 5 km | 68,7 (diretto) | 79,3 (diretto) | 74,6 |
-| 10 km | 74,3 (condotto) | 90,4 (diretto) | 81,1 |
-| 20 km | 81,5 (condotto) | 117,4 (ombra) | 83,3 |
-| 30 km | 85,5 (condotto) | 121,6 (ombra) | 86,8 |
-| 50 km | 88,5 (CZ) | 90,8 (CZ) | 92,8 |
+| 1 km | 57,1 (diretto) | 61,0 (diretto) | 59,2 |
+| 5 km | 68,5 (diretto) | 78,6 (diretto) | 73,8 |
+| 10 km | 75,3 (condotto) | 92,3 (diretto) | 80,6 |
+| 20 km | 81,4 (condotto) | 116,8 (diretto, in ombra) | 83,8 |
+| 30 km | 85,6 (condotto) | 121,0 (diretto, in ombra) | 86,6 |
+| 50 km | 92,7 (condotto) | 126,9 (diretto, in ombra) | 89,8 |
 
 ![Perdita di trasmissione alle Fær Øer in febbraio](../figure/acustica/c2_perdite_faroe.svg)
 
 - Nello strato il condotto tiene la perdita bassa.
-- Sotto lo strato il livello A vede l'ombra dopo 15 km; i raggi trovano più energia, perché qualche raggio passa.
-- A 50 km la prima zona di convergenza riporta il suono a tutte le quote.
+- Sotto lo strato il livello A vede l'ombra oltre i 10 km; i raggi trovano più energia, perché qualche raggio passa.
+- A 50 km il livello A non è ancora alla prima zona di convergenza (54,9 km); i raggi, che la anticipano con le
+  quote (§2.3), danno già meno perdita sotto lo strato.
 
-Otranto, agosto (nessuno strato: la velocità cala dalla superficie; asse a 95 m; CZ a 39,5 km):
+Otranto, agosto (nessuno strato: la velocità cala dalla superficie; asse a 75 m; CZ a 41,4 km):
 
 | Distanza | Livello A, 100 → 100 m | Raggi, 100 → 100 m | Raggi, 20 → 150 m |
 |---|---|---|---|
-| 1 km | 57,1 | 57,5 | 52,1 |
-| 5 km | 96,3 | 67,5 | 87,8 |
-| 10 km | 102,6 | 72,8 | 94,6 |
-| 20 km | 109,3 | 73,7 | 89,7 |
+| 1 km | 57,1 | 58,3 | 53,5 |
+| 5 km | 96,3 | 68,2 | 89,0 |
+| 10 km | 102,6 | 72,9 | 95,6 |
+| 20 km | 109,3 | 72,6 | 82,9 |
 
 ![Perdita di trasmissione nel Canale d'Otranto in agosto](../figure/acustica/c2_perdite_otranto.svg)
 
-Qui il livello A vede solo l'ombra; i raggi vedono il canale a 95 m, dove due battelli si sentono a decine di km.
+Qui il livello A vede solo l'ombra; i raggi vedono il canale a 75 m, dove due battelli si sentono a decine di km.
 
 Assorbimento (4 °C, 35 psu, pH 8): 0,001 dB/km a 100 Hz, 0,064 a 1 kHz, 0,23 a 3,5 kHz, 1,17 a 10 kHz, 5,8 a 25 kHz.
 Per questo le basse frequenze vanno lontano e i sonar delle teste dei siluri no.
@@ -343,7 +344,7 @@ il cerchio e la scritta, e il profilo nella scheda dell'unità (capitolo 12, F8)
 | Zone di convergenza: 8 dB, −4 dB per zona, 5% di larghezza | dossier 02 §3.4 d (5-10 dB, 3-5 dB, 3-5 nm) | media |
 | Ombra al più 25 dB | dossier 02 §3.4 (10-30 dB) | media |
 | Perdite sul fondo per tipo | dossier 02 §3.4 e (2-6 dB sabbia e roccia, 8-15 fango) | **STIMA** la dipendenza da f e angolo |
-| Angolo critico 30° sabbia e 60° roccia, 0,5 e 0,2 dB sotto | Rayleigh con c2/c1 1,15 e 2 | **STIMA** |
+| Angolo critico 30° sabbia e 60° roccia, 0,5 e 0,3 dB sotto (fino a 250 Hz) | Rayleigh con c2/c1 1,15 e 2 | **STIMA** |
 | Taglio del condotto nei raggi, ventaglio dell'acqua bassa | convergenza contro 1601 raggi (prova) | media |
 | Marsh-Schulkin in acqua bassa | dossier 02 §3.4 i | alta (forma) |
 | Effetto pomeriggio | dossier 02 §3.5 | media |
@@ -351,8 +352,8 @@ il cerchio e la scritta, e il profilo nella scheda dell'unità (capitolo 12, F8)
 | Frange: metodo delle immagini in guida isoveloce | Jensen et al., Computational Ocean Acoustics §2.4.2; dossier 02 §3.4 h | alta (forma) |
 | Frange: rugosità del fondo, coerenza a 30 km, elica a 5 m | — | **STIMA** |
 
-Confronti col dossier: Fær Øer d'inverno CZ a 51 km (il dossier stima 59); Mediterraneo d'estate CZ a 39,5 km con
-l'asse a 95 m (il dossier stima 41); Mediterraneo d'inverno, Barents, Baltico e Curili d'inverno senza CZ.
+Confronti col dossier: Fær Øer d'inverno CZ a 54,9 km (il dossier stima 59); Mediterraneo d'estate CZ a 41,4 km con
+l'asse a 75 m (il dossier stima 41); Mediterraneo d'inverno, Barents, Baltico e Curili d'inverno senza CZ.
 
 ## 4. Classico ed Enhanced
 

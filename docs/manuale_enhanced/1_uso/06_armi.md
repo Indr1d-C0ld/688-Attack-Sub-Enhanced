@@ -151,7 +151,7 @@ conviene fuggire verso le acque di Copenaghen.
 **I missili del catalogo nell'Enhanced.** Un missile del catalogo nel tubo ha la sua preparazione (accensione,
 allineamento, pronto) e parte quando è pronto: piano di tiro valido e allineato (RDY) e la valvola a cassetto (slide
 valve) del suo lato libera. Allora i controlli dell'originale (traccia solida, distanza minima, quota periscopica) non
-valgono: il piano di tiro li sostituisce. Se non è pronto, il lancio è rifiutato con «Non ancora». Le armi fuori
+valgono: il piano di tiro li sostituisce. Se non è pronto, il lancio è rifiutato con «Non possiamo ancora lanciarne un altro, Comandante». Le armi fuori
 dal catalogo seguono le regole dell'originale.
 
 Nell'Enhanced il lancio si vede e si sente: la capsula che emerge, il booster, il fumo, anche per i missili della

@@ -103,7 +103,7 @@ TEST_CASE("importazione: i file rifatti identici a data/ (Tandy a tolleranza), i
     const Ricette r = carica_ricette(RICETTE);
     const Rapporto rap = importa(c, r, dest);
     CHECK(rap.versione == "dos-1989-06-12");
-    CHECK(rap.voci.size() == 41);
+    CHECK(rap.voci.size() == 42);   // 41 e, dal 14/12/2026, testi/messaggi_bordo_en.tsv
     int installati = 0;
     for (const auto& v : rap.voci) {
         CAPTURE(v.percorso);
@@ -116,7 +116,7 @@ TEST_CASE("importazione: i file rifatti identici a data/ (Tandy a tolleranza), i
         }
         CHECK(leggi(dest / v.percorso) == leggi(fs::path(M688_DATI).parent_path() / v.percorso));
     }
-    CHECK(installati == 41);
+    CHECK(installati == 42);
     CHECK(fs::exists(dest / "importazione.toml"));
     CHECK_FALSE(fs::exists(dest / ".in_corso"));
     const Rapporto di_nuovo = importa(c, r, dest);
@@ -227,10 +227,10 @@ TEST_CASE("vista: lo specchio del pacchetto base con i file importati" * doctest
     StatoOriginale s0 = stato_originale(pac, imp);
     CHECK(s0.ricette);
     CHECK_FALSE(s0.giocabile());
-    CHECK(s0.mancanti.size() == 41);
+    CHECK(s0.mancanti.size() == 42);
     CHECK_FALSE(prepara_vista(pac, imp));   // niente importato: niente vista
     const Rapporto rap = importa(*apri_copia(ZIP), carica_ricette(pac / "motore" / "importazione"), imp);
-    CHECK(rap.quanti(Esito::installato) == 41);
+    CHECK(rap.quanti(Esito::installato) == 42);
     const StatoOriginale s1 = stato_originale(pac, imp);
     CHECK(s1.giocabile());
     std::string errore;

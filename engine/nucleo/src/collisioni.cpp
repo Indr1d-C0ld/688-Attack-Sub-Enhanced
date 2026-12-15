@@ -1,4 +1,5 @@
 #include "nucleo/collisioni.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -258,18 +259,18 @@ void danni_sottomarino(DanniUrtoUnita& d, const CorpoUrto& c, const Forma& f, do
 
 const char* nome_parte_urto(ParteUrto p) {
     switch (p) {
-        case ParteUrto::prua: return "prua";
-        case ParteUrto::duomo: return "duomo";
-        case ParteUrto::fianco: return "fianco";
-        case ParteUrto::dorso: return "dorso";
-        case ParteUrto::chiglia: return "chiglia";
-        case ParteUrto::vela: return "vela";
-        case ParteUrto::alberi: return "alberi";
-        case ParteUrto::poppa: return "poppa";
-        case ParteUrto::eliche: return "eliche";
-        case ParteUrto::timoni: return "timoni";
-        case ParteUrto::schiera: return "schiera";
-        case ParteUrto::sovrastrutture: return "sovrastrutture";
+        case ParteUrto::prua: return N_("prua");
+        case ParteUrto::duomo: return N_("duomo");
+        case ParteUrto::fianco: return N_("fianco");
+        case ParteUrto::dorso: return N_("dorso");
+        case ParteUrto::chiglia: return N_("chiglia");
+        case ParteUrto::vela: return N_("vela");
+        case ParteUrto::alberi: return N_("alberi");
+        case ParteUrto::poppa: return N_("poppa");
+        case ParteUrto::eliche: return N_("eliche");
+        case ParteUrto::timoni: return N_("timoni");
+        case ParteUrto::schiera: return N_("schiera");
+        case ParteUrto::sovrastrutture: return N_("sovrastrutture");
     }
     return "?";
 }

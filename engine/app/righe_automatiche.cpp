@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include "grafica/palette.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -15,8 +16,9 @@ void area(int x, int y, int w, int h, std::string comando) {
     if (aree_) aree_->push_back({x, y, w, h, std::move(comando)});
 }
 
-std::string virgola(std::string s) {
-    for (char& c : s) if (c == '.') c = ',';
+std::string virgola(std::string s) {   // la virgola decimale in italiano, il punto in inglese
+    if (!inglese())
+        for (char& c : s) if (c == '.') c = ',';
     return s;
 }
 
@@ -126,7 +128,7 @@ void VistaRigheAutomatiche::disegna_lista(Tela& t, const Font& f, Rettangolo r, 
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + r.h - 1, colori::GRIGIO);
     t.linea_verticale(r.x, r.y, r.y + r.h - 1, colori::GRIGIO);
     t.linea_verticale(r.x + r.w - 1, r.y, r.y + r.h - 1, colori::GRIGIO);
-    f.scrivi(t, r.x + 4, r.y + 3, "RIGHE AUTOMATICHE", colori::VERDE_CHIARO, 1);
+    f.scrivi(t, r.x + 4, r.y + 3, tr("RIGHE AUTOMATICHE"), colori::VERDE_CHIARO, 1);
     const auto v = in_ordine(righe);
     const int n = (r.h - 16) / RIGA_PX;
     int primo = 0;   // la scelta sempre in vista
@@ -141,7 +143,7 @@ void VistaRigheAutomatiche::disegna_lista(Tela& t, const Font& f, Rettangolo r, 
         f.scrivi(t, r.x + 4, y, riga(x, ora), static_cast<std::uint8_t>(col), 1);
         area(r.x, y - 1, r.w, RIGA_PX, "riga_auto_" + std::to_string(i));
     }
-    if (v.empty()) f.scrivi(t, r.x + 4, r.y + 14, "NESSUNA RIGA CONFERMATA", colori::GRIGIO, 1);
+    if (v.empty()) f.scrivi(t, r.x + 4, r.y + 14, tr("NESSUNA RIGA CONFERMATA"), colori::GRIGIO, 1);
     t.imposta_ritaglio(prima);
     aree_ = nullptr;
 }

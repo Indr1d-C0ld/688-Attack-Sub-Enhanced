@@ -159,6 +159,7 @@ std::vector<ImpresaStorica> carica_storici(const std::string& percorso) {
                 i.impresa_it = s(*r, "impresa_it");
                 i.impresa_en = s(*r, "impresa_en");
                 i.decorazione_it = s(*r, "decorazione_it");
+                i.decorazione_en = s(*r, "decorazione_en");
                 i.fonte = s(*r, "fonte");
                 i.confidenza = s(*r, "confidenza");
                 out.push_back(std::move(i));

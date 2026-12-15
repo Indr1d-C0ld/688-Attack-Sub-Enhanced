@@ -219,20 +219,23 @@ radar.initsiativa2k:
 
 radar.initsiativa2km:
   it: >-
-    Il radar del Ka-27PL «Helix-A», l'elicottero antisommergibile entrato in servizio nel 1981 col sistema «Osminog». Da
-    100-500 metri di quota vede un bersaglio di 250 m² oltre 25 km e uno di 2 m² oltre 5 km. Imbarcato in gruppi sugli
-    incrociatori portaerei Kiev e Minsk, e in uno o pochi esemplari su Udaloy, Kirov, Slava e Sovremennyj.
+    Il radar del Ka-27PL «Helix-A», l'elicottero antisommergibile entrato in servizio nel 1981 col sistema «Osminog».
+    Da 100-500 metri di quota vede un bersaglio di 250 m² oltre 25 km e uno di 2 m² oltre 5 km. Imbarcato in gruppi
+    sugli incrociatori portaerei Kiev e Minsk, e in uno o pochi esemplari su Udaloy, Kirov e Slava; il Sovremennyj
+    imbarca un Ka-27, ma non è certo in quale versione.
   en: >-
     The radar of the Ka-27PL «Helix-A», the anti-submarine helicopter that entered service in 1981 with the «Osminog»
     system. From 100-500 metres it sees a 250 m² target beyond 25 km and a 2 m² target beyond 5 km. It is embarked in
-    groups on the Kiev and Minsk aviation cruisers, and in ones or a few on Udaloy, Kirov, Slava and Sovremenny.
+    groups on the Kiev and Minsk aviation cruisers, and in ones or a few on Udaloy, Kirov and Slava; the Sovremenny
+    embarks a Ka-27, but which version is not certain.
   uso_it: >-
     Come quello del Ka-25 resta acceso in volo e tace quando l'elicottero si ferma a calare il sonar. Il Ka-27 usa
     raramente il sonar attivo: se il radar si spegne e poi senti un impulso, è probabile che abbia già un contatto.
   uso_en: >-
     Like the Ka-25's it stays on in flight and falls silent when the helicopter stops to lower its sonar. The Ka-27
     rarely uses active sonar: if the radar goes off and then you hear a ping, it probably already has a contact.
-  fonti: ['dossier 17 §3.2 [RW-Ka27] [ART-Ka27] e §8.2', 'emettitori.toml (radar.initsiativa2km)']
+  fonti: ['dossier 17 §3.2 [RW-Ka27] [ART-Ka27] e §8.2', 'emettitori.toml (radar.initsiativa2km)',
+          'Wikipedia EN «Sovremenny-class destroyer»; ru.wikipedia, progetto 956 (un Ka-27, versione non indicata)']
 
 radar.korshun:
   it: >-

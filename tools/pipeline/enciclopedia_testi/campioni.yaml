@@ -226,15 +226,16 @@ marcatore.mk25:
 
 teatro.faroe:
   it: >-
-    Il varco fra le Isole Faroe e il Mar di Norvegia, sulla dorsale che va dalla Groenlandia alla Scozia: di qui
-    dovevano passare i sottomarini sovietici diretti nell'Atlantico, ed era il teatro principale della caccia della
-    NATO. Il fondo alterna la piattaforma delle Faroe, sotto i 200 metri, a canali profondi come quello Faroe-Shetland
-    e la soglia del Faroe Bank Channel a circa 840 metri. D'inverno è il mare più duro del gioco: onde medie di 4 metri,
-    una burrasca circa ogni 6 giorni.
+    Le acque delle Isole Faroe, fra l'Islanda e le Shetland, nel varco GIUK sulla dorsale che va dalla Groenlandia
+    alla Scozia e separa il Mar di Norvegia dall'Atlantico: di qui dovevano passare i sottomarini sovietici diretti
+    nell'Atlantico, ed era il teatro principale della caccia della NATO. Il fondo alterna la piattaforma delle Faroe,
+    in genere a meno di 200 metri, a canali profondi come quello Faroe-Shetland e la soglia del Faroe Bank Channel a
+    circa 840 metri. D'inverno è il mare più duro del gioco: onde medie di 4 metri, una burrasca circa ogni 6 giorni.
   en: >-
-    The gap between the Faroe Islands and the Norwegian Sea, on the ridge running from Greenland to Scotland: Soviet
-    submarines heading into the Atlantic had to pass here, and it was NATO's main hunting ground. The seabed alternates
-    the Faroe shelf, under 200 metres, with deep channels such as the Faroe-Shetland Channel and the Faroe Bank Channel
-    sill at about 840 metres. In winter it is the roughest sea in the game: average waves of 4 metres, a gale about
-    every 6 days.
+    The waters of the Faroe Islands, between Iceland and the Shetlands, in the GIUK gap on the ridge running from
+    Greenland to Scotland that divides the Norwegian Sea from the Atlantic: Soviet submarines heading into the
+    Atlantic had to pass here, and it was NATO's main hunting ground. The seabed alternates the Faroe shelf, generally
+    shallower than 200 metres, with deep channels such as the Faroe-Shetland Channel and the Faroe Bank Channel sill
+    at about 840 metres. In winter it is the roughest sea in the game: average waves of 4 metres, a gale about every 6
+    days.
   fonti: ['dossier 03 §A1', 'dossier 21 §3.1 (nota A §2.1, ERA5)']

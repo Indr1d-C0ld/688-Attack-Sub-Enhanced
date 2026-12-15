@@ -15,7 +15,13 @@ I passi:
 5. i link verso un altro volume, che Chromium scrive come URI file:// assoluti, diventano azioni GoToR col nome del file e
    la destinazione, riscritte nello stesso numero di byte (gli spazi riempiono): nessun offset del PDF si sposta.
 
-Uso: manuale_pdf.py [--volume N ...] [--uscita CARTELLA]
+Con --lingua en (traduzione inglese, docs/31_traduzione_inglese.md) impagina i quattro volumi inglesi di
+docs/manuale_enhanced_en in rilascio/manuale_en: figure prese prima da docs/manuale_enhanced_en/figure (quelle con le
+scritte rifatte in inglese, tools/pdf/figure_en.py), poi dalle italiane; sillabazione americana
+(hyph_en_US.dic di liblouis); copertine, colophon, indici, testatine e rimandi in inglese (manuale_html.mjs). Lavora in
+tools/pdf/build_en, così le due lingue non si pestano.
+
+Uso: manuale_pdf.py [--lingua it|en] [--volume N ...] [--uscita CARTELLA]
 """
 import argparse
 import datetime
@@ -50,30 +56,64 @@ VOLUMI = {
 # per pollice a quella misura (3 per una schermata 640 x 480, 2 per le figure larghe)
 PUNTI_PER_POLLICE, MM_PER_PIXEL, LARGHEZZA_MM = 300, 0.25, 165
 MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+MONTHS = "January February March April May June July August September October November December".split()
+
+# le due lingue: cartella dei Markdown, figure in più, sillabe, build, uscita, nomi dei PDF, data
+LINGUE = {
+    "it": dict(manuale=MANUALE, figure_lingua=None, sillabe=SILLABE, build=BUILD, uscita=USCITA,
+               pdf={n: v[0] for n, v in VOLUMI.items()},
+               data=lambda d: f"{d.day} {MESI[d.month - 1]} {d.year}"),
+    "en": dict(manuale=RADICE / "docs" / "manuale_enhanced_en", figure_lingua=RADICE / "docs" / "manuale_enhanced_en" / "figure",
+               sillabe=pathlib.Path("/usr/share/liblouis/tables/hyph_en_US.dic"), build=PDF / "build_en",
+               uscita=RADICE / "rilascio" / "manuale" / "en",   # dove lo cerca pacchetto_linux.sh
+               pdf={1: "manual_1_user.pdf", 2: "manual_2_reference.pdf", 3: "manual_3_history.pdf", 4: "manual_4_tactics.pdf"},
+               data=lambda d: f"{MONTHS[d.month - 1]} {d.day}, {d.year}"),
+}
 
 
-def volumi_dal_readme():
+def volumi_dal_readme(manuale=MANUALE):
     """Titolo, per chi e contenuto dalla tabella del README del manuale: | **1. Manuale d'uso** | `1_uso/` | … |"""
     v = {}
-    for riga in (MANUALE / "README.md").read_text(encoding="utf-8").splitlines():
+    for riga in (manuale / "README.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\|\s*\*\*(\d)\.\s*(.+?)\*\*\s*\|\s*`(\w+)/`\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$", riga)
         if m:
             n = int(m.group(1))
-            contenuto = re.sub(r"\s*\(indice in `[^`]+`\)", "", m.group(5))
+            contenuto = re.sub(r"\s*\((?:indice|index) in `[^`]+`\)", "", m.group(5))
             v[n] = dict(n=n, titolo=m.group(2), cartella=m.group(3), per_chi=m.group(4), contenuto=contenuto)
     if sorted(v) != [1, 2, 3, 4]:
         sys.exit(f"README del manuale: volumi trovati {sorted(v)}, ne servono quattro")
     return v
 
 
-def prepara_figure():
-    """Le figure in tools/pdf/build/figure e la loro scheda per il convertitore."""
+def sorgenti_in_lingua(manuale, build):
+    """I Markdown della lingua in <build>/sorgenti: per ogni capitolo italiano quello tradotto, se c'è, se no l'italiano
+    (così si impagina anche a traduzione in corso; i capitoli rimasti in italiano si elencano). Il README dev'esserci."""
+    dest = build / "sorgenti"
+    if dest.exists():
+        shutil.rmtree(dest)
+    italiani = []
+    for vol in ("1_uso", "2_riferimento", "3_storia", "4_tattiche"):
+        (dest / vol).mkdir(parents=True)
+        for it in sorted((MANUALE / vol).glob("*.md")):
+            tradotto = manuale / vol / it.name
+            if not tradotto.is_file():
+                italiani.append(f"{vol}/{it.name}")
+            shutil.copyfile(tradotto if tradotto.is_file() else it, dest / vol / it.name)
+    shutil.copyfile(manuale / "README.md", dest / "README.md")
+    return dest, italiani
+
+
+def prepara_figure(build=BUILD, figure_lingua=None):
+    """Le figure in <build>/figure e la loro scheda per il convertitore. Con figure_lingua, una figura che lì c'è
+    (stesso percorso) prende il posto dell'italiana: le scritte tradotte."""
     scheda = {}
-    for sorg in sorted((MANUALE / "figure").rglob("*")):
-        if not sorg.is_file():
+    for italiana in sorted((MANUALE / "figure").rglob("*")):
+        if not italiana.is_file():
             continue
-        rel = sorg.relative_to(MANUALE / "figure").as_posix()
-        dest = BUILD / "figure" / rel
+        rel = italiana.relative_to(MANUALE / "figure").as_posix()
+        tradotta = figure_lingua / rel if figure_lingua else None
+        sorg = tradotta if tradotta and tradotta.is_file() else italiana
+        dest = build / "figure" / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         aggiorna = not dest.exists() or dest.stat().st_mtime < sorg.stat().st_mtime
         if sorg.suffix == ".svg":
@@ -152,41 +192,50 @@ def link_fra_volumi(pdf, nomi):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--volume", type=int, action="append", choices=sorted(VOLUMI), help="solo questi volumi (anche più volte)")
-    ap.add_argument("--uscita", type=pathlib.Path, default=USCITA)
+    ap.add_argument("--uscita", type=pathlib.Path, help="predefinita rilascio/manuale (italiano), rilascio/manuale_en")
+    ap.add_argument("--lingua", choices=sorted(LINGUE), default="it")
     a = ap.parse_args()
+    L = LINGUE[a.lingua]
+    build, uscita = L["build"], a.uscita or L["uscita"]
     scelti = sorted(a.volume or VOLUMI)
-    for cosa in (NODE, PDF / "node_modules" / "markdown-it", SILLABE, CHARIS / "Charis-Regular.ttf"):
+    for cosa in (NODE, PDF / "node_modules" / "markdown-it", L["sillabe"], CHARIS / "Charis-Regular.ttf", L["manuale"]):
         if not cosa.exists():
             sys.exit(f"manca {cosa}")
     if not shutil.which("chromium") or not shutil.which("pdfinfo"):
         sys.exit("servono chromium e pdfinfo (poppler-utils)")
 
-    BUILD.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
     print("figure…", flush=True)
-    scheda = prepara_figure()
+    scheda = prepara_figure(build, L["figure_lingua"])
     oggi = datetime.date.today()
-    readme = volumi_dal_readme()
+    radice = L["manuale"]
+    if a.lingua != "it":
+        radice, italiani = sorgenti_in_lingua(L["manuale"], build)
+        if italiani:
+            print(f"ATTENZIONE: {len(italiani)} capitoli non ancora tradotti, impaginati in italiano: {', '.join(italiani)}",
+                  flush=True)
+    readme = volumi_dal_readme(radice)
     volumi = []
-    for n, (nome, copertina) in VOLUMI.items():
-        volumi.append(dict(readme[n], pdf=nome, copertina=f"figure/{copertina}"))
-    conf = dict(radice=str(MANUALE), uscita=str(BUILD), data=f"{oggi.day} {MESI[oggi.month - 1]} {oggi.year}",
-                sillabe=str(SILLABE), figure=scheda, volumi=volumi)
-    (BUILD / "configurazione.json").write_text(json.dumps(conf, ensure_ascii=False), encoding="utf-8")
+    for n, (_, copertina) in VOLUMI.items():
+        volumi.append(dict(readme[n], pdf=L["pdf"][n], copertina=f"figure/{copertina}"))
+    conf = dict(lingua=a.lingua, radice=str(radice), uscita=str(build), data=L["data"](oggi),
+                sillabe=str(L["sillabe"]), figure=scheda, volumi=volumi)
+    (build / "configurazione.json").write_text(json.dumps(conf, ensure_ascii=False), encoding="utf-8")
     for f in ("manuale.css", "sillabe_finali.js"):
-        shutil.copyfile(PDF / f, BUILD / f)
-    (BUILD / "caratteri").mkdir(exist_ok=True)
+        shutil.copyfile(PDF / f, build / f)
+    (build / "caratteri").mkdir(exist_ok=True)
     for stile in ("Regular", "Italic", "Bold", "BoldItalic"):   # Charis (SIL, OFL 1.1): il testo dei volumi
-        shutil.copyfile(CHARIS / f"Charis-{stile}.ttf", BUILD / "caratteri" / f"Charis-{stile}.ttf")
+        shutil.copyfile(CHARIS / f"Charis-{stile}.ttf", build / "caratteri" / f"Charis-{stile}.ttf")
     print("HTML…", flush=True)
-    subprocess.run([str(NODE), str(PDF / "manuale_html.mjs"), str(BUILD / "configurazione.json")], check=True)
+    subprocess.run([str(NODE), str(PDF / "manuale_html.mjs"), str(build / "configurazione.json")], check=True)
 
-    a.uscita.mkdir(parents=True, exist_ok=True)
-    nomi = [nome for nome, _ in VOLUMI.values()]
-    profilo = BUILD / "profilo_chromium"
+    uscita.mkdir(parents=True, exist_ok=True)
+    nomi = [L["pdf"][n] for n in VOLUMI]
+    profilo = build / "profilo_chromium"
     for n in scelti:
-        html = BUILD / f"volume_{n}.html"
+        html = build / f"volume_{n}.html"
         testo = html.read_text(encoding="utf-8")
-        prova = BUILD / f"volume_{n}_prova.pdf"
+        prova = build / f"volume_{n}_prova.pdf"
         print(f"volume {n}: prima stampa…", flush=True)
         stampa(html, prova, profilo)
         dest = destinazioni(prova)
@@ -202,18 +251,18 @@ def main():
         testo = re.sub(r'<span class="pn" data-d="([^"]+)">000</span>', numero, testo)
         if mancanti:
             sys.exit(f"volume {n}: titoli senza pagina: {mancanti[:10]}")
-        finale = BUILD / f"volume_{n}_finale.html"
+        finale = build / f"volume_{n}_finale.html"
         finale.write_text(testo, encoding="utf-8")
-        pdf = BUILD / nomi[n - 1]
+        pdf = build / nomi[n - 1]
         print(f"volume {n}: seconda stampa…", flush=True)
         stampa(finale, pdf, profilo)
         if pagine(pdf) != pagine(prova) or destinazioni(pdf) != dest:
             sys.exit(f"volume {n}: la seconda stampa ha spostato le pagine")
         fra = link_fra_volumi(pdf, nomi)
-        shutil.copyfile(pdf, a.uscita / pdf.name)
+        shutil.copyfile(pdf, uscita / pdf.name)
         prova.unlink()
-        peso = (a.uscita / pdf.name).stat().st_size
-        print(f"volume {n}: {a.uscita / pdf.name}, {pagine(pdf)} pagine, {peso / 1e6:.1f} MB, {fra} link verso altri volumi",
+        peso = (uscita / pdf.name).stat().st_size
+        print(f"volume {n}: {uscita / pdf.name}, {pagine(pdf)} pagine, {peso / 1e6:.1f} MB, {fra} link verso altri volumi",
               flush=True)
 
 

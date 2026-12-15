@@ -750,7 +750,7 @@ Il peschereccio d'altura del gioco è l'Atlantic Peace, un peschereccio a rampa 
 
 ![Petroliera (Sea Isle City, 1981)](../figure/unita/nave.petroliera_1.png)
 
-La petroliera del gioco è la Sea Isle City, costruita nel 1981 da Mitsubishi per la compagnia petrolifera kuwaitiana: una petroliera da greggio di medie dimensioni, quasi 97.000 tonnellate di portata, con la sovrastruttura e le macchine a poppa. Nel 1987 passò sotto bandiera americana per l'operazione Earnest Will e il 16 ottobre di quell'anno un missile Silkworm iraniano ne colpì la plancia. Nella «guerra delle petroliere» del Golfo (1980-88) le petroliere furono il 61% delle navi attaccate, ma meno di un quarto di quelle colpite andò perduta.
+La petroliera del gioco è la Sea Isle City, costruita nel 1981 da Mitsubishi per la Kuwait Oil Tanker Company: una petroliera da greggio di medie dimensioni, quasi 97.000 tonnellate di portata, con la sovrastruttura e le macchine a poppa. Nel 1987 passò sotto bandiera americana per l'operazione Earnest Will e il 16 ottobre di quell'anno un missile Silkworm iraniano ne colpì la plancia. Nella «guerra delle petroliere» del Golfo (1980-88) le petroliere furono il 61% delle navi attaccate, ma meno di un quarto di quelle colpite andò perduta.
 
 **In partita.** Disarmata e senza sonar, è la nave più rumorosa del gioco (fino a 186 dB): il suo fragore può coprire un sottomarino che le naviga vicino. Carica è durissima da affondare (2-4 siluri pesanti), perché il greggio pesa quasi quanto l'acqua; in zavorra le cisterne piene di vapori possono esplodere.
 

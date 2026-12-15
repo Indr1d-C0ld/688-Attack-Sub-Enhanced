@@ -16,6 +16,8 @@ namespace m688 {
 
 struct RigaScheda {
     std::string campo, nome_it, nome_en, testo_it, testo_en, unita, fonte, conf;
+    std::string fonte_en;                       // la fonte in inglese (se manca nel file: quella italiana)
+    std::string nota, nota_en;                  // nota della riga, facoltativa (nota_en: se manca, la nota italiana)
     std::optional<double> valore;               // per ordinare e confrontare (le righe di solo testo non l'hanno)
     std::string gioco_testo_it, gioco_testo_en; // il valore del gioco del 1989, se diverso dal reale
     std::string testo_lat;                      // traslitterazione delle righe in cirillico (il font non l'ha)
@@ -45,6 +47,8 @@ struct VoceEnciclopedia {
     std::string id, nome, nome_en, nome_lat, categoria, gruppo, gruppo_en, nazione;
     std::string testo_it, testo_en, uso_it, uso_en;
     std::vector<std::string> fonti, armi_tipiche_altre;
+    std::vector<std::string> fonti_en, armi_tipiche_altre_en;   // in inglese; se mancano o sono vuoti, gli italiani
+    std::string armi_tipiche_fonte, armi_tipiche_fonte_en;      // la fonte delle armi tipiche (en: ricaduta sull'italiano)
     std::vector<RigaScheda> scheda;
     std::vector<RiferimentoVoce> riferimenti;
     std::vector<ImmagineVoce> immagini;

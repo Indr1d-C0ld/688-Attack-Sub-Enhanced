@@ -9,6 +9,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/quadro.hpp"
 #include "grafica/testo_font.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -161,7 +162,7 @@ void disegna_elemento(Tela& t, const Font& f, const Elemento& e, Rettangolo a, i
 int disegna_schermata_comandi(Tela& t, const Font& f, const Font& piccolo, const Font& targa, const DatiSchermataComandi& d,
                               std::vector<AreaComando>* aree) {
     if (aree) aree->clear();
-    const Rettangolo u = quadro::consolle(t, targa, d.alfa ? "KOMANDY" : "COMANDI DI BORDO");
+    const Rettangolo u = quadro::consolle(t, targa, d.alfa ? "KOMANDY" : tr("COMANDI DI BORDO"));
     const int n = static_cast<int>(d.schede.size());
     const int scelta = n ? std::clamp(d.scheda, 0, n - 1) : 0;
 
@@ -185,17 +186,17 @@ int disegna_schermata_comandi(Tela& t, const Font& f, const Font& piccolo, const
             disegna_elemento(t, f, e, a, y, d.alfa);
             y += e.h;
         }
-        if (impaginate[static_cast<std::size_t>(pagina)].empty()) f.scrivi(t, a.x, a.y, "NESSUN COMANDO", colori::GRIGIO_SCURO, 1);
+        if (impaginate[static_cast<std::size_t>(pagina)].empty()) f.scrivi(t, a.x, a.y, tr("NESSUN COMANDO"), colori::GRIGIO_SCURO, 1);
     }
-    const std::string conto = (pagina + 1 < pagine ? "(SEGUE) " : "(FINE) ") + std::to_string(pagina + 1) + "/" + std::to_string(pagine);
+    const std::string conto = (pagina + 1 < pagine ? tr("(SEGUE) ") : tr("(FINE) ")) + std::to_string(pagina + 1) + "/" + std::to_string(pagine);
     if (pagine > 1) f.scrivi(t, a.x + a.w - f.larghezza(conto, 1), a.y + a.h - f.righe(), conto, colori::BLU, 1);
 
     const std::string di_pagine = std::to_string(pagina + 1) + "/" + std::to_string(pagine);
-    lamiera::piede(t, f, PIEDE_Y, "F11 O ESC CHIUDE   TAB SCHEDA   FRECCE PAGINA",
-                   {{"ESC  CHIUDE", ColoreLampada::rossa},
-                    {"TAB  SCHEDA " + std::to_string(scelta + 1) + "/" + std::to_string(std::max(n, 1)), ColoreLampada::ambra,
+    lamiera::piede(t, f, PIEDE_Y, tr("F11 O ESC CHIUDE   TAB SCHEDA   FRECCE PAGINA"),
+                   {{tr("ESC  CHIUDE"), ColoreLampada::rossa},
+                    {tr("TAB  SCHEDA ") + std::to_string(scelta + 1) + "/" + std::to_string(std::max(n, 1)), ColoreLampada::ambra,
                      n > 1 ? lamiera::Stato::normale : lamiera::Stato::disabilitato},
-                    {"FRECCE  PAGINA " + di_pagine, ColoreLampada::verde, pagine > 1 ? lamiera::Stato::normale : lamiera::Stato::disabilitato}},
+                    {tr("FRECCE  PAGINA ") + di_pagine, ColoreLampada::verde, pagine > 1 ? lamiera::Stato::normale : lamiera::Stato::disabilitato}},
                    pagine > 1 && pagina + 1 < pagine ? 2 : 0);
     if (aree) {
         aree->push_back({{8, TASTI_PIEDE_Y, 202, ALTO_TASTI_PIEDE}, -1, -1, true});

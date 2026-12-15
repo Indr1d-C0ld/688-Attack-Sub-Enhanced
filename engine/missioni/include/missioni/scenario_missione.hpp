@@ -436,7 +436,7 @@ struct AvvisoScenario {
     enum class Gravita : std::uint8_t { errore, attenzione };
     Gravita gravita = Gravita::errore;
     std::string codice;                // chiave stabile: «terra», «rotta_su_terra», «senza_giocatore», ...
-    std::string testo;                 // in italiano, per la schermata
+    std::string testo;                 // nella lingua del gioco (tr), per la schermata
     int unita = -1;                    // l'unita' da mostrare, se c'e'
     std::string riferimento;           // id dell'obiettivo, della zona o della regola
 };

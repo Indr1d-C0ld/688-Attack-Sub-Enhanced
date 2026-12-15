@@ -59,7 +59,7 @@ local missione = {
   },
   briefing = {
     it = { "PROVA M1", "Uno Slava con due Krivak scende verso sud-ovest a 15 nodi. Un cargo neutrale incrocia vicino al gruppo." },
-    en = { "TEST M1", "A Slava with two Krivaks heads south-west at 15 knots. A neutral freighter crosses close to the group." },
+    en = { "TEST M1", "A Slava with two Krivaks heads southwest at 15 knots. A neutral freighter crosses close to the group." },
   },
   esiti = {
     [20] = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." },
@@ -109,7 +109,7 @@ local missione = {
     },
     aerei_asw = {
     },
-    briefing = { it = { "PROVA M1", "Uno Slava con due Krivak scende verso sud-ovest a 15 nodi. Un cargo neutrale incrocia vicino al gruppo.", }, en = { "TEST M1", "A Slava with two Krivaks heads south-west at 15 knots. A neutral freighter crosses close to the group.", } },
+    briefing = { it = { "PROVA M1", "Uno Slava con due Krivak scende verso sud-ovest a 15 nodi. Un cargo neutrale incrocia vicino al gruppo.", }, en = { "TEST M1", "A Slava with two Krivaks heads southwest at 15 knots. A neutral freighter crosses close to the group.", } },
     esito_fine = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." }, esito_tempo = { it = "Tempo scaduto: la missione si chiude qui.", en = "Time is up: the mission ends here." },
     chiusura = { tipo = "solo_tempo", unita = {  }, zona = { x = 0, y = 0, r = 0 }, fuori = { x = 0, y = 0, r = 0 } },
     zone = {

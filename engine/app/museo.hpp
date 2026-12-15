@@ -24,6 +24,7 @@
 #include "nucleo/enciclopedia.hpp"
 #include "piattaforma/finestra.hpp"
 #include "risorse.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -36,7 +37,7 @@ public:
     void palette(Palette& p) const;               // quella dell'immagine in vista: oculare, cascata, carta o spaccato
     void vai(const std::string& id);              // apre una voce (e la sua sezione)
     const VoceEnciclopedia* voce() const;
-    void lingua_inglese(bool si) { inglese_ = si; }
+    void lingua_inglese(bool si) { imposta_lingua(si ? Lingua::en : Lingua::it); }   // la lingua e' quella del gioco
     void immagine(int k) { immagine_ = k; }
     int sezione() const { return sezione_; }
     int quante_sezioni() const { return static_cast<int>(sezioni_.size()); }
@@ -55,7 +56,6 @@ private:
     std::string dati_;
     std::vector<std::string> sezioni_;        // nell'ordine del Museo
     int sezione_ = 0, riga_ = 0, immagine_ = 0, scorri_ = 0;
-    bool inglese_ = false;
     std::vector<std::string> storia_;         // le voci da cui si e' arrivati coi riferimenti (Esc torna)
     bool indice_ = false;                     // nel vetro l'indice delle sezioni al posto delle voci
     int riga_indice_ = 0;

@@ -6,6 +6,7 @@
 
 #include "grafica/cerimonia.hpp"
 #include "grafica/cornici.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -18,7 +19,7 @@ constexpr auto INCHIOSTRO = static_cast<std::uint8_t>(NERO + 1), TENUE = static_
                DORATO = static_cast<std::uint8_t>(ORO + 6), RIGATURA = static_cast<std::uint8_t>(CARTA + 2);
 constexpr int PIEDE_Y = 452, RIGA = 11;
 constexpr Rettangolo FOGLIO{18, 62, 604, 384};   // il registro aperto
-constexpr const char* SCHEDE[3] = {"MIGLIORI MISSIONI", "MIGLIORI CARRIERE", "COMANDANTI STORICI"};
+constexpr const char* SCHEDE[3] = {N_("MIGLIORI MISSIONI"), N_("MIGLIORI CARRIERE"), N_("COMANDANTI STORICI")};
 
 // in maiuscolo col font del gioco: il cirillico (le sigle dei gradi della VMF) traslitterato, le accentate italiane
 // nelle maiuscole accentate del font, virgolette e trattini tipografici in quelli semplici, il paragrafo in «PAR.»
@@ -27,7 +28,7 @@ std::string maiuscolo(const std::string& s) {
     static const std::pair<const char*, const char*> SOST[] = {
         {"\u00e0", "\u00c0"}, {"\u00e8", "\u00c8"}, {"\u00e9", "\u00c9"}, {"\u00ec", "\u00cc"}, {"\u00f2", "\u00d2"},
         {"\u00f9", "\u00d9"}, {"\u00ab", "\""}, {"\u00bb", "\""}, {"\u2019", "'"}, {"\u2018", "'"}, {"\u2013", "-"},
-        {"\u2014", "-"}, {"\u00a7", "PAR."}, {"\u00b0", " GRADI"}, {"\u010d", "C"}, {"\u010c", "C"}, {"\u0161", "S"},
+        {"\u2014", "-"}, {"\u00a7", "PAR."}, {"\u00b0", tr(" GRADI")}, {"\u010d", "C"}, {"\u010c", "C"}, {"\u0161", "S"},
         {"\u0160", "S"}, {"\u017e", "Z"}, {"\u017d", "Z"}, {"\u00fc", "U"}, {"\u00f6", "O"}, {"\u00e4", "A"}, {"\u00e1", "A"},
         {"\u00e7", "C"}, {"\u00f1", "N"}};
     static const char* const CIRILLICO[32] = {"A", "B", "V", "G", "D", "E", "ZH", "Z", "I", "Y", "K", "L", "M", "N", "O", "P",
@@ -111,17 +112,24 @@ std::string sigla_grado(const RegoleCarriera& r, const std::string& marina, cons
 }
 std::string nome_stato(const VoceOnoreCarriera& v) {
     if (v.stato == "morto") return v.marina == "vmf" ? "POGIB PRI ISPOLNENII" : "ON ETERNAL PATROL";
-    if (v.stato == "rimosso") return "RIMOSSO";
-    if (v.stato == "congedo") return "CONGEDATO";
-    if (v.stato == "pensione") return "IN PENSIONE";
-    if (v.stato == "trasferito") return "TRASFERITO A TERRA";
+    if (v.stato == "rimosso") return tr("RIMOSSO");
+    if (v.stato == "congedo") return tr("CONGEDATO");
+    if (v.stato == "pensione") return tr("IN PENSIONE");
+    if (v.stato == "trasferito") return tr("TRASFERITO A TERRA");
     return maiuscolo(v.stato);
 }
 std::string nome_origine(const std::string& o) {
-    if (o == "rapida") return "RAPIDA";
+    if (o == "rapida") return tr("RAPIDA");
     if (o == "editor") return "EDITOR";
-    if (o == "libreria") return "LIBRERIA";
+    if (o == "libreria") return tr("LIBRERIA");
     return "";
+}
+// l'affidabilita' della fonte (albo_onore_storico.toml, confidenza)
+std::string nome_confidenza(const std::string& c) {
+    if (c == "alta") return trc("confidenza", "alta");
+    if (c == "media") return trc("confidenza", "media");
+    if (c == "bassa") return trc("confidenza", "bassa");
+    return c;
 }
 // la croce dei caduti (US Navy) o il nastro nero (VMF), alto `h` pixel con lo spigolo in alto a sinistra in (x, y)
 void segno_caduto(Tela& t, int x, int y, int h, bool vmf) {
@@ -196,14 +204,14 @@ void SchermataAlboOnore::disegna(Tela& t, const Font& f) const {
 
 void SchermataAlboOnore::componi(Tela& t, const Font& f) const {
     scrivania(t);
-    static constexpr const char* SOTTO[3] = {"LE VENTI MIGLIORI MISSIONI, SENZA AIUTI", "LE DIECI MIGLIORI CARRIERE CHIUSE",
-                                             "IMPRESE DOCUMENTATE DELLA GUERRA FREDDA, SENZA PUNTEGGI"};
-    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, "ALBO D'ONORE", SOTTO[scheda_], Marina::usn, false);
+    static constexpr const char* SOTTO[3] = {N_("LE VENTI MIGLIORI MISSIONI, SENZA AIUTI"), N_("LE DIECI MIGLIORI CARRIERE CHIUSE"),
+                                             N_("IMPRESE DOCUMENTATE DELLA GUERRA FREDDA, SENZA PUNTEGGI")};
+    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, tr("ALBO D'ONORE"), tr(SOTTO[scheda_]), Marina::usn, false);
     // le linguette dietro il registro, poi il registro aperto e la linguetta scelta davanti
     for (int i = 0; i < 3; ++i) {
         const Rettangolo r = linguetta(i);
         carta(t, {r.x, r.y, r.w, r.h + 6}, static_cast<std::uint32_t>(40 + i));
-        f.scrivi(t, r.x + r.w / 2 - f.larghezza(SCHEDE[i], 1) / 2, r.y + 6, SCHEDE[i], i == scheda_ ? INCHIOSTRO : TENUE, 1);
+        f.scrivi(t, r.x + r.w / 2 - f.larghezza(tr(SCHEDE[i]), 1) / 2, r.y + 6, tr(SCHEDE[i]), i == scheda_ ? INCHIOSTRO : TENUE, 1);
         char n[12];
         std::snprintf(n, sizeof n, "%d", i + 1);
         f.scrivi(t, r.x + 5, r.y + 6, n, i == scheda_ ? ROSSO : TENUE, 1);
@@ -211,7 +219,7 @@ void SchermataAlboOnore::componi(Tela& t, const Font& f) const {
     carta(t, FOGLIO, 7);
     const Rettangolo sc = linguetta(scheda_);
     carta(t, {sc.x, sc.y, sc.w, sc.h + 4}, static_cast<std::uint32_t>(40 + scheda_));
-    f.scrivi(t, sc.x + sc.w / 2 - f.larghezza(SCHEDE[scheda_], 1) / 2, sc.y + 6, SCHEDE[scheda_], INCHIOSTRO, 1);
+    f.scrivi(t, sc.x + sc.w / 2 - f.larghezza(tr(SCHEDE[scheda_]), 1) / 2, sc.y + 6, tr(SCHEDE[scheda_]), INCHIOSTRO, 1);
     char n[12];
     std::snprintf(n, sizeof n, "%d", scheda_ + 1);
     f.scrivi(t, sc.x + 5, sc.y + 6, n, ROSSO, 1);
@@ -220,20 +228,20 @@ void SchermataAlboOnore::componi(Tela& t, const Font& f) const {
     else if (scheda_ == 1) carriere(t, f, r);
     else storici(t, f, r);
     t.rettangolo_pieno(0, PIEDE_Y - 2, LARGHEZZA_TELA, ALTEZZA_TELA - PIEDE_Y + 2, static_cast<std::uint8_t>(LEGNO));
-    f.scrivi(t, 12, PIEDE_Y + 10, "1-3 O TAB LE SCHEDE   SU/GIU' SCORRE   ESC MENU", CHIARO, 1);
+    f.scrivi(t, 12, PIEDE_Y + 10, tr("1-3 O TAB LE SCHEDE   SU/GIU' SCORRE   ESC MENU"), CHIARO, 1);
 }
 
 void SchermataAlboOnore::missioni(Tela& t, const Font& f, Rettangolo r) const {
     // colonne del registro: numero, punti, comandante (grado e marina), missione (e codice), date
     const int cx[6] = {r.x, r.x + 22, r.x + 70, r.x + 260, r.x + 452, r.x + r.w};
-    static constexpr const char* TITOLI[5] = {"N.", "PUNTI", "COMANDANTE", "MISSIONE", "DATA"};
-    for (int k = 0; k < 5; ++k) f.scrivi(t, cx[k], r.y, TITOLI[k], ROSSO, 1);
+    static constexpr const char* TITOLI[5] = {N_("N."), N_("PUNTI"), N_("COMANDANTE"), N_("MISSIONE"), N_("DATA")};
+    for (int k = 0; k < 5; ++k) f.scrivi(t, cx[k], r.y, tr(TITOLI[k]), ROSSO, 1);
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + RIGA, INCHIOSTRO);
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + RIGA + 2, INCHIOSTRO);
     if (albo_.missioni.empty()) {
-        for (const auto& [i, s] : {std::pair{0, "NESSUNA MISSIONE ANCORA NEL REGISTRO."},
-                                   {1, "ENTRANO LE MISSIONI PORTATE A TERMINE SENZA AIUTI (REALISMO PIENO), MAI QUELLE RIPRESE"},
-                                   {2, "DA UN EVENTO DEL DEBRIEFING. OGNUNA COL SUO CODICE, PER RIGIOCARLA."}})
+        for (const auto& [i, s] : {std::pair{0, tr("NESSUNA MISSIONE ANCORA NEL REGISTRO.")},
+                                   {1, tr("ENTRANO LE MISSIONI PORTATE A TERMINE SENZA AIUTI (REALISMO PIENO), MAI QUELLE RIPRESE")},
+                                   {2, tr("DA UN EVENTO DEL DEBRIEFING. OGNUNA COL SUO CODICE, PER RIGIOCARLA.")}})
             f.scrivi(t, r.x + 4, r.y + 40 + i * 14, taglia(f, s, r.w - 8), TENUE, 1);
         return;
     }
@@ -253,7 +261,7 @@ void SchermataAlboOnore::missioni(Tela& t, const Font& f, Rettangolo r) const {
         f.scrivi(t, cx[3], y, taglia(f, maiuscolo(v.missione), cx[4] - cx[3] - 6), INCHIOSTRO, 1);
         if (!v.codice.empty()) {   // il codice (della rapida o della partita), in un riquadro, ben leggibile
             // «CODICE» davanti finche' sta nella colonna; i codici partita (18 caratteri e due trattini) vanno da soli
-            std::string cod = "CODICE " + maiuscolo(v.codice);
+            std::string cod = std::string(tr("CODICE ")) + maiuscolo(v.codice);
             if (f.larghezza(cod, 1) + 6 > cx[4] - cx[3] - 4) cod = maiuscolo(v.codice);
             cod = taglia(f, cod, cx[4] - cx[3] - 10);
             const int w = f.larghezza(cod, 1) + 6;
@@ -263,26 +271,25 @@ void SchermataAlboOnore::missioni(Tela& t, const Font& f, Rettangolo r) const {
             f.scrivi(t, cx[3], y + RIGA, orig, TENUE, 1);
         }
         f.scrivi(t, cx[4], y, maiuscolo(v.data), INCHIOSTRO, 1);
-        f.scrivi(t, cx[4], y + RIGA, taglia(f, "GIOCATA " + maiuscolo(v.data_reale), cx[5] - cx[4]), TENUE, 1);
+        f.scrivi(t, cx[4], y + RIGA, taglia(f, std::string(tr("GIOCATA ")) + maiuscolo(v.data_reale), cx[5] - cx[4]), TENUE, 1);
         t.linea_orizzontale(r.x, r.x + r.w - 1, y + H - 2, RIGATURA);
     }
     if (static_cast<int>(albo_.missioni.size()) > 15) {
-        char buf[48];
-        std::snprintf(buf, sizeof buf, "%d-%d DI %zu", scorri_ + 1, std::min(scorri_ + 15, static_cast<int>(albo_.missioni.size())),
-                      albo_.missioni.size());
+        const std::string buf = trf("{}-{} DI {}", scorri_ + 1, std::min(scorri_ + 15, static_cast<int>(albo_.missioni.size())),
+                                    albo_.missioni.size());
         f.scrivi(t, r.x + r.w - f.larghezza(buf, 1), r.y + r.h - RIGA + 2, buf, TENUE, 1);
     }
 }
 
 void SchermataAlboOnore::carriere(Tela& t, const Font& f, Rettangolo r) const {
     const int cx[6] = {r.x, r.x + 22, r.x + 70, r.x + 262, r.x + 430, r.x + r.w};
-    static constexpr const char* TITOLI[5] = {"N.", "PUNTI", "COMANDANTE", "DECORAZIONE", "STATO"};
-    for (int k = 0; k < 5; ++k) f.scrivi(t, cx[k], r.y, TITOLI[k], ROSSO, 1);
+    static constexpr const char* TITOLI[5] = {N_("N."), N_("PUNTI"), N_("COMANDANTE"), N_("DECORAZIONE"), N_("STATO")};
+    for (int k = 0; k < 5; ++k) f.scrivi(t, cx[k], r.y, tr(TITOLI[k]), ROSSO, 1);
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + RIGA, INCHIOSTRO);
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + RIGA + 2, INCHIOSTRO);
     if (albo_.carriere.empty()) {
-        f.scrivi(t, r.x + 4, r.y + 40, "NESSUNA CARRIERA CHIUSA NEL REGISTRO.", TENUE, 1);
-        f.scrivi(t, r.x + 4, r.y + 54, taglia(f, "ENTRANO A FINE CARRIERA: CONGEDO, PENSIONE, RIMOZIONE O TRASFERIMENTO. I CADUTI RESTANO.", r.w - 8),
+        f.scrivi(t, r.x + 4, r.y + 40, tr("NESSUNA CARRIERA CHIUSA NEL REGISTRO."), TENUE, 1);
+        f.scrivi(t, r.x + 4, r.y + 54, taglia(f, tr("ENTRANO A FINE CARRIERA: CONGEDO, PENSIONE, RIMOZIONE O TRASFERIMENTO. I CADUTI RESTANO."), r.w - 8),
                  TENUE, 1);
         return;
     }
@@ -311,15 +318,14 @@ void SchermataAlboOnore::carriere(Tela& t, const Font& f, Rettangolo r) const {
             yd += RIGA;
         }
         f.scrivi(t, cx[4], y, taglia(f, nome_stato(v), cx[5] - cx[4]), caduto ? ROSSO : INCHIOSTRO, 1);
-        std::snprintf(buf, sizeof buf, "%s   %d MISSIONI", maiuscolo(v.data).c_str(), v.missioni);
-        f.scrivi(t, cx[4], y + RIGA, taglia(f, buf, cx[5] - cx[4]), TENUE, 1);
+        f.scrivi(t, cx[4], y + RIGA, taglia(f, trf("{}   {} MISSIONI", maiuscolo(v.data), v.missioni).substr(0, sizeof buf - 1), cx[5] - cx[4]), TENUE, 1);
         t.linea_orizzontale(r.x, r.x + r.w - 1, y + H - 4, RIGATURA);
     }
 }
 
 void SchermataAlboOnore::storici(Tela& t, const Font& f, Rettangolo r) const {
     if (storici_.empty()) {
-        f.scrivi(t, r.x + 4, r.y + 40, "LE SCHEDE DEI COMANDANTI STORICI NON SONO DISPONIBILI.", TENUE, 1);
+        f.scrivi(t, r.x + 4, r.y + 40, tr("LE SCHEDE DEI COMANDANTI STORICI NON SONO DISPONIBILI."), TENUE, 1);
         return;
     }
     // le schede in due colonne, quattro file per pagina
@@ -335,26 +341,25 @@ void SchermataAlboOnore::storici(Tela& t, const Font& f, Rettangolo r) const {
         f.scrivi(t, s.x + 6, s.y + 5, anno, ROSSO, 2);
         const int xt = s.x + 6 + f.larghezza(anno, 2) + 8;
         f.scrivi(t, xt, s.y + 5, taglia(f, maiuscolo(v.battello), s.x + s.w - xt - 36), INCHIOSTRO, 1);
-        const std::string com = v.comandante.empty() ? "COMANDANTE NON PUBBLICATO" : "COMANDANTE " + maiuscolo(v.comandante);
+        const std::string com = v.comandante.empty() ? std::string(tr("COMANDANTE NON PUBBLICATO")) : trf("COMANDANTE {}", maiuscolo(v.comandante));
         f.scrivi(t, xt, s.y + 5 + RIGA, taglia(f, com, s.x + s.w - xt - 6), TENUE, 1);
         // l'impresa su due righe
         const int passo = 13;
         int y = s.y + 29;
-        for (const auto& riga : a_capo(f, maiuscolo(v.impresa_it), s.w - 12)) {
+        for (const auto& riga : a_capo(f, maiuscolo(bil(v.impresa_it, v.impresa_en)), s.w - 12)) {
             if (y > s.y + 29 + passo) break;
             f.scrivi(t, s.x + 6, y, riga, INCHIOSTRO, 1);
             y += passo;
         }
-        f.scrivi(t, s.x + 6, s.y + 29 + 2 * passo, taglia(f, maiuscolo(v.decorazione_it), s.w - 12), static_cast<std::uint8_t>(ORO + 1), 1);
-        f.scrivi(t, s.x + 6, s.y + 75, taglia(f, "FONTE: " + maiuscolo(v.fonte) + " (" + maiuscolo(v.confidenza) + ")", s.w - 12), TENUE, 1);
+        f.scrivi(t, s.x + 6, s.y + 29 + 2 * passo, taglia(f, maiuscolo(bil(v.decorazione_it, v.decorazione_en)), s.w - 12), static_cast<std::uint8_t>(ORO + 1), 1);
+        f.scrivi(t, s.x + 6, s.y + 75, taglia(f, trf("FONTE: {} ({})", maiuscolo(v.fonte), maiuscolo(nome_confidenza(v.confidenza))), s.w - 12), TENUE, 1);
         // la marina nell'angolo
         if (v.marina == "vmf") f.scrivi(t, s.x + s.w - 30, s.y + 5, "VMF", ROSSO, 1);
         else f.scrivi(t, s.x + s.w - 30, s.y + 5, "USN", INCHIOSTRO, 1);
     }
     if (storici_.size() > 8) {
-        char buf[48];
-        std::snprintf(buf, sizeof buf, "SCHEDE %d-%d DI %zu", scorri_ * 2 + 1, std::min(scorri_ * 2 + 8, static_cast<int>(storici_.size())),
-                      storici_.size());
+        const std::string buf = trf("SCHEDE {}-{} DI {}", scorri_ * 2 + 1, std::min(scorri_ * 2 + 8, static_cast<int>(storici_.size())),
+                                    storici_.size());
         f.scrivi(t, r.x + r.w - f.larghezza(buf, 1), r.y + r.h - RIGA + 2, buf, TENUE, 1);
     }
 }

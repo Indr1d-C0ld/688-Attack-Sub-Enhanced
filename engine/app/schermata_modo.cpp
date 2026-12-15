@@ -5,6 +5,7 @@
 
 #include "grafica/lamiera.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -43,7 +44,7 @@ void SchermataModo::disegna(Tela& t, const Font& f) const {
     namespace la = lamiera;
     la::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_TELA}, 7);
     la::targa(t, f, LARGHEZZA_TELA / 2, 6, "688 ATTACK SUB");
-    la::principale(t, f, LARGHEZZA_TELA / 2 - f.larghezza("COME VUOI GIOCARE?", 1) / 2, 38, "COME VUOI GIOCARE?");
+    la::principale(t, f, LARGHEZZA_TELA / 2 - f.larghezza(tr("COME VUOI GIOCARE?"), 1) / 2, 38, tr("COME VUOI GIOCARE?"));
     const auto scheda = [&](bool classico, const char* titolo, const std::vector<const char*>& righe) {
         const Rettangolo r = pannello_di(classico);
         const bool scelto = classico == classico_;
@@ -61,15 +62,15 @@ void SchermataModo::disegna(Tela& t, const Font& f) const {
             y += 8;
         }
     };
-    scheda(true, "CLASSICO",
-           {"IL GIOCO DEL 1989, COM'ERA.", "LE MISSIONI ORIGINALI CON LE LORO REGOLE E I LORO SCHERMI, CON IL 688 O CON L'ALFA.",
-            "SI VA SUBITO IN MARE: NIENTE BRIEFING, NIENTE CARRIERA."});
+    scheda(true, tr("CLASSICO"),
+           {tr("IL GIOCO DEL 1989, COM'ERA."), tr("LE MISSIONI ORIGINALI CON LE LORO REGOLE E I LORO SCHERMI, CON IL 688 O CON L'ALFA."),
+            tr("SI VA SUBITO IN MARE: NIENTE BRIEFING, NIENTE CARRIERA.")});
     scheda(false, "ENHANCED",
-           {"IL REMAKE: LE STESSE MISSIONI E MOLTE ALTRE.", "SONAR, ACUSTICA, METEO E IA MODELLATI SUL VERO.",
-            "CARRIERA CON L'ALBO DEI COMANDANTI, US NAVY O VMF, BRIEFING E DEBRIEFING.",
-            "MISSIONI RAPIDE, EDITOR, VETRINO DELL'IA."});
-    la::piede(t, f, PIEDE_Y, "SI CAMBIA QUANDO VUOI NEL MENU DELLE MISSIONI, COL TASTO O. LA SCELTA RESTA.",
-              {{"ESC  ESCI", ColoreLampada::rossa}, {"INVIO  VAI", ColoreLampada::verde}}, 1);
+           {tr("IL REMAKE: LE STESSE MISSIONI E MOLTE ALTRE."), tr("SONAR, ACUSTICA, METEO E IA MODELLATI SUL VERO."),
+            tr("CARRIERA CON L'ALBO DEI COMANDANTI, US NAVY O VMF, BRIEFING E DEBRIEFING."),
+            tr("MISSIONI RAPIDE, EDITOR, VETRINO DELL'IA.")});
+    la::piede(t, f, PIEDE_Y, tr("SI CAMBIA QUANDO VUOI NEL MENU DELLE MISSIONI, COL TASTO O. LA SCELTA RESTA."),
+              {{tr("ESC  ESCI"), ColoreLampada::rossa}, {tr("INVIO  VAI"), ColoreLampada::verde}}, 1);
 }
 
 void SchermataModo::palette(Palette& p) const { applica_tema(p, TemaStazione{}); }

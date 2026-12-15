@@ -21,6 +21,7 @@
 #include "nucleo/ascolto.hpp"
 #include "nucleo/fascicolo.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 #include "stazione_radio.hpp"
 
 namespace m688 {
@@ -172,11 +173,11 @@ std::string tempo_indietro(double s) {
 
 const char* nome_palette(PaletteSonar p) {
     switch (p) {
-        case PaletteSonar::fosforo: return "FOSFORO";
-        case PaletteSonar::grigio: return "GRIGIO";
+        case PaletteSonar::fosforo: return tr("FOSFORO");
+        case PaletteSonar::grigio: return tr("GRIGIO");
         case PaletteSonar::viridis: return "VIRIDIS";
         case PaletteSonar::turbo: return "TURBO";
-        case PaletteSonar::caldo: return "CALDO";
+        case PaletteSonar::caldo: return tr("CALDO");
     }
     return "";
 }
@@ -792,8 +793,7 @@ SonarEnhanced::LetturaAnalisi SonarEnhanced::lettura_analisi(std::size_t lungo, 
     const auto rette = voci_rette(confronti_);
     char b[96];
     if (rette.empty()) {
-        std::snprintf(b, sizeof b, lette == 1 ? "NESSUN NOME: 1 RIGA NON BASTA" : "NESSUN NOME: %zu RIGHE NON BASTANO", lette);
-        return {b, false};
+        return {lette == 1 ? std::string(tr("NESSUN NOME: 1 RIGA NON BASTA")) : trf("NESSUN NOME: {} RIGHE NON BASTANO", lette), false};
     }
     const auto nome = [&](const VoceRetta& x) {   // «MERCANTILE (RAVE» no: il nome tagliato finisce prima della parentesi
         std::string n = nome_voce(x.c->id).substr(0, lungo);
@@ -801,10 +801,10 @@ SonarEnhanced::LetturaAnalisi SonarEnhanced::lettura_analisi(std::size_t lungo, 
         while (!n.empty() && n.back() == ' ') n.pop_back();
         return n;
     };
-    std::snprintf(b, sizeof b, "%s %d/%zu RIGHE", nome(rette[0]).c_str(), rette[0].spiegate, lette);
+    std::snprintf(b, sizeof b, "%s %d/%zu %s", nome(rette[0]).c_str(), rette[0].spiegate, lette, tr("RIGHE"));
     std::string s = b;
     if (!una_voce && rette.size() > 1) {
-        std::snprintf(b, sizeof b, " O %s %d/%zu", nome(rette[1]).c_str(), rette[1].spiegate, lette);
+        std::snprintf(b, sizeof b, " %s %s %d/%zu", tr("O"), nome(rette[1]).c_str(), rette[1].spiegate, lette);
         s += b;
     }
     return {s, true};
@@ -983,7 +983,7 @@ SonarEnhanced::Disposizione SonarEnhanced::disegna_consolle(Tela& t, const Font&
     t.rettangolo_pieno(c2.x, c2.y, c2.w, c2.h, colori::NERO);
     const struct { const char* nome; bool acceso; } tasti[] = {
         {"BTR", true}, {"LOF", true}, {"DEM", lettura_.has_value()}, {"INT", integrazione_ > 1}, {"CURS", cursore_ != Cursore::spento},
-        {"TRK", !tracker_.empty()}, {"ANAL", !ipotesi_.empty() || !confronti_.empty()}, {"MASC", maschera_}};
+        {"TRK", !tracker_.empty()}, {tr("ANAL"), !ipotesi_.empty() || !confronti_.empty()}, {tr("MASC"), maschera_}};
     const int n = static_cast<int>(std::size(tasti)), th = std::min(28, (a.h - BASSO - 8) / n - 4);
     for (int k = 0; k < n; ++k)
         lamiera::tasto(t, {a.x + a.w - TASTI + 2, a.y + 4 + k * (th + 4), TASTI - 4, th}, tasti[k].nome, ColoreLampada::verde,
@@ -1026,7 +1026,7 @@ void SonarEnhanced::disegna_analisi(Tela& t, const Font& f, Rettangolo a) const 
     // a destra: l'analisi e gli slot
     const int x = a.x + a.w / 2 + 4, w = a.w / 2 - 8;
     int y = e.fl + 22;
-    f.scrivi(t, x, y, "ANALIZZATORE  (4 CHIUDE)", c_titolo(), 1);
+    f.scrivi(t, x, y, tr("ANALIZZATORE  (4 CHIUDE)"), c_titolo(), 1);
     y += 11;
     char riga[160];
     if (!confronti_.empty()) {
@@ -1035,23 +1035,23 @@ void SonarEnhanced::disegna_analisi(Tela& t, const Font& f, Rettangolo a) const 
         f.scrivi(t, x, y, l.testo, l.nome ? colori::GIALLO : c_tenue(), 1);
     } else if (!ipotesi_.empty()) {
         const auto& h = ipotesi_.front();
-        std::snprintf(riga, sizeof riga, "%s %s %.0f%% (%d RIGHE)", maiuscolo(h.classe).c_str(), maiuscolo(h.nazionalita).c_str(),
-                      h.confidenza * 100.0, h.righe_concordi);
+        std::snprintf(riga, sizeof riga, "%s %s %.0f%% (%d %s)", id_mostrato(h.classe, "acustica", false).c_str(), maiuscolo(trc("acustica", h.nazionalita)).c_str(),
+                      h.confidenza * 100.0, h.righe_concordi, tr("RIGHE"));
         f.scrivi(t, x, y, riga, colori::GIALLO, 1);
     } else {
-        f.scrivi(t, x, y, "NESSUNA IPOTESI: POCHE RIGHE NEL FASCIO", c_tenue(), 1);
+        f.scrivi(t, x, y, tr("NESSUNA IPOTESI: POCHE RIGHE NEL FASCIO"), c_tenue(), 1);
     }
     y += 11;
     if (!famiglie_.empty()) {
         const auto& fm = famiglie_.front();
-        if (fm.pale_stimate) std::snprintf(riga, sizeof riga, "%s %.1f HZ %d PALE", maiuscolo(fm.indizio).c_str(), fm.pala_hz, fm.pale_stimate);
+        if (fm.pale_stimate) std::snprintf(riga, sizeof riga, "%s %.1f HZ %d %s", maiuscolo(fm.indizio).c_str(), fm.pala_hz, fm.pale_stimate, tr("PALE"));
         else std::snprintf(riga, sizeof riga, "%s %.1f HZ X%zu", maiuscolo(fm.indizio).c_str(), fm.f1_hz, fm.armoniche.size());
         f.scrivi(t, x, y, riga, c_testo(), 1);
     }
     y += 13;
     // gli slot: quattro per riga, con lo spettro salvato in miniatura
     if (!slot_disponibili()) {
-        f.scrivi(t, x, y, "NIENTE REGISTRATORE SUL 1989 DELL'ALFA", c_tenue(), 1);
+        f.scrivi(t, x, y, tr("NIENTE REGISTRATORE SUL 1989 DELL'ALFA"), c_tenue(), 1);
         return;
     }
     const auto [f0, f1] = vista_hz();
@@ -1303,9 +1303,9 @@ void SonarEnhanced::disegna_riga_misurata(Tela& t, const Font& f, const Disposiz
     t.linea_verticale(x0 + w - 1, y0, y0 + h - 1, colori::GRIGIO);
     char riga[96];
     if (r.ultima.valida)
-        std::snprintf(riga, sizeof riga, "VERNIERO %.4f +-%.4f HZ", r.ultima.hz, r.ultima.sigma_hz);
+        std::snprintf(riga, sizeof riga, "%s %.4f +-%.4f HZ", tr("VERNIERO"), r.ultima.hz, r.ultima.sigma_hz);
     else
-        std::snprintf(riga, sizeof riga, "VERNIERO %.2f HZ: %s", r.hz, r.serie.empty() ? "IN MISURA" : "RIGA PERSA");
+        std::snprintf(riga, sizeof riga, "%s %.2f HZ: %s", tr("VERNIERO"), r.hz, r.serie.empty() ? tr("IN MISURA") : tr("RIGA PERSA"));
     f.scrivi(t, x0 + 4, y0 + 3, riga, colori::GIALLO, 1);
     // la curva a S: frequenza (verticale) contro tempo (orizzontale) nella finestra delle misure
     const int px = x0 + 4, py = y0 + 13, pw = w - 8, ph = 48;
@@ -1331,7 +1331,7 @@ void SonarEnhanced::disegna_riga_misurata(Tela& t, const Font& f, const Disposiz
                       r.cpa.distanza_cpa_m / 1000.0, r.cpa.velocita_relativa_m_s / 0.5144, r.cpa.f0_hz);
         f.scrivi(t, x0 + 4, y0 + 66, riga, colori::VERDE_CHIARO, 1);
     } else {
-        std::string mot = r.serie.size() < 8 ? std::string("POCHE MISURE") : r.cpa.motivo;
+        std::string mot = r.serie.size() < 8 ? std::string(tr("POCHE MISURE")) : tr(r.cpa.motivo);
         for (auto& ch : mot) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
         f.scrivi(t, x0 + 4, y0 + 66, "CPA: " + mot.substr(0, 30), colori::GRIGIO, 1);
     }
@@ -1339,7 +1339,7 @@ void SonarEnhanced::disegna_riga_misurata(Tela& t, const Font& f, const Disposiz
         std::snprintf(riga, sizeof riga, "FRAZ %.1f KM +-%.1f", r.fraz.distanza_m / 1000.0, r.fraz.sigma_m / 1000.0);
         f.scrivi(t, x0 + 4, y0 + 78, riga, colori::VERDE_CHIARO, 1);
     } else {
-        std::string mot = r.fraz.motivo.empty() ? std::string("POCHE MISURE") : r.fraz.motivo;
+        std::string mot = r.fraz.motivo.empty() ? std::string(tr("POCHE MISURE")) : tr(r.fraz.motivo);
         for (auto& ch : mot) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
         f.scrivi(t, x0 + 4, y0 + 78, "FRAZ: " + mot.substr(0, 29), colori::GRIGIO, 1);
     }
@@ -1361,9 +1361,8 @@ static std::uint8_t colore_tracker(const TrackerSonar& tr, ModoSonar modo) {
 void SonarEnhanced::disegna_btr(Tela& t, const Font& f, const Disposizione& d) const {
     const int X0 = d.area.x, BW = d.bw, TOP = d.top, FONDO = d.fondo;
     char riga[160];
-    std::string sensore = maiuscolo(sensore_);
-    std::replace(sensore.begin(), sensore.end(), '_', ' ');   // bqq5_sfera: il trattino basso sembra un cursore
-    std::snprintf(riga, sizeof riga, "CASCATA %s  INT. %d  X%d", sensore.c_str(), integrazione_, scala_tempi_);
+    const std::string sensore = id_mostrato(sensore_, "sensore");   // bqq5_sfera: il trattino basso sembra un cursore
+    std::snprintf(riga, sizeof riga, "%s %s  INT. %d  X%d", tr("CASCATA"), sensore.c_str(), integrazione_, scala_tempi_);
     f.scrivi(t, X0 + 6, d.area.y + 3, riga, c_titolo(), 1);
     // la scala dei rilevamenti (docs/ricerca/30 §4.2): una tacca ogni 5 gradi, lunga ogni 10, il numero ogni 30
     for (int g = 0; g <= 360; g += 5) {
@@ -1461,14 +1460,14 @@ void SonarEnhanced::disegna_lofar(Tela& t, const Font& f, const Disposizione& d)
     const int LX = d.lx, LW = d.lw, AY = d.ay, AH = d.ah, LY = d.ly, FONDO = d.fl;
     char riga[160];
     const auto [f0, f1] = vista_hz();
-    const std::string sorgente = fascio_fisso_ ? "FISSO" : segue_tracker_ ? "S" + std::to_string(segue_tracker_) : "BERSAGLIO";
+    const std::string sorgente = fascio_fisso_ ? std::string(tr("FISSO")) : segue_tracker_ ? "S" + std::to_string(segue_tracker_) : std::string(tr("BERSAGLIO"));
     const std::string zoom = zoom_ > 1 ? "  ZOOM X" + std::to_string(zoom_) : "";
-    static constexpr const char* MODI_CUFFIA[] = {"E ASCOLTO", "OTTAVA SU", "CUFFIA X4", "CUFFIA X16"};
-    const std::string ascolto = MODI_CUFFIA[static_cast<int>(modo_cuffia_)];
+    static constexpr const char* MODI_CUFFIA[] = {N_("E ASCOLTO"), N_("OTTAVA SU"), N_("CUFFIA X4"), N_("CUFFIA X16")};
+    const std::string ascolto = tr(MODI_CUFFIA[static_cast<int>(modo_cuffia_)]);
     // sull'Alfa le scritte di Okean in russo traslitterato (scelta della principale del 29/10/2026): SPEKTR, IST., GC
     const bool okean = classe_ == "alfa";
     const char* lofar = okean ? "SPEKTR" : "LOFAR";
-    std::snprintf(riga, sizeof riga, "%s %03.0f° %s (%s)  %.0f-%.0f %s%s", lofar, normalizza_360(fascio_), okean ? "IST." : "VERO",
+    std::snprintf(riga, sizeof riga, "%s %03.0f° %s (%s)  %.0f-%.0f %s%s", lofar, normalizza_360(fascio_), okean ? "IST." : tr("VERO"),
                   sorgente.c_str(), f0, f1, okean ? "GC" : "HZ", zoom.c_str());
     if (f.larghezza(riga, 1) + f.larghezza(ascolto, 1) + 12 > LW)   // nel CRT della consolle: il titolo corto
         std::snprintf(riga, sizeof riga, "%s %03.0f° %s %.0f-%.0f%s", lofar, normalizza_360(fascio_), sorgente.c_str(), f0, f1, zoom.c_str());
@@ -1533,8 +1532,8 @@ void SonarEnhanced::disegna_lofar(Tela& t, const Font& f, const Disposizione& d)
             if (con_slot) traccia(pixel_lofar(sl.spettro, f0, f1, LW), meta ? AY + AH : base, colori::CIANO_CHIARO);
         }
         if (con_slot) {
-            static constexpr const char* MODI[] = {"", "AFFIANCATO", "SOVRAPPOSTO", "DIFFERENZA"};
-            std::snprintf(riga, sizeof riga, "SLOT %d %s  %s", slot_ + 1, sl.origine.c_str(), MODI[static_cast<int>(confronto_)]);
+            static constexpr const char* MODI[] = {"", N_("AFFIANCATO"), N_("SOVRAPPOSTO"), N_("DIFFERENZA")};
+            std::snprintf(riga, sizeof riga, "SLOT %d %s  %s", slot_ + 1, sl.origine.c_str(), tr(MODI[static_cast<int>(confronto_)]));
             f.scrivi(t, LX + LW - 2 - f.larghezza(riga, 1), AY + 10, riga, colori::CIANO_CHIARO, 1);
         }
     }
@@ -1624,7 +1623,7 @@ void SonarEnhanced::disegna_lofar(Tela& t, const Font& f, const Disposizione& d)
         f.scrivi(t, LX + bw + 4, by - 2, "X" + std::to_string(zoom_), c_testo(), 1);
     }
     if (colore_rilevamento() && scala_tempi_ == 1) {   // la legenda del colore per rilevamento, in fondo alla cascata
-        const char* leg = "RIL: SN BLU  DR VIOLA";
+        const char* leg = tr("RIL: SN BLU  DR VIOLA");
         f.scrivi(t, LX + LW - 2 - f.larghezza(leg, 1), FONDO - 12, leg, colori::GRIGIO, 1);   // staccata dai numeri della scala
     }
     // righe della voce della libreria sovrapposta, spostate per il fattore Doppler k; gli sweep come segmenti in alto
@@ -1639,7 +1638,7 @@ void SonarEnhanced::disegna_lofar(Tela& t, const Font& f, const Disposizione& d)
                 puntini_v(t, x_di(a0), LY, FONDO - 1, colore_riga(r.tipo));
             }
         }
-        std::snprintf(riga, sizeof riga, "VOCE %s  K %.4f (%+.1f KN)", nome_voce(sovrapposta_->id).c_str(), k_,
+        std::snprintf(riga, sizeof riga, "%s %s  K %.4f (%+.1f KN)", tr("VOCE"), nome_voce(sovrapposta_->id).c_str(), k_,
                       (k_ - 1.0) * C_SUONO / NODO);
         f.scrivi(t, LX + 2, AY, riga, colori::CIANO_CHIARO, 1);
     }
@@ -1680,14 +1679,15 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
     char riga[200];
     const int y0 = d.fondo + 12;
     // tracker, a sinistra
-    f.scrivi(t, X0 + 4, y0, "TRACKER  RIL.   DB  °/MIN  PASSO    CLASSE", c_titolo(), 1);
+    f.scrivi(t, X0 + 4, y0, tr("TRACKER  RIL.   DB  °/MIN  PASSO    CLASSE"), c_titolo(), 1);
     int k = 0;
+    const char* perso = tr("PERSO");
     for (const auto& tr : tracker_) {
         if (k >= 4) break;
-        const std::string classe = tr.classe.empty() ? "-" : maiuscolo(tr.classe) + " " + std::to_string(static_cast<int>(tr.confidenza * 100));
+        const std::string classe = tr.classe.empty() ? "-" : id_mostrato(tr.classe, "acustica", false) + " " + std::to_string(static_cast<int>(tr.confidenza * 100));
         const std::string nome = "S" + std::to_string(tr.numero);
         std::snprintf(riga, sizeof riga, "%-3s %c  %03.0f° %+4.0f  %+5.1f  %-8s %s", nome.c_str(), tr.automatico ? 'A' : ' ',
-                      normalizza_360(tr.rilevamento), tr.livello_db, tr.rateo(), tr.perso ? "PERSO" : nome_passo(tr.passo), classe.c_str());
+                      normalizza_360(tr.rilevamento), tr.livello_db, tr.rateo(), tr.perso ? perso : nome_passo(tr.passo), classe.c_str());
         // il colore del passo (moderno, come i segnalibri del BTR); il seguito dal LOFAR sulla fascia blu nel moderno, con
         // la freccia nel 1989 (il fosforo pieno coprirebbe il testo)
         const bool seguito = tr.numero == segue_tracker_;
@@ -1698,10 +1698,10 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
         ++k;
     }
     if (tracker_.empty())
-        f.scrivi(t, X0 + 4, y0 + 12, modo_ == ModoSonar::moderno ? "NESSUN TRACKER (T SUL FASCIO, O AUTOMATICI)" : "NESSUN TRACKER (T SUL FASCIO)",
+        f.scrivi(t, X0 + 4, y0 + 12, modo_ == ModoSonar::moderno ? tr("NESSUN TRACKER (T SUL FASCIO, O AUTOMATICI)") : tr("NESSUN TRACKER (T SUL FASCIO)"),
                  c_tenue(), 1);
     // a destra: presentazione, cursore, DEMON, analizzatore
-    static constexpr const char* NOMI[] = {"PAV", "TETTO", "", "", "K", "PERS", "RIL", "MASCH"};
+    static constexpr const char* NOMI[] = {N_("PAV"), N_("TETTO"), "", "", "K", N_("PERS"), N_("RIL"), N_("MASCH")};
     char valori[8][24];
     std::snprintf(valori[0], 24, "%+.0f", pavimento_);
     std::snprintf(valori[1], 24, "%+.0f", tetto_);
@@ -1709,16 +1709,16 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
     std::snprintf(valori[3], 24, "X%d", scala_tempi_);
     std::snprintf(valori[4], 24, "%.4f", k_);
     std::snprintf(valori[5], 24, "%.2f", cascate::coefficiente(persistenza_));
-    std::snprintf(valori[6], 24, "%s", colore_ril_ ? "SI" : "NO");
-    std::snprintf(valori[7], 24, "%s", maschera_ ? "SI" : "NO");
-    std::string s = modo_ == ModoSonar::moderno ? "MODERNO " : "1989 ";
+    std::snprintf(valori[6], 24, "%s", colore_ril_ ? tr("SI") : "NO");
+    std::snprintf(valori[7], 24, "%s", maschera_ ? tr("SI") : "NO");
+    std::string s = modo_ == ModoSonar::moderno ? std::string(tr("MODERNO")) + " " : std::string("1989 ");
     for (int i = 0; i < 8; ++i) {
         const bool scelto = static_cast<int>(campo_) == i;
         if (i == 4 && !scelto && !sovrapposta_) continue;   // il fattore Doppler serve solo con una voce sovrapposta
         if (i == 5 && !scelto && !con_fosforo()) continue;   // la persistenza solo sul fosforo
         if (i == 6 && !scelto && modo_ != ModoSonar::moderno) continue;   // il colore per rilevamento solo nel moderno
         if (i == 7 && !scelto && !maschera_) continue;        // la maschera quando e' accesa o scelta
-        s += std::string(scelto ? "[" : "") + NOMI[i] + (*NOMI[i] ? " " : "") + valori[i] + (scelto ? "] " : " ");
+        s += std::string(scelto ? "[" : "") + tr(NOMI[i]) + (*NOMI[i] ? " " : "") + valori[i] + (scelto ? "] " : " ");
     }
     // senza il nome del modo se la riga non ci sta (si vede dall'aspetto); sulla consolle il vetro arriva sotto i tasti
     const int spazio = d.area.x + d.area.w + (d.consolle ? 40 : 0) - LX - 4;
@@ -1726,19 +1726,19 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
     f.scrivi(t, LX + 2, y0, s, c_testo(), 1);
     const double secondi_riga = PASSO_S * scala_tempi_;
     switch (cursore_) {
-        case Cursore::spento: std::snprintf(riga, sizeof riga, "CURSORE SPENTO (9)"); break;
+        case Cursore::spento: std::snprintf(riga, sizeof riga, "%s", tr("CURSORE SPENTO (9)")); break;
         case Cursore::lettura:
-            std::snprintf(riga, sizeof riga, "CURSORE %.1f HZ  %s", cursore_hz_, tempo_indietro(cursore_riga_ * secondi_riga).c_str());
+            std::snprintf(riga, sizeof riga, "%s %.1f HZ  %s", tr("CURSORE"), cursore_hz_, tempo_indietro(cursore_riga_ * secondi_riga).c_str());
             break;
         case Cursore::delta:
-            std::snprintf(riga, sizeof riga, "DELTA %+.2f HZ  %s  (RIF. %.1f HZ)", cursore_hz_ - riferimento_hz_,
-                          tempo_indietro(std::abs(cursore_riga_ - riferimento_riga_) * secondi_riga).substr(1).c_str(), riferimento_hz_);
+            std::snprintf(riga, sizeof riga, "DELTA %+.2f HZ  %s  (%s %.1f HZ)", cursore_hz_ - riferimento_hz_,
+                          tempo_indietro(std::abs(cursore_riga_ - riferimento_riga_) * secondi_riga).substr(1).c_str(), tr("RIF."), riferimento_hz_);
             break;
-        case Cursore::armonico: std::snprintf(riga, sizeof riga, "ARMONICHE DI %.2f HZ (K F)", cursore_hz_); break;
-        case Cursore::righe: std::snprintf(riga, sizeof riga, "RIGHE AUTOMATICHE: SU E GIU' LA RIGA, F IL VERNIERO"); break;
-        case Cursore::storia: std::snprintf(riga, sizeof riga, "STORIA: SU E GIU' IL TEMPO, %s LA RISOLUZIONE, F LA COMPARSA", tasti_valore().c_str()); break;
+        case Cursore::armonico: std::snprintf(riga, sizeof riga, "%s %.2f HZ (K F)", tr("ARMONICHE DI"), cursore_hz_); break;
+        case Cursore::righe: std::snprintf(riga, sizeof riga, "%s", tr("RIGHE AUTOMATICHE: SU E GIU' LA RIGA, F IL VERNIERO")); break;
+        case Cursore::storia: std::snprintf(riga, sizeof riga, "%s", trf("STORIA: SU E GIU' IL TEMPO, {} LA RISOLUZIONE, F LA COMPARSA", tasti_valore()).c_str()); break;
         case Cursore::demon:
-            std::snprintf(riga, sizeof riga, "DEMON: FRECCE ASSE E PALE%s", modo_ == ModoSonar::moderno ? ", F AGGANCIA LA SERIE" : "");
+            std::snprintf(riga, sizeof riga, "%s%s", tr("DEMON: FRECCE ASSE E PALE"), modo_ == ModoSonar::moderno ? tr(", F AGGANCIA LA SERIE") : "");
             break;
     }
     // la riga del cursore che non ci sta va a capo all'ultima virgola che ci sta (la storia, le righe nella sala sonar):
@@ -1758,29 +1758,30 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
     if (a_capo) f.scrivi(t, LX + 2, y0 + 23, cursore_seguito, c_cursore, 1);
     // il verniero si aggancia alla riga del cursore, nei modi dove F fa questo, se la riga gli lascia il posto
     if (cursore_ == Cursore::lettura || cursore_ == Cursore::delta || cursore_ == Cursore::armonico) {
-        const char* v = riga_ ? "F SGANCIA" : "F VERNIERO";
+        const char* v = riga_ ? tr("F SGANCIA") : tr("F VERNIERO");
         const int xv = LX + LW - 2 - f.larghezza(v, 1);
         if (!a_capo && LX + 2 + f.larghezza(cursore_testo, 1) + 6 <= xv) f.scrivi(t, xv, y0 + 12, v, c_tenue(), 1);
     }
     if (campo_ == Campo::maschera) {   // il catalogo delle righe proprie nel fascio, al posto di DEMON e analizzatore
-        std::string cat = std::string("RIGHE PROPRIE") + (maschera_ ? " (MASCHERATE):" : ":");
-        if (righe_proprie_.empty()) cat += " NESSUNA NEL FASCIO";
+        std::string cat = std::string(tr("RIGHE PROPRIE")) + (maschera_ ? " " + std::string(tr("(MASCHERATE):")) : std::string(":"));
+        if (righe_proprie_.empty()) cat += " " + std::string(tr("NESSUNA NEL FASCIO"));
         f.scrivi(t, LX + 2, y_sotto, cat, colori::CIANO_CHIARO, 1);
         std::string elenco;
         for (std::size_t i = 0; i < righe_proprie_.size() && i < 4; ++i) {
             char e[48];
-            std::snprintf(e, sizeof e, "%s%.1f %s", i ? "  " : "", righe_proprie_[i].hz, maiuscolo(righe_proprie_[i].macchina).c_str());
+            std::snprintf(e, sizeof e, "%s%.1f %s", i ? "  " : "", righe_proprie_[i].hz, maiuscolo(tr(righe_proprie_[i].macchina)).c_str());
             elenco += e;
         }
         f.scrivi(t, LX + 2, y_sotto + passo, elenco, colori::BIANCO, 1);
         return;
     }
     if (tempo_ < riga_nuova_fino_) {   // una riga propria nuova: la segnala al posto del DEMON per mezzo minuto
-        std::snprintf(riga, sizeof riga, "RIGA PROPRIA NUOVA A %.1f HZ%s", riga_nuova_hz_, maschera_ ? " (MASCHERATA)" : "");
+        const std::string mascherata = " " + std::string(tr("(MASCHERATA)"));
+        std::snprintf(riga, sizeof riga, "%s %.1f HZ%s", tr("RIGA PROPRIA NUOVA A"), riga_nuova_hz_, maschera_ ? mascherata.c_str() : "");
         f.scrivi(t, LX + 2, y_sotto, riga, colori::GIALLO, 1);
     } else {
-        if (lettura_) std::snprintf(riga, sizeof riga, "DEMON: ASSE %.1f HZ  PALA %.1f HZ  %d PALE", lettura_->asse_hz, lettura_->pala_hz, lettura_->pale);
-        else std::snprintf(riga, sizeof riga, "DEMON: NESSUNA CAVITAZIONE LEGGIBILE");
+        if (lettura_) std::snprintf(riga, sizeof riga, "DEMON: %s %.1f HZ  %s %.1f HZ  %d %s", tr("ASSE"), lettura_->asse_hz, tr("PALA"), lettura_->pala_hz, lettura_->pale, tr("PALE"));
+        else std::snprintf(riga, sizeof riga, "%s", tr("DEMON: NESSUNA CAVITAZIONE LEGGIBILE"));
         f.scrivi(t, LX + 2, y_sotto, riga, c_testo(), 1);
     }
     // analisi per rapporti: le voci che le righe reggono, con quante ne spiegano; le famiglie armoniche
@@ -1790,19 +1791,19 @@ void SonarEnhanced::disegna_fondo(Tela& t, const Font& f, const Disposizione& d)
         f.scrivi(t, LX + 2, y_sotto + passo, l.testo, l.nome ? colori::GIALLO : c_tenue(), 1);
     } else if (!ipotesi_.empty()) {
         const auto& h = ipotesi_.front();
-        std::snprintf(riga, sizeof riga, "%s  %s  %.0f PER CENTO  (%d RIGHE)", maiuscolo(h.classe).c_str(), maiuscolo(h.nazionalita).c_str(),
-                      h.confidenza * 100.0, h.righe_concordi);
+        std::snprintf(riga, sizeof riga, "%s  %s  %.0f %s  (%d %s)", id_mostrato(h.classe, "acustica", false).c_str(), maiuscolo(trc("acustica", h.nazionalita)).c_str(),
+                      h.confidenza * 100.0, tr("PER CENTO"), h.righe_concordi, tr("RIGHE"));
         f.scrivi(t, LX + 2, y_sotto + passo, riga, colori::GIALLO, 1);
     } else {
-        f.scrivi(t, LX + 2, y_sotto + passo, "ANALIZZATORE: 4 PER ANALIZZARE IL FASCIO", c_tenue(), 1);
+        f.scrivi(t, LX + 2, y_sotto + passo, tr("ANALIZZATORE: 4 PER ANALIZZARE IL FASCIO"), c_tenue(), 1);
     }
     std::string fam;
     for (std::size_t i = 0; i < std::min<std::size_t>(famiglie_.size(), 2); ++i) {
         const auto& x = famiglie_[i];
         char e[80];
-        if (x.pale_stimate) std::snprintf(e, sizeof e, "%s %.1f HZ %d PALE", maiuscolo(x.indizio).c_str(), x.pala_hz, x.pale_stimate);
+        if (x.pale_stimate) std::snprintf(e, sizeof e, "%s %.1f HZ %d %s", maiuscolo(x.indizio).c_str(), x.pala_hz, x.pale_stimate, tr("PALE"));
         else std::snprintf(e, sizeof e, "%s %.1f HZ X%zu", maiuscolo(x.indizio).c_str(), x.f1_hz, x.armoniche.size());
-        fam += (fam.empty() ? "FAMIGLIE: " : "  ") + std::string(e);
+        fam += (fam.empty() ? std::string(tr("FAMIGLIE:")) + " " : std::string("  ")) + std::string(e);
     }
     if (!fam.empty() && !a_capo) f.scrivi(t, LX + 2, y0 + 47, fam, c_testo(), 1);   // col capo non ci stanno: restano nella pagina dell'analizzatore
 }
@@ -1848,7 +1849,7 @@ void SonarEnhanced::sovrapponi() {
 std::string SonarEnhanced::nome_voce(const std::string& id) const {
     if (const auto it = nomi_.find(id); it != nomi_.end()) return it->second;
     if (catalogo_)
-        if (const auto v = voce_libreria(*catalogo_, id); v && !v->unita_navale && !v->nome.empty()) return maiuscolo(v->nome);
+        if (const auto v = voce_libreria(*catalogo_, id); v && !v->unita_navale && !v->nome.empty()) return maiuscolo(tr(v->nome));
     return maiuscolo(id);
 }
 
@@ -1927,9 +1928,9 @@ void SonarEnhanced::disegna_libreria(Tela& t, const Font& f, const Disposizione&
     const int X0 = d.area.x, Y0 = d.area.y;
     char riga[200];
     int x = X0 + 6;
-    x = f.scrivi(t, x, Y0 + 4, "LIBRERIA", colori::CIANO_CHIARO, 1) + 14;
+    x = f.scrivi(t, x, Y0 + 4, tr("LIBRERIA"), colori::CIANO_CHIARO, 1) + 14;
     for (int i = 0; i < 5; ++i) {
-        const std::string nome = maiuscolo(SCHEDE[i]);
+        const std::string nome = maiuscolo(trc("acustica", SCHEDE[i]));
         x = f.scrivi(t, x, Y0 + 4, i == scheda_ ? "[" + nome + "]" : nome, i == scheda_ ? colori::GIALLO : colori::GRIGIO, 1) + 10;
     }
     // elenco delle voci, la scelta evidenziata
@@ -1939,8 +1940,8 @@ void SonarEnhanced::disegna_libreria(Tela& t, const Font& f, const Disposizione&
         if (i == voce_) t.rettangolo_pieno(X0 + 2, y - 2, 196, 11, colori::GRIGIO_SCURO);
         f.scrivi(t, X0 + 6, y, nomi_elenco_[static_cast<std::size_t>(i)].substr(0, 30), i == voce_ ? colori::GIALLO : colori::BIANCO, 1);
     }
-    if (nomi_elenco_.empty()) f.scrivi(t, X0 + 6, Y0 + 20, catalogo_ ? "NESSUNA VOCE" : "LIBRERIA NON DISPONIBILE", colori::GRIGIO, 1);
-    f.scrivi(t, X0 + 6, Y0 + d.area.h - 12, "TAB SCHEDA  FRECCE VOCE  INVIO SOVRAPPONI AL LOFAR  B O ESC CHIUDE", colori::GRIGIO, 1);
+    if (nomi_elenco_.empty()) f.scrivi(t, X0 + 6, Y0 + 20, catalogo_ ? tr("NESSUNA VOCE") : tr("LIBRERIA NON DISPONIBILE"), colori::GRIGIO, 1);
+    f.scrivi(t, X0 + 6, Y0 + d.area.h - 12, tr("TAB SCHEDA  FRECCE VOCE  INVIO SOVRAPPONI AL LOFAR  B O ESC CHIUDE"), colori::GRIGIO, 1);
     if (!scelta_) return;
     // scheda della voce
     const VoceLibreria& v = *scelta_;
@@ -1948,11 +1949,14 @@ void SonarEnhanced::disegna_libreria(Tela& t, const Font& f, const Disposizione&
     int y = Y0 + 20;
     f.scrivi(t, dx, y, nome_voce(v.id), colori::GIALLO, 1);
     y += 13;
-    std::snprintf(riga, sizeof riga, "%s  %s  %s", maiuscolo(v.categoria).c_str(), maiuscolo(v.nazionalita).c_str(), maiuscolo(v.tipo_unita).c_str());
+    std::snprintf(riga, sizeof riga, "%s  %s  %s", maiuscolo(trc("acustica", v.categoria)).c_str(), maiuscolo(trc("acustica", v.nazionalita)).c_str(),
+                  maiuscolo(trc("acustica", v.tipo_unita)).c_str());
     f.scrivi(t, dx, y, riga, colori::BIANCO, 1);
     y += 11;
     if (v.pale) {
-        std::snprintf(riga, sizeof riga, "ELICA A %d PALE  %.1f GIRI AL MINUTO PER NODO", v.pale, v.giri_per_nodo);
+        char giri[32];
+        std::snprintf(giri, sizeof giri, "%.1f", v.giri_per_nodo);
+        std::snprintf(riga, sizeof riga, "%s", trf("ELICA A {} PALE  {} GIRI AL MINUTO PER NODO", v.pale, giri).c_str());
         f.scrivi(t, dx, y, riga, colori::BIANCO, 1);
         y += 11;
     }
@@ -1968,17 +1972,17 @@ void SonarEnhanced::disegna_libreria(Tela& t, const Font& f, const Disposizione&
     };
     const auto unisci = [](const std::vector<std::string>& elenco) {
         std::string r;
-        for (const auto& e : elenco) r += (r.empty() ? "" : ", ") + e;
+        for (const auto& e : elenco) r += (r.empty() ? "" : ", ") + tr(e);
         return r;
     };
     std::string righe;
-    for (const auto& r : v.righe) righe += (righe.empty() ? "" : "; ") + r.etichetta;
-    paragrafo("RIGHE: ", righe, colori::CIANO_CHIARO);
-    paragrafo("RITMO: ", v.ritmo, colori::BIANCO);
-    paragrafo("INDIZI: ", unisci(v.indizi), colori::BIANCO);
-    paragrafo("SI CONFONDE CON: ", unisci(v.confonde_con), colori::GIALLO);
-    paragrafo("ALL'ASCOLTO: ", v.aurale, colori::BIANCO);
-    paragrafo("FONTE: ", v.fonte + (v.confidenza.empty() ? "" : " (" + v.confidenza + ")"), colori::GRIGIO);
+    for (const auto& r : v.righe) righe += (righe.empty() ? "" : "; ") + tr(r.etichetta);
+    paragrafo(tr("RIGHE: "), righe, colori::CIANO_CHIARO);
+    paragrafo(tr("RITMO: "), tr(v.ritmo), colori::BIANCO);
+    paragrafo(tr("INDIZI: "), unisci(v.indizi), colori::BIANCO);
+    paragrafo(tr("SI CONFONDE CON: "), unisci(v.confonde_con), colori::GIALLO);
+    paragrafo(tr("ALL'ASCOLTO: "), tr(v.aurale), colori::BIANCO);
+    paragrafo(tr("FONTE: "), v.fonte + (v.confidenza.empty() ? "" : " (" + tr(v.confidenza) + ")"), colori::GRIGIO);
     // spettro di riferimento: righe in altezza secondo il livello relativo, bande in grigio, sweep come segmenti
     const int sx = dx, sw = larghezza, sy = Y0 + 248, sh = 70;
     t.rettangolo_pieno(sx, sy, sw, sh, colori::NERO);

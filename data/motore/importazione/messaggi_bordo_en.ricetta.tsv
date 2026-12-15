@@ -1,0 +1,346 @@
+# Ricetta di testi/messaggi_bordo_en.tsv (tools/importatore/prepara_ricette.py: non modificare a mano).
+# codice TAB testo del motore (vuoto per quelli del 1989) TAB fonte in GAME.EXE TAB SHA-1[:10] dell'inglese
+1		T:01	f6edb0e683
+2		T:02	a80838c668
+3		T:03	f184ff45b3
+4		T:04	712aa3d286
+5		T:05	8f2a7899ac
+6		T:06	3d8f283973
+7		T:07	e24f2a521c
+8		T:08	187a47a3d4
+9		T:09	0579f841e3
+10		T:0a	8cb275dabf
+11		T:0b	8cb275dabf
+12		T:0c	6651ca9fc8
+13		T:0d	6651ca9fc8
+14		T:0e	6651ca9fc8
+15		T:0f	41423086b3
+17		T:11	eb33257c35
+18		T:12	beaeefdcfc
+19		T:13	4b5c422aae
+20		T:14	d13b3a39ab
+21		T:15	61efa1803a
+22		T:16	43e0ad7a29
+23		T:17	1e4d31e36c
+24		T:18	686e0a6c19
+25		T:19	61efa1803a
+26		T:1a	3c0e182dc2
+27		T:1b	b058f52b98
+28		T:1c	4ad5f390d1
+29		T:1d	92b780ce1f
+30		T:1e	2e0b2b01f1
+31		T:1f	93bcb5c97d
+32		T:20	2279a73fa1
+33		T:21	a8c6266137
+34		T:22	c9f2ef8ae4
+35		T:23	e0e291347d
+36		T:24	148ab19d0f
+37		T:25	72ba41b367
+38		T:26	2b2dd3bcf7
+39		T:27	fe8b0d8c14
+40		T:28	fb8e7235a4
+41		T:29	871045f70f
+42		T:2a	0c948495e3
+43		T:2b	0912e3a368
+44		T:2c	2b740563a9
+45		T:2d	01b5c83c79
+46		T:2e	4172d5146c
+47		T:2f	5d48331fba
+48		T:30	9104b48d20
+49		T:31	b532b6217b
+50		T:32	3780a28e39
+51		T:33	609e88d78a
+52		T:34	8660776a0b
+53		T:35	f342f3dc2d
+54		T:36	a618f19d6f
+55		T:37	bb0309b44a
+56		T:38	926cb11e82
+57		T:39	c60c1be562
+60		T:3c	e53f4e5878
+61		T:3d	42b7a8cf4b
+62		T:3e	2ee6455944
+63		T:3f	3d1a5e6e9d
+64		T:40	6aa5e2ac70
+65		T:41	f873d378ac
+66		T:42	2a9aa2709c
+67		T:43	f04c94d6c0
+200	Breaking-up noises from the target, {COMANDANTE}.		
+201	Secondary explosion aboard the target!		
+202	Target has stopped: screws stopped, {COMANDANTE}.		
+203	Target is listing and taking on water.		
+204	Target has sunk, {COMANDANTE}.		
+205	Intercepted a distress call: they are abandoning ship.		
+206	Enemy units closing the attack position.		
+207	Intercepted from the target's radio: fire in the magazine.		
+208	Intercepted from the target's radio: flooding the magazine.		
+210	Too close to the surface to go faster, {COMANDANTE}: above 100 feet, two-thirds at most.		
+211	No waypoint set for the autopilot, {COMANDANTE}.		
+212	Periscope and antenna only go up at periscope depth, {COMANDANTE}.		
+213	With the towed array out it must be cut: Enter to cut it, Esc to cancel.		
+214	Rudder not responding, {COMANDANTE}.		
+215	Dive planes not responding, {COMANDANTE}.		
+216	Bottoming the boat, {COMANDANTE}: all stop, slow descent.		
+217	We can't bottom with the towed array deployed, {COMANDANTE}.		
+218	The bottom here is too steep to settle on, {COMANDANTE}.		
+219	The bottom here is below test depth, {COMANDANTE}.		
+270	Flooding aboard, {COMANDANTE}!		
+271	System casualties after the collision: report at the Status station.		
+272	Reactor SCRAM: we are on the emergency propulsion motor, {COMANDANTE}.		
+273	Reactor critical again: propulsion restored.		
+274	Repairs complete, {COMANDANTE}.		
+275	Leak plugged.		
+276	A bulkhead has failed: water is getting into the next compartment!		
+277	Emergency blow!		
+278	HP air banks exhausted, {COMANDANTE}.		
+279	Pressure hull rupture!		
+280	Breaking-up noises from a submarine, {COMANDANTE}.		
+281	Implosions at depth: the submarine is destroyed.		
+282	We are on the bottom and heavy, {COMANDANTE}: we can't rise without blowing the tanks.		
+283	Enemy submarine blowing tanks: she is emergency surfacing!		
+284	Fire aboard, {COMANDANTE}! Fire parties with breathing masks.		
+285	Explosion aboard!		
+286	Fire out, {COMANDANTE}.		
+287	Chlorine from the flooded battery: masks on!		
+288	A high-pressure air line is feeding the fire!		
+289	Explosion aboard an enemy submarine, {COMANDANTE}.		
+263	Torpedo seeker active, {COMANDANTE}.		
+264	Torpedo has acquired a target, {COMANDANTE}.		
+265	Torpedo has lost contact, {COMANDANTE}.		
+266	Torpedo shut down by wire: sinking without detonating.		
+267	Stadimeter: range taken, {COMANDANTE}.		
+268	Stadimeter: need a surface target in the raised periscope, {COMANDANTE}.		
+269	Radio: transmitting needs the antenna raised at periscope depth, {COMANDANTE}.		
+370	Sonar: new tracker assigned, {COMANDANTE}.		
+371	Sonar: tracker lost.		
+372	Sonar: possible submarine, {COMANDANTE}.		
+373	Sonar: probable submarine, {COMANDANTE}!		
+374	Sonar: certain submarine, {COMANDANTE}!		
+375	Sonar: the contact is not a submarine.		
+376	Sonar: all trackers in use.		
+377	Radio: no SLOT buoy to launch with that delay, {COMANDANTE}.		
+378	Navigation: the bottom shoals along our course, past the safety margin, {COMANDANTE}!		
+379	Navigation: the course enters an area to avoid, {COMANDANTE}.		
+310	Sonar: new contact, {COMANDANTE}.		
+311	Sonar: torpedo in the water!		
+312	We're being pinged, {COMANDANTE}.		
+313	We are cavitating, {COMANDANTE}.		
+314	Array is blind in the turn.		
+315	Radio: incoming message.		
+316	Radio: FLASH message received, {COMANDANTE}!		
+317	Radio: IMMEDIATE message received, {COMANDANTE}.		
+318	Radio: message received.		
+319	Radio: a message is missing from the broadcast series.		
+320	ELF call: command wants us at communications depth.		
+321	The floating wire has parted, {COMANDANTE}.		
+322	Floating wire has no signal.		
+323	Satellite not available.		
+324	Transmission complete.		
+325	Satellite traffic received.		
+326	Radio: the orders in force have changed, {COMANDANTE}.		
+327	Radio: intelligence contact plotted on the chart.		
+331	Radio: support inbound.		
+332	The SLOT buoy has transmitted.		
+333	Captain, that launch violates the rules of engagement.		
+334	ESM: new radar emitter.		
+335	ESM: ASW aircraft radar!		
+336	ESM: high counter-detection risk, {COMANDANTE}.		
+337	ESM: we are being painted by a fire-control radar!		
+338	ESM: emitter lost.		
+328	We have entered a protected area, {COMANDANTE}.		
+329	Radio: the tasking has expired.		
+330	Radio: missed a schedule, command is asking for news.		
+339	Radio: the authentication group does not match. False message.		
+340	Sonar: contact classified, submarine.		
+341	Sonar: contact classified, surface ship.		
+342	Analyzer: classification ready, {COMANDANTE}.		
+343	Analyzer: class not identified.		
+344	Sonar: the contact is cavitating.		
+345	Sonar: transient from the contact.		
+346	Sonar: biologic contact.		
+347	Sonar: new line on the LOFAR.		
+348	Torpedo room: reload started.		
+349	Torpedo room: two reloads in progress, the tube is queued.		
+350	Torpedo room: reload cancelled, weapon back in the rack.		
+351	Ultra-quiet: reloads slowed, {COMANDANTE}.		
+352	Secure from ultra-quiet.		
+353	Torpedo room: tube 1 reloaded.		
+354	Torpedo room: tube 2 reloaded.		
+355	Torpedo room: tube 3 reloaded.		
+356	Torpedo room: tube 4 reloaded.		
+357	Torpedo room: tube 5 reloaded.		
+358	Torpedo room: tube 6 reloaded.		
+359	Torpedo room: tube 7 reloaded.		
+360	Torpedo room: tube disarmed, the weapon stays in the tube.		
+361	Torpedo room: weapon change, reload started.		
+362	Torpedo room: weapon chosen for the tube.		
+363	Torpedo room: tube is armed, disarm it first.		
+364	Mine: cannot lay it here, {COMANDANTE}.		
+365	Torpedo room: weapon not in the racks.		
+366	Mine armed.		
+367	Mine laid.		
+368	Mine laid on unsuitable bottom: it stays inert.		
+369	Mine explosion.		
+380	Captain, ASW aircraft in the area.		
+381	Sonar: splash on the surface, bearing {RIL}.		
+382	Sonar: aircraft overhead, {COMANDANTE}.		
+383	Sonar: dipping sonar, bearing {RIL}, {COMANDANTE}!		
+384	Periscope: smoke marker on the surface, {COMANDANTE}.		
+385	Sonar: SUS signal, simulated attack.		
+386	Sonar: active buoy ping, bearing {RIL}.		
+387	Sonar: air-dropped torpedo in the water, bearing {RIL}!		
+388	ESM: aircraft radar in periscope mode, {COMANDANTE}!		
+389	Radio: friendly aircraft is passing us a contact.		
+390	Sonar: line locked on the vernier.		
+391	Sonar: vernier released.		
+392	Sonar: put the cursor on the line first (9), {COMANDANTE}.		
+393	Sonar: listening recorded.		
+394	Sonar: listening not recorded.		
+395	Stadimeter: line up the ghost masthead with the waterline, then H.		
+396	Array is dragging on the bottom, {COMANDANTE}.		
+397	The array is damaged: poor reception.		
+398	We have lost the towed array.		
+399	A fishing net has snagged the array!		
+400	Periscope selected.		
+401	Periscope up.		
+402	Periscope: too much speed, the image is shaking, {COMANDANTE}.		
+403	Periscope damaged by speed!		
+404	Periscope casualty: it won't raise, {COMANDANTE}.		
+405	Captain, we have been exposed for thirty seconds.		
+406	Enemy periscope in sight!		
+407	Photo taken.		
+408	Captain, the sail is broaching!		
+409	Sonar: impulsive transient, no contact.		
+410	Sonar: new contact, Sierra {SIERRA}, bearing {RIL}.		
+411	Sonar: Sierra {SIERRA} classified {CLASSE}.		
+412	Sonar: lost contact with Sierra {SIERRA}.		
+413	Sonar: regained Sierra {SIERRA}, bearing {RIL}.		
+414	Sonar: the last ping hasn't come back yet, {COMANDANTE}.		
+420	Sonar: surface explosions at a steady rate, gunfire, bearing {RIL}!		
+421	Lookout: gun flashes, bearing {RIL}!		
+422	Shell splashes close aboard, {COMANDANTE}!		
+423	Warning shots across our bow, {COMANDANTE}.		
+424	The attack periscope isn't responding!		
+425	The search periscope is hit!		
+426	Splinters on the periscope head: glass cracked, water coming in!		
+427	A mast has been hit, {COMANDANTE}!		
+428	Direct hit on the sail, {COMANDANTE}!		
+429	Flares in the sky, bearing {RIL}: they're looking for us.		
+430	Emergency deep! All ahead full, to safe depth.		
+431	Sonar: contact on a steady bearing, closing, bearing {RIL}!		
+432	Collision alarm! Contact very close, bearing {RIL}!		
+433	Near collision with a unit we didn't hold, {COMANDANTE}!		
+434	Near collision, {COMANDANTE}: we passed within two hundred meters.		
+435	Sonar: the ship bearing {RIL} is streaming a towed array, the cable is close!		
+436	We're fouled in a cable! The screw won't turn, {COMANDANTE}.		
+437	We touched a towed array cable, {COMANDANTE}.		
+438	Select the point for the torpedo, {COMANDANTE}.		
+439	Torpedo directed to the point.		
+440	Akkord down: no usable weapon, {COMANDANTE}.		
+441	Akkord back in service: weapons available.		
+442	Akkord: target designated.		
+443	Tan engaged: automatic trim.		
+444	Tan disengaged.		
+445	Tan out of service: pump casualty.		
+446	Ballast tank casualty!		
+447	Boksit: program leg reached.		
+448	Boksit: program complete.		
+449	Vents open.		
+450	BQS-15 transmitting: anyone listening can hear us, {COMANDANTE}.		
+451	BQS-15: mine ahead, {COMANDANTE}!		
+452	BQS-15 off.		
+453	We have entered another country's territorial waters, {COMANDANTE}.		
+454	We are out of territorial waters.		
+455	Explosions in the water: warning charges, {COMANDANTE}!		
+456	Hit with the exercise torpedo.		
+457	Hit by an exercise torpedo, {COMANDANTE}!		
+458	Radar on: we can be intercepted, {COMANDANTE}.		
+459	Radar off: the mast is under water.		
+415	Clearing the compartment: doors close in one minute, {COMANDANTE}.		
+416	Compartment isolated: doors shut.		
+417	Compartment reopened, the parties can go back in.		
+418	The control room can't be isolated, {COMANDANTE}.		
+419	The men shut in the compartment are lost, {COMANDANTE}.		
+468	That compartment is lost: nothing left to isolate, {COMANDANTE}.		
+469	Helm: below 3 knots the planes won't lift us, we need speed, {COMANDANTE}.		
+500	Periscope and antenna only go up at periscope depth: Ctrl+P and at least 3 knots, {COMANDANTE}.		
+460	Sonar: a weapon in the water bearing {RIL}, not aimed at us.		
+461	Sonar: gunfire, bearing {RIL}.		
+462	Lookout: gun flashes, bearing {RIL}.		
+463	Sonar: collision noise between two hulls, bearing {RIL}.		
+464	Sonar: decoys in the water, bearing {RIL}: a submarine is defending itself.		
+465	Sonar: the contact bearing {RIL} is speeding up and opening.		
+466	Sonar: the contact bearing {RIL} is following us, {COMANDANTE}.		
+467	A ship is passing within a thousand yards, bearing {RIL}.		
+470	Navigator: fix taken, dead reckoning corrected, {COMANDANTE}.		
+471	Navigator: waiting for the satellite pass.		
+472	Navigator: no fix possible now.		
+473	Navigator: fix interrupted.		
+474	Navigator: inertial down, navigating by dead reckoning.		
+475	Sonar: TORPEDO IN ACQUISITION!		
+476	The mud is holding us on the bottom, {COMANDANTE}.		
+477	The hull is grinding on rock: rudder and sonar dome at risk.		
+478	Sea suctions clogged with mud: cooling casualty.		
+479	The missile has acquired the target, {COMANDANTE}.		
+480	Fathometer: less than a hundred meters under the keel.		
+481	Fathometer: less than thirty meters under the keel, {COMANDANTE}!		
+482	Fathometer: the bottom is shoaling.		
+483	BQS-15: obstacle ahead!		
+484	BQS-15: too fast for what we can see ahead, {COMANDANTE}.		
+485	Fathometer: no bottom echo.		
+486	Ice sounder: low ice overhead, {COMANDANTE}.		
+487	Ice sonar: keel ahead!		
+488	Ice sounder: open water overhead.		
+489	Ice overhead: masts and periscope can't go up.		
+490	BQS-8 on.		
+491	BQS-8 off.		
+493	MG-70 transmitting: anyone listening can hear us, {COMANDANTE}.		
+494	MG-70: mine ahead, {COMANDANTE}!		
+495	MG-70 off.		
+496	MG-24 transmitting: anyone listening can hear us, {COMANDANTE}.		
+497	MG-24: mine ahead, {COMANDANTE}!		
+498	MG-24 off.		
+492	Rangefinder: waterline on the middle line, cursor on the masthead ([ ]), then H.		
+220		DS:081A	08881667eb
+221		DS:0835	67f945ede0
+222		DS:0867	f7a91e7438
+223		DS:087D	1048cdda63
+224		DS:0893	dc9d04a74d
+225		DS:1BA4	c2674dacc8
+226		DS:1CA0	a71098ff00
+227		DS:1BC3	965c997a56
+228		DS:1BE3	441621fae6
+229		DS:1C2E	4c63a25d5d
+230		DS:1C08	7f4fd68d19
+231		DS:1C4F	33e5894c07
+232		DS:1C73	b90d1411ab
+233		DS:1CD2	9a1751ee3e
+234		DS:1CB9	8368149dcd
+235		DS:1CEA	8854d1c98e
+236		DS:1D1C	1a7805ced9
+237		DS:1DB6	9d12af0f1c
+238		DS:1DC6	b81a5782d0
+239		DS:1DD9	5c7a04921b
+240		DS:140C	f27cc6e917
+241		DS:1437	963e4db621
+242		DS:1453	cf4388f64d
+243		DS:1470	0c48d0c91a
+244		DS:148F	2a6cc28bca
+245		DS:14B1	aff7b48299
+246		DS:14D0	5ccad2916d
+247		DS:1544	c7b6ca9232
+248		DS:1525	eb06614ca6
+249		DS:1B06	4858510f13
+250		DS:14EF	965c997a56
+251		DS:150F	61563b863c
+252		DS:126E	cd89d646d2
+253		DS:128E	c24748cd3f
+254		DS:15DB	7b59a104e9
+255		DS:163C	866abffdd0
+256		DS:1655	3432ca1e5a
+257		DS:1D04	569f6faba3
+258		DS:1D59	11b375562a
+259		DS:1D34	a54ee27c87
+260		DS:1DA8	e552bff854
+261		DS:1D6E	2812e41480
+262		DS:1627	186d663a13
+499	New ice overhead, {COMANDANTE}: the polynya is closing.		

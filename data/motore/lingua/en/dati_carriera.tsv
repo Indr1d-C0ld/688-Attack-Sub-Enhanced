@@ -1,0 +1,9 @@
+# dati_carriera: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+tenente	Lieutenant
+tenente anziano	Senior Lieutenant
+capitano-tenente	Captain-Lieutenant
+capitano di 3° rango	Captain 3rd Rank
+capitano di 2° rango	Captain 2nd Rank
+capitano di 1° rango	Captain 1st Rank
+contrammiraglio	Rear Admiral

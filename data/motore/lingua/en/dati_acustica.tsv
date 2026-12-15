@@ -1,0 +1,71 @@
+# dati_acustica: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+impulsi discendenti a ~20 Hz molto regolari	very regular downsweeping pulses at ~20 Hz
+doppiette e terzine	doublets and triplets
+nessuna riga d'elica	no propeller lines
+nessun DEMON	no DEMON
+unita' lunghe 15-20 s fra 15 e 40 Hz	15-20 s units between 15 and 40 Hz
+frasi ripetute	repeated phrases
+chiamate ritmiche di ~2,5 s a ~500 Hz (alimentazione)	rhythmic ~2.5 s calls at ~500 Hz (feeding)
+canto d'inverno raro	rare winter song
+treni d'impulsi a ~1 s	pulse trains at ~1 s
+«boing» di ~2,5 s a 1,4 kHz con armoniche	~2.5 s "boing" at 1.4 kHz with harmonics
+Pacifico settentrionale, d'inverno	North Pacific, in winter
+clic regolari 5-25 kHz	regular clicks 5-25 kHz
+creak alla cattura	creak at capture
+immersioni di 40 min	40 min dives
+chiamate impulsive 1-6 kHz in gruppi	impulsive calls 1-6 kHz in groups
+fischi 2-20 kHz	whistles 2-20 kHz
+clic oltre la banda	clicks beyond the band
+branchi in moto veloce	pods moving fast
+trilli discendenti lunghi (10 s-3 min)	long downsweeping trills (10 s-3 min)
+primavera	spring
+colpi regolari a ~4 al secondo fra 0,2 e 2 kHz	regular knocks at ~4 per second between 0.2 and 2 kHz
+serie lunghe d'inverno (il canto dei maschi)	long series in winter (the males' song)
+grugniti a 50 Hz con la seconda armonica	grunts at 50 Hz with the second harmonic
+coro notturno 30-400 Hz (+12 dB)	night chorus 30-400 Hz (+12 dB)
+treni a larga banda 1,7-22 kHz di notte	broadband trains 1.7-22 kHz at night
+fondo +20-30 dB in 100-800 Hz al tramonto	background +20-30 dB in 100-800 Hz at sunset
+settore largo verso costa	wide sector toward the coast
+crepitio continuo 2-20 kHz in acqua bassa	continuous crackle 2-20 kHz in shallow water
+fuso lungo decine di secondi sotto 20 Hz	spindle tens of seconds long below 20 Hz
+nessuna riga	no lines
+impulsi piu' brevi e acuti, picco a ~6 Hz	shorter, sharper pulses, peak at ~6 Hz
+rombo con tono a 125 Hz e armoniche di 50 Hz	rumble with a 125 Hz tone and 50 Hz harmonics
+sibili	hisses
+colpo a larga banda 1-440 Hz, fortissimo	broadband bang 1-440 Hz, very loud
+famiglia armonica perfetta a 40 Hz	perfect harmonic family at 40 Hz
+episodi di minuti	episodes of minutes
+suono che scende di frequenza in ~7 minuti	sound falling in frequency over ~7 minutes
+crepitii impulsivi sopra 40 Hz, piu' forti nelle notti fredde	impulsive crackles above 40 Hz, louder on cold nights
+frizzare continuo 1-3 kHz	steady fizzing 1-3 kHz
+fondo a larga banda dal settore della costa	broadband background from the coastal sector
+colpi ogni 10-20 s per giorni	bangs every 10-20 s for days
+udibili a migliaia di km	audible thousands of km away
+impulsi di 30-50 ms ogni 2-4 s	30-50 ms pulses every 2-4 s
+fermi di notte	silent at night
+impulsi brevi a 12 kHz	short pulses at 12 kHz
+impulsi brevi regolari a 3-7 kHz	regular short pulses at 3-7 kHz
+righe del diesel a 25 Hz	diesel lines at 25 Hz
+rumore di strascico (verricelli, cavi, rete)	trawling noise (winches, cables, net)
+elica a passo variabile	controllable-pitch propeller
+fruscio largo 100 Hz-5 kHz con colpi fitti, sul fondo	broad 100 Hz-5 kHz hiss with dense knocks, on the bottom
+centinaia di metri dietro un peschereccio lento	hundreds of meters behind a slow trawler
+armoniche del motore 10-50 Hz	engine harmonics 10-50 Hz
+continuo sopra 50 Hz dall'elica	continuous above 50 Hz from the propeller
+ronzio 1-5 kHz veloce, molto locale	fast 1-5 kHz buzz, very local
+continuo a 700-1400 Hz, fermo	continuous at 700-1400 Hz, stationary
+un colpo fortissimo 10-200 Hz	one very loud bang 10-200 Hz
+sottomarino_generico	generic submarine
+mercantile	merchant ship
+peschereccio_strascico	bottom trawler
+tonfi profondi e regolari (accelerare x10)	deep regular thuds (speed up x10)
+richiami lamentosi	plaintive calls
+un boing metallico	a metallic boing
+ticchettio regolare come un orologio	regular ticking like a clock
+fischi e cinguettii	whistles and chirps
+trillo che scende	a falling trill
+un picchiettio di nocche sul legno	a knuckle rapping on wood
+friggere di pancetta	bacon frying
+alta	high
+media	medium

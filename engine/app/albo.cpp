@@ -11,6 +11,7 @@
 #include "grafica/cornici.hpp"
 #include "grafica/ritratto.hpp"
 #include "nucleo/traccia_replay.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -81,11 +82,11 @@ void cornice_semplice(Tela& t, Rettangolo r, int spessore, std::uint8_t col) {
 
 std::string nome_stato(const Fascicolo& f) {
     if (f.stato == "morto") return f.marina == Marina::usn ? "ON ETERNAL PATROL" : "POGIB PRI ISPOLNENII";
-    if (f.stato == "rimosso") return "RIMOSSO";
-    if (f.stato == "congedo") return "CONGEDATO";
-    if (f.stato == "pensione") return "IN PENSIONE";
-    if (f.stato == "trasferito") return "TRASFERITO A TERRA";
-    return "IN SERVIZIO";
+    if (f.stato == "rimosso") return tr("RIMOSSO");
+    if (f.stato == "congedo") return tr("CONGEDATO");
+    if (f.stato == "pensione") return tr("IN PENSIONE");
+    if (f.stato == "trasferito") return tr("TRASFERITO A TERRA");
+    return tr("IN SERVIZIO");
 }
 
 std::string sigla_grado(const RegoleCarriera& r, const Fascicolo& f) {
@@ -94,13 +95,16 @@ std::string sigla_grado(const RegoleCarriera& r, const Fascicolo& f) {
 }
 
 std::string nome_qualifica(const std::string& id) {
-    if (id == "dolphins") return "DOLPHINS: QUALIFICATO AI SOMMERGIBILI";
-    if (id == "esami_guardia") return "ESAMI DI GUARDIA";
-    if (id == "comando") return "COMMAND AT SEA: QUALIFICATO AL COMANDO";
-    if (id == "vsok") return "VSOK: AMMESSO AL COMANDO";
-    if (id == "ingegnere") return "QUALIFICA DI INGEGNERE NUCLEARE";
+    if (id == "dolphins") return tr("DOLPHINS: QUALIFICATO AI SOMMERGIBILI");
+    if (id == "esami_guardia") return tr("ESAMI DI GUARDIA");
+    if (id == "comando") return tr("COMMAND AT SEA: QUALIFICATO AL COMANDO");
+    if (id == "vsok") return tr("VSOK: AMMESSO AL COMANDO");
+    if (id == "ingegnere") return tr("QUALIFICA DI INGEGNERE NUCLEARE");
     return maiuscolo(id);
 }
+
+// le indulgenze del fascicolo (nome_indulgenza), chiavi del catalogo
+[[maybe_unused]] constexpr const char* INDULGENZE_FASCICOLO[] = {N_("realistica"), N_("indulgente"), N_("arcade")};
 
 std::string punti_interi(double v) {
     char b[24];
@@ -178,14 +182,13 @@ void SchermataFascicolo::componi(Tela& t, const Font& f) const {
         case Pagina::provvedimenti: provvedimenti(t, f); break;
     }
     // il piede comune della cerimonia (scelta dell'utente del 29/10/2026), come l'albo
-    char piede[96];
     const bool note = pagine_[static_cast<std::size_t>(pagina_)] == Pagina::note;
-    std::snprintf(piede, sizeof piede, "PAGINA %d DI %d   %s", pagina_ + 1, pagine(), note ? "SU/GIU' LA MISSIONE" : "SU/GIU' SCORRE");
+    const std::string piede = trf("PAGINA {} DI {}   {}", pagina_ + 1, pagine(), note ? tr("SU/GIU' LA MISSIONE") : tr("SU/GIU' SCORRE")).substr(0, 95);
     bool con_replay = false;
     if (note && !f_.missioni.empty())
         con_replay = !f_.missioni[f_.missioni.size() - 1 - static_cast<std::size_t>(scelta_)].replay.empty();
     piede_cerimonia(t, f, PIEDE_Y, piede,
-                    {{"ESC  INDIETRO"}, {"P  REPLAY", con_replay}, {"SINISTRA  PRIMA", pagina_ > 0}, {"DESTRA  DOPO", pagina_ + 1 < pagine()}},
+                    {{tr("ESC  INDIETRO")}, {"P  REPLAY", con_replay}, {tr("SINISTRA  PRIMA"), pagina_ > 0}, {tr("DESTRA  DOPO"), pagina_ + 1 < pagine()}},
                     3);
 }
 
@@ -203,7 +206,7 @@ int SchermataFascicolo::foglio(Tela& t, const Font& f, const std::string& titolo
 
 void SchermataFascicolo::copertina(Tela& t, const Font& f) const {
     const bool usn = f_.marina == Marina::usn;
-    const int y0 = foglio(t, f, "FASCICOLO PERSONALE");
+    const int y0 = foglio(t, f, tr("FASCICOLO PERSONALE"));
     cornice(t, {50, y0, 196, 252}, usn ? StileCornice::oro : StileCornice::rossa, 6);
     disegna_ritratto(t, {56, y0 + 6, 184, 240}, ritratto_comandante(r_, f_), &tav_);
     double punti = 0.0;
@@ -211,31 +214,31 @@ void SchermataFascicolo::copertina(Tela& t, const Font& f) const {
     std::string incarico = "-";
     if (!f_.incarichi.empty()) {
         const Incarico& i = f_.incarichi.back();
-        incarico = maiuscolo(i.incarico) + (i.battello.empty() ? "" : ", " + maiuscolo(i.battello));
+        incarico = maiuscolo(incarico_lingua(r_, f_.marina, i.incarico)) + (i.battello.empty() ? "" : ", " + maiuscolo(i.battello));
     }
     const std::pair<std::string, std::string> righe[] = {
-        {"NOME", maiuscolo(f_.nome)},
-        {"GRADO", nome_grado_comandante(r_, f_) + " (" + sigla_grado(r_, f_) + ")"},
-        {"MARINA", usn ? "UNITED STATES NAVY" : "VOENNO-MORSKOJ FLOT SSSR"},
-        {"PROVENIENZA", maiuscolo(f_.provenienza)},
-        {"IN SERVIZIO DAL", std::to_string(f_.anno_nomina)},
-        {"DATA", data_estesa(f_.data)},
-        {"INCARICO", incarico},
-        {"STATO", nome_stato(f_)},
-        {"CARRIERA", std::string(f_.carriera_breve ? "BREVE, DAL COMANDO" : "COMPLETA") + (f_.aperta ? ", APERTA (EDITOR)" : "")},
-        {"INDULGENZA", maiuscolo(std::string(nome_indulgenza(f_.indulgenza)))},
-        {"MISSIONI", std::to_string(f_.missioni.size())},
-        {"PUNTI", punti_interi(punti) + " DI CARRIERA"},
-        {"DECORAZIONI", std::to_string(f_.decorazioni.size())},
+        {tr("NOME"), maiuscolo(f_.nome)},
+        {tr("GRADO"), nome_grado_comandante(r_, f_) + " (" + sigla_grado(r_, f_) + ")"},
+        {tr("MARINA"), usn ? "UNITED STATES NAVY" : "VOENNO-MORSKOJ FLOT SSSR"},
+        {tr("PROVENIENZA"), maiuscolo(f_.provenienza)},
+        {tr("IN SERVIZIO DAL"), std::to_string(f_.anno_nomina)},
+        {tr("DATA"), data_estesa(f_.data)},
+        {tr("INCARICO"), incarico},
+        {tr("STATO"), nome_stato(f_)},
+        {tr("CARRIERA"), std::string(f_.carriera_breve ? tr("BREVE, DAL COMANDO") : tr("COMPLETA")) + (f_.aperta ? tr(", APERTA (EDITOR)") : "")},
+        {tr("INDULGENZA"), maiuscolo(tr(std::string(nome_indulgenza(f_.indulgenza))))},
+        {tr("MISSIONI"), std::to_string(f_.missioni.size())},
+        {tr("PUNTI"), trf("{} DI CARRIERA", punti_interi(punti))},
+        {tr("DECORAZIONI"), std::to_string(f_.decorazioni.size())},
     };
     int y = y0 + 4;
     for (const auto& [k, v] : righe) {
         f.scrivi(t, 270, y, k, TENUE, 1);
         const auto r = a_capo(f, v, 300);
-        for (std::size_t i = 0; i < r.size(); ++i, y += RIGA) f.scrivi(t, 380, y, r[i], k == "STATO" && !f_.in_servizio() ? ROSSO : INCHIOSTRO, 1);
+        for (std::size_t i = 0; i < r.size(); ++i, y += RIGA) f.scrivi(t, 380, y, r[i], k == tr("STATO") && !f_.in_servizio() ? ROSSO : INCHIOSTRO, 1);
         y += 6;
     }
-    if (!f_.in_servizio()) timbro(t, f, 470, 386, f_.stato == "morto" ? (usn ? "ETERNAL PATROL" : "VECHNAYA PAMYAT") : "CHIUSO", 8, 2, f_.seme + 3);
+    if (!f_.in_servizio()) timbro(t, f, 470, 386, f_.stato == "morto" ? (usn ? "ETERNAL PATROL" : "VECHNAYA PAMYAT") : tr("CHIUSO"), 8, 2, f_.seme + 3);
 }
 
 // Le pagine di testo: le righe (a capo sulle parole) dalla riga scorri_, fin dove c'e' posto
@@ -251,45 +254,47 @@ void scrivi_righe(Tela& t, const Font& f, int x, int y, int w, const std::vector
 }  // namespace
 
 void SchermataFascicolo::servizio(Tela& t, const Font& f) const {
-    const int y0 = foglio(t, f, "STATO DI SERVIZIO");
+    const int y0 = foglio(t, f, tr("STATO DI SERVIZIO"));
     std::vector<Riga> r;
-    r.push_back({"INCARICHI", ROSSO});
-    if (f_.incarichi.empty()) r.push_back({"NESSUN INCARICO REGISTRATO", TENUE, 12});
+    r.push_back({tr("INCARICHI"), ROSSO});
+    if (f_.incarichi.empty()) r.push_back({tr("NESSUN INCARICO REGISTRATO"), TENUE, 12});
     for (const auto& i : f_.incarichi) {
         const Grado* g = r_.grado(f_.marina, i.grado);
-        r.push_back({i.dal + " - " + (i.al.empty() ? "IN CORSO" : i.al) + "   " + (g ? maiuscolo(g->sigla) : maiuscolo(i.grado)) + "   " +
-                         maiuscolo(i.incarico) + (i.battello.empty() ? "" : ", " + maiuscolo(i.battello)),
+        r.push_back({i.dal + " - " + (i.al.empty() ? tr("IN CORSO") : i.al) + "   " + (g ? maiuscolo(g->sigla) : maiuscolo(i.grado)) + "   " +
+                         maiuscolo(incarico_lingua(r_, f_.marina, i.incarico)) + (i.battello.empty() ? "" : ", " + maiuscolo(i.battello)),
                      INCHIOSTRO, 12});
     }
     r.push_back({"", INCHIOSTRO});
-    r.push_back({"QUALIFICHE", ROSSO});
-    if (f_.qualifiche.empty()) r.push_back({"NESSUNA", TENUE, 12});
+    r.push_back({tr("QUALIFICHE"), ROSSO});
+    if (f_.qualifiche.empty()) r.push_back({tr("NESSUNA"), TENUE, 12});
     for (const auto& q : f_.qualifiche) r.push_back({q.data + "   " + nome_qualifica(q.id), INCHIOSTRO, 12});
     scrivi_righe(t, f, 56, y0 + 4, 528, r, scorri_, 412);
 }
 
 void SchermataFascicolo::note(Tela& t, const Font& f) const {
     const bool usn = f_.marina == Marina::usn;
-    const int y0 = foglio(t, f, usn ? "NOTE CARATTERISTICHE (FITNESS REPORTS)" : "ATTESTAZIONI (ATTESTATSII)");
+    const int y0 = foglio(t, f, usn ? tr("NOTE CARATTERISTICHE (FITNESS REPORTS)") : tr("ATTESTAZIONI (ATTESTATSII)"));
     std::vector<Riga> r;
-    if (f_.missioni.empty()) r.push_back({"NESSUNA MISSIONE ANCORA: IL FASCICOLO SI APRE AL PRIMO RIENTRO.", TENUE});
+    if (f_.missioni.empty()) r.push_back({tr("NESSUNA MISSIONE ANCORA: IL FASCICOLO SI APRE AL PRIMO RIENTRO."), TENUE});
     for (auto it = f_.missioni.rbegin(); it != f_.missioni.rend(); ++it) {   // la piu' recente in alto
         const VoceMissione& m = *it;
         const Grado* g = r_.grado(f_.marina, m.grado);
         const bool scelta = it - f_.missioni.rbegin() == scelta_;
-        char testa[192];
-        std::snprintf(testa, sizeof testa, "%s%s   %s   %s   PUNTEGGIO %.0f   %d DI %d%s", scelta ? "> " : "", m.data.c_str(),
-                      maiuscolo(m.missione).c_str(), g ? maiuscolo(g->sigla).c_str() : maiuscolo(m.grado).c_str(), m.punteggio,
-                      m.graduatoria, m.pari, m.replay.empty() ? "" : "   [P REPLAY]");
+        char punteggio[32];
+        std::snprintf(punteggio, sizeof punteggio, "%.0f", m.punteggio);
+        const std::string testa = (std::string(scelta ? "> " : "") + m.data + "   " + maiuscolo(m.missione) + "   " +
+                                   (g ? maiuscolo(g->sigla) : maiuscolo(m.grado)) + "   " +
+                                   trf("PUNTEGGIO {}   {} DI {}", punteggio, m.graduatoria, m.pari) + (m.replay.empty() ? "" : "   [P REPLAY]"))
+                                      .substr(0, 191);
         r.push_back({testa, scelta ? ROSSO : INCHIOSTRO});
-        if (!m.giudizio_it.empty()) r.push_back({maiuscolo(m.giudizio_it), TENUE, 12});
+        if (!m.giudizio_it.empty()) r.push_back({maiuscolo(bil(m.giudizio_it, m.giudizio_en)), TENUE, 12});
         r.push_back({"", INCHIOSTRO});
     }
     scrivi_righe(t, f, 56, y0 + 4, 528, r, scorri_, 412);
 }
 
 void SchermataFascicolo::decorazioni(Tela& t, const Font& f) const {
-    const int y0 = foglio(t, f, "DECORAZIONI");
+    const int y0 = foglio(t, f, tr("DECORAZIONI"));
     const auto barretta = Carriera(r_, f_).barretta();
     int y = y0 + 4;
     if (!barretta.empty()) {
@@ -298,37 +303,39 @@ void SchermataFascicolo::decorazioni(Tela& t, const Font& f) const {
         y = b.y + b.h + 10;
     }
     std::vector<Riga> r;
-    if (f_.decorazioni.empty()) r.push_back({"NESSUNA DECORAZIONE", TENUE});
+    if (f_.decorazioni.empty()) r.push_back({tr("NESSUNA DECORAZIONE"), TENUE});
     for (const auto& k : f_.decorazioni) {
         const Decorazione* d = r_.decorazione(k.decorazione);
-        std::string nome = d ? maiuscolo(d->nome_it.empty() ? d->nome : d->nome_it) : maiuscolo(k.decorazione);
-        if (k.numero > 1) nome += " (" + std::to_string(k.numero) + "° CONFERIMENTO)";
-        if (k.dispositivo == "v") nome += " CON LA «V»";
-        if (k.postuma) nome += ", ALLA MEMORIA";
+        std::string nome = d ? maiuscolo(bil(d->nome_it.empty() ? d->nome : d->nome_it, d->nome)) : maiuscolo(k.decorazione);
+        if (k.numero > 1) nome += trf(" ({}° CONFERIMENTO)", k.numero);
+        if (k.dispositivo == "v") nome += tr(" CON LA «V»");
+        if (k.postuma) nome += tr(", ALLA MEMORIA");
         r.push_back({k.data + "   " + nome + (k.missione.empty() ? "" : "   " + maiuscolo(k.missione)), INCHIOSTRO});
-        for (const auto& m : k.motivazione_it) r.push_back({maiuscolo(m), TENUE, 12});
+        for (const auto& m : inglese() && !k.motivazione_en.empty() ? k.motivazione_en : k.motivazione_it) r.push_back({maiuscolo(m), TENUE, 12});
     }
     scrivi_righe(t, f, 56, y, 528, r, scorri_, 412);
 }
 
 void SchermataFascicolo::provvedimenti(Tela& t, const Font& f) const {
-    const int y0 = foglio(t, f, "COMMISSIONI E PROVVEDIMENTI");
+    const int y0 = foglio(t, f, tr("COMMISSIONI E PROVVEDIMENTI"));
     std::vector<Riga> r;
-    r.push_back({"COMMISSIONI", ROSSO});
-    if (f_.commissioni.empty()) r.push_back({"NESSUNA", TENUE, 12});
+    r.push_back({tr("COMMISSIONI"), ROSSO});
+    if (f_.commissioni.empty()) r.push_back({tr("NESSUNA"), TENUE, 12});
     for (const auto& c : f_.commissioni) {
-        char riga[160];
-        std::snprintf(riga, sizeof riga, "%s   %s   ESITO: %s   MEDIA %.0f", c.data.c_str(), maiuscolo(c.grado).c_str(), maiuscolo(c.esito).c_str(), c.media);
+        char media[32];
+        std::snprintf(media, sizeof media, "%.0f", c.media);
+        const std::string riga = (c.data + "   " + maiuscolo(c.grado) + "   " +
+                                  trf("ESITO: {}   MEDIA {}", maiuscolo(inglese() ? voce_carriera(c.esito) : c.esito), media))
+                                     .substr(0, 159);
         r.push_back({riga, INCHIOSTRO, 12});
     }
     r.push_back({"", INCHIOSTRO});
-    r.push_back({"PROVVEDIMENTI", ROSSO});
-    if (f_.provvedimenti.empty()) r.push_back({"NESSUNO", TENUE, 12});
+    r.push_back({tr("PROVVEDIMENTI"), ROSSO});
+    if (f_.provvedimenti.empty()) r.push_back({tr("NESSUNO"), TENUE, 12});
     for (const auto& p : f_.provvedimenti) {
-        std::string tipo = maiuscolo(p.tipo);
-        std::replace(tipo.begin(), tipo.end(), '_', ' ');
+        const std::string tipo = maiuscolo(voce_carriera(p.tipo));
         r.push_back({p.data + "   " + tipo + (p.missione.empty() ? "" : "   " + maiuscolo(p.missione)), INCHIOSTRO, 12});
-        if (!p.motivo.empty()) r.push_back({maiuscolo(p.motivo), TENUE, 24});
+        if (!p.motivo.empty()) r.push_back({maiuscolo(motivo_provvedimento(p.motivo)), TENUE, 24});
     }
     scrivi_righe(t, f, 56, y0 + 4, 528, r, scorri_, 412);
 }
@@ -363,9 +370,9 @@ void SchermataAlbo::crea() {
         salva_fascicolo(f, percorso_fascicolo(f.id));
         imposta_in_carica(f.marina, f.id);
         marina_scelta_ = f.marina;
-        avviso_ = maiuscolo(f.nome) + ": FASCICOLO APERTO, IN CARICA PER " + (f.marina == Marina::usn ? "LA US NAVY (688)" : "LA VMF (ALFA)");
+        avviso_ = maiuscolo(f.nome) + tr(": FASCICOLO APERTO, IN CARICA PER ") + (f.marina == Marina::usn ? tr("LA US NAVY (688)") : tr("LA VMF (ALFA)"));
     } catch (const std::exception& e) {
-        avviso_ = maiuscolo(std::string("impossibile salvare: ") + e.what());
+        avviso_ = maiuscolo(std::string(tr("impossibile salvare: ")) + e.what());
     }
     modulo_.reset();
     ricarica();
@@ -472,7 +479,7 @@ SchermataAlbo::Uscita SchermataAlbo::comandi(const Comandi& c) {
     }
     if ((c.cancella || std::find(lettere.begin(), lettere.end(), 'E') != lettere.end()) && f) {   // due volte: definitivo, come in F-117A
         if (++conferma_ >= 2) {
-            avviso_ = maiuscolo(f->nome) + ": FASCICOLO ELIMINATO";
+            avviso_ = maiuscolo(f->nome) + tr(": FASCICOLO ELIMINATO");
             if (marina_scelta_ == f->marina) marina_scelta_.reset();
             elimina_dall_albo(f->id);
             conferma_ = 0;
@@ -489,14 +496,14 @@ SchermataAlbo::Uscita SchermataAlbo::comandi(const Comandi& c) {
         if (!f) {
             if (static_cast<int>(voci_.size()) < ALBO_MAX) modulo_.emplace();
         } else if (!caricabile(*f)) {
-            avviso_ = maiuscolo(f->nome) + ": " + nome_stato(*f) + ", NON PUO' ANDARE IN MARE";
+            avviso_ = maiuscolo(f->nome) + ": " + nome_stato(*f) + tr(", NON PUO' ANDARE IN MARE");
         } else {
             try {
                 imposta_in_carica(f->marina, f->id);
                 marina_scelta_ = f->marina;
-                avviso_ = maiuscolo(f->nome) + " IN CARICA PER " + (f->marina == Marina::usn ? "LA US NAVY (688)" : "LA VMF (ALFA)");
+                avviso_ = maiuscolo(f->nome) + tr(" IN CARICA PER ") + (f->marina == Marina::usn ? tr("LA US NAVY (688)") : tr("LA VMF (ALFA)"));
             } catch (const std::exception& e) {
-                avviso_ = maiuscolo(std::string("impossibile salvare: ") + e.what());
+                avviso_ = maiuscolo(std::string(tr("impossibile salvare: ")) + e.what());
             }
             ricarica();
         }
@@ -513,7 +520,7 @@ void SchermataAlbo::palette(Palette& p) const {
 
 void SchermataAlbo::componi(Tela& t, const Font& f) const {
     scrivania(t);
-    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, "ALBO DEI COMANDANTI", "CHI VA IN MARE CON LA PROSSIMA MISSIONE", Marina::usn, false);
+    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, tr("ALBO DEI COMANDANTI"), tr("CHI VA IN MARE CON LA PROSSIMA MISSIONE"), Marina::usn, false);
     for (int i = 0; i < ALBO_MAX; ++i) {
         const Rettangolo r = cartellino(i);
         if (i > static_cast<int>(voci_.size())) {   // gli altri posti dell'albo: fili tratteggiati numerati
@@ -522,7 +529,7 @@ void SchermataAlbo::componi(Tela& t, const Font& f) const {
         }
         if (i == static_cast<int>(voci_.size())) {   // il cartellino della carriera nuova, di carta: il modulo da riempire
             carta(t, r, 11);
-            const char* a = "NUOVA CARRIERA";
+            const char* a = tr("NUOVA CARRIERA");
             f.scrivi(t, r.x + r.w / 2 - f.larghezza(a, 1) / 2, r.y + 8, a, INCHIOSTRO, 1);
             const Rettangolo foto{r.x + 34, r.y + 22, 80, 96};   // il posto della foto, tratteggiato, con la croce
             for (int k = 0; k < foto.w; k += 3) t.pixel(foto.x + k, foto.y, TENUE), t.pixel(foto.x + k, foto.y + foto.h - 1, TENUE);
@@ -531,7 +538,7 @@ void SchermataAlbo::componi(Tela& t, const Font& f) const {
             t.linea_orizzontale(cx - 10, cx + 10, cy, INCHIOSTRO);
             t.linea_verticale(cx, cy - 10, cy + 10, INCHIOSTRO);
             int yy = foto.y + foto.h + 6;
-            for (const char* s : {"IL NOME", "688 O ALFA", "COMPLETA O BREVE", "L'INDULGENZA"}) {
+            for (const char* s : {tr("IL NOME"), tr("688 O ALFA"), tr("COMPLETA O BREVE"), tr("L'INDULGENZA")}) {
                 f.scrivi(t, r.x + r.w / 2 - f.larghezza(s, 1) / 2, yy, s, TENUE, 1);
                 yy += 10;
             }
@@ -548,10 +555,10 @@ void SchermataAlbo::componi(Tela& t, const Font& f) const {
         };
         riga(maiuscolo(x.nome), INCHIOSTRO);
         riga(sigla_grado(r_, x) + "   " + (x.marina == Marina::usn ? "US NAVY" : "VMF"), INCHIOSTRO);
-        riga("MISSIONI " + std::to_string(x.missioni.size()) + "  PUNTI " + punti_interi(v.punti), TENUE);
-        riga(std::to_string(x.decorazioni.size()) + " DECORAZIONI" + (x.carriera_breve ? "  BREVE" : ""), TENUE);
+        riga(trf("MISSIONI {}  PUNTI {}", x.missioni.size(), punti_interi(v.punti)), TENUE);
+        riga(trf("{} DECORAZIONI", x.decorazioni.size()) + (x.carriera_breve ? tr("  BREVE") : ""), TENUE);
         riga(nome_stato(x), caricabile(x) ? INCHIOSTRO : ROSSO);
-        if (v.in_carica) timbro(t, f, r.x + r.w / 2, r.y + 96, "IN CARICA", -5, 1, x.seme);   // sulla fototessera
+        if (v.in_carica) timbro(t, f, r.x + r.w / 2, r.y + 96, tr("IN CARICA"), -5, 1, x.seme);   // sulla fototessera
         if (x.stato == "morto")   // il nastro nero del lutto sull'angolo
             for (int k = 0; k < 10; ++k) t.linea_orizzontale(r.x + r.w - 30 + k, r.x + r.w - 1, r.y + k, static_cast<std::uint8_t>(NERO));
     }
@@ -569,17 +576,17 @@ void SchermataAlbo::disegna(Tela& t, const Font& f) const {
     // ritratti negli indici 16-47; la conferma e gli avvisi al posto della riga d'aiuto
     const Fascicolo* sc = scelto();
     std::string messaggio;
-    if (conferma_ == 1 && sc) messaggio = "ELIMINARE " + maiuscolo(sc->nome) + "? LA CARRIERA VA PERSA PER SEMPRE";
+    if (conferma_ == 1 && sc) messaggio = trf("ELIMINARE {}? LA CARRIERA VA PERSA PER SEMPRE", maiuscolo(sc->nome));
     else if (!avviso_.empty()) messaggio = avviso_;
     const std::string aiuto = !messaggio.empty() ? std::string()
-                              : sc ? "B RICONOSCIMENTI   O ALBO D'ONORE"
-                                   : "F FASCICOLO, B RICONOSCIMENTI, E ELIMINA: QUANDO C'E' UN COMANDANTE";
+                              : sc ? tr("B RICONOSCIMENTI   O ALBO D'ONORE")
+                                   : tr("F FASCICOLO, B RICONOSCIMENTI, E ELIMINA: QUANDO C'E' UN COMANDANTE");
     if (conferma_ == 1 && sc)
-        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{"ESC  NO, LO TENGO"}, {"E  SI', ELIMINA"}}, 0);
+        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{tr("ESC  NO, LO TENGO")}, {tr("E  SI', ELIMINA")}}, 0);
     else if (sc)
-        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{"ESC  MENU"}, {"F  FASCICOLO"}, {"S  STATISTICHE"}, {"E  ELIMINA"}, {"INVIO  IN CARICA", caricabile(*sc)}}, 4);
+        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{"ESC  MENU"}, {tr("F  FASCICOLO")}, {tr("S  STATISTICHE")}, {tr("E  ELIMINA")}, {tr("INVIO  IN CARICA"), caricabile(*sc)}}, 4);
     else
-        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{"ESC  MENU"}, {"O  ALBO D'ONORE"}, {"S  STATISTICHE"}, {"INVIO  NUOVA CARRIERA"}}, 3);
+        piede_cerimonia(t, f, PIEDE_Y, aiuto, {{"ESC  MENU"}, {tr("O  ALBO D'ONORE")}, {tr("S  STATISTICHE")}, {tr("INVIO  NUOVA CARRIERA")}}, 3);
     if (!messaggio.empty()) f.scrivi(t, 12, PIEDE_Y + 6, taglia(f, messaggio, LARGHEZZA_TELA - 24), DORATO, 1);
     if (modulo_) disegna_modulo(t, f);
 }
@@ -604,7 +611,7 @@ void SchermataAlbo::disegna_modulo(Tela& t, const Font& f) const {
     const Modulo& m = *modulo_;
     const Rettangolo r = MODULO;
     carta(t, r, 11);
-    f.scrivi(t, r.x + 20, r.y + 12, "NUOVA CARRIERA", INCHIOSTRO, 2);
+    f.scrivi(t, r.x + 20, r.y + 12, tr("NUOVA CARRIERA"), INCHIOSTRO, 2);
     const auto cornice = [&](const Rettangolo& q, std::uint8_t c) {
         t.linea_orizzontale(q.x, q.x + q.w - 1, q.y, c);
         t.linea_orizzontale(q.x, q.x + q.w - 1, q.y + q.h - 1, c);
@@ -618,11 +625,11 @@ void SchermataAlbo::disegna_modulo(Tela& t, const Font& f) const {
         const std::string s = taglia(f, testo, q.w - 6);
         f.scrivi(t, q.x + q.w / 2 - f.larghezza(s, 1) / 2, q.y + (q.h - f.righe()) / 2, s, presa ? CHIARO : INCHIOSTRO, 1);
     };
-    static constexpr const char* TITOLI[] = {"NOME", "MARINA", "CARRIERA", "INDULGENZA"};
+    static constexpr const char* TITOLI[] = {N_("NOME"), N_("MARINA"), N_("CARRIERA"), N_("INDULGENZA")};
     for (int i = 0; i < 4; ++i) {
         const int y = casella_modulo(i, 0).y + (MODULO_CASELLA_H - f.righe()) / 2;
         if (i == m.campo) f.scrivi(t, r.x + 8, y, ">", ROSSO, 1);
-        f.scrivi(t, r.x + 18, y, TITOLI[i], i == m.campo ? ROSSO : TENUE, 1);
+        f.scrivi(t, r.x + 18, y, tr(TITOLI[i]), i == m.campo ? ROSSO : TENUE, 1);
     }
     const Rettangolo nome = casella_modulo(0, 0);
     cornice(nome, m.campo == 0 ? ROSSO : TENUE);
@@ -632,15 +639,15 @@ void SchermataAlbo::disegna_modulo(Tela& t, const Font& f) const {
         f.scrivi(t, nome.x + 6, nome.y + (nome.h - f.righe()) / 2, maiuscolo(m.nome) + (m.campo == 0 ? "_" : ""), INCHIOSTRO, 1);
     casella(casella_modulo(1, 0), "US NAVY (688)", m.marina == Marina::usn);
     casella(casella_modulo(1, 1), "VMF (ALFA)", m.marina == Marina::vmf);
-    casella(casella_modulo(2, 0), "BREVE: DAL COMANDO", m.breve);
-    casella(casella_modulo(2, 1), "COMPLETA: DALL'INIZIO", !m.breve);
-    static constexpr const char* INDULGENZE[] = {"REALISTICA", "INDULGENTE", "ARCADE"};
-    for (int k = 0; k < 3; ++k) casella(casella_modulo(3, k), INDULGENZE[k], static_cast<int>(m.indulgenza) == k);
-    f.scrivi(t, r.x + 18, tasto_modulo(true).y - 16, "CLIC, O FRECCE: TAB E SU/GIU' IL CAMPO, SINISTRA/DESTRA LA SCELTA", TENUE, 1);
-    casella(tasto_modulo(false), "ESC  ANNULLA", false);
-    casella(tasto_modulo(true), m.campo == 3 ? "INVIO  APRI IL FASCICOLO" : "APRI IL FASCICOLO", true);
+    casella(casella_modulo(2, 0), tr("BREVE: DAL COMANDO"), m.breve);
+    casella(casella_modulo(2, 1), tr("COMPLETA: DALL'INIZIO"), !m.breve);
+    static constexpr const char* INDULGENZE[] = {N_("REALISTICA"), N_("INDULGENTE"), "ARCADE"};
+    for (int k = 0; k < 3; ++k) casella(casella_modulo(3, k), tr(INDULGENZE[k]), static_cast<int>(m.indulgenza) == k);
+    f.scrivi(t, r.x + 18, tasto_modulo(true).y - 16, tr("CLIC, O FRECCE: TAB E SU/GIU' IL CAMPO, SINISTRA/DESTRA LA SCELTA"), TENUE, 1);
+    casella(tasto_modulo(false), tr("ESC  ANNULLA"), false);
+    casella(tasto_modulo(true), m.campo == 3 ? tr("INVIO  APRI IL FASCICOLO") : tr("APRI IL FASCICOLO"), true);
     if (m.campo < 3) {
-        const std::string s = "INVIO: AVANTI";
+        const std::string s = tr("INVIO: AVANTI");
         f.scrivi(t, tasto_modulo(false).x + tasto_modulo(false).w + 12, tasto_modulo(true).y + (26 - f.righe()) / 2, s, ROSSO, 1);
     }
 }

@@ -24,6 +24,7 @@
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/periscopi_missione.hpp"
 #include "nucleo/dinamica_sottomarino.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/siluro.hpp"
 #include "nucleo/armi_giocatore.hpp"
 #include "nucleo/sonar_giocatore.hpp"
@@ -48,19 +49,20 @@ double passo_fine_reticolo(const PostoPeriscopi& pp) {
 }
 
 // per Arma, anche le famiglie del carico dell'Enhanced (mina, attacco a terra): il pannello Armi e il suo ripetitore
-constexpr const char* NOMI_ARMI[] = {"MK48", "TYPE53", "SEA LANCE", "TOMAHAWK", "HARPOON", "ESCA", "-", "MINA", "TLAM", "ESCA MOB."};
+constexpr const char* NOMI_ARMI[] = {"MK48", "TYPE53", "SEA LANCE", "TOMAHAWK", "HARPOON", N_("ESCA"), "-", N_("MINA"), "TLAM", N_("ESCA MOB.")};
 static_assert(std::size(NOMI_ARMI) == static_cast<std::size_t>(Arma::esca_mobile) + 1);
 
 std::string maiuscole(std::string s) {
     for (auto& ch : s) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
     return s;
 }
-// i numeri con la virgola, come le scritte delle stazioni
+// i numeri con la virgola, come le scritte delle stazioni (in inglese col punto)
 std::string decimale(double x, int cifre = 1) {
     char b[32];
     std::snprintf(b, sizeof b, "%.*f", cifre, x);
     std::string s = b;
-    for (auto& ch : s) if (ch == '.') ch = ',';
+    if (!inglese())
+        for (auto& ch : s) if (ch == '.') ch = ',';
     return s;
 }
 }  // namespace
@@ -112,7 +114,7 @@ void InterfacciaMissione::disegna_registro(Tela& t, const Font& f) const {
     t.linea_orizzontale(r.x, r.x + r.w - 1, r.y + r.h - 1, colori::GRIGIO);
     t.linea_verticale(r.x, r.y, r.y + r.h - 1, colori::GRIGIO);
     t.linea_verticale(r.x + r.w - 1, r.y, r.y + r.h - 1, colori::GRIGIO);
-    f.scrivi(t, r.x + 8, r.y + 6, "REGISTRO DEI MESSAGGI   (CTRL+L O ESC CHIUDE)", colori::CIANO_CHIARO, 1);
+    f.scrivi(t, r.x + 8, r.y + 6, tr("REGISTRO DEI MESSAGGI   (CTRL+L O ESC CHIUDE)"), colori::CIANO_CHIARO, 1);
     const int righe = (r.h - 26) / 10;
     const int da = std::max(0, static_cast<int>(registro_.size()) - righe);
     for (int i = da; i < static_cast<int>(registro_.size()); ++i) {
@@ -174,7 +176,7 @@ std::vector<SegnoContatto> InterfacciaMissione::segni() const { return segni_con
 
 std::string InterfacciaMissione::nome_classe(const std::string& classe) const {
     const auto it = classi_.find(classe);
-    std::string n = it != classi_.end() && !it->second.nome.empty() ? it->second.nome : classe;
+    std::string n = it != classi_.end() && !it->second.nome.empty() ? tr(it->second.nome) : classe;   // in inglese dal catalogo (dati_classi)
     for (auto& ch : n) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
     return n;
 }
@@ -1290,12 +1292,12 @@ void InterfacciaMissione::disegna_libretto(Tela& t, const Font& f) const {
     const Rettangolo r{422, 8, 210, 340};
     if (scheda_filtro_) {
         libretto::scheda_filtro(t, r, f, *piccolo_, libretto_, filtro_, riga_filtro_,
-                                "FRECCE SCELGONO, INVIO O SPAZIO CAMBIA, BACKSPACE TUTTE, F O ESC CHIUDE");
+                                tr("FRECCE SCELGONO, INVIO O SPAZIO CAMBIA, BACKSPACE TUTTE, F O ESC CHIUDE"));
         return;
     }
     const std::vector<int> lista = tavole_filtrate();
     if (lista.empty()) {   // il filtro non lascia tavole: la scheda lo dice
-        libretto::scheda_filtro(t, r, f, *piccolo_, libretto_, filtro_, riga_filtro_, "NESSUNA TAVOLA: F RIAPRE IL FILTRO");
+        libretto::scheda_filtro(t, r, f, *piccolo_, libretto_, filtro_, riga_filtro_, tr("NESSUNA TAVOLA: F RIAPRE IL FILTRO"));
         return;
     }
     const auto pos = std::find(lista.begin(), lista.end(), tavola_);
@@ -1327,17 +1329,17 @@ void InterfacciaMissione::disegna_libretto(Tela& t, const Font& f) const {
     const auto* g = m_.giocatore();
     char riga[64];
     const int a = std::abs(aob_);
-    const char* lato = a == 0 || a == 180 ? "" : aob_ > 0 ? " DR" : " SN";
+    const char* lato = a == 0 || a == 180 ? "" : aob_ > 0 ? trc("aob", " DR") : trc("aob", " SN");
     int n = std::snprintf(riga, sizeof riga, "AOB %d%s", a, lato);
     if (b >= 0) {
         const Quadrante q = quadrante(b);
         // il punto in breve, che la riga sta in 35 caratteri: «TETTO DELLA PLANCIA» PLANCIA, «PRIMO FUMAIOLO» FUMAIOLO
         std::string punto = q.punto.substr(0, 10);
-        for (const char* k : {"PLANCIA", "ISOLA", "FUMAIOLO"})
-            if (q.punto.find(k) != std::string::npos) punto = k;
+        for (const char* k : {N_("PLANCIA"), N_("ISOLA"), N_("FUMAIOLO")})
+            if (q.punto.find(k) != std::string::npos) punto = trc("telemetro", k);
         n += std::snprintf(riga + n, sizeof riga - static_cast<std::size_t>(n), "  %s %.0f M%s", punto.c_str(), q.altezza_m, q.tavola ? "" : " ?");
         if (const auto* iv = g ? m_.identificazione_visiva(g->id, b) : nullptr; iv && iv->classe == v.classe)
-            std::snprintf(riga + n, sizeof riga - static_cast<std::size_t>(n), "  IDENT.");
+            std::snprintf(riga + n, sizeof riga - static_cast<std::size_t>(n), "  %s", tr("IDENT."));
     }
     t.rettangolo_pieno(r.x, r.y + r.h + 1, r.w, 10, colori::NERO);
     piccolo_->scrivi(t, r.x + 3, r.y + r.h + 2, riga, colori::BIANCO, 1);
@@ -1380,9 +1382,9 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
     if (passa && bb.titolo != BarraBersaglio::Titolo::nessuno) {
         std::string titolo;
         switch (bb.titolo) {
-            case BarraBersaglio::Titolo::sconosciuto: titolo = "CONTATTO SCONOSCIUTO"; break;
-            case BarraBersaglio::Titolo::sconosciuto_superficie: titolo = "CONTATTO DI SUPERFICIE SCONOSCIUTO"; break;
-            case BarraBersaglio::Titolo::sconosciuto_immersione: titolo = "CONTATTO IN IMMERSIONE SCONOSCIUTO"; break;
+            case BarraBersaglio::Titolo::sconosciuto: titolo = tr("CONTATTO SCONOSCIUTO"); break;
+            case BarraBersaglio::Titolo::sconosciuto_superficie: titolo = tr("CONTATTO DI SUPERFICIE SCONOSCIUTO"); break;
+            case BarraBersaglio::Titolo::sconosciuto_immersione: titolo = tr("CONTATTO IN IMMERSIONE SCONOSCIUTO"); break;
             case BarraBersaglio::Titolo::classe:   // il nome dell'originale per tipo, altrimenti quello della classe
                 titolo = nome_tipo_originale(bb.tipo_originale).empty() ? nome_classe(bb.classe)
                                                                         : std::string(nome_tipo_originale(bb.tipo_originale));
@@ -1405,24 +1407,23 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         }
         char riga[160], dati[96] = "";
         if (barra_.validi)
-            std::snprintf(dati, sizeof dati, "   DISTANZA %d,%d NM   VELOCITÀ %.0f NODI   QUOTA %.0f FT", barra_.distanza_decimi / 10,
+            std::snprintf(dati, sizeof dati, tr("   DISTANZA %d,%d NM   VELOCITÀ %.0f NODI   QUOTA %.0f FT"), barra_.distanza_decimi / 10,
                           barra_.distanza_decimi % 10, barra_.velocita, barra_.quota);
-        std::snprintf(riga, sizeof riga, "RIL. %03.0f°   ROTTA %03.0f°%s", bb.rilevamento_relativo, bb.rotta, dati);
+        std::snprintf(riga, sizeof riga, tr("RIL. %03.0f°   ROTTA %03.0f°%s"), bb.rilevamento_relativo, bb.rotta, dati);
         p.barra_dati = riga;
         if (stadimetro_ && stadimetro_->bersaglio == b) {   // l'ultima misura dello stadimetro su questo bersaglio
             char st[96];
-            std::snprintf(st, sizeof st, "   STADIMETRO %.1f NM (%s %s%.0f M)", stadimetro_->distanza_m / MIGLIO, stadimetro_->punto.c_str(),
-                          stadimetro_->classe_nota ? "" : "PRESUNTO ", stadimetro_->altezza_m);
+            std::snprintf(st, sizeof st, tr("   STADIMETRO %.1f NM (%s %s%.0f M)"), stadimetro_->distanza_m / MIGLIO, tr(stadimetro_->punto).c_str(),
+                          stadimetro_->classe_nota ? "" : tr("PRESUNTO "), stadimetro_->altezza_m);
             p.barra_dati += st;
         }
         if (const auto* g = m_.giocatore(); g && enhanced_)   // la classe identificata a vista dal libretto (docs/25 §3.2)
             if (const auto* iv = m_.identificazione_visiva(g->id, b)) {
                 const libretto::Voce* v = voce_libretto(iv->classe);
-                p.barra_dati += "   A VISTA " + (v ? v->nome : nome_classe(iv->classe));
+                p.barra_dati += tr("   A VISTA ") + (v ? v->nome : nome_classe(iv->classe));
             }
         if (!bb.sensore.empty()) {   // Enhanced: chi lo sente e con che margine
-            std::string sens = bb.sensore;
-            for (auto& ch : sens) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
+            const std::string sens = id_mostrato(bb.sensore, "sensore", false);   // in italiano com'era (maiuscolo)
             char e[48];
             std::snprintf(e, sizeof e, "   %s %+.0f DB", sens.c_str(), bb.eccesso_db);
             p.barra_titolo += e;
@@ -1436,7 +1437,7 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         const ParametriRicarica pr = parametri_ricarica(g->classe);
         const double durata = pr.secondi * (a.silenzio() ? pr.fattore_silenzio : 1.0);
         for (int t = 1; t <= a.numero_tubi(); ++t) {
-            StatoArmi::Tubo tb{NOMI[static_cast<int>(a.arma(t))], static_cast<int>(a.stato(t)), a.secondi_ricarica(t), a.in_coda(t), {}};
+            StatoArmi::Tubo tb{tr(NOMI[static_cast<int>(a.arma(t))]), static_cast<int>(a.stato(t)), a.secondi_ricarica(t), a.in_coda(t), {}};
             // il nome della variante del carico (MK 48 ADCAP, MK 67 SLMM, ADC MK 2...) al posto della famiglia
             if (const CatalogoCarico* c = catalogo_carico_ ? catalogo_carico_() : nullptr)
                 if (const SchedaArma* sa = c->arma(a.variante(t))) {
@@ -1472,60 +1473,60 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         }
         s.selezionato = a.selezionato();
         for (const auto& [nome, n] : m_.dotazione())
-            if (const Arma x = arma_da_nome(nome); x != Arma::nessuna) s.scorte.emplace_back(NOMI[static_cast<int>(x)], a.scorte(x));
+            if (const Arma x = arma_da_nome(nome); x != Arma::nessuna) s.scorte.emplace_back(tr(NOMI[static_cast<int>(x)]), a.scorte(x));
         s.in_acqua = a.in_acqua();
         s.limite = a.limite_in_acqua();
         if (const auto it = m_.unita().find(a.arma_selezionata()); it != m_.unita().end()) {
             const auto c = g->contatti.find(it->first);
             char d[64];
             std::snprintf(d, sizeof d, "%c %03.0f° %s", c != g->contatti.end() && c->second.lettera ? c->second.lettera : '?',
-                          normalizza_360(rilevamento(g->pos, it->second.pos)), it->second.collegata == g->id ? "FILO" : "LIBERO");
+                          normalizza_360(rilevamento(g->pos, it->second.pos)), it->second.collegata == g->id ? tr("FILO") : tr("LIBERO"));
             s.siluro = d;
         }
         if (m_.con_siluri_enhanced()) {   // impostazioni del tubo selezionato, il campo scelto fra parentesi
-            static constexpr const char* MODI[] = {"PASSIVO", "ATTIVO", "MISTO"};
-            static constexpr const char* SCHEMI[] = {"SERPENTINA", "CIRCOLARE", "DRITTO"};
+            static constexpr const char* MODI[] = {N_("PASSIVO"), N_("ATTIVO"), N_("MISTO")};
+            static constexpr const char* SCHEMI[] = {N_("SERPENTINA"), N_("CIRCOLARE"), N_("DRITTO")};
             const ImpostazioniSiluro& i = a.impostazioni(a.selezionato());
             char v[10][32];
-            std::snprintf(v[0], 32, "ROTTA %03.0f", i.rotta);
-            std::snprintf(v[1], 32, "%s", MODI[static_cast<int>(i.modo)]);
-            std::snprintf(v[2], 32, "VEL. %s", i.velocita == VelocitaSiluro::alta ? "ALTA" : "BASSA");
+            std::snprintf(v[0], 32, tr("ROTTA %03.0f"), i.rotta);
+            std::snprintf(v[1], 32, "%s", tr(MODI[static_cast<int>(i.modo)]));
+            std::snprintf(v[2], 32, tr("VEL. %s"), i.velocita == VelocitaSiluro::alta ? tr("ALTA") : tr("BASSA"));
             std::snprintf(v[3], 32, "RTE %.1f KM", i.rte_m / 1000.0);
-            std::snprintf(v[4], 32, "CORSA %.0f M", i.quota_corsa_m);
-            std::snprintf(v[5], 32, "RICERCA %.0f M", i.quota_ricerca_m);
-            std::snprintf(v[6], 32, "SOFF. %.0f M", i.soffitto_m);
-            std::snprintf(v[7], 32, "PAV. %.0f M", i.pavimento_m);
-            std::snprintf(v[8], 32, "%s", SCHEMI[static_cast<int>(i.schema)]);
-            std::snprintf(v[9], 32, "ACR %s", i.anti_circolare ? "SI" : "NO");
-            std::string r = a.impostato(a.selezionato()) ? "" : "(DAL LANCIO) ";
+            std::snprintf(v[4], 32, tr("CORSA %.0f M"), i.quota_corsa_m);
+            std::snprintf(v[5], 32, tr("RICERCA %.0f M"), i.quota_ricerca_m);
+            std::snprintf(v[6], 32, tr("SOFF. %.0f M"), i.soffitto_m);
+            std::snprintf(v[7], 32, tr("PAV. %.0f M"), i.pavimento_m);
+            std::snprintf(v[8], 32, "%s", tr(SCHEMI[static_cast<int>(i.schema)]));
+            std::snprintf(v[9], 32, "ACR %s", i.anti_circolare ? tr("SI") : tr("NO"));
+            std::string r = a.impostato(a.selezionato()) ? "" : tr("(DAL LANCIO) ");
             for (int k = 0; k < 10; ++k) r += (k == campo_siluro_ ? "[" : "") + std::string(v[k]) + (k == campo_siluro_ ? "] " : " ");
             s.impostazioni = r;
             if (const Siluro* sil = m_.siluro(a.arma_selezionata()))
-                s.filo = std::string(nome_fase(sil->fase())) + (sil->filo() ? "  FILO " + std::to_string(static_cast<int>(sil->filo_siluro_frazione() * 100)) +
-                                                                                    (sil->filo_a_rischio() ? " A RISCHIO" : "")
-                                                                              : "  SENZA FILO");
+                s.filo = std::string(tr(nome_fase(sil->fase()))) + (sil->filo() ? tr("  FILO ") + std::to_string(static_cast<int>(sil->filo_siluro_frazione() * 100)) +
+                                                                                        (sil->filo_a_rischio() ? tr(" A RISCHIO") : "")
+                                                                                  : std::string(tr("  SENZA FILO")));
         }
         p.armi = s;
     } else if (stazione_ == 8) {
         const StazioneSonar& so = st_.sonar();
         StatoSonar s;
-        s.schiera = so.schiera() == StatoSchiera::persa || st_.fuori_uso(m_, SistemaClassico::schiera) ? "PERSA"
-                    : so.schiera() == StatoSchiera::filata                                     ? "RECUPERA"
-                                                                                                : "FILA";
-        if (so.manovra() == ManovraSchiera::filando) { s.schiera = "RECUPERA"; s.manovra = "IN FILATURA"; }
-        if (so.manovra() == ManovraSchiera::recuperando) { s.schiera = "FILA"; s.manovra = "IN RECUPERO"; }
+        s.schiera = so.schiera() == StatoSchiera::persa || st_.fuori_uso(m_, SistemaClassico::schiera) ? tr("PERSA")
+                    : so.schiera() == StatoSchiera::filata                                     ? tr("RECUPERA")
+                                                                                                : tr("FILA");
+        if (so.manovra() == ManovraSchiera::filando) { s.schiera = tr("RECUPERA"); s.manovra = tr("IN FILATURA"); }
+        if (so.manovra() == ManovraSchiera::recuperando) { s.schiera = tr("FILA"); s.manovra = tr("IN RECUPERO"); }
         s.ascolto_schiera = (g->flag54 & 1) != 0;
-        if (m_.con_acustica() && !ha_schiera()) { s.schiera = "SENZA SCHIERA"; s.manovra.clear(); }   // Enhanced: la suite non l'ha
+        if (m_.con_acustica() && !ha_schiera()) { s.schiera = tr("SENZA SCHIERA"); s.manovra.clear(); }   // Enhanced: la suite non l'ha
         // Enhanced con la schiera del modello (docs/20 §7, D): filata, la quota vera del centro, o il fondo e i danni;
         // persa anche quando la perde il modello (fondo, reti, eccesso di velocita')
         if (m_.con_acustica() && ha_schiera())
             if (const auto sc = m_.stato_schiera(g->id)) {
                 if (sc->persa) {
-                    s.schiera = "PERSA";
+                    s.schiera = tr("PERSA");
                     s.manovra.clear();
                 } else if (so.manovra() == ManovraSchiera::nessuna && so.schiera() == StatoSchiera::filata) {
-                    s.manovra = sc->danneggiata ? std::string("DANNEGGIATA")
-                                : sc->fondo     ? std::string("SUL FONDO")
+                    s.manovra = sc->danneggiata ? std::string(tr("DANNEGGIATA"))
+                                : sc->fondo     ? std::string(tr("SUL FONDO"))
                                                 : std::to_string(static_cast<int>(std::lround(sc->quota_centro_m))) + " M";
                 }
             }
@@ -1540,13 +1541,14 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         s.radar = m_.radar_giocatore_acceso();
         if (const SalaRadio* r = m_.radio()) {
             s.enhanced = true;
-            s.filo = r->filo_rotto() ? "FILO ROTTO" : r->filo() ? "RECUPERA FILO" : r->filo_in_filata() ? "FILO IN FILATA" : "CALA FILO";
-            std::string tipo = nome_trasmissione(radio_.tipo());
+            s.filo = r->filo_rotto() ? tr("FILO ROTTO") : r->filo() ? tr("RECUPERA FILO") : r->filo_in_filata() ? tr("FILO IN FILATA") : tr("CALA FILO");
+            std::string tipo = tr(nome_trasmissione(radio_.tipo()));
             for (auto& ch : tipo) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
             s.trasmissione = tipo;
             s.solo_ordini = radio_.solo_ordini();
             if (consolle_) {   // Fase 3: il pannello radio/ESM del kit
-                s.filo_breve = r->filo_rotto() ? "ROTTO" : r->filo() ? "RECUP." : r->filo_in_filata() ? "FILATA" : "FILO";
+                s.filo_breve = r->filo_rotto() ? trc("filo_breve", "ROTTO") : r->filo() ? trc("filo_breve", "RECUP.")
+                               : r->filo_in_filata() ? trc("filo_breve", "FILATA") : trc("filo_breve", "FILO");
                 s.filo_filato = r->filo();
                 s.ritardo_min = static_cast<int>(std::lround(radio_.ritardo_s() / 60.0));
                 // la telescrivente: gli ultimi messaggi ricevuti (serie, precedenza, oggetto) e quello in onda
@@ -1562,7 +1564,7 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
                 }
                 if (const auto o = r->in_onda(); o && r->progresso() > 0.0) {
                     char riga[64];
-                    std::snprintf(riga, sizeof riga, "%03d %c IN RICEZIONE %d%%", o->serie, PRECEDENZA[static_cast<int>(o->precedenza) & 3],
+                    std::snprintf(riga, sizeof riga, tr("%03d %c IN RICEZIONE %d%%"), o->serie, PRECEDENZA[static_cast<int>(o->precedenza) & 3],
                                   static_cast<int>(r->progresso() * 100.0));
                     s.telescrivente.push_back(riga);
                 }
@@ -1590,7 +1592,7 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
                 if (x.rischio == Rischio::probabile || x.rischio == Rischio::scoperto) s.minaccia = true;
             }
         }
-        if (s.radar) s.intercettazioni.insert(s.intercettazioni.begin(), "PROPRIO RADAR ACCESO");   // ci sentono
+        if (s.radar) s.intercettazioni.insert(s.intercettazioni.begin(), tr("PROPRIO RADAR ACCESO"));   // ci sentono
         p.radio = s;
     } else if (stazione_ == 5 && m_.con_periscopi() && m_.posto_periscopi()) {   // Periscopio coi periscopi veri (P4)
         const PostoPeriscopi& pp = *m_.posto_periscopi();
@@ -1602,19 +1604,21 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         }
         s.scelto = pp.indice();
         char corsa[32];
-        if (st.danneggiato) std::snprintf(corsa, sizeof corsa, "AVARIA");
-        else if (st.su) std::snprintf(corsa, sizeof corsa, "SU");
-        else if (st.comandato_su) std::snprintf(corsa, sizeof corsa, "IN SALITA %d", static_cast<int>(st.alzata * 100.0));
-        else if (st.alzata > 0.0) std::snprintf(corsa, sizeof corsa, "IN DISCESA %d", static_cast<int>(st.alzata * 100.0));
-        else std::snprintf(corsa, sizeof corsa, "GIU'");
+        if (st.danneggiato) std::snprintf(corsa, sizeof corsa, "%s", tr("AVARIA"));
+        else if (st.su) std::snprintf(corsa, sizeof corsa, "%s", tr("SU"));
+        else if (st.comandato_su) std::snprintf(corsa, sizeof corsa, tr("IN SALITA %d"), static_cast<int>(st.alzata * 100.0));
+        else if (st.alzata > 0.0) std::snprintf(corsa, sizeof corsa, tr("IN DISCESA %d"), static_cast<int>(st.alzata * 100.0));
+        else std::snprintf(corsa, sizeof corsa, "%s", tr("GIU'"));
         s.corsa = corsa;
         if (static_cast<std::size_t>(st.ingrandimento) < d.ingrandimenti.size()) {
             char x[16];
             std::snprintf(x, sizeof x, "%gX", d.ingrandimenti[static_cast<std::size_t>(st.ingrandimento)]);
             s.ingrandimento = x;
-            for (auto& ch : s.ingrandimento) if (ch == '.') ch = ',';
+            if (!inglese())
+                for (auto& ch : s.ingrandimento) if (ch == '.') ch = ',';
         }
-        static constexpr const char* MODI[] = {"GIORNO", "BASSA LUM.", "INTENSIF.", "TV", "TERMICO"};
+        // il modo resta italiano: il pannello lo confronta con «GIORNO» e lo traduce quando lo scrive
+        static constexpr const char* MODI[] = {N_("GIORNO"), N_("BASSA LUM."), N_("INTENSIF."), N_("TV"), N_("TERMICO")};
         s.modo = MODI[static_cast<int>(st.modo)];
         if (st.filtro >= 0 && static_cast<std::size_t>(st.filtro) < d.filtri.size()) {
             s.filtro = d.filtri[static_cast<std::size_t>(st.filtro)];
@@ -1656,13 +1660,14 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         s.radar = m_.radar_giocatore_acceso();
         p.centrale = s;
     } else if (stazione_ == 3) {   // quadro di stato: i sei sistemi e l'integrita' dello scafo
-        static constexpr const char* SISTEMI_NOMI[] = {"CALCOLATORE SONAR", "ANTENNA RIMORCHIATA", "PERISCOPIO",
-                                                       "SONAR DI PUNTAMENTO", "MOTORI", "ANTENNA"};
+        // i nomi restano italiani: il quadro di stato li traduce quando li scrive (scena_prova, tr(voce.nome))
+        static constexpr const char* SISTEMI_NOMI[] = {N_("CALCOLATORE SONAR"), N_("ANTENNA RIMORCHIATA"), N_("PERISCOPIO"),
+                                                       N_("SONAR DI PUNTAMENTO"), N_("MOTORI"), N_("ANTENNA")};
         StatoSistemi s;
         const auto* sistemi = st_.danni() ? st_.danni()->sistemi(g->id) : nullptr;
         if (st_.danni()) {   // Enhanced: i tredici sistemi del battello con l'efficienza (BattelloDanni)
             for (int i = 0; i < static_cast<int>(Sistema::numero); ++i) {
-                std::string nome = nome_sistema(static_cast<Sistema>(i));
+                std::string nome = tr(nome_sistema(static_cast<Sistema>(i)));
                 for (auto& ch : nome) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
                 const double e = sistemi && static_cast<std::size_t>(i) < sistemi->size() ? (*sistemi)[static_cast<std::size_t>(i)].efficienza : 1.0;
                 s.guasti.push_back({nome, e < 0.5, static_cast<int>(std::lround(e * 100.0))});
@@ -1685,15 +1690,15 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         n.scia_bersaglio = carta_.scia_bersaglio;
         if (pagina_fondale_) {   // la riga dell'ecoscandaglio
             n.fondale = true;
-            n.fondale_riga = "ECOSCANDAGLIO";
+            n.fondale_riga = tr("ECOSCANDAGLIO");
             if (const auto e = m_.ecoscandaglio(g->id)) {
-                n.fondale_riga += e->periodo_min > 0.0 ? "  OGNI " + std::to_string(static_cast<int>(e->periodo_min)) + " MIN" : std::string("  A COMANDO");
-                n.fondale_riga += e->potenza == PotenzaEco::piena ? "  POTENZA PIENA" : "  POTENZA BASSA";
+                n.fondale_riga += e->periodo_min > 0.0 ? trf("  OGNI {} MIN", static_cast<int>(e->periodo_min)) : std::string("  ") + tr("A COMANDO");
+                n.fondale_riga += std::string("  ") + (e->potenza == PotenzaEco::piena ? tr("POTENZA PIENA") : tr("POTENZA BASSA"));
                 if (e->ultimo)
-                    n.fondale_riga += e->ultimo->eco ? "  SOTTO LA CHIGLIA " + std::to_string(static_cast<int>(std::lround(e->ultimo->sotto_chiglia_m))) + " M"
-                                                     : std::string("  NESSUN ECO");
+                    n.fondale_riga += e->ultimo->eco ? trf("  SOTTO LA CHIGLIA {} M", static_cast<int>(std::lround(e->ultimo->sotto_chiglia_m)))
+                                                     : std::string("  ") + tr("NESSUN ECO");
             }
-            n.fondale_riga += misure_fondale_ ? "  MISURE SULLA CARTA SI" : "  MISURE SULLA CARTA NO";
+            n.fondale_riga += misure_fondale_ ? tr("  MISURE SULLA CARTA SI") : tr("  MISURE SULLA CARTA NO");
         }
         if (tma_vista_) {
             const Tma& tma = st_.tma();
@@ -1725,10 +1730,10 @@ namespace {
 std::string nome_punto_nave(const std::string& id) {
     static const std::map<std::string, std::string> NOMI = {
         {"transit", "TRANSIT"}, {"gps", "GPS"}, {"loran_c", "LORAN-C"}, {"cajka", "CAJKA"}, {"omega", "OMEGA"},
-        {"rsdn20", "RSDN-20"}, {"parus", "PARUS"}, {"astronomico", "ASTRONOMICO"}, {"radar_costa", "RADAR SULLA COSTA"},
-        {"visivo", "VISIVO SULLA COSTA"}, {"batimetrico", "BATIMETRICO"}};
+        {"rsdn20", "RSDN-20"}, {"parus", "PARUS"}, {"astronomico", N_("ASTRONOMICO")}, {"radar_costa", N_("RADAR SULLA COSTA")},
+        {"visivo", N_("VISIVO SULLA COSTA")}, {"fari", N_("FARI")}, {"batimetrico", N_("BATIMETRICO")}};
     const auto it = NOMI.find(id);
-    if (it != NOMI.end()) return it->second;
+    if (it != NOMI.end()) return tr(it->second);
     std::string s = id;
     for (auto& ch : s) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch == '_' ? ' ' : ch)));
     return s;
@@ -1736,18 +1741,18 @@ std::string nome_punto_nave(const std::string& id) {
 const char* motivo_punto_nave(MotivoPuntoNave m) {
     switch (m) {
         case MotivoPuntoNave::nessuno: return "";
-        case MotivoPuntoNave::marina: return "NON DELLA NOSTRA MARINA";
-        case MotivoPuntoNave::anno: return "NON ANCORA IN SERVIZIO";
-        case MotivoPuntoNave::opzione: return "SOLO CON L'OPZIONE 1990+";
-        case MotivoPuntoNave::copertura: return "FUORI COPERTURA";
-        case MotivoPuntoNave::quota: return "TROPPO PROFONDI";
-        case MotivoPuntoNave::velocita: return "TROPPO VELOCI";
-        case MotivoPuntoNave::albero: return "SERVE L'ANTENNA SU";
-        case MotivoPuntoNave::filo: return "SERVE IL FILO";
-        case MotivoPuntoNave::cielo: return "CIELO COPERTO";
-        case MotivoPuntoNave::notte: return "SERVE IL CREPUSCOLO O LA NOTTE";
-        case MotivoPuntoNave::costa: return "COSTA TROPPO LONTANA";
-        case MotivoPuntoNave::fari: return "NESSUN FARO IN VISTA";
+        case MotivoPuntoNave::marina: return tr("NON DELLA NOSTRA MARINA");
+        case MotivoPuntoNave::anno: return tr("NON ANCORA IN SERVIZIO");
+        case MotivoPuntoNave::opzione: return tr("SOLO CON L'OPZIONE 1990+");
+        case MotivoPuntoNave::copertura: return tr("FUORI COPERTURA");
+        case MotivoPuntoNave::quota: return tr("TROPPO PROFONDI");
+        case MotivoPuntoNave::velocita: return tr("TROPPO VELOCI");
+        case MotivoPuntoNave::albero: return tr("SERVE L'ANTENNA SU");
+        case MotivoPuntoNave::filo: return tr("SERVE IL FILO");
+        case MotivoPuntoNave::cielo: return tr("CIELO COPERTO");
+        case MotivoPuntoNave::notte: return tr("SERVE IL CREPUSCOLO O LA NOTTE");
+        case MotivoPuntoNave::costa: return tr("COSTA TROPPO LONTANA");
+        case MotivoPuntoNave::fari: return tr("NESSUN FARO IN VISTA");
     }
     return "";
 }
@@ -1763,7 +1768,7 @@ void InterfacciaMissione::disegna_menu_punto_nave(Tela& t, const Font& f) const 
     t.linea_orizzontale(x0, x0 + w - 1, y0 + h - 1, colori::GRIGIO);
     t.linea_verticale(x0, y0, y0 + h - 1, colori::GRIGIO);
     t.linea_verticale(x0 + w - 1, y0, y0 + h - 1, colori::GRIGIO);
-    f.scrivi(t, x0 + 6, y0 + 5, "PUNTO NAVE: LA CIFRA LO ORDINA, ESC CHIUDE", colori::CIANO_CHIARO, 1);
+    f.scrivi(t, x0 + 6, y0 + 5, tr("PUNTO NAVE: LA CIFRA LO ORDINA, ESC CHIUDE"), colori::CIANO_CHIARO, 1);
     int y = y0 + 18;
     char riga[160];
     for (std::size_t i = 0; i < possibili.size() && i < 9; ++i, y += 11) {
@@ -1772,7 +1777,7 @@ void InterfacciaMissione::disegna_menu_punto_nave(Tela& t, const Font& f) const 
         std::snprintf(riga, sizeof riga, "%zu %s", i + 1, nome_punto_nave(id).c_str());
         f.scrivi(t, x0 + 6, y, riga, col, 1);
         if (v.possibile)
-            std::snprintf(riga, sizeof riga, "+-%.2f NM   %.0f S%s", v.sigma_nm, v.durata_s, v.emissione ? "   EMETTE" : "");
+            std::snprintf(riga, sizeof riga, "+-%.2f NM   %.0f S%s", v.sigma_nm, v.durata_s, v.emissione ? tr("   EMETTE") : "");
         else
             std::snprintf(riga, sizeof riga, "%s", motivo_punto_nave(v.motivo));
         f.scrivi(t, x0 + 160, y, riga, col, 1);
@@ -1808,7 +1813,7 @@ void InterfacciaMissione::disegna_tma(Tela& t, const Font& f) const {
         const int y = y0 + h / 2 - static_cast<int>(std::clamp(e[i], -5.0, 5.0) / 5.0 * (h / 2 - 1));
         t.pixel(x, y, std::fabs(e[i]) < 1.0 ? colori::VERDE_CHIARO : colori::GIALLO);
     }
-    f.scrivi(t, x0 + 4, y0 + 2, "SCARTI MATE +-5°", colori::GRIGIO, 1);
+    f.scrivi(t, x0 + 4, y0 + 2, tr("SCARTI MATE +-5°"), colori::GRIGIO, 1);
     // l'ultima osservazione al periscopio dell'angolo sulla prora del bersaglio (docs/25 §3.4): la rotta che ne esce
     // contro quella della soluzione
     for (auto it = m_.osservazioni_aob().rbegin(); it != m_.osservazioni_aob().rend(); ++it)
@@ -1817,8 +1822,8 @@ void InterfacciaMissione::disegna_tma(Tela& t, const Font& f) const {
             const int sec = static_cast<int>(carta_.ora_inizio_s + it->t) % 86400;   // l'ora UTC, come l'orologio
             char ora[16], riga[128];
             std::snprintf(ora, sizeof ora, "%02d:%02d:%02dZ", sec / 3600, sec / 60 % 60, sec % 60);
-            std::snprintf(riga, sizeof riga, "PERISCOPIO %s: AOB %.0f%s +-%.0f  ROTTA %03.0f   SOLUZIONE %03.0f  SCARTO %+.0f°",
-                          ora, std::fabs(it->aob_gradi), it->aob_gradi > 0.0 ? " DR" : it->aob_gradi < 0.0 ? " SN" : "",
+            std::snprintf(riga, sizeof riga, tr("PERISCOPIO %s: AOB %.0f%s +-%.0f  ROTTA %03.0f   SOLUZIONE %03.0f  SCARTO %+.0f°"),
+                          ora, std::fabs(it->aob_gradi), it->aob_gradi > 0.0 ? trc("aob", " DR") : it->aob_gradi < 0.0 ? trc("aob", " SN") : "",
                           it->incertezza_gradi, it->rotta, soluzione_.rotta, scarto);
             f.scrivi(t, x0 + 160, y0 + 2, riga, std::fabs(scarto) <= it->incertezza_gradi ? colori::VERDE_CHIARO : colori::GIALLO, 1);
             break;
@@ -1827,12 +1832,12 @@ void InterfacciaMissione::disegna_tma(Tela& t, const Font& f) const {
     if (const auto& rm = sonar_enh_.riga_misurata(); rm && rm->cpa.valida && rm->contatto == st_.armi().bersaglio())
         if (const auto sc = confronta_cpa(tma, soluzione_, rm->cpa)) {
             char riga[160];
-            std::snprintf(riga, sizeof riga, "CPA MISURATO %.1f KM %.0f KN   SOLUZIONE %.1f KM %.0f KN   SCARTO %+.0f S  %s",
+            std::snprintf(riga, sizeof riga, tr("CPA MISURATO %.1f KM %.0f KN   SOLUZIONE %.1f KM %.0f KN   SCARTO %+.0f S  %s"),
                           rm->cpa.distanza_cpa_m / 1000.0, rm->cpa.velocita_relativa_m_s / 0.5144, sc->distanza_prevista_m / 1000.0,
-                          sc->velocita_prevista_m_s / 0.5144, sc->scarto_t_s, sc->coerente ? "COERENTE" : "NON COERENTE");
+                          sc->velocita_prevista_m_s / 0.5144, sc->scarto_t_s, sc->coerente ? tr("COERENTE") : tr("NON COERENTE"));
             f.scrivi(t, x0 + 4, y0 + h - 10, riga, sc->coerente ? colori::VERDE_CHIARO : colori::GIALLO, 1);
             if (const auto p = soluzione_da_cpa(tma, rm->cpa)) {   // la proposta che Invio carica, con le sue sigma
-                std::snprintf(riga, sizeof riga, "INVIO: PROPOSTA DAL CPA  %.1f KM +-%.1f  ROTTA %03.0f +-%.0f  %.0f KN +-%.0f",
+                std::snprintf(riga, sizeof riga, tr("INVIO: PROPOSTA DAL CPA  %.1f KM +-%.1f  ROTTA %03.0f +-%.0f  %.0f KN +-%.0f"),
                               p->soluzione.distanza_m / 1000.0, p->sigma_distanza_m / 1000.0, p->soluzione.rotta, p->sigma_rotta_deg,
                               p->soluzione.velocita_m_s / m_.metri_al_secondo(1.0), p->sigma_velocita_m_s / m_.metri_al_secondo(1.0));
                 f.scrivi(t, x0 + 4, y0 - 10, riga, colori::CIANO_CHIARO, 1);
@@ -1945,9 +1950,10 @@ void InterfacciaMissione::dopo_passo() {
         const AvvisoAsw& a = m_.messaggi_asw()[asw_sulla_carta_];
         if (!a.rilevamento) continue;
         static const std::map<int, std::pair<const char*, int>> LINEE = {   // fonte e matita (1 rosso, 3 verde, 4 giallo)
-            {MSG_ASW_TONFO, {"TONFO", 4}},   {MSG_ASW_SUS, {"SUS", 4}},       {MSG_ASW_MARCATORE, {"FUMOG.", 4}},
-            {MSG_ASW_DIP, {"DIP", 1}},       {MSG_ASW_BOA_ATTIVA, {"BOA ATT.", 1}}, {MSG_ASW_SILURO, {"SIL.AER.", 1}},
-            {MSG_ASW_PERISCOPIO, {"ESM AER.", 3}},
+            // la fonte resta italiana nel lucido (e' anche la chiave delle linee): si traduce dove la carta la scrive
+            {MSG_ASW_TONFO, {N_("TONFO"), 4}},   {MSG_ASW_SUS, {"SUS", 4}},       {MSG_ASW_MARCATORE, {N_("FUMOG."), 4}},
+            {MSG_ASW_DIP, {"DIP", 1}},       {MSG_ASW_BOA_ATTIVA, {N_("BOA ATT."), 1}}, {MSG_ASW_SILURO, {N_("SIL.AER."), 1}},
+            {MSG_ASW_PERISCOPIO, {N_("ESM AER."), 3}},
         };
         if (const auto it = LINEE.find(a.codice); it != LINEE.end())
             carta_.lucido.aggiungi_linea({g->pos, *a.rilevamento, a.tempo, it->second.first, it->second.second});
@@ -2003,7 +2009,7 @@ void InterfacciaMissione::disegna_pagina_fondale(Tela& t, const Font& f) const {
     const auto* g = m_.giocatore();
     const QuadroFondale* q = g ? m_.quadro_fondale(g->id) : nullptr;
     if (!q) {
-        f.scrivi(t, 12, 12, "NESSUN QUADRO DEL FONDALE", colori::GRIGIO, 1);
+        f.scrivi(t, 12, 12, tr("NESSUN QUADRO DEL FONDALE"), colori::GRIGIO, 1);
         return;
     }
     const Vec2 pos = m_.con_navigazione() ? m_.posizione_stimata(g->id) : g->pos;
@@ -2528,7 +2534,7 @@ DatiPaginaSquadre dati_squadre(const BattelloDanni& b, int scelto, int cursore, 
     for (const auto& q : b.squadre()) d.libere -= q.numero;
     for (const Sistema s : b.ordine_riparazioni()) {
         RigaSquadre r;
-        r.nome = nome_sistema(s);
+        r.nome = tr(nome_sistema(s));
         r.efficienza = b.sistema(s).efficienza;
         r.massimo = b.sistema(s).massimo;
         for (const auto& q : b.squadre())
@@ -2542,7 +2548,7 @@ DatiPaginaSquadre dati_squadre(const BattelloDanni& b, int scelto, int cursore, 
         if (alfa && i < std::size(OTSEK)) {
             p.nome = OTSEK[i];
         } else {
-            p.nome = c.nome + " " + (static_cast<int>(i) == comando ? "COMANDO" : c.uso);
+            p.nome = c.nome + " " + (static_cast<int>(i) == comando ? std::string(trc("compartimento", "COMANDO")) : tr(c.uso));
             for (auto& ch : p.nome) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
         }
         using S = PortaOtsek::Stato;
@@ -2578,8 +2584,8 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
         }
         t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);
         char riga[96];
-        f.scrivi(t, 8, 4, alfa() ? "PULT ZHIVUCHESTI" : "QUADRO DANNI", colori::CIANO_CHIARO, 1);   // l'Alfa: kit, 31/10/2026
-        std::snprintf(riga, sizeof riga, "QUOTA %.0f M  ASSETTO %+.0f", g->quota, din ? din->assetto_deg() : 0.0);
+        f.scrivi(t, 8, 4, alfa() ? "PULT ZHIVUCHESTI" : tr("QUADRO DANNI"), colori::CIANO_CHIARO, 1);   // l'Alfa: kit, 31/10/2026
+        std::snprintf(riga, sizeof riga, tr("QUOTA %.0f M  ASSETTO %+.0f"), g->quota, din ? din->assetto_deg() : 0.0);
         f.scrivi(t, LARGHEZZA_TELA / 2 - f.larghezza(riga, 1) / 2, 4, riga, colori::GRIGIO, 1);
         std::string classe = nome_classe(g->classe);
         f.scrivi(t, LARGHEZZA_TELA - 8 - f.larghezza(classe, 1), 4, classe, colori::CIANO_CHIARO, 1);
@@ -2599,9 +2605,9 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
             t.linea_orizzontale(spaccato_->x_tela(intero, x0), spaccato_->x_tela(intero, x1), intero.y + intero.h - 1, colori::GIALLO);
             static constexpr const char* ROMANI[] = {"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
             if (alfa() && scelto < 10)   // gli otsek sovietici, numerati dalla prua in cifre romane
-                std::snprintf(riga, sizeof riga, "OTSEK %s%s   TAB SCEGLIE", ROMANI[scelto], dettaglio_danni_ < 0 ? " (IL PIU' COLPITO)" : "");
+                std::snprintf(riga, sizeof riga, tr("OTSEK %s%s   TAB SCEGLIE"), ROMANI[scelto], dettaglio_danni_ < 0 ? tr(" (IL PIU' COLPITO)") : "");
             else
-                std::snprintf(riga, sizeof riga, "COMPARTIMENTO %d%s   TAB SCEGLIE", scelto + 1, dettaglio_danni_ < 0 ? " (IL PIU' COLPITO)" : "");
+                std::snprintf(riga, sizeof riga, tr("COMPARTIMENTO %d%s   TAB SCEGLIE"), scelto + 1, dettaglio_danni_ < 0 ? tr(" (IL PIU' COLPITO)") : "");
             f.scrivi(t, 8, 314, riga, colori::BIANCO, 1);
         }
         std::vector<AreaPulsante> tasti;
@@ -2611,17 +2617,17 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
         const std::size_t n = std::min<std::size_t>(r.size(), 3);
         for (std::size_t i = 0; i < n; ++i) {
             const auto& e = r[r.size() - n + i];
-            std::string testo = e.testo;
-            for (std::size_t k; (k = testo.find('%')) != std::string::npos;) testo.replace(k, 1, " PER CENTO");
+            std::string testo = e.testo_tr.empty() ? e.testo : e.testo_tr;
+            for (std::size_t k; (k = testo.find('%')) != std::string::npos;) testo.replace(k, 1, tr(" PER CENTO"));
             const int s = static_cast<int>(e.tempo);
             std::snprintf(riga, sizeof riga, "%02d:%02d  %s", s / 60, s % 60, testo.c_str());
             f.scrivi(t, 8, 325 + static_cast<int>(i) * 11, riga, i + 1 == n ? colori::GIALLO : colori::BIANCO, 1);
         }
-        if (r.empty()) f.scrivi(t, 8, 325, "NESSUN DANNO SEGNALATO", colori::VERDE_CHIARO, 1);
+        if (r.empty()) f.scrivi(t, 8, 325, tr("NESSUN DANNO SEGNALATO"), colori::VERDE_CHIARO, 1);
         return;
     }
     t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::GRIGIO_SCURO);
-    f.scrivi(t, 16, 10, alfa() ? "PULT ZHIVUCHESTI" : "QUADRO DANNI", colori::CIANO_CHIARO);
+    f.scrivi(t, 16, 10, alfa() ? "PULT ZHIVUCHESTI" : tr("QUADRO DANNI"), colori::CIANO_CHIARO);
     const auto* comp = st_.danni()->compartimenti(id);
     if (comp && !comp->empty()) {
         double x0 = 1e9, x1 = -1e9;
@@ -2651,10 +2657,10 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
             }
             t.linea_verticale(a, sy, sy + sh - 1, colori::GRIGIO);
             f.scrivi(t, a + 3, sy + 4, c.nome, colori::BIANCO, 1);
-            f.scrivi(t, a + 3, sy + 14, c.uso, colori::GRIGIO, 1);
+            f.scrivi(t, a + 3, sy + 14, tr(c.uso), colori::GRIGIO, 1);
             if (pieno > 0.0) f.scrivi(t, a + 3, sy + 24, std::to_string(static_cast<int>(std::lround(pieno * 100))), colori::CIANO_CHIARO, 1);
-            if (c.fuoco > 0.0) f.scrivi(t, a + 3, sy + 34, "FUOCO", colori::GIALLO, 1);
-            else if (c.fumo >= 0.95) f.scrivi(t, a + 3, sy + 34, "FUMO", colori::BIANCO, 1);
+            if (c.fuoco > 0.0) f.scrivi(t, a + 3, sy + 34, tr("FUOCO"), colori::GIALLO, 1);
+            else if (c.fumo >= 0.95) f.scrivi(t, a + 3, sy + 34, tr("FUMO"), colori::BIANCO, 1);
             if (c.ossigeno < 0.17) {   // aria povera: sotto il 12% il fuoco si spegne, e non si respira
                 char o2[16];
                 std::snprintf(o2, sizeof o2, "O2 %.0f", c.ossigeno * 100.0);
@@ -2664,7 +2670,7 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
         t.linea_orizzontale(sx, sx + sw, sy - 1, colori::GRIGIO);
         t.linea_orizzontale(sx, sx + sw, sy + sh, colori::GRIGIO);
         t.linea_verticale(sx + sw, sy, sy + sh - 1, colori::GRIGIO);
-        f.scrivi(t, sx + sw - f.larghezza("PRUA", 1), sy - 12, "PRUA", colori::GRIGIO, 1);
+        f.scrivi(t, sx + sw - f.larghezza(tr("PRUA"), 1), sy - 12, tr("PRUA"), colori::GRIGIO, 1);
     }
     // rapporti: gli ultimi, il piu' recente in basso
     const auto& r = st_.danni()->rapporti(id);
@@ -2673,12 +2679,12 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
         const auto& e = r[r.size() - n + i];
         char riga[200];
         const int s = static_cast<int>(e.tempo);
-        std::string testo = e.testo;   // il font non ha il segno di percentuale
-        for (std::size_t k; (k = testo.find('%')) != std::string::npos;) testo.replace(k, 1, " PER CENTO");
+        std::string testo = e.testo_tr.empty() ? e.testo : e.testo_tr;   // il font non ha il segno di percentuale
+        for (std::size_t k; (k = testo.find('%')) != std::string::npos;) testo.replace(k, 1, tr(" PER CENTO"));
         std::snprintf(riga, sizeof riga, "%02d:%02d  %s", s / 60, s % 60, testo.c_str());
         f.scrivi(t, 40, 170 + static_cast<int>(i) * 12, riga, i + 1 == n ? colori::GIALLO : colori::BIANCO, 1);
     }
-    if (r.empty()) f.scrivi(t, 40, 170, "NESSUN DANNO SEGNALATO", colori::VERDE_CHIARO, 1);
+    if (r.empty()) f.scrivi(t, 40, 170, tr("NESSUN DANNO SEGNALATO"), colori::VERDE_CHIARO, 1);
 }
 
 void InterfacciaMissione::disegna(Tela& t, const Font& f, const VistaPeriscopio& v) const {
@@ -2784,7 +2790,7 @@ void InterfacciaMissione::disegna(Tela& t, const Font& f, const VistaPeriscopio&
             const auto& x = esm[static_cast<std::size_t>(i)];
             std::string identita = x.identita.substr(0, corte ? 12 : 34);
             for (auto& ch : identita) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
-            const char* tendenza = x.tendenza == Tendenza::avvicinamento ? "AVV." : x.tendenza == Tendenza::allontanamento ? "ALL." : "";
+            const char* tendenza = x.tendenza == Tendenza::avvicinamento ? tr("AVV.") : x.tendenza == Tendenza::allontanamento ? tr("ALL.") : "";
             char riga[160];
             if (corte) std::snprintf(riga, sizeof riga, "%03.0f° %-2s %-12s A%d", normalizza_360(x.rilevamento), x.banda.c_str(), identita.c_str(), x.ampiezza);
             else std::snprintf(riga, sizeof riga, "%03.0f° %-2s %-34s A%d %-4s %s", normalizza_360(x.rilevamento), x.banda.c_str(), identita.c_str(),
@@ -2804,7 +2810,7 @@ void InterfacciaMissione::disegna(Tela& t, const Font& f, const VistaPeriscopio&
     if (suggerimento_comandi_ && enhanced_ && !schermata_aperta_ && m_.tempo() < 20.0) {
         const auto k = tasti_comandi_.tasti("aiuto_comandi");
         if (!k.empty()) {
-            const std::string s = k.front() + ": I COMANDI";
+            const std::string s = k.front() + tr(": I COMANDI");
             const int w = f.larghezza(s, 1);
             t.rettangolo_pieno(LARGHEZZA_TELA - w - 12, 4, w + 8, 12, colori::NERO);
             f.scrivi(t, LARGHEZZA_TELA - w - 8, 6, s, colori::GIALLO, 1);
@@ -2888,7 +2894,7 @@ void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) con
     if (pq.quota_m.size() == 1) tempi.push_back(tempi.back()), pq.quota_m.push_back(pq.quota_m.back());   // una linea piatta
     pq.durata_s = std::max(PASSO_QUOTA_S, tempi.back() - tempi.front());
     const int minuti = std::max(1, static_cast<int>(std::lround(pq.durata_s / 60.0)));
-    dm.titolo = (alfa() ? "PROFIL GLUBINY, ULTIMI " : "PROFILO DI QUOTA, ULTIMI ") + std::to_string(minuti) + " MIN";
+    dm.titolo = alfa() ? trf("PROFIL GLUBINY, ULTIMI {} MIN", minuti) : trf("PROFILO DI QUOTA, ULTIMI {} MIN", minuti);
     dm.alfa = alfa();
     // il fondo a ogni campione: fra due echi a meno di 3 minuti l'uno dall'altro la retta che li unisce (l'ecoscandaglio
     // a periodo), attorno a un eco isolato mezzo minuto; altrove non misurato (0)
@@ -2939,28 +2945,28 @@ void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) con
     char b1[32], b2[32];
     std::snprintf(b2, sizeof b2, "%03ld", std::lround(normalizza_360(s.rotta)) % 360);
     if (c && c->rotta) std::snprintf(b1, sizeof b1, "%03ld", std::lround(normalizza_360(*c->rotta)) % 360);
-    dm.righe.push_back({"ROTTA", c && c->rotta ? b1 : "-", b2});
-    dm.righe.push_back({"VELOCITA'", posto_enh_ ? decimale(posto_enh_->nodi_campana(posto_enh_->campana()), 0) + " KN" : "-",
+    dm.righe.push_back({tr("ROTTA"), c && c->rotta ? b1 : "-", b2});
+    dm.righe.push_back({tr("VELOCITA'"), posto_enh_ ? decimale(posto_enh_->nodi_campana(posto_enh_->campana()), 0) + " KN" : "-",
                         decimale(s.velocita_kn) + " KN"});
     std::snprintf(b1, sizeof b1, "%.0f M", s.quota_ordinata_m);
     std::snprintf(b2, sizeof b2, "%.0f M", s.quota_m);
-    dm.righe.push_back({"QUOTA", c && c->quota_m ? b1 : "-", b2});
-    dm.righe.push_back({"TIMONE", !c ? "-" : c->rotta ? "ROTTA" : gradi(c->barra_deg), gradi(s.barra_gradi)});
-    dm.righe.push_back({"PIANI", "-", gradi(s.piani_gradi)});   // i piani non sono nella dinamica: la stima del pannello
+    dm.righe.push_back({tr("QUOTA"), c && c->quota_m ? b1 : "-", b2});
+    dm.righe.push_back({tr("TIMONE"), !c ? "-" : c->rotta ? tr("ROTTA") : gradi(c->barra_deg), gradi(s.barra_gradi)});
+    dm.righe.push_back({tr("PIANI"), "-", gradi(s.piani_gradi)});   // i piani non sono nella dinamica: la stima del pannello
     // le campane: i nomi del posto (688) o del telegrafo sovietico, traslitterati come sul pulto (Alfa)
     static constexpr const char* CAMPANE_ALFA[PostoEnhanced::CAMPANE] = {"PN", "SN", "MN", "STOP", "SMV", "MV", "SV", "PV", "SPV"};
     const auto campana = [&](int c) {
-        return alfa() ? std::string(CAMPANE_ALFA[std::clamp(c, 0, PostoEnhanced::CAMPANE - 1)]) : std::string(PostoEnhanced::nome_campana(c));
+        return alfa() ? std::string(CAMPANE_ALFA[std::clamp(c, 0, PostoEnhanced::CAMPANE - 1)]) : std::string(tr(PostoEnhanced::nome_campana(c)));
     };
-    dm.righe.push_back({"MACCHINA", posto_enh_ ? campana(posto_enh_->campana()) : "-",
-                        "GIRI " + std::to_string(static_cast<int>(std::lround(s.giri * 100.0)))});
-    dm.righe.push_back({"ZAVORRA", "-", "AUTO"});   // l'assetto lo tiene il modello: nessun comando delle casse sul 688
+    dm.righe.push_back({tr("MACCHINA"), posto_enh_ ? campana(posto_enh_->campana()) : "-",
+                        trf("GIRI {}", static_cast<int>(std::lround(s.giri * 100.0)))});
+    dm.righe.push_back({tr("ZAVORRA"), "-", tr("AUTO")});   // l'assetto lo tiene il modello: nessun comando delle casse sul 688
     // l'acqua sotto la chiglia dall'ultimo sondaggio dell'ecoscandaglio e il fondo dei due ultimi echi
-    dm.chiglia = "NESSUNA MISURA (CTRL+H)";
+    dm.chiglia = tr("NESSUNA MISURA (CTRL+H)");
     dm.chiglia_misurata = false;
     if (eco && eco->ultimo) {
         const Sondaggio& u = *eco->ultimo;
-        dm.chiglia = u.eco ? std::to_string(static_cast<int>(std::lround(u.sotto_chiglia_m))) + " M" : std::string("NESSUN ECO");
+        dm.chiglia = u.eco ? std::to_string(static_cast<int>(std::lround(u.sotto_chiglia_m))) + " M" : std::string(tr("NESSUN ECO"));
         dm.chiglia_misurata = u.eco;
         if (u.eco && qf) {
             const Sondaggio* prima = nullptr;
@@ -2971,11 +2977,11 @@ void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) con
                 prima = &*it;
                 break;
             }
-            if (prima) dm.chiglia += u.fondo_m < prima->fondo_m - 2.0 ? ", IN SALITA" : u.fondo_m > prima->fondo_m + 2.0 ? ", IN DISCESA" : ", PIANO";
+            if (prima) dm.chiglia += u.fondo_m < prima->fondo_m - 2.0 ? tr(", IN SALITA") : u.fondo_m > prima->fondo_m + 2.0 ? tr(", IN DISCESA") : tr(", PIANO");
         }
-        if (const double eta = m_.tempo() - u.t; eta >= 60.0) dm.chiglia += ", DA " + std::to_string(static_cast<int>(eta / 60.0)) + " MIN";
+        if (const double eta = m_.tempo() - u.t; eta >= 60.0) dm.chiglia += trf(", DA {} MIN", static_cast<int>(eta / 60.0));
     }
-    dm.cavitazione = (s.cavita ? "CAVITA! OLTRE " : "CAVITAZIONE A ") + decimale(s.velocita_cavitazione_kn) + " KN";
+    dm.cavitazione = s.cavita ? trf("CAVITA! OLTRE {} KN", decimale(s.velocita_cavitazione_kn)) : trf("CAVITAZIONE A {} KN", decimale(s.velocita_cavitazione_kn));
     ripetitori::manovra(t, fonti_ripetitori(f), dm);
 }
 
@@ -2987,7 +2993,7 @@ void InterfacciaMissione::disegna_ripetitore_armi(Tela& t, const Font& f) const 
     const auto nome_variante = [&](const std::string& variante, Arma famiglia) {
         if (cat)
             if (const SchedaArma* sa = cat->arma(variante)) return maiuscole(sa->nome);
-        return std::string(NOMI_ARMI[static_cast<int>(famiglia)]);
+        return std::string(tr(NOMI_ARMI[static_cast<int>(famiglia)]));
     };
     // il nome corto di un siluro per la colonna: «MK 48 MOD 4» -> «MK48», «MK 48 ADCAP» -> «ADCAP»
     const auto corto = [](std::string n) {
@@ -3000,18 +3006,18 @@ void InterfacciaMissione::disegna_ripetitore_armi(Tela& t, const Font& f) const 
     const auto km = [](double m) { return decimale(m / 1000.0) + " KM"; };
     const auto stato_testa = [](FaseSiluro fs) {
         switch (fs) {
-            case FaseSiluro::corsa: return "CORSA";
-            case FaseSiluro::ricerca: return "RICERCA";
-            case FaseSiluro::verifica: return "VERIFICA";
-            case FaseSiluro::inseguimento: return "AGGANCIO";
-            case FaseSiluro::riacquisizione: return "RIACQUIS.";
-            case FaseSiluro::spento: return "SPENTO";
-            case FaseSiluro::esaurito: return "ESAURITO";
-            case FaseSiluro::esploso: return "ESPLOSO";
+            case FaseSiluro::corsa: return trc("siluro", "CORSA");
+            case FaseSiluro::ricerca: return trc("siluro", "RICERCA");
+            case FaseSiluro::verifica: return trc("siluro", "VERIFICA");
+            case FaseSiluro::inseguimento: return trc("siluro", "AGGANCIO");
+            case FaseSiluro::riacquisizione: return trc("siluro", "RIACQUIS.");
+            case FaseSiluro::spento: return trc("siluro", "SPENTO");
+            case FaseSiluro::esaurito: return trc("siluro", "ESAURITO");
+            case FaseSiluro::esploso: return trc("siluro", "ESPLOSO");
         }
         return "-";
     };
-    static constexpr const char* MODI[] = {"PASSIVO", "ATTIVO", "MISTO"};
+    static constexpr const char* MODI[] = {N_("PASSIVO"), N_("ATTIVO"), N_("MISTO")};
     ripetitori::DatiArmiRipetitore d;
     d.alfa = alfa();
     // le armi in acqua lanciate dal giocatore, nell'ordine dei lanci; il bersaglio e' quello che la testa riporta lungo il filo
@@ -3029,36 +3035,36 @@ void InterfacciaMissione::disegna_ripetitore_armi(Tela& t, const Font& f) const 
             r.arma = corto(sil->dati().nome);
             r.corsa = km(sil->percorso_m());
             if (sil->dati().filoguidato)
-                r.filo = sil->filo() ? km(std::max(0.0, sil->dati().filo_siluro_m - sil->filo_siluro_svolto_m())) : std::string("TAGLIATO");
+                r.filo = sil->filo() ? km(std::max(0.0, sil->dati().filo_siluro_m - sil->filo_siluro_svolto_m())) : std::string(tr("TAGLIATO"));
             fili += sil->filo();
             filoguidate = filoguidate || sil->dati().filoguidato;
-            r.modo = sil->dati().segui_scia ? "SCIA" : MODI[static_cast<int>(sil->impostazioni().modo)];   // 53-65K: a scia
+            r.modo = sil->dati().segui_scia ? tr("SCIA") : tr(MODI[static_cast<int>(sil->impostazioni().modo)]);   // 53-65K: a scia
             r.stato = stato_testa(sil->fase());
             if (sil->bersaglio() >= 0) {
                 const auto ct = g->contatti.find(sil->bersaglio());
                 r.bersaglio = !sil->filo() ? "?" : ct != g->contatti.end() && ct->second.lettera ? std::string(1, ct->second.lettera) : "X";
             }
             if (id == a.arma_selezionata()) {   // l'arma scelta
-                d.scelta_titolo = "L'ARMA SCELTA: " + r.numero + " " + maiuscole(sil->dati().nome);
+                d.scelta_titolo = trf("L'ARMA SCELTA: {} {}", r.numero, maiuscole(sil->dati().nome));
                 char riga[96];
-                std::snprintf(riga, sizeof riga, "RILEVAMENTO %03.0f, DISTANZA STIMATA %s", normalizza_360(rilevamento(g->pos, u.pos)),
+                std::snprintf(riga, sizeof riga, tr("RILEVAMENTO %03.0f, DISTANZA STIMATA %s"), normalizza_360(rilevamento(g->pos, u.pos)),
                               km(distanza(g->pos, u.pos)).c_str());
                 d.scelta.push_back(riga);
-                std::snprintf(riga, sizeof riga, "QUOTA %.0f M, VELOCITA' %s, RICERCA %.0f M", sil->quota(),
-                              sil->impostazioni().velocita == VelocitaSiluro::alta ? "ALTA" : "BASSA", sil->impostazioni().quota_ricerca_m);
+                std::snprintf(riga, sizeof riga, tr("QUOTA %.0f M, VELOCITA' %s, RICERCA %.0f M"), sil->quota(),
+                              sil->impostazioni().velocita == VelocitaSiluro::alta ? tr("ALTA") : tr("BASSA"), sil->impostazioni().quota_ricerca_m);
                 d.scelta.push_back(riga);
-                d.scelta.push_back(std::string("TESTA: ") + stato_testa(sil->fase()) + ", AUTONOMIA " + km(sil->autonomia_m()));
-                if (!sil->dati().filoguidato) d.scelta.push_back("SENZA FILO: AUTONOMO DAL LANCIO");
-                else if (!sil->filo()) d.scelta.push_back("FILO TAGLIATO: AUTONOMO");
+                d.scelta.push_back(trf("TESTA: {}, AUTONOMIA {}", stato_testa(sil->fase()), km(sil->autonomia_m())));
+                if (!sil->dati().filoguidato) d.scelta.push_back(tr("SENZA FILO: AUTONOMO DAL LANCIO"));
+                else if (!sil->filo()) d.scelta.push_back(tr("FILO TAGLIATO: AUTONOMO"));
                 else
-                    d.scelta.push_back("FILO: " + km(std::max(0.0, sil->dati().filo_battello_m - sil->filo_battello_svolto_m())) +
-                                       " SULLA BOBINA DEL BATTELLO" + (sil->filo_a_rischio() ? ", A RISCHIO" : ""));
+                    d.scelta.push_back(trf("FILO: {} SULLA BOBINA DEL BATTELLO{}", km(std::max(0.0, sil->dati().filo_battello_m - sil->filo_battello_svolto_m())),
+                                           sil->filo_a_rischio() ? tr(", A RISCHIO") : ""));
             }
         }
         d.in_acqua.push_back(std::move(r));
     }
-    d.fili = std::to_string(fili) + (fili == 1 ? " FILO SU " : " FILI SU ") + std::to_string(a.limite_in_acqua());
-    if (alfa() && !filoguidate) d.fili = "SENZA FILO";   // le armi dell'Alfa (SET-65, 53-65K) corrono da sole
+    d.fili = fili == 1 ? trf("{} FILO SU {}", fili, a.limite_in_acqua()) : trf("{} FILI SU {}", fili, a.limite_in_acqua());
+    if (alfa() && !filoguidate) d.fili = tr("SENZA FILO");   // le armi dell'Alfa (SET-65, 53-65K) corrono da sole
     // i tubi: l'arma e lo stato; il tubo scelto evidenziato
     for (int tb = 1; tb <= a.numero_tubi(); ++tb) {
         ripetitori::TuboRipetitore r;
@@ -3066,13 +3072,13 @@ void InterfacciaMissione::disegna_ripetitore_armi(Tela& t, const Font& f) const 
         if (alfa() && a.arma(tb) == Arma::esca) r.numero = "E";   // il lanciatore delle esche, non un tubo da siluri
         r.scelto = tb == a.selezionato();
         const StatoTubo st = a.stato(tb);
-        r.arma = st == StatoTubo::vuoto ? std::string("VUOTO") : nome_variante(a.variante(tb), a.arma(tb));
+        r.arma = st == StatoTubo::vuoto ? std::string(trc("tubo", "VUOTO")) : nome_variante(a.variante(tb), a.arma(tb));
         switch (st) {
             case StatoTubo::vuoto: r.stato = "-"; break;
-            case StatoTubo::in_ricarica: r.stato = a.in_coda(tb) ? "IN CODA" : "RICARICA"; break;
-            case StatoTubo::carico: r.stato = "CARICO"; break;
-            case StatoTubo::in_armamento: r.stato = "ALLAGATO"; break;
-            case StatoTubo::armato: r.stato = "PRONTO"; break;
+            case StatoTubo::in_ricarica: r.stato = a.in_coda(tb) ? trc("tubo", "IN CODA") : trc("tubo", "RICARICA"); break;
+            case StatoTubo::carico: r.stato = trc("tubo", "CARICO"); break;
+            case StatoTubo::in_armamento: r.stato = trc("tubo", "ALLAGATO"); break;
+            case StatoTubo::armato: r.stato = trc("tubo", "PRONTO"); break;
         }
         d.tubi.push_back(std::move(r));
     }
@@ -3087,19 +3093,19 @@ void InterfacciaMissione::disegna_ripetitore_armi(Tela& t, const Font& f) const 
             std::snprintf(riga, sizeof riga, "%-12.12s %2d", nome_variante(v, Arma::nessuna).c_str(), k), d.carico.emplace_back(riga);
     } else {
         for (const auto& [x, k] : a.scorte_tutte())
-            std::snprintf(riga, sizeof riga, "%-12.12s %2d", NOMI_ARMI[static_cast<int>(x)], k), d.carico.emplace_back(riga);
+            std::snprintf(riga, sizeof riga, "%-12.12s %2d", tr(NOMI_ARMI[static_cast<int>(x)]), k), d.carico.emplace_back(riga);
     }
-    if (d.carico.empty()) d.carico.emplace_back("NESSUNA SCORTA");
+    if (d.carico.empty()) d.carico.emplace_back(tr("NESSUNA SCORTA"));
     // la ricarica: i tubi in ricarica e i minuti che mancano (in coda: aspettano un posto)
     for (int tb = 1; tb <= a.numero_tubi(); ++tb) {
         if (a.stato(tb) != StatoTubo::in_ricarica) continue;
         const std::string arma = nome_variante(a.variante(tb), a.arma(tb));
-        if (a.in_coda(tb)) std::snprintf(riga, sizeof riga, "TUBO %d: %s, IN CODA", tb, arma.c_str());
-        else std::snprintf(riga, sizeof riga, "TUBO %d: %s, %d MIN", tb, arma.c_str(), static_cast<int>(std::ceil(a.secondi_ricarica(tb) / 60.0)));
+        if (a.in_coda(tb)) std::snprintf(riga, sizeof riga, tr("TUBO %d: %s, IN CODA"), tb, arma.c_str());
+        else std::snprintf(riga, sizeof riga, tr("TUBO %d: %s, %d MIN"), tb, arma.c_str(), static_cast<int>(std::ceil(a.secondi_ricarica(tb) / 60.0)));
         d.ricarica.emplace_back(riga);
     }
-    if (d.ricarica.empty()) d.ricarica.emplace_back(a.ricarica_realistica() ? "NESSUNA" : "-");
-    if (a.silenzio()) d.ricarica.emplace_back("SILENZIO: RICARICHE LENTE");
+    if (d.ricarica.empty()) d.ricarica.emplace_back(a.ricarica_realistica() ? tr("NESSUNA") : "-");
+    if (a.silenzio()) d.ricarica.emplace_back(tr("SILENZIO: RICARICHE LENTE"));
     ripetitori::armi(t, fonti_ripetitori(f), d);
 }
 

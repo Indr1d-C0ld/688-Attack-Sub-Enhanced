@@ -64,8 +64,8 @@ Nel gioco il primo valore di Miasnikov va nel livello a banda larga a 4,5 nodi, 
 - **Propulsione:** due VM-4S da 90 MW. **Due assi con eliche a 5 pale**, «a caratteristiche idroacustiche migliorate»
   (media). 24 nodi in immersione (alta). Frequenza della rete non trovata: 50 Hz per analogia.
 - **Rumore:** Miasnikov 125-130 dB (media-alta); riduttori sospesi e rivestimento fonoassorbente (bassa).
-- **Sonar:** MGK-400 «Рубикон» (Rubikon), su un battello il vecchio MGK-100 «Kerch». La boa «Параван» è per l'ELF, non
-  è un sonar (media).
+- **Sonar:** MGK-400 «Рубикон» (Rubikon), su un battello il vecchio MGK-100 «Kerch». «Параван» (Paravan) è un'antenna rimorchiata per le
+  comunicazioni, quasi certamente VLF (per l'ELF c'è un'antenna a parte); non è un sonar (media; corretto il 14/12/2026).
 - **Nel gioco (STIMA):**
   - 127,5 dB a 4,5 nodi, 152 a 24;
   - cavitazione a 3,5 nodi (due eliche, generazione intermedia);

@@ -93,7 +93,7 @@ Il radar ISAR del Viking S-3B, operativo dal luglio 1988: oltre alla ricerca for
 
 Il sonar a immersione dell'elicottero SH-3H Sea King, che difende il cuore del gruppo portaerei. Dall'hover a circa 12 metri cala il trasduttore e trasmette a 9,23, 10 o 10,77 kHz impulsi brevi da almeno 211 dB, ricevendo su 16 fasci con un filtro Doppler; ha anche il modo passivo e la telefonia subacquea. Contro un sottomarino d'attacco medio la portata attiva è di 3-5 mila iarde, fino a 8-12 mila con buona propagazione sotto lo strato; il passivo è debole. Lavora anche di notte, ma in una giornata a 40 °C l'elicottero non riesce a stare in hover e non può calare il sonar.
 
-**In partita.** Il ciclo si riconosce: il tonfo del trasduttore, uno o tre minuti di silenzio, ping ogni 6-10 secondi, il recupero, poi un altro tonfo 5-10 miglia più in là. Lo senti a circa 27 km mentre lui ti scopre a 3-4: fuggi durante il salto, quando il sonar è fuori dall'acqua.
+**In partita.** Il ciclo si riconosce: il tonfo del trasduttore, da uno a tre minuti di silenzio, ping ogni 6-10 secondi, il recupero, poi un altro tonfo 5-10 miglia più in là. Lo senti a circa 27 km mentre lui ti scopre a 3-4: fuggi durante il salto, quando il sonar è fuori dall'acqua.
 
 | Dato | Valore | Nel gioco | Confidenza | Fonte |
 |---|---|---|---|---|
@@ -353,7 +353,7 @@ Il radar di ricerca di superficie delle fregate Perry e dei cacciatorpediniere S
 
 *Radar · Stati Uniti*
 
-L'AN/SPY-1A è il radar del sistema Aegis degli incrociatori Ticonderoga, quindici in servizio alla fine del 1989. Non ha un'antenna che gira: quattro pannelli ottagonali fissi, due sulla tuga prodiera e due su quella poppiera sopra l'hangar. A bordo lavora con l'SPS-49 di ricerca aerea, l'SPS-55 di superficie e l'SPQ-9. Nel gioco è in banda E, intorno a 2,5 GHz, con i pannelli a 20 metri; il gioco del 1989 non aveva l'SPY-1, che entra con l'Enhanced.
+L'AN/SPY-1A è il radar del sistema Aegis degli incrociatori Ticonderoga: alla fine del 1989 ne erano in servizio quindici, ma solo i primi dodici (da CG-47 a CG-58) lo avevano, perché dal CG-59 Princeton c'è lo SPY-1B. Non ha un'antenna che gira: quattro pannelli ottagonali fissi, due sulla tuga prodiera e due su quella poppiera sopra l'hangar. A bordo lavora con l'SPS-49 di ricerca aerea, l'SPS-55 di superficie e l'SPQ-9. Nel gioco è in banda E, intorno a 2,5 GHz, con i pannelli a 20 metri; il gioco del 1989 non aveva l'SPY-1, che entra con l'Enhanced.
 
 **In partita.** All'ESM il gioco lo rende con un passaggio al secondo: una firma unica, anche se per errore può finire sull'SPS-48 o sull'Head Net-C della stessa banda. Le navi della NATO partono col solo radar di navigazione, quindi se lo senti il gruppo si sa scoperto o è in allarme. Lo senti fino a circa 16 miglia. Se giochi l'Alfa conta anche come minaccia: vede un periscopio a circa 2 miglia con mare calmo e mezzo miglio con mare 4, uno snorkel a 6, e con un passaggio al secondo anche un'alzata di 10 secondi gli dà dieci occasioni.
 
@@ -367,7 +367,7 @@ L'AN/SPY-1A è il radar del sistema Aegis degli incrociatori Ticonderoga, quindi
 
 **Montato su:** Ticonderoga (CG-47).
 
-**Fonti:** dossier 32 §2; dossier 11 §1.1 (nota), §3.2, §5.3, §6.2 e §6.3; extracted/navi/ticonderoga/RAPPORTO.md; libretto.toml [ticonderoga]; tools/pipeline/emettitori.py (dotazioni dei lotti 1 e 2); emettitori.toml (radar.spy1a, suite.ticonderoga).
+**Fonti:** dossier 32 §2; dossier 11 §1.1 (nota), §3.2, §5.3, §6.2 e §6.3; extracted/navi/ticonderoga/RAPPORTO.md; libretto.toml [ticonderoga]; tools/pipeline/emettitori.py (dotazioni dei lotti 1 e 2); emettitori.toml (radar.spy1a, suite.ticonderoga); Wikipedia EN «Ticonderoga-class cruiser»; FAS «AN/SPY-1» (consultati il 14/12/2026).
 
 ### AN/SQS-53
 
@@ -815,7 +815,7 @@ Il radar del Ka-25PL «Hormone-A», parte del sistema «Baikal»: centimetrico i
 
 *Radar · Unione Sovietica*
 
-Il radar del Ka-27PL «Helix-A», l'elicottero antisommergibile entrato in servizio nel 1981 col sistema «Osminog». Da 100-500 metri di quota vede un bersaglio di 250 m² oltre 25 km e uno di 2 m² oltre 5 km. Imbarcato in gruppi sugli incrociatori portaerei Kiev e Minsk, e in uno o pochi esemplari su Udaloy, Kirov, Slava e Sovremennyj.
+Il radar del Ka-27PL «Helix-A», l'elicottero antisommergibile entrato in servizio nel 1981 col sistema «Osminog». Da 100-500 metri di quota vede un bersaglio di 250 m² oltre 25 km e uno di 2 m² oltre 5 km. Imbarcato in gruppi sugli incrociatori portaerei Kiev e Minsk, e in uno o pochi esemplari su Udaloy, Kirov e Slava; il Sovremennyj imbarca un Ka-27, ma non è certo in quale versione.
 
 **In partita.** Come quello del Ka-25 resta acceso in volo e tace quando l'elicottero si ferma a calare il sonar. Il Ka-27 usa raramente il sonar attivo: se il radar si spegne e poi senti un impulso, è probabile che abbia già un contatto.
 
@@ -830,7 +830,7 @@ Il radar del Ka-27PL «Helix-A», l'elicottero antisommergibile entrato in servi
 
 **Montato su:** Ka-27PL Helix-A.
 
-**Fonti:** dossier 17 §3.2 [RW-Ka27] [ART-Ka27] e §8.2; emettitori.toml (radar.initsiativa2km).
+**Fonti:** dossier 17 §3.2 [RW-Ka27] [ART-Ka27] e §8.2; emettitori.toml (radar.initsiativa2km); Wikipedia EN «Sovremenny-class destroyer»; ru.wikipedia, progetto 956 (un Ka-27, versione non indicata).
 
 ### Korshun
 

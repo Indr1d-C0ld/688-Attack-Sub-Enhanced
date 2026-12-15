@@ -17,7 +17,7 @@ Generato da tools/pipeline/licenze.py da data/motore/crediti.toml, che resta nel
 Questo pacchetto contiene file ricavati dal gioco originale, per uso personale: l'elenco e' in
   PROPRIETARI.txt.
 
-- 688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo: 8 file
+- 688 Attack Sub (1989): font, schermate dei titoli, palette e testi di bordo: 10 file
 - 688 Attack Sub (1989): scenari delle missioni (SCENE*.LZA) convertiti in Lua: 22 file
 - 688 Attack Sub (1989): musica dei titoli (AdLib, Tandy, Covox): 3 file
 - 688 Attack Sub (1989): i sei campioni .T del classico: 6 file
@@ -51,13 +51,15 @@ Motore (bin/melchior688), strumenti della sandbox (bin/serie_sandbox, bin/serie_
 - Fondali, carte d'epoca, carte delle basi, profili del suono, toponimi e traffico dei teatri (73
   file). elaborazione del progetto dai dati di batimetria e oceanografia, che hanno le loro voci
 - Missioni del progetto: libreria, prove della sandbox, esperimenti, video d'apertura, radio e ASW
-  aereo delle missioni originali (145 file). radio/ e asw/ aggiungono alle missioni originali
+  aereo delle missioni originali (146 file). radio/ e asw/ aggiungono alle missioni originali
   contenuti scritti dal progetto; non contengono testi del 1989
 - Obiettivi delle 22 missioni originali e piano del comandante IA della sandbox (23 file). scritti
   dal progetto: riassumono briefing e condizioni di vittoria e citano le etichette degli script; le
   citazioni dei briefing del 1989 sono di poche parole, col riferimento al paragrafo (D2 del
   18/11/2026: nel pacchetto base)
-- Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni (5 file).
+- Traduzione inglese: catalogo dei testi del motore e dei dati (10 file). traduzioni del progetto;
+  l'interfaccia del Classico in inglese (classico.tsv) e' dell'originale
+- Ricette dell'importatore dei file originali: impronte attese, versioni note, traduzioni (6 file).
   impronte SHA-256 dei file attesi e dei file letti (non contengono le opere); le traduzioni
   italiane dei testi del 1989 come patch legata all'impronta dell'inglese della copia del giocatore
   (D1 del 18/11/2026); nessun testo inglese dell'originale

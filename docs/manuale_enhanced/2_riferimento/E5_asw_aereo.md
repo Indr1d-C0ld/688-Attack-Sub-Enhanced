@@ -503,7 +503,7 @@ dell'editor e di prova.
 
 - **Volume 1**, cap. 8 §8.2 (l'ASW aereo: mezzi, come cacciano, che cosa si vede e si sente); cap. 9 §9.2 (il mare
   sulle boe e sul sonar a immersione); cap. 3 per il sonar, cap. 4 per periscopio ed ESM.
-- **La difficoltà** è l'opzione K nella scelta della missione («NEMICI (ASW, CANNONI)»), o `--asw
+- **La difficoltà** è l'opzione K nella scelta della missione («NEMICI: …»), o `--asw
   facile|normale|realistico|minaccia` da riga di comando.
 - **Messaggi di bordo** (fascia 380-389, `missioni/include/missioni/asw_missione.hpp`): 380 aereo ASW in zona (solo
   facile); 381 tonfo in superficie; 382 aereo in sorvolo; 383 sonar a immersione; 384 fumogeno in vista del

@@ -204,7 +204,7 @@ Volume 1, §6.5 (le esche) e §6.2 (i tubi).
 - **Stazione Armi** (F7): i lanciatori d'esche sono tubi «ausiliari» (messaggio 224). Il clic sul tubo arma l'esca in
   20 s (messaggio 15 «Esca acustica pronta al lancio»); L la lancia (messaggio 43); allo spegnimento il 44.
 - **Esche semoventi**: si caricano dalla rastrelliera come un siluro (Ctrl+V sceglie l'arma del tubo), si armano
-  («esca pronta») e si lanciano con L. Partono con la rotta e la quota impostate per il tubo.
+  (messaggio 15, «Esca acustica pronta al lancio.») e si lanciano con L. Partono con la rotta e la quota impostate per il tubo.
 - **Sonar e cuffia**: l'esca semovente lanciata da un tubo fa i transitori del lancio come un siluro (capitolo C8).
 - **Messaggi della testa** del proprio siluro: 264 aggancio (anche su un'esca), 265 contatto perso.
 - **Registro e debriefing**: i lanci di esche del giocatore e dell'IA («lancia un'esca», «lancia un'esca

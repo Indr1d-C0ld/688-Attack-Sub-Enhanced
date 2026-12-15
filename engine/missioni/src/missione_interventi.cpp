@@ -14,6 +14,7 @@
 #include "missioni/missione.hpp"
 #include "nucleo/acustica.hpp"
 #include "nucleo/classi.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/meteo.hpp"
 
 namespace m688 {
@@ -54,7 +55,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "unita_nuova";
         v.testo_it = "Inserisci un'unita'";
         v.testo_en = "Insert a unit";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.vuole_punto = true;
         v.ha_durata = false;
         v.testi = {testo("classe", "classe", "class", {}), testo("parte", "parte", "side", parti),
@@ -68,7 +69,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "togli";
         v.testo_it = "Togli un'unita'";
         v.testo_en = "Remove a unit";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.vuole_unita = true;
         v.ha_durata = false;
         c.push_back(v);
@@ -78,7 +79,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "ordine";
         v.testo_it = "Ordina a un'unita'";
         v.testo_en = "Order a unit";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.vuole_unita = true;
         v.categorie = {"nave", "sottomarino"};
         v.vuole_punto = true;
@@ -93,7 +94,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "cambia_parte";
         v.testo_it = "Cambia parte a un'unita'";
         v.testo_en = "Change a unit's side";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.vuole_unita = true;
         v.categorie = {"nave", "sottomarino"};
         v.ha_durata = false;
@@ -106,7 +107,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "situazione";
         v.testo_it = "Situazione fra due parti";
         v.testo_en = "Situation between two sides";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.ha_durata = false;   // resta finche' un altro intervento (o la partita) non la cambia
         v.testi = {testo("parte_a", "parte", "side", parti), testo("parte_b", "e la parte", "and side", parti),
                    testo("situazione", "situazione", "situation", {"pace", "crisi", "guerra"})};
@@ -117,7 +118,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "roe";
         v.testo_it = "Regole d'ingaggio di una parte";
         v.testo_en = "Rules of engagement of a side";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.ha_durata = false;
         v.testi = {testo("parte", "parte", "side", parti), testo("categoria", "contro", "against", {"sottomarini", "navi", "aerei", "tutte"}),
                    testo("regola", "regola", "rule", {"libere", "trattenute"})};
@@ -128,7 +129,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "allerta";
         v.testo_it = "Allerta della forza di un'unita'";
         v.testo_en = "Alert of a unit's force";
-        v.gruppo = "FORZE";
+        v.gruppo = N_("FORZE");
         v.vuole_unita = true;
         v.ha_durata = false;   // poi sale e scende come sempre
         v.parametri = {par("livello", "livello (A0-A3)", "level (A0-A3)", 0, 3, 1, 2)};
@@ -139,7 +140,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "macchine";
         v.testo_it = "Guasto alle macchine";
         v.testo_en = "Machinery failure";
-        v.gruppo = "GUASTI";
+        v.gruppo = N_("GUASTI");
         v.vuole_unita = true;
         v.categorie = {"nave", "sottomarino"};
         v.parametri = {par("velocita_max_frazione", "velocita' massima (frazione; 0 = ferma)", "maximum speed (fraction; 0 = dead in the water)", 0, 1, 0.05, 0)};
@@ -150,7 +151,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "sensore";
         v.testo_it = "Guasto a un sensore";
         v.testo_en = "Sensor failure";
-        v.gruppo = "GUASTI";
+        v.gruppo = N_("GUASTI");
         v.vuole_unita = true;
         v.testi = {testo("sensore", "sensore", "sensor", {"sonar", "schiera", "radar"})};
         v.parametri = {par("fattore", "portata (frazione; 0 = spento)", "range (fraction; 0 = off)", 0, 1, 0.05, 0)};
@@ -161,7 +162,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "tubi";
         v.testo_it = "Tubi o lanciatori bloccati";
         v.testo_en = "Tubes or launchers jammed";
-        v.gruppo = "GUASTI";
+        v.gruppo = N_("GUASTI");
         v.vuole_unita = true;
         v.parametri = {par("tubi", "tubi bloccati (-1 tutti)", "tubes jammed (-1 all)", -1, 10, 1, -1)};
         c.push_back(v);
@@ -171,7 +172,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "timone";
         v.testo_it = "Timone o piani bloccati";
         v.testo_en = "Rudder or planes jammed";
-        v.gruppo = "GUASTI";
+        v.gruppo = N_("GUASTI");
         v.vuole_unita = true;
         v.categorie = {"nave", "sottomarino"};
         v.parametri = {par("timone_gradi_s", "virata bloccata (gradi/s, + a dritta)", "jammed turn (deg/s, + to starboard)", -3, 3, 0.1, 0, true),
@@ -183,7 +184,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "meteo";
         v.testo_it = "Meteo e mare";
         v.testo_en = "Weather and sea";
-        v.gruppo = "AMBIENTE";
+        v.gruppo = N_("AMBIENTE");
         v.vuole_punto = true;
         v.punto_facoltativo = true;   // col punto e un raggio: nella zona; senza, in tutto il teatro
         v.vuole_raggio = true;
@@ -199,7 +200,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "ora";
         v.testo_it = "Sposta l'ora";
         v.testo_en = "Move the clock";
-        v.gruppo = "AMBIENTE";
+        v.gruppo = N_("AMBIENTE");
         v.ha_durata = false;
         v.parametri = {par("ore", "ore (avanti o indietro)", "hours (forward or back)", -12, 12, 0.5, 6)};
         c.push_back(v);
@@ -211,7 +212,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "strato";
         v.testo_it = "Strato termico";
         v.testo_en = "Thermal layer";
-        v.gruppo = "AMBIENTE";
+        v.gruppo = N_("AMBIENTE");
         v.vuole_punto = true;
         v.punto_facoltativo = true;
         v.vuole_raggio = true;
@@ -226,7 +227,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "ghiaccio_deriva";
         v.testo_it = "Deriva del ghiaccio";
         v.testo_en = "Ice drift";
-        v.gruppo = "AMBIENTE";
+        v.gruppo = N_("AMBIENTE");
         v.parametri = {par("rotta", "verso dove (gradi)", "towards (degrees)", 0, 359, 1, 90),
                        par("velocita_kn", "velocita' (nodi)", "speed (kn)", 0, 3, 0.1, 0.5)};
         c.push_back(v);
@@ -236,7 +237,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "polynya";
         v.testo_it = "Polynya";
         v.testo_en = "Polynya";
-        v.gruppo = "AMBIENTE";
+        v.gruppo = N_("AMBIENTE");
         v.vuole_punto = true;
         v.vuole_raggio = true;
         v.testi = {testo("azione", "si apre o si chiude", "opens or closes", {"apri", "chiudi"})};
@@ -248,7 +249,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "disturbo_radio";
         v.testo_it = "Disturbo della radio di una parte";
         v.testo_en = "Jamming a side's radio";
-        v.gruppo = "COMUNICAZIONI";
+        v.gruppo = N_("COMUNICAZIONI");
         v.vuole_punto = true;
         v.punto_facoltativo = true;   // col punto e un raggio: chi trasmette nella zona; senza, tutta la parte
         v.vuole_raggio = true;
@@ -262,7 +263,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "ordine_falso";
         v.testo_it = "Falso ordine radio a una parte";
         v.testo_en = "False radio order to a side";
-        v.gruppo = "COMUNICAZIONI";
+        v.gruppo = N_("COMUNICAZIONI");
         v.vuole_punto = true;
         v.punto_facoltativo = true;   // per «vai a»
         // il catalogo resta aperto ad altri ordini: chi non conosce l'ordine lo ignora
@@ -276,7 +277,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "incidente";
         v.testo_it = "Incidente provocato";
         v.testo_en = "Staged incident";
-        v.gruppo = "INGANNO";
+        v.gruppo = N_("INGANNO");
         v.vuole_punto = true;
         v.ha_durata = false;
         // lo scoppio senza arma; il siluro «di nessuno» (la parte creduta, se si vuole, e un'unita' bersaglio facoltativa)
@@ -292,7 +293,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "false_flag";
         v.testo_it = "False flag: un attacco con la parte di un altro";
         v.testo_en = "False flag: an attack under another side's colours";
-        v.gruppo = "INGANNO";
+        v.gruppo = N_("INGANNO");
         v.vuole_unita = true;   // chi attacca davvero
         v.categorie = {"nave", "sottomarino"};
         v.ha_durata = false;
@@ -306,7 +307,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "spia";
         v.testo_it = "Una spia: una parte vede il quadro vero dell'altra";
         v.testo_en = "A spy: one side sees the other's true picture";
-        v.gruppo = "INGANNO";
+        v.gruppo = N_("INGANNO");
         v.testi = {testo("parte", "parte che riceve", "receiving side", parti), testo("altra", "di quale parte", "whose picture", parti)};
         c.push_back(v);
     }
@@ -315,7 +316,7 @@ std::vector<VoceCatalogoIntervento> crea_catalogo() {
         v.tipo = "contatto_falso";
         v.testo_it = "Falso contatto acustico";
         v.testo_en = "False acoustic contact";
-        v.gruppo = "INGANNO";
+        v.gruppo = N_("INGANNO");
         v.vuole_punto = true;   // con la durata: poi sparisce; 0 = per sempre
         v.testi = {testo("classe", "classe imitata", "imitated class", {}),
                    testo("parte", "parte creduta", "believed side", parti, true)};

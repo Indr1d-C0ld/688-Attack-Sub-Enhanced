@@ -9,6 +9,7 @@
 #include "grafica/cornici.hpp"
 #include "grafica/medaglioni.hpp"
 #include "grafica/ritratto.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -25,8 +26,8 @@ struct Scheda {
     const char* categoria;
     const char* titolo;
 };
-constexpr Scheda SCHEDE[] = {{"tattico", "TATTICI"}, {"stealth", "STEALTH"},  {"tecnico", "TECNICI"}, {"storico", "STORICI"},
-                             {"carriera", "CARRIERA"}, {"editor", "EDITOR"}, {"nascosto", "NASCOSTI"}};
+constexpr Scheda SCHEDE[] = {{"tattico", N_("TATTICI")}, {"stealth", "STEALTH"},  {"tecnico", N_("TECNICI")}, {"storico", N_("STORICI")},
+                             {"carriera", N_("CARRIERA")}, {"editor", "EDITOR"}, {"nascosto", N_("NASCOSTI")}};
 constexpr int N_SCHEDE = static_cast<int>(std::size(SCHEDE));
 
 std::string maiuscolo(std::string s) { return testo_per_font(std::move(s)); }
@@ -52,7 +53,7 @@ std::string numero(double v) {   // 12 o 12,5
     else std::snprintf(b, sizeof b, "%.1f", v);
     std::string s = b;
     std::replace(s.begin(), s.end(), '.', ',');
-    return s;
+    return decimali(s);   // in inglese il punto
 }
 
 }  // namespace
@@ -132,9 +133,9 @@ void SchermataBacheca::disegna(Tela& t, const Font& f) const {
 void SchermataBacheca::componi(Tela& t, const Font& f) const {
     scrivania(t);
     const Marina m = comandante_ ? comandante_->marina : Marina::usn;
-    const std::string chi = globali_ ? "I RICONOSCIMENTI DEL GIOCATORE, IN TUTTE LE CARRIERE"
-                                     : "I RICONOSCIMENTI DI " + maiuscolo(comandante_->nome);
-    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, "BACHECA DEI RICONOSCIMENTI", chi, m, false);
+    const std::string chi = globali_ ? std::string(tr("I RICONOSCIMENTI DEL GIOCATORE, IN TUTTE LE CARRIERE"))
+                                     : trf("I RICONOSCIMENTI DI {}", maiuscolo(comandante_->nome));
+    intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, tr("BACHECA DEI RICONOSCIMENTI"), chi, m, false);
     const StatoAchievement& s = stato();
     for (int k = 0; k < N_SCHEDE; ++k) {   // le schede, coi presi su quanti
         int presi = 0, tutti = 0;
@@ -143,7 +144,7 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
                 ++tutti;
                 presi += s.livello(d.id) > 0;
             }
-        const std::string testo = std::to_string(k + 1) + " " + SCHEDE[k].titolo + " " + std::to_string(presi) + "/" + std::to_string(tutti);
+        const std::string testo = std::to_string(k + 1) + " " + tr(SCHEDE[k].titolo) + " " + std::to_string(presi) + "/" + std::to_string(tutti);
         pulsante(t, f, {16 + k * 87, 44, 84, 20}, testo, k == scheda_);
     }
     const auto v = voci();
@@ -155,7 +156,7 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
         disegna_medaglione(t, {r.x + 10, r.y, LATO, LATO}, d.icona, livello_medaglione(liv), liv > 0, d.nascosto,
                            TavolozzaMedaglione::cerimonia, d.categoria);
         // il nome sotto, su due righe al piu' (a capo sulle parole)
-        const std::string nome = d.nascosto && !liv ? "?" : maiuscolo(d.nome_it);
+        const std::string nome = d.nascosto && !liv ? "?" : maiuscolo(bil(d.nome_it, d.nome_en));
         std::string righe[2];
         std::size_t k = 0;
         for (std::size_t a = 0; a <= nome.size() && k < 2;) {
@@ -181,13 +182,13 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
         disegna_medaglione(t, {foglio.x + 12, foglio.y + 12, 64, 64}, d.icona, livello_medaglione(liv), liv > 0, d.nascosto,
                            TavolozzaMedaglione::cerimonia, d.categoria);
         const int x = foglio.x + 92, w = foglio.w - 104;
-        f.scrivi(t, x, foglio.y + 12, coperto ? "RICONOSCIMENTO NASCOSTO" : maiuscolo(d.nome_it), INCHIOSTRO, 2);
+        f.scrivi(t, x, foglio.y + 12, coperto ? std::string(tr("RICONOSCIMENTO NASCOSTO")) : maiuscolo(bil(d.nome_it, d.nome_en)), INCHIOSTRO, 2);
         int y = foglio.y + 34;
-        const std::string descr = coperto ? "SI SCOPRE QUANDO LO SI GUADAGNA." : maiuscolo(d.descrizione_it);
+        const std::string descr = coperto ? std::string(tr("SI SCOPRE QUANDO LO SI GUADAGNA.")) : maiuscolo(bil(d.descrizione_it, d.descrizione_en));
         f.scrivi(t, x, y, taglia(f, descr, w), TENUE, 1);
         y += 14;
-        static constexpr const char* LIVELLI[] = {"NON ANCORA PRESO", "BRONZO", "ARGENTO", "ORO"};
-        std::string stato_testo = LIVELLI[std::clamp(liv, 0, 3)];
+        static constexpr const char* LIVELLI[] = {N_("NON ANCORA PRESO"), N_("BRONZO"), N_("ARGENTO"), N_("ORO")};
+        std::string stato_testo = tr(LIVELLI[std::clamp(liv, 0, 3)]);
         if (liv) {
             const auto it = s.p.find(d.id);
             if (it != s.p.end() && !it->second.missione.empty())
@@ -200,13 +201,13 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
             // tre soglie (bronzo, argento, oro) o una sola (oro): la prossima, o l'ultima se e' gia' oro
             const std::size_t k = d.livelli.size() == 3 ? static_cast<std::size_t>(std::min(liv, 2)) : 0;
             const double soglia = d.livelli[k];
-            const std::string av = "AVANZAMENTO " + numero(a) + " SU " + numero(soglia);
+            const std::string av = trf("AVANZAMENTO {} SU {}", numero(a), numero(soglia));
             f.scrivi(t, x, y, av, INCHIOSTRO, 1);
         }
     }
     // il piede comune della cerimonia (scelta dell'utente del 29/10/2026): il tasto G c'e' sempre, spento senza un comandante
-    piede_cerimonia(t, f, PIEDE_Y, "1-7 O TAB LE SCHEDE, LE FRECCE IL MEDAGLIONE",
-                    {{"ESC  INDIETRO"}, {globali_ ? "G  COMANDANTE" : "G  GIOCATORE", comandante_.has_value()}, {"TAB  SCHEDA"}}, -1);
+    piede_cerimonia(t, f, PIEDE_Y, tr("1-7 O TAB LE SCHEDE, LE FRECCE IL MEDAGLIONE"),
+                    {{tr("ESC  INDIETRO")}, {globali_ ? tr("G  COMANDANTE") : tr("G  GIOCATORE"), comandante_.has_value()}, {tr("TAB  SCHEDA")}}, -1);
 }
 
 }  // namespace m688

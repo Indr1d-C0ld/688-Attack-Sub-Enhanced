@@ -139,7 +139,8 @@ Il percorso di una partita dell'Enhanced è questo.
    accelera la scrittura. Tab chiude gli ordini e scopre la carta del teatro, con la «P» della partenza; chiusi gli
    ordini, le frecce o il trascinamento spostano la carta, I e O o la rotella fanno lo zoom. I livelli d'informazione (1-8, o clic sulla riga; 9
    tutti o nessuno) sono spie verdi: quelli che la missione non ha restano spenti e scritti scuri. La scheda a
-   destra dice battello, teatro e finestra radio, le regole d'ingaggio, il meteo previsto e il codice della partita.
+   destra dice battello, teatro e finestra radio, le regole d'ingaggio, il meteo previsto e, se resta posto, il codice della partita
+   (che c'è comunque in fondo al foglio dell'esito, nel debriefing).
    Esc rifiuta la missione e torna alla scelta della missione; i tre tasti del piede funzionano anche col clic.
 4. **Sala siluri** (F7 dal briefing). Il carico: cosa prendere dal deposito e cosa avere nei tubi alla partenza
    (cap. 6).

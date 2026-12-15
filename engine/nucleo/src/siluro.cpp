@@ -1,4 +1,5 @@
 #include "nucleo/siluro.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -131,14 +132,14 @@ const DatiEsca& dati_adc_mk2() {
 
 const char* nome_fase(FaseSiluro f) {
     switch (f) {
-        case FaseSiluro::corsa: return "corsa";
-        case FaseSiluro::ricerca: return "ricerca";
-        case FaseSiluro::verifica: return "verifica";
-        case FaseSiluro::inseguimento: return "inseguimento";
-        case FaseSiluro::riacquisizione: return "riacquisizione";
-        case FaseSiluro::spento: return "spento";
-        case FaseSiluro::esaurito: return "esaurito";
-        case FaseSiluro::esploso: return "esploso";
+        case FaseSiluro::corsa: return N_("corsa");
+        case FaseSiluro::ricerca: return N_("ricerca");
+        case FaseSiluro::verifica: return N_("verifica");
+        case FaseSiluro::inseguimento: return N_("inseguimento");
+        case FaseSiluro::riacquisizione: return N_("riacquisizione");
+        case FaseSiluro::spento: return N_("spento");
+        case FaseSiluro::esaurito: return N_("esaurito");
+        case FaseSiluro::esploso: return N_("esploso");
     }
     return "?";
 }

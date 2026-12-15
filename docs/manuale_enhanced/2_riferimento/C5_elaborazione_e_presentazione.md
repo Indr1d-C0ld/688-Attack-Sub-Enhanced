@@ -468,7 +468,7 @@ STIMA di gioco: nessuna fonte aperta descrive le esche acustiche semoventi del 1
 | Cascata, normalizzatore, integrazione, scale dei tempi | dossier 09 §2-§4 | media |
 | Verniero, 0,01-0,02 Hz | dossier 09 §2.2 | media |
 | Scala NATO NONSUB-CERTSUB | dossier 09 §2.9 | alta (i nomi); **STIMA** le soglie (0,8 e 5 righe, 0,55 e 3) |
-| Soglie del nome di ANALIZZA (3 righe, 2 della voce, 60%) e passo dalle due voci | misure del 07/11/2026 (§7) | **STIMA DI GIOCO** |
+| Soglie del nome di ANALIZZA (3 righe, 2 della voce, 60%) e passo dalle due voci | regola P1 del 07/11/2026 per le soglie; misure del 19/11/2026 (§7) per il passo | **STIMA DI GIOCO** |
 | Confronto per rapporti, tolleranze | dossier 09 §3.4-3.5 | **STIMA** |
 | Profili del sonarista | dossier 09 §3.9 (passo 2 di 30-45 s, §2.9) | **STIMA DI GIOCO** |
 | Livello del sonarista dell'IA dall'avversario | scelta di gioco (nota condivisa della fase 2) | — |

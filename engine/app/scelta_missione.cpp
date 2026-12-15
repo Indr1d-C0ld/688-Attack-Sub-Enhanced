@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <map>
 #include <regex>
 #include <set>
 
@@ -18,6 +19,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/tema_stazioni.hpp"
 #include "museo.hpp"
+#include "nucleo/lingua.hpp"
 #include "stazione_radio.hpp"
 
 namespace m688 {
@@ -41,6 +43,20 @@ bool nel_piede(int y) { return y >= PIEDE_TASTI_Y && y < PIEDE_TASTI_Y + PIEDE_T
 std::string maiuscolo(std::string s) {
     for (auto& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
+}
+
+// il teatro come lo vede il giocatore: l'id dei dati in maiuscolo, in inglese col nome inglese (contesto «teatro»)
+std::string teatro_mostrato(const std::string& id) { return maiuscolo(trc("teatro", id)); }
+
+// il tipo della rapida come lo vede il giocatore (nome_tipo_rapida da' la chiave dei dati, in minuscolo)
+std::string tipo_rapida_mostrato(TipoRapida t) {
+    static const std::map<std::string, const char*> NOMI{{"pattuglia", N_("PATTUGLIA")},       {"caccia", N_("CACCIA")},
+                                                         {"antinave", N_("ANTINAVE")},         {"scorta", N_("SCORTA")},
+                                                         {"ricognizione", N_("RICOGNIZIONE")}, {"minamento", N_("MINAMENTO")},
+                                                         {"inserimento", N_("INSERIMENTO")}};
+    const std::string k = nome_tipo_rapida(t);
+    const auto i = NOMI.find(k);
+    return i == NOMI.end() ? maiuscolo(k) : std::string(tr(i->second));
 }
 
 void cornice(Tela& t, int x, int y, int w, int h, std::uint8_t col) {
@@ -96,7 +112,7 @@ const MissioneRapida* SchermataScelta::anteprima() const {
             anteprima_ = genera_missione_rapida(rapida_, dati_);
         } catch (const std::exception& e) {
             const ParametriRapida r = risolvi(rapida_, dati_);
-            errore_ = !compatibile(r.teatro, r.tipo, r.alfa, dati_) ? "TIPO NON POSSIBILE IN QUESTO TEATRO CON QUESTA PARTE"
+            errore_ = !compatibile(r.teatro, r.tipo, r.alfa, dati_) ? tr("TIPO NON POSSIBILE IN QUESTO TEATRO CON QUESTA PARTE")
                                                                    : testo_per_font(e.what());
         }
     }
@@ -120,7 +136,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_codice(const Comandi& c, b
     if (const auto p = leggi_codice(codice_)) {
         rapida_ = *p;
         scheda_ = 2;
-        avviso_ = "CODICE LETTO: LA MISSIONE E' QUELLA DEL CODICE";
+        avviso_ = tr("CODICE LETTO: LA MISSIONE E' QUELLA DEL CODICE");
         return std::nullopt;
     }
     std::optional<RegolazioniSandbox> del_vetrino;   // un codice sandbox: la sua base e le regolazioni
@@ -128,7 +144,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_codice(const Comandi& c, b
     if (!k)
         if (const auto ks = leggi_codice_sandbox(codice_)) k = ks->partita, del_vetrino = ks->regolazioni;
     if (!k) {
-        avviso_ = "CODICE NON VALIDO";
+        avviso_ = tr("CODICE NON VALIDO");
         return std::nullopt;
     }
     std::vector<std::filesystem::path> cartelle;
@@ -138,7 +154,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_codice(const Comandi& c, b
     cartelle.push_back(cartella_missioni_importate());
     const auto m = trova_missione(k->impronta, cartelle);
     if (!m) {
-        avviso_ = "MISSIONE DEL CODICE NON TROVATA, O CAMBIATA DA ALLORA";
+        avviso_ = tr("MISSIONE DEL CODICE NON TROVATA, O CAMBIATA DA ALLORA");
         return std::nullopt;
     }
     opzioni_.anni_89 = k->anni_89;
@@ -164,7 +180,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_codice(const Comandi& c, b
     const std::string testo{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     auto sc = leggi_scenario(testo);
     if (!sc) {
-        avviso_ = "MISSIONE ILLEGGIBILE: " + m->file.filename().string();
+        avviso_ = tr("MISSIONE ILLEGGIBILE: ") + m->file.filename().string();
         return std::nullopt;
     }
     s.cartella_scenario = m->file.parent_path().string();
@@ -280,7 +296,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi(const Comandi& ingresso, b
             else if (z.tasto == "W") c.punto = true;
             else if (z.tasto == "K") c.cancella_punto = true;
             else if (z.tasto == "S") c.siluro = true;
-            else c.lettere.push_back(z.tasto[0]);   // D, N, M, A
+            else c.lettere.push_back(z.tasto[0]);   // D, N, M, A, L
         }
     // O, o il clic sul primo tasto in alto: classico o Enhanced
     bool cambia_modo = std::find(c.lettere.begin(), c.lettere.end(), 'O') != c.lettere.end();
@@ -291,6 +307,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi(const Comandi& ingresso, b
         vetrino_ = false;
         if (std::find(c.lettere.begin(), c.lettere.end(), 'M') != c.lettere.end()) musica_ = (musica_ + 1) % 6;
         if (std::find(c.lettere.begin(), c.lettere.end(), 'A') != c.lettere.end()) video_ = (video_ + 1) % 3;
+        if (std::find(c.lettere.begin(), c.lettere.end(), 'L') != c.lettere.end()) imposta_lingua(inglese() ? Lingua::it : Lingua::en);
         if (c.enciclopedia) museo_ = true;
         return comandi_originali(c, esci);
     }
@@ -325,6 +342,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi(const Comandi& ingresso, b
         else opzioni_.navigazione_realistica = opzioni_.gps = false;
     }
     if (std::find(c.lettere.begin(), c.lettere.end(), 'A') != c.lettere.end()) video_ = (video_ + 1) % 3;   // A: il video d'apertura
+    if (std::find(c.lettere.begin(), c.lettere.end(), 'L') != c.lettere.end()) imposta_lingua(inglese() ? Lingua::it : Lingua::en);   // L: la lingua
     if (c.enciclopedia) museo_ = true;                                      // F1
     if (c.cerca) albo_ = true;                                              // C
     if (scheda_ == 2) return comandi_rapida(c, esci);
@@ -375,20 +393,20 @@ void SchermataScelta::palette(Palette& p) const {
 void SchermataScelta::disegna(Tela& t, const Font& f) const {
     namespace la = lamiera;
     la::lamiera(t, {0, 0, LARGHEZZA_TELA, ALTEZZA_TELA}, 7);
-    la::targa(t, f, LARGHEZZA_TELA / 2, 6, "SCELTA DELLA MISSIONE");
+    la::targa(t, f, LARGHEZZA_TELA / 2, 6, tr("SCELTA DELLA MISSIONE"));
     // i due comandi su una targhetta di vetro: sulla lamiera il rosso ha poca luce e la diagonale della N spariva («1ORD»)
     const auto comando = [&](int x, const char* nome, std::uint8_t colore) {
         la::vetro(t, {x - 4, 7, f.larghezza(nome, 1) + 8, 14});
         f.scrivi(t, x, 10, nome, colore, 1);
     };
     comando(14, "COMSUBLANT", colori::GIALLO);
-    comando(LARGHEZZA_TELA - 14 - f.larghezza("FLOTTA DEL NORD", 1), "FLOTTA DEL NORD", ROSSO_CHIARO);
+    comando(LARGHEZZA_TELA - 14 - f.larghezza(tr("FLOTTA DEL NORD"), 1), tr("FLOTTA DEL NORD"), ROSSO_CHIARO);
     // il modo di gioco, sempre in vista, poi le tre schede come tasti a spia; nel classico solo le originali
-    static constexpr const char* SCHEDE[] = {"", "MISSIONI ORIGINALI", "MISSIONE RAPIDA", "EDITOR"};
-    la::tasto(t, {8, SCHEDE_Y, SCHEDA_TAB_W, 18}, classico_ ? "O  MODO: CLASSICO" : "O  MODO: ENHANCED", classico_ ? ColoreLampada::ambra : ColoreLampada::verde,
+    static constexpr const char* SCHEDE[] = {"", N_("MISSIONI ORIGINALI"), N_("MISSIONE RAPIDA"), N_("EDITOR")};
+    la::tasto(t, {8, SCHEDE_Y, SCHEDA_TAB_W, 18}, classico_ ? tr("O  MODO: CLASSICO") : tr("O  MODO: ENHANCED"), classico_ ? ColoreLampada::ambra : ColoreLampada::verde,
               la::Stato::evidenziato, false, f);
     for (int k = 1; k < 4; ++k)
-        la::tasto(t, {8 + k * SCHEDA_TAB_PASSO, SCHEDE_Y, SCHEDA_TAB_W, 18}, SCHEDE[k], ColoreLampada::ambra,
+        la::tasto(t, {8 + k * SCHEDA_TAB_PASSO, SCHEDE_Y, SCHEDA_TAB_W, 18}, tr(SCHEDE[k]), ColoreLampada::ambra,
                   k == scheda_ ? la::Stato::evidenziato : classico_ ? la::Stato::disabilitato : la::Stato::normale, false, f);
     la::pannello(t, {LISTA_X, PANNELLO_Y, LISTA_W, PANNELLO_H}, 8);
     la::pannello(t, {SCHEDA_X, PANNELLO_Y, SCHEDA_W, PANNELLO_H}, 8);
@@ -400,7 +418,7 @@ void SchermataScelta::disegna(Tela& t, const Font& f) const {
         return;
     }
     // l'elenco con le spie 688 e Alfa
-    la::secondaria(t, f, LISTA_X + 14, PANNELLO_Y + 8, "N. MISSIONE");
+    la::secondaria(t, f, LISTA_X + 14, PANNELLO_Y + 8, tr("N. MISSIONE"));
     la::incisa(t, f, COL_688 + 4, PANNELLO_Y + 8, "688", colori::BIANCO, colori::BLU);
     la::incisa(t, f, COL_ALFA, PANNELLO_Y + 8, "ALFA", colori::BIANCO, colori::ROSSO);
     for (std::size_t i = 0; i < numeri_.size(); ++i) {
@@ -414,9 +432,9 @@ void SchermataScelta::disegna(Tela& t, const Font& f) const {
         const std::uint8_t testo = scelta ? colori::GIALLO : colori::BIANCO;
         la::incisa(t, f, LISTA_X + 20, y + 2, std::to_string(numero % 10) + ".", testo);
         if (qualsiasi) {
-            la::incisa(t, f, LISTA_X + 40, y + 2, maiuscolo(qualsiasi->titolo_it), testo);
-            if (scelta) f.scrivi(t, LISTA_X + 40, y + 13, maiuscolo(qualsiasi->teatro), colori::GRIGIO, 1);
-            else la::secondaria(t, f, LISTA_X + 40, y + 13, maiuscolo(qualsiasi->teatro));
+            la::incisa(t, f, LISTA_X + 40, y + 2, maiuscolo(bil(qualsiasi->titolo_it, qualsiasi->titolo_en)), testo);
+            if (scelta) f.scrivi(t, LISTA_X + 40, y + 13, teatro_mostrato(qualsiasi->teatro), colori::GRIGIO, 1);
+            else la::secondaria(t, f, LISTA_X + 40, y + 13, teatro_mostrato(qualsiasi->teatro));
         }
         for (const bool alfa : {false, true}) {
             const bool c_e = voce(numero, alfa) != nullptr, sua = scelta && alfa == alfa_;
@@ -431,18 +449,18 @@ void SchermataScelta::disegna(Tela& t, const Font& f) const {
         if (x.id == opzioni_.missione) m = &x;
     const int X = SCHEDA_X + 12;
     int y = PANNELLO_Y + 8;
-    la::secondaria(t, f, X, y, "MISSIONE SCELTA");
+    la::secondaria(t, f, X, y, tr("MISSIONE SCELTA"));
     y += 16;
     if (m) {
-        la::incisa(t, f, X, y, maiuscolo(m->titolo_it), colori::GIALLO);
+        la::incisa(t, f, X, y, maiuscolo(bil(m->titolo_it, m->titolo_en)), colori::GIALLO);
         y += 12;
-        if (maiuscolo(m->titolo_en) != maiuscolo(m->titolo_it)) {   // il titolo dell'originale, se la traduzione cambia
+        if (!inglese() && maiuscolo(m->titolo_en) != maiuscolo(m->titolo_it)) {   // il titolo dell'originale, se la traduzione cambia
             la::secondaria(t, f, X, y, "(" + m->titolo_en + ")");
             y += 11;
         }
-        la::secondaria(t, f, X, y, m->lato == "urss" ? "VMF - ALFA (PROGETTO 705)" : "US NAVY - LOS ANGELES (SSN-688)");
+        la::secondaria(t, f, X, y, m->lato == "urss" ? tr("VMF - ALFA (PROGETTO 705)") : "US NAVY - LOS ANGELES (SSN-688)");
         y += 10;
-        la::secondaria(t, f, X, y, "TEATRO: " + maiuscolo(m->teatro) + "   1989");
+        la::secondaria(t, f, X, y, tr("TEATRO: ") + teatro_mostrato(m->teatro) + "   1989");
         y += 12;
         // anteprima del teatro sul vetro: il fondale intero a fasce
         const int ax = SCHEDA_X + 7, ay = y, aw = SCHEDA_W - 14, ah = 104;
@@ -458,24 +476,24 @@ void SchermataScelta::disegna(Tela& t, const Font& f) const {
         y += ah + 8;
     }
     disegna_opzioni(t, f, y, true);
-    if (classico_) disegna_piede(t, f, "F1 MUSEO   O MODO ENHANCED: CARRIERA, BRIEFING, MISSIONI RAPIDE", "R  SCHEDA SUCCESSIVA", "INVIO  IN MARE");
-    else disegna_piede(t, f, "F1 MUSEO   P CODICE   V VETRINO   C ALBO DEI COMANDANTI   R SCHEDA SUCCESSIVA", "R  SCHEDA SUCCESSIVA",
-                       "INVIO  AL BRIEFING");
+    if (classico_) disegna_piede(t, f, tr("F1 MUSEO   O MODO ENHANCED: CARRIERA, BRIEFING, MISSIONI RAPIDE"), tr("R  SCHEDA SUCCESSIVA"), tr("INVIO  IN MARE"));
+    else disegna_piede(t, f, tr("F1 MUSEO   P CODICE   V VETRINO   C ALBO DEI COMANDANTI   R SCHEDA SUCCESSIVA"), tr("R  SCHEDA SUCCESSIVA"),
+                       tr("INVIO  AL BRIEFING"));
 }
 
 void SchermataScelta::disegna_piede(Tela& t, const Font& f, const char* aiuto, const char* centro, const char* avanti) const {
     lamiera::piede(t, f, PIEDE_Y, aiuto,
-                   {{"ESC  ESCI", ColoreLampada::rossa},
+                   {{tr("ESC  ESCI"), ColoreLampada::rossa},
                     {centro, ColoreLampada::ambra, classico_ ? lamiera::Stato::disabilitato : lamiera::Stato::normale},
                     {avanti, ColoreLampada::verde}}, 2);
     // il codice in scrittura e l'ultimo avviso al posto della riga d'aiuto, coi loro colori
     std::string riga;
     std::uint8_t colore = colori::GIALLO;
     if (scrive_codice_) {
-        riga = "CODICE: " + codice_ + "_";
+        riga = tr("CODICE: ") + codice_ + "_";
     } else if (!avviso_.empty()) {
         riga = avviso_;
-        if (avviso_.rfind("CODICE LETTO", 0) != 0) colore = ROSSO_CHIARO;
+        if (avviso_ != tr("CODICE LETTO: LA MISSIONE E' QUELLA DEL CODICE")) colore = ROSSO_CHIARO;
     }
     if (riga.empty()) return;
     t.rettangolo_pieno(8, PIEDE_Y, 624, 13, colori::NERO);
@@ -485,33 +503,34 @@ void SchermataScelta::disegna_piede(Tela& t, const Font& f, const char* aiuto, c
 // Le opzioni della partita in fondo alla scheda, uguali per originali e rapide (il meteo della rapida e' fra i suoi
 // parametri), con chi va in mare. Sulla lamiera (le originali) col tasto della tastiera accanto, sul vetro come testo
 void SchermataScelta::disegna_opzioni(Tela& t, const Font& f, int y, bool su_lamiera) const {
-    static constexpr const char* ASW[] = {"FACILE", "NORMALE", "REALISTICO", "MINACCIA PERCEPITA"};
-    static constexpr const char* SONARISTA[] = {"NESSUNO", "RECLUTA", "MEDIO", "ESPERTO"};
+    static constexpr const char* ASW[] = {N_("FACILE"), N_("NORMALE"), N_("REALISTICO"), N_("MINACCIA PERCEPITA")};
+    static constexpr const char* SONARISTA[] = {N_("NESSUNO"), N_("RECLUTA"), N_("MEDIO"), N_("ESPERTO")};
     // M (roadmap 38): FM o MT-32 suonano il tema del menu dell'Enhanced, le tre del 1989 i titoli di Hubbard
-    static constexpr const char* MUSICA[] = {"FM", "MT-32", "1989 ADLIB", "1989 TANDY", "1989 COVOX", "SPENTA"};
+    static constexpr const char* MUSICA[] = {"FM", "MT-32", "1989 ADLIB", "1989 TANDY", "1989 COVOX", N_("SPENTA")};
     std::vector<std::pair<const char*, std::string>> voci;
     if (!classico_) {
     voci = {
-        {"TAB", std::string("STAZIONI: ") + (opzioni_.anni_89 ? "1989" : "MODERNE")},
-        {"D", std::string("CARTA: ") + (opzioni_.carta_epoca ? "D'EPOCA" : "FONDALE VERO")},
+        {"TAB", tr("STAZIONI: ") + std::string(opzioni_.anni_89 ? "1989" : tr("MODERNE"))},
+        {"D", tr("CARTA: ") + std::string(opzioni_.carta_epoca ? tr("D'EPOCA") : tr("FONDALE VERO"))},
     };
-    if (scheda_ == 1) voci.push_back({"W", std::string("METEO: ") + (opzioni_.meteo_realistico ? "DEL TEATRO" : "MARE 3, SERENO")});
+    if (scheda_ == 1) voci.push_back({"W", tr("METEO: ") + std::string(opzioni_.meteo_realistico ? tr("DEL TEATRO") : tr("MARE 3, SERENO"))});
     // la stessa difficolta' per l'ASW aereo e per l'artiglieria delle navi (docs/16 §9.9)
-    voci.push_back({"K", std::string("NEMICI: ") + ASW[std::clamp(opzioni_.asw, 0, 3)]});
-    voci.push_back({"S", std::string("SONARISTA: ") + SONARISTA[std::clamp(opzioni_.sonarista, 0, 3)]});
-    voci.push_back({"N", std::string("NAVIGAZIONE: ") + (!opzioni_.navigazione_realistica ? "PERFETTA" : opzioni_.gps ? "REALISTICA, GPS 1990+" : "REALISTICA")});
+    voci.push_back({"K", tr("NEMICI: ") + std::string(tr(ASW[std::clamp(opzioni_.asw, 0, 3)]))});
+    voci.push_back({"S", tr("SONARISTA: ") + std::string(tr(SONARISTA[std::clamp(opzioni_.sonarista, 0, 3)]))});
+    voci.push_back({"N", tr("NAVIGAZIONE: ") + std::string(!opzioni_.navigazione_realistica ? tr("PERFETTA") : opzioni_.gps ? tr("REALISTICA, GPS 1990+") : tr("REALISTICA"))});
     }
-    voci.push_back({"M", std::string("MUSICA: ") + MUSICA[std::clamp(musica_, 0, 5)]});
-    static constexpr const char* VIDEO[] = {"SEMPRE", "LA PRIMA VOLTA", "MAI"};
-    voci.push_back({"A", std::string("VIDEO D'APERTURA: ") + VIDEO[std::clamp(video_, 0, 2)]});
+    voci.push_back({"M", tr("MUSICA: ") + std::string(tr(MUSICA[std::clamp(musica_, 0, 5)]))});
+    static constexpr const char* VIDEO[] = {N_("SEMPRE"), N_("LA PRIMA VOLTA"), N_("MAI")};
+    voci.push_back({"A", tr("VIDEO D'APERTURA: ") + std::string(tr(VIDEO[std::clamp(video_, 0, 2)]))});
+    voci.push_back({"L", std::string("LINGUA/LANGUAGE: ") + (inglese() ? "ENGLISH" : "ITALIANO")});
     const bool alfa = scheda_ == 2 ? (anteprima_ ? anteprima_->parametri.alfa : rapida_.alfa) : alfa_;
     const std::string& in_carica = alfa ? comandante_vmf_ : comandante_usn_;
-    const std::string in_mare = classico_ ? std::string("IL GIOCO DEL 1989: NIENTE BRIEFING")
-                                          : "IN MARE: " + (in_carica.empty() ? std::string("UN COMANDANTE NUOVO") : in_carica);
+    const std::string in_mare = classico_ ? std::string(tr("IL GIOCO DEL 1989: NIENTE BRIEFING"))
+                                          : tr("IN MARE: ") + (in_carica.empty() ? std::string(tr("UN COMANDANTE NUOVO")) : in_carica);
     const int X = SCHEDA_X + 12;
     zone_opzioni_.clear();
     if (su_lamiera) {
-        lamiera::secondaria(t, f, X, y, "OPZIONI: CLIC O TASTO");
+        lamiera::secondaria(t, f, X, y, tr("OPZIONI: CLIC O TASTO"));
         y += 14;
         for (const auto& [tasto, testo] : voci) {
             zone_opzioni_.push_back({{X, y, SCHEDA_W - 16, 15}, tasto});
@@ -522,7 +541,7 @@ void SchermataScelta::disegna_opzioni(Tela& t, const Font& f, int y, bool su_lam
         lamiera::incisa(t, f, X, y + 2, in_mare, classico_ || in_carica.empty() ? colori::BIANCO : colori::GIALLO);
         return;
     }
-    f.scrivi(t, SCHEDA_X + 8, y, "OPZIONI: CLIC O TASTO", colori::CIANO_CHIARO, 1);
+    f.scrivi(t, SCHEDA_X + 8, y, tr("OPZIONI: CLIC O TASTO"), colori::CIANO_CHIARO, 1);
     y += 12;
     for (const auto& [tasto, testo] : voci) {   // il tasto e il testo in due colonne
         zone_opzioni_.push_back({{SCHEDA_X + 6, y - 1, SCHEDA_W - 12, 11}, tasto});
@@ -555,22 +574,22 @@ void SchermataScelta::ricarica_scenari() {
 // scenario (pacchetto_missione)
 void SchermataScelta::importa() {
     esiti_import_.clear();
+    importate_ok_.clear();
     std::error_code ec;
     std::filesystem::create_directories(cartella_da_importare(), ec);
     try {
         for (const auto& e : importa_cartella(cartella_da_importare(), cartella_missioni_importate(), carica_dati_scenario(dati_), dati_)) {
-            const bool a_mano = std::any_of(e.problemi.begin(), e.problemi.end(), [](const std::string& p) {
-                return p.find("codice del pacchetto") != std::string::npos;
-            });
-            std::string r = std::string(!e.importato ? "RIFIUTATA: " : a_mano ? "IMPORTATA, MODIFICATA A MANO: " : "IMPORTATA: ") + e.sorgente;
+            const bool a_mano = e.modificato_a_mano;   // prima si cercava il testo del problema, che ora e' tradotto
+            std::string r = std::string(!e.importato ? tr("RIFIUTATA: ") : a_mano ? tr("IMPORTATA, MODIFICATA A MANO: ") : tr("IMPORTATA: ")) + e.sorgente;
+            if (e.importato) importate_ok_.insert(esiti_import_.size());
             if (e.importato && !e.titolo.empty()) r += " (" + e.titolo + ")";
             for (const auto& p : e.problemi) r += ". " + p;
             esiti_import_.push_back(testo_per_font(r));
         }
     } catch (const std::exception& e) {
-        esiti_import_.push_back(testo_per_font(std::string("IMPORTAZIONE NON RIUSCITA: ") + e.what()));
+        esiti_import_.push_back(testo_per_font(tr("IMPORTAZIONE NON RIUSCITA: ") + std::string(e.what())));
     }
-    if (esiti_import_.empty()) esiti_import_.push_back("NESSUN PACCHETTO DA IMPORTARE. I FILE .M688M RICEVUTI VANNO IN " + cartella_da_importare().string());
+    if (esiti_import_.empty()) esiti_import_.push_back(tr("NESSUN PACCHETTO DA IMPORTARE. I FILE .M688M RICEVUTI VANNO IN ") + cartella_da_importare().string());
     ricarica_scenari();
 }
 
@@ -586,7 +605,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_editor(const Comandi& c, b
         const std::string testo{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
         auto sc = leggi_scenario(testo);
         if (!sc) {
-            avviso_ = "MISSIONE ILLEGGIBILE: " + p.file.filename().string();
+            avviso_ = tr("MISSIONE ILLEGGIBILE: ") + p.file.filename().string();
             return std::nullopt;
         }
         SceltaPartita s = opzioni_;
@@ -613,7 +632,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_editor(const Comandi& c, b
             s.sandbox = vetrino_;
             return s;
         }
-        avviso_ = "MISSIONE ILLEGGIBILE: " + v.file.filename().string();
+        avviso_ = tr("MISSIONE ILLEGGIBILE: ") + v.file.filename().string();
         return std::nullopt;
     }
     const int n = static_cast<int>(scenari_.size()) + prima_scenario();
@@ -642,7 +661,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_editor(const Comandi& c, b
                                                    !opzioni_.navigazione_realistica) {
             opzioni_.navigazione_realistica = true;
             opzioni_.gps = false;
-            avviso_ = "QUESTA MISSIONE PROPONE LA NAVIGAZIONE REALISTICA (N PER CAMBIARE)";
+            avviso_ = tr("QUESTA MISSIONE PROPONE LA NAVIGAZIONE REALISTICA (N PER CAMBIARE)");
         }
     }
     if (!apri) return std::nullopt;
@@ -663,7 +682,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_editor(const Comandi& c, b
         const std::string testo{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
         scenario_editor_ = leggi_scenario(testo);
         if (!scenario_editor_) {
-            avviso_ = "MISSIONE ILLEGGIBILE: " + v.file.filename().string();
+            avviso_ = tr("MISSIONE ILLEGGIBILE: ") + v.file.filename().string();
             return std::nullopt;
         }
     }
@@ -674,7 +693,7 @@ std::optional<SceltaPartita> SchermataScelta::comandi_editor(const Comandi& c, b
 void SchermataScelta::disegna_editor(Tela& t, const Font& f) const {
     const auto oro = static_cast<std::uint8_t>(colori::GIALLO), grigio = static_cast<std::uint8_t>(colori::GRIGIO),
                bianco = static_cast<std::uint8_t>(colori::BIANCO);
-    f.scrivi(t, LISTA_X + 10, LISTA_Y - 10, "LIBRERIA E MISSIONI DELL'EDITOR", colori::CIANO_CHIARO, 1);
+    f.scrivi(t, LISTA_X + 10, LISTA_Y - 10, tr("LIBRERIA E MISSIONI DELL'EDITOR"), colori::CIANO_CHIARO, 1);
     const int n = static_cast<int>(scenari_.size()) + prima_scenario(), visibili = (PIEDE_Y - 20 - LISTA_Y) / RIGA_RAPIDA;
     const int primo = std::clamp(riga_editor_ - visibili / 2, 0, std::max(0, n - visibili));
     for (int i = primo; i < n && i < primo + visibili; ++i) {
@@ -682,14 +701,14 @@ void SchermataScelta::disegna_editor(Tela& t, const Font& f) const {
         const bool qui = i == riga_editor_;
         if (qui) t.rettangolo_pieno(LISTA_X + 6, y, LISTA_W - 12, RIGA_RAPIDA - 4, colori::GRIGIO_SCURO);
         if (i == 0) {
-            f.scrivi(t, LISTA_X + 8, y + 7, "+ NUOVA MISSIONE", qui ? oro : bianco, 1);
+            f.scrivi(t, LISTA_X + 8, y + 7, tr("+ NUOVA MISSIONE"), qui ? oro : bianco, 1);
             continue;
         }
         if (i == 1) {
-            std::string o = "+ DA UNA ORIGINALE: ";
+            std::string o = tr("+ DA UNA ORIGINALE: ");
             if (!missioni_.empty()) {
                 const auto& m = missioni_[static_cast<std::size_t>(originale_)];
-                o += m.id + " " + maiuscolo(m.titolo_it);
+                o += m.id + " " + maiuscolo(bil(m.titolo_it, m.titolo_en));
             }
             if (qui) o = "< " + o + " >";
             while (f.larghezza(o, 1) > LISTA_W - 16 && o.size() > 3) o.pop_back();
@@ -700,36 +719,36 @@ void SchermataScelta::disegna_editor(Tela& t, const Font& f) const {
             std::string titolo = "V " + maiuscolo(testo_per_font(vetrini_[static_cast<std::size_t>(i - 2)].titolo));
             while (f.larghezza(titolo, 1) > 250 && titolo.size() > 3) titolo.pop_back();
             f.scrivi(t, LISTA_X + 8, y + 7, titolo, qui ? oro : bianco, 1);
-            f.scrivi(t, LISTA_X + 270, y + 7, "VETRINO DELL'IA", colori::VERDE_CHIARO, 1);
+            f.scrivi(t, LISTA_X + 270, y + 7, tr("VETRINO DELL'IA"), colori::VERDE_CHIARO, 1);
             continue;
         }
         const auto& v = scenari_[static_cast<std::size_t>(i - prima_scenario())];
-        std::string titolo = testo_per_font(v.titolo[0].empty() ? v.id : v.titolo[0]);
+        std::string titolo = testo_per_font(v.titolo[0].empty() ? v.id : bil(v.titolo[0], v.titolo[1]));
         while (f.larghezza(titolo, 1) > 250 && titolo.size() > 3) titolo.pop_back();
         f.scrivi(t, LISTA_X + 8, y + 7, titolo, qui ? oro : bianco, 1);
         const std::size_t k = static_cast<std::size_t>(i - prima_scenario());
-        f.scrivi(t, LISTA_X + 270, y + 7, maiuscolo(v.teatro) + (v.alfa ? "  ALFA" : "  688") + (importate_[k] ? "  IMP." : libreria_[k] ? "  LIB." : ""),
+        f.scrivi(t, LISTA_X + 270, y + 7, teatro_mostrato(v.teatro) + (v.alfa ? "  ALFA" : "  688") + (importate_[k] ? "  IMP." : libreria_[k] ? "  LIB." : ""),
                  grigio, 1);
     }
     int y = 64;
     const int larghezza = SCHEDA_W - 16;
     std::string testo;
     if (riga_editor_ == 0) {
-        testo = "UNA MISSIONE NUOVA: IL 688 NELLE FAER OER, DA COMPORRE CON UNITA', ROTTE, ZONE, OBIETTIVI, REGOLE E BRIEFING. "
-                "PER PARTIRE DA UNA RAPIDA: E DALLA SCHEDA MISSIONE RAPIDA.";
+        testo = tr("UNA MISSIONE NUOVA: IL 688 NELLE FAER OER, DA COMPORRE CON UNITA', ROTTE, ZONE, OBIETTIVI, REGOLE E BRIEFING. "
+                   "PER PARTIRE DA UNA RAPIDA: E DALLA SCHEDA MISSIONE RAPIDA.");
     } else if (riga_editor_ == 1) {
-        testo = "DA UNA MISSIONE ORIGINALE (SINISTRA/DESTRA LA SCEGLIE): UNITA', ROTTE, DOTAZIONE, TUBI E BRIEFING DELLA "
-                "VARIANTE PIU' PROBABILE. LA LOGICA DEGLI SCRIPT ORIGINALI NON SI RIPRENDE.";
+        testo = tr("DA UNA MISSIONE ORIGINALE (SINISTRA/DESTRA LA SCEGLIE): UNITA', ROTTE, DOTAZIONE, TUBI E BRIEFING DELLA "
+                   "VARIANTE PIU' PROBABILE. LA LOGICA DEGLI SCRIPT ORIGINALI NON SI RIPRENDE.");
         for (const auto& nota : note_originale_) testo += " " + testo_per_font(nota) + ".";
     } else if (riga_editor_ < prima_scenario()) {
         const VetrinoPronto& p = vetrini_[static_cast<std::size_t>(riga_editor_ - 2)];
-        testo = "VETRINO PRONTO DELLA SANDBOX: " + maiuscolo(testo_per_font(p.titolo)) + ". " + maiuscolo(testo_per_font(p.mostra)) +
-                " DURATA " + std::to_string(p.regolazioni.durata_min) + " MIN. V, G O INVIO: LE REGOLAZIONI CONSIGLIATE, POI IL "
-                "VETRINO SENZA GIOCATORE.";
+        testo = trf("VETRINO PRONTO DELLA SANDBOX: {}. {} DURATA {} MIN. V, G O INVIO: LE REGOLAZIONI CONSIGLIATE, POI IL "
+                    "VETRINO SENZA GIOCATORE.", maiuscolo(testo_per_font(p.titolo)), maiuscolo(testo_per_font(p.mostra)),
+                    p.regolazioni.durata_min);
     } else {
         const auto& v = scenari_[static_cast<std::size_t>(riga_editor_ - prima_scenario())];
-        testo = testo_per_font(v.titolo[0]) + ". TEATRO " + maiuscolo(v.teatro) + ", " + (v.alfa ? "ALFA (VMF)" : "688 (US NAVY)") +
-                (v.autore.empty() ? "" : ". AUTORE " + testo_per_font(v.autore)) + ". FILE " + v.file.filename().string();
+        testo = testo_per_font(bil(v.titolo[0], v.titolo[1])) + tr(". TEATRO ") + teatro_mostrato(v.teatro) + ", " + (v.alfa ? "ALFA (VMF)" : "688 (US NAVY)") +
+                (v.autore.empty() ? "" : tr(". AUTORE ") + testo_per_font(v.autore)) + tr(". FILE ") + v.file.filename().string();
     }
     for (const auto& riga : StazioneRadio::a_capo(f, testo, larghezza)) {
         f.scrivi(t, SCHEDA_X + 8, y, riga, bianco, 1);
@@ -737,19 +756,19 @@ void SchermataScelta::disegna_editor(Tela& t, const Font& f) const {
     }
     if (!esiti_import_.empty()) {   // l'ultima importazione
         y += 6;
-        f.scrivi(t, SCHEDA_X + 8, y, "IMPORTAZIONE", colori::CIANO_CHIARO, 1);
+        f.scrivi(t, SCHEDA_X + 8, y, tr("IMPORTAZIONE"), colori::CIANO_CHIARO, 1);
         y += 12;
-        for (const auto& e : esiti_import_)
-            for (const auto& riga : StazioneRadio::a_capo(f, e, larghezza)) {
+        for (std::size_t k = 0; k < esiti_import_.size(); ++k)
+            for (const auto& riga : StazioneRadio::a_capo(f, esiti_import_[k], larghezza)) {
                 if (y > PIEDE_Y - 124) break;
-                f.scrivi(t, SCHEDA_X + 8, y, riga, e.rfind("IMPORTATA", 0) == 0 ? oro : static_cast<std::uint8_t>(colori::ROSSO), 1);
+                f.scrivi(t, SCHEDA_X + 8, y, riga, importate_ok_.count(k) ? oro : static_cast<std::uint8_t>(colori::ROSSO), 1);
                 y += 11;
             }
     }
-    disegna_opzioni(t, f, std::max(y + 8, PIEDE_Y - 112));
+    disegna_opzioni(t, f, std::max(y + 8, PIEDE_Y - 123));
     const bool su_vetrino = riga_editor_ >= 2 && riga_editor_ < prima_scenario();
-    disegna_piede(t, f, "F1 MUSEO   P CODICE   I IMPORTA   G GIOCA   R SCHEDA SUCCESSIVA", "R  SCHEDA SUCCESSIVA",
-                  su_vetrino ? "INVIO  IL VETRINO" : "INVIO  APRE L'EDITOR");
+    disegna_piede(t, f, tr("F1 MUSEO   P CODICE   I IMPORTA   G GIOCA   R SCHEDA SUCCESSIVA"), tr("R  SCHEDA SUCCESSIVA"),
+                  su_vetrino ? tr("INVIO  IL VETRINO") : tr("INVIO  APRE L'EDITOR"));
 }
 
 // La scheda Missione rapida: a sinistra i parametri (i campi «a caso» col valore che il seme ha scelto), a destra
@@ -760,35 +779,35 @@ void SchermataScelta::disegna_rapida(Tela& t, const Font& f) const {
     const MissioneRapida* m = anteprima();
     const ParametriRapida& p = rapida_;
     const ParametriRapida r = m ? m->parametri : risolvi(rapida_, dati_);
-    static constexpr const char* STAGIONI[] = {"A CASO", "INVERNO", "PRIMAVERA", "ESTATE", "AUTUNNO"};
-    static constexpr const char* MOMENTI[] = {"A CASO", "ALBA", "GIORNO", "TRAMONTO", "NOTTE"};
-    static constexpr const char* FORZE[] = {"A CASO", "POCHE", "MEDIE", "MOLTE"};
-    static constexpr const char* PARANOIA[] = {"DISTRATTA", "NORMALE", "ALL'ERTA", "PARANOICA"};
-    const auto a_caso = [](bool caso, const std::string& scelto, const std::string& valore) { return caso ? "A CASO (" + scelto + ")" : valore; };
-    const std::string tipo_r = maiuscolo(nome_tipo_rapida(r.tipo)), tipo_p = maiuscolo(nome_tipo_rapida(p.tipo));
+    static constexpr const char* STAGIONI[] = {N_("A CASO"), N_("INVERNO"), N_("PRIMAVERA"), N_("ESTATE"), N_("AUTUNNO")};
+    static constexpr const char* MOMENTI[] = {N_("A CASO"), N_("ALBA"), N_("GIORNO"), N_("TRAMONTO"), N_("NOTTE")};
+    static constexpr const char* FORZE[] = {N_("A CASO"), N_("POCHE"), N_("MEDIE"), N_("MOLTE")};
+    static constexpr const char* PARANOIA[] = {N_("DISTRATTA"), N_("NORMALE"), N_("ALL'ERTA"), N_("PARANOICA")};
+    const auto a_caso = [](bool caso, const std::string& scelto, const std::string& valore) { return caso ? tr("A CASO (") + scelto + ")" : valore; };
+    const std::string tipo_r = tipo_rapida_mostrato(r.tipo), tipo_p = tipo_rapida_mostrato(p.tipo);
     char seme[16];
     std::snprintf(seme, sizeof seme, "%u", p.seme);
     const std::pair<const char*, std::string> righe[CAMPI_RAPIDA] = {
-        {"TEATRO", a_caso(p.teatro.empty(), maiuscolo(r.teatro), maiuscolo(p.teatro))},
-        {"STAGIONE", a_caso(p.stagione == StagioneRapida::a_caso, STAGIONI[static_cast<int>(r.stagione)], STAGIONI[static_cast<int>(p.stagione)])},
-        {"MOMENTO", a_caso(p.ora == MomentoRapido::a_caso, MOMENTI[static_cast<int>(r.ora)], MOMENTI[static_cast<int>(p.ora)])},
-        {"TIPO", a_caso(p.tipo == TipoRapida::a_caso, tipo_r, tipo_p)},
-        {"BATTELLO", p.alfa ? "ALFA (VMF)" : "688 (US NAVY)"},
-        {"FORZE", a_caso(p.forze == 0, FORZE[std::clamp(r.forze, 0, 3)], FORZE[std::clamp(p.forze, 0, 3)])},
-        {"PARANOIA", PARANOIA[std::clamp(p.paranoia, 0, 3)]},
-        {"DIFFICOLTA'", a_caso(p.difficolta == 0, std::to_string(r.difficolta), std::to_string(p.difficolta))},
-        {"ASW AEREO", p.asw_aereo ? "SI'" : "NO"},
-        {"METEO (W)", p.meteo_realistico ? "DEL TEATRO E DELLA STAGIONE" : "MARE 3, SERENO"},
-        {"CARRIERA", p.carriera ? "CHIESTA" : "NO"},
-        {"SEME", seme},
-        {"CODICE", scrive_codice_ ? codice_ + "_" : "INVIO PER DIGITARNE UNO"},
+        {N_("TEATRO"), a_caso(p.teatro.empty(), teatro_mostrato(r.teatro), teatro_mostrato(p.teatro))},
+        {N_("STAGIONE"), a_caso(p.stagione == StagioneRapida::a_caso, tr(STAGIONI[static_cast<int>(r.stagione)]), tr(STAGIONI[static_cast<int>(p.stagione)]))},
+        {N_("MOMENTO"), a_caso(p.ora == MomentoRapido::a_caso, tr(MOMENTI[static_cast<int>(r.ora)]), tr(MOMENTI[static_cast<int>(p.ora)]))},
+        {N_("TIPO"), a_caso(p.tipo == TipoRapida::a_caso, tipo_r, tipo_p)},
+        {N_("BATTELLO"), p.alfa ? "ALFA (VMF)" : "688 (US NAVY)"},
+        {N_("FORZE"), a_caso(p.forze == 0, tr(FORZE[std::clamp(r.forze, 0, 3)]), tr(FORZE[std::clamp(p.forze, 0, 3)]))},
+        {N_("PARANOIA"), tr(PARANOIA[std::clamp(p.paranoia, 0, 3)])},
+        {N_("DIFFICOLTA'"), a_caso(p.difficolta == 0, std::to_string(r.difficolta), std::to_string(p.difficolta))},
+        {N_("ASW AEREO"), p.asw_aereo ? tr("SI'") : "NO"},
+        {N_("METEO (W)"), p.meteo_realistico ? tr("DEL TEATRO E DELLA STAGIONE") : tr("MARE 3, SERENO")},
+        {N_("CARRIERA"), p.carriera ? tr("CHIESTA") : "NO"},
+        {N_("SEME"), seme},
+        {N_("CODICE"), scrive_codice_ ? codice_ + "_" : tr("INVIO PER DIGITARNE UNO")},
     };
-    f.scrivi(t, LISTA_X + 10, LISTA_Y - 10, "PARAMETRI DELLA MISSIONE", colori::CIANO_CHIARO, 1);
+    f.scrivi(t, LISTA_X + 10, LISTA_Y - 10, tr("PARAMETRI DELLA MISSIONE"), colori::CIANO_CHIARO, 1);
     for (int i = 0; i < CAMPI_RAPIDA; ++i) {
         const int y = LISTA_Y + i * RIGA_RAPIDA;
         const bool qui = i == campo_;
         if (qui) t.rettangolo_pieno(LISTA_X + 6, y, LISTA_W - 12, RIGA_RAPIDA - 4, colori::GRIGIO_SCURO);
-        f.scrivi(t, LISTA_X + 8, y + 7, righe[i].first, qui ? oro : grigio, 1);
+        f.scrivi(t, LISTA_X + 8, y + 7, tr(righe[i].first), qui ? oro : grigio, 1);
         std::string v = righe[i].second;
         if (qui && i != CAMPI_RAPIDA - 1) v = "< " + v + " >";
         f.scrivi(t, LISTA_X + 130, y + 7, v, qui ? oro : bianco, 1);
@@ -797,20 +816,20 @@ void SchermataScelta::disegna_rapida(Tela& t, const Font& f) const {
     int y = 64;
     const int larghezza = SCHEDA_W - 16;
     if (!m) {
-        for (const auto& riga : StazioneRadio::a_capo(f, errore_.empty() ? "NESSUNA MISSIONE" : errore_, larghezza)) {
+        for (const auto& riga : StazioneRadio::a_capo(f, errore_.empty() ? std::string(tr("NESSUNA MISSIONE")) : errore_, larghezza)) {
             f.scrivi(t, SCHEDA_X + 8, y, riga, colori::ROSSO, 1);
             y += 11;
         }
     } else {
-        f.scrivi(t, SCHEDA_X + 8, y, testo_per_font(m->titolo_it), oro, 1);
+        f.scrivi(t, SCHEDA_X + 8, y, testo_per_font(bil(m->titolo_it, m->titolo_en)), oro, 1);
         y += 12;
-        f.scrivi(t, SCHEDA_X + 8, y, "CODICE " + m->codice, bianco, 1);
+        f.scrivi(t, SCHEDA_X + 8, y, tr("CODICE ") + m->codice, bianco, 1);
         y += 12;
-        f.scrivi(t, SCHEDA_X + 8, y, r.alfa ? "VMF - ALFA (PROGETTO 705)" : "US NAVY - LOS ANGELES (SSN-688)", bianco, 1);
+        f.scrivi(t, SCHEDA_X + 8, y, r.alfa ? tr("VMF - ALFA (PROGETTO 705)") : "US NAVY - LOS ANGELES (SSN-688)", bianco, 1);
         y += 12;
         char data[64];
         const int ore = static_cast<int>(m->ora_utc), minuti = static_cast<int>(std::lround((m->ora_utc - ore) * 60.0)) % 60;
-        std::snprintf(data, sizeof data, "%s  %02d/%02d/%d  %02d%02dZ", maiuscolo(r.teatro).c_str(), m->giorno, m->mese, m->anno, ore, minuti);
+        std::snprintf(data, sizeof data, "%s  %02d/%02d/%d  %02d%02dZ", teatro_mostrato(r.teatro).c_str(), m->giorno, m->mese, m->anno, ore, minuti);
         f.scrivi(t, SCHEDA_X + 8, y, data, bianco, 1);
         y += 12;
         const int ax = SCHEDA_X + 6, ay = y, aw = SCHEDA_W - 12, ah = 80;
@@ -825,9 +844,10 @@ void SchermataScelta::disegna_rapida(Tela& t, const Font& f) const {
         cornice(t, ax, ay, aw, ah, grigio);
         y += ah + 6;
         std::string briefing;   // senza l'intestazione del messaggio (ORDINI DI MISSIONE, DA, A, OGG.)
-        for (const auto& b : m->briefing_it) {
+        for (const auto& b : inglese() && !m->briefing_en.empty() ? m->briefing_en : m->briefing_it) {
             const std::string u = maiuscolo(b);
             if (u.rfind("ORDINI DI MISSIONE", 0) == 0 || u.rfind("DA:", 0) == 0 || u.rfind("A:", 0) == 0 || u.rfind("OGG", 0) == 0) continue;
+            if (u.rfind("MISSION ORDERS", 0) == 0 || u.rfind("FM:", 0) == 0 || u.rfind("TO:", 0) == 0 || u.rfind("SUBJ", 0) == 0) continue;
             briefing += (briefing.empty() ? "" : " ") + b;
         }
         int n = 0;
@@ -837,12 +857,12 @@ void SchermataScelta::disegna_rapida(Tela& t, const Font& f) const {
             y += 11;
         }
         y += 3;
-        f.scrivi(t, SCHEDA_X + 8, y, m->conta_carriera ? "CONTA PER LA CARRIERA" : "FUORI CARRIERA", m->conta_carriera ? oro : grigio, 1);
+        f.scrivi(t, SCHEDA_X + 8, y, m->conta_carriera ? tr("CONTA PER LA CARRIERA") : tr("FUORI CARRIERA"), m->conta_carriera ? oro : grigio, 1);
         y += 14;
     }
-    disegna_opzioni(t, f, std::max(y, PIEDE_Y - 112));
-    disegna_piede(t, f, "F1 MUSEO   P CODICE   E EDITOR   C ALBO DEI COMANDANTI   R SCHEDA SUCCESSIVA", "R  SCHEDA SUCCESSIVA",
-                  "INVIO  AL BRIEFING");
+    disegna_opzioni(t, f, std::max(y, PIEDE_Y - 123));
+    disegna_piede(t, f, tr("F1 MUSEO   P CODICE   E EDITOR   C ALBO DEI COMANDANTI   R SCHEDA SUCCESSIVA"), tr("R  SCHEDA SUCCESSIVA"),
+                  tr("INVIO  AL BRIEFING"));
 }
 
 }  // namespace m688

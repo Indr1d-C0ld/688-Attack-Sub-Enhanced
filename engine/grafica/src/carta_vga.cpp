@@ -1,3 +1,4 @@
+#include "nucleo/lingua.hpp"
 #include "grafica/carta_vga.hpp"
 
 #include <algorithm>
@@ -256,7 +257,7 @@ Rettangolo cartiglio(Tela& t, int x, int y, const MobiliaCarta& m, const Font& f
         if (m.zone_non_rilevate) righe.push_back("SHTRIKH.: NE OBSLEDOVANO");
     } else {
         righe.push_back("DMAHTC");
-        if (!m.titolo.empty()) righe.push_back(m.titolo);
+        if (!m.titolo.empty()) righe.push_back(trc("carta", m.titolo));   // la carta NATO: il teatro in inglese (CELTICA -> CELTIC SEA)
         if (m.edizione > 0) { std::snprintf(ed, sizeof ed, "EDITION %d", m.edizione); righe.push_back(ed); }
         righe.push_back("SOUNDINGS IN METERS");
         if (m.zone_non_rilevate) righe.push_back("HATCHED: UNSURVEYED");

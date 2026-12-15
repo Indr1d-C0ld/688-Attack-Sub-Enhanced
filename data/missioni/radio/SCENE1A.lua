@@ -19,7 +19,7 @@ return {
   { id = "METEO", dopo_s = 400, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX FAEROES",
     classifica = "UNCLASSIFIED",
     testo = { it = "FÆR ØER: VENTO DA SUD-OVEST 20 NODI, MARE 4, PIOVASCHI. STRATO TERMICO A 120 METRI.",
-              en = "FAEROES: WIND SOUTHWEST 20 KNOTS, SEA STATE 4, SHOWERS. LAYER AT 400 FEET." } },
+              en = "FAEROES: WIND SOUTHWEST 20 KNOTS, SEA STATE 4, SHOWERS. LAYER AT 120 METERS." } },
   { id = "TEMPO", dopo_s = 600, precedenza = "priority", da = "CINCLANTFLT", oggetto = "TORPEX TIME CHECK",
     classifica = "CONFIDENTIAL",
     testo = { it = "CINQUE MINUTI ALLA FINE DELL'ESERCITAZIONE.", en = "FIVE MINUTES REMAINING IN EXERCISE." } },

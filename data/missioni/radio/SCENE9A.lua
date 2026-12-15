@@ -23,7 +23,7 @@ return {
   { id = "METEO", dopo_s = 1080, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX BAY OF BISCAY",
     classifica = "UNCLASSIFIED",
     testo = { it = "APPROCCI DI BISCAGLIA: VENTO DA SUD-OVEST 25 NODI, MARE 5, PIOGGIA. STRATO TERMICO A 70 METRI.",
-              en = "BISCAY APPROACHES: WIND SOUTHWEST 25 KNOTS, SEA STATE 5, RAIN. LAYER AT 230 FEET." } },
+              en = "BISCAY APPROACHES: WIND SOUTHWEST 25 KNOTS, SEA STATE 5, RAIN. LAYER AT 70 METERS." } },
   -- un inganno: chi lo crede ferma il convoglio sotto i missili
   { id = "FALSO", dopo_s = 1380, precedenza = "flash", da = "CINCLANTFLT", oggetto = "RENDEZVOUS DELAYED",
     classifica = "SECRET", autentico = false,

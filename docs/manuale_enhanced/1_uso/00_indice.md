@@ -84,7 +84,8 @@ quello spiega il gioco del 1989, questo spiega cosa fa l'edizione Enhanced e com
    2. Lo stato del mare e i suoi effetti
    3. Cosa si vede e si sente
    4. Giorno, notte e astronomia
-   5. Il meteo via radio
+   5. Sotto il ghiaccio
+   6. Il meteo via radio
 10. **Carriera e memoria della missione** (`10_carriera.md`)
     1. Comandanti, gradi e fascicolo
     2. Il debriefing

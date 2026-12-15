@@ -9,6 +9,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/quadro.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -52,10 +53,10 @@ int indice(const ParametroPannello& p) {
 std::string valore_testo(const ParametroPannello& p) {
     if (!p.scelte.empty()) {
         const auto i = static_cast<std::size_t>(indice(p));
-        if (p.scelte[i].empty()) return "NESSUNO";
-        return i < p.etichette.size() ? p.etichette[i] : maiu(p.scelte[i]);
+        if (p.scelte[i].empty()) return tr("NESSUNO");
+        return i < p.etichette.size() ? p.etichette[i] : tr(maiu(p.scelte[i]));   // le scelte del catalogo (missione_interventi)
     }
-    if (invariato(p)) return "INVARIATO";
+    if (invariato(p)) return tr("INVARIATO");
     char b[32];
     if (p.unita.empty() && p.minimo == 0.0 && p.massimo == 1.0) {   // una frazione: in percento
         std::snprintf(b, sizeof b, "%.0f %%", p.valore * 100.0);
@@ -92,7 +93,7 @@ std::vector<VocePannello> catalogo_pannello(const std::vector<VoceCatalogoInterv
         VocePannello p;
         p.gruppo = x.gruppo;
         p.tipo = x.tipo;
-        p.testo = maiu(x.testo_it);
+        p.testo = maiu(bil(x.testo_it, x.testo_en));
         p.vuole_unita = x.vuole_unita;
         p.vuole_punto = x.vuole_punto;
         p.punto_facoltativo = x.punto_facoltativo;
@@ -106,20 +107,20 @@ std::vector<VocePannello> catalogo_pannello(const std::vector<VoceCatalogoInterv
             if (voci.empty()) continue;   // un testo libero (il gestore): non dal pannello
             if (t.facoltativo) {
                 voci.insert(voci.begin(), std::string());
-                if (!etichette.empty()) etichette.insert(etichette.begin(), "NESSUNO");
+                if (!etichette.empty()) etichette.insert(etichette.begin(), tr("NESSUNO"));
             }
-            ParametroPannello q = scelta(t.nome, maiu(t.testo_it), std::move(voci));
+            ParametroPannello q = scelta(t.nome, maiu(bil(t.testo_it, t.testo_en)), std::move(voci));
             q.etichette = std::move(etichette);
             q.facoltativo = t.facoltativo;
             p.parametri.push_back(std::move(q));
         }
-        if (x.vuole_raggio) p.parametri.push_back(parametro("raggio_m", "RAGGIO (0: TUTTO IL TEATRO)", 0, 100000, 5000, 0, "M"));
+        if (x.vuole_raggio) p.parametri.push_back(parametro("raggio_m", tr("RAGGIO (0: TUTTO IL TEATRO)"), 0, 100000, 5000, 0, "M"));
         for (const auto& n : x.parametri) {
             if (n.nome == "bersaglio") {   // un id: si sceglie dalla lista delle unita', in un passo suo
                 p.vuole_bersaglio = true;
                 continue;
             }
-            ParametroPannello q = parametro(n.nome, maiu(n.testo_it), n.minimo, n.massimo, n.passo, n.predefinito);
+            ParametroPannello q = parametro(n.nome, maiu(bil(n.testo_it, n.testo_en)), n.minimo, n.massimo, n.passo, n.predefinito);
             q.facoltativo = n.facoltativo;
             if (q.facoltativo) q.valore = q.minimo - q.passo;   // si parte da «invariato»
             p.parametri.push_back(std::move(q));
@@ -237,7 +238,7 @@ std::string PannelloInterventi::riga(const RichiestaIntervento& q) const {
     if (const auto b = q.parametri.find("bersaglio"); b != q.parametri.end()) {   // la false flag: il bersaglio col suo nome
         const int id = static_cast<int>(std::lround(b->second));
         const auto u = std::find_if(unita_.begin(), unita_.end(), [&](const UnitaPannello& x) { return x.id == id; });
-        s += " SU " + (u != unita_.end() ? u->nome : "#" + std::to_string(id));
+        s += trc("bersaglio", " SU ") + (u != unita_.end() ? u->nome : "#" + std::to_string(id));
     }
     if (t != catalogo_.end()) {
         for (const auto& p : t->parametri) {
@@ -253,7 +254,7 @@ std::string PannelloInterventi::riga(const RichiestaIntervento& q) const {
             }
         }
     }
-    if (q.durata_s > 0.0) s += " PER " + std::to_string(static_cast<int>(std::lround(q.durata_s / 60.0))) + " MIN";
+    if (q.durata_s > 0.0) s += trf(" PER {} MIN", static_cast<int>(std::lround(q.durata_s / 60.0)));
     return s;
 }
 
@@ -294,8 +295,8 @@ std::optional<RichiestaIntervento> PannelloInterventi::comandi(const Comandi& c,
             if (n == 0) return std::nullopt;
             tipo_ = tipi_del_gruppo()[static_cast<std::size_t>(cursore_)];
             valori_ = tipo_scelto().parametri;
-            if (tipo_scelto().ha_durata) valori_.push_back(parametro(DURATA, "DURATA (0: PER SEMPRE)", 0, 240, 5, 0, "MIN"));
-            valori_.push_back(parametro(FRA, "QUANDO: FRA (0: SUBITO)", 0, 240, 1, 0, "MIN"));
+            if (tipo_scelto().ha_durata) valori_.push_back(parametro(DURATA, tr("DURATA (0: PER SEMPRE)"), 0, 240, 5, 0, "MIN"));
+            valori_.push_back(parametro(FRA, tr("QUANDO: FRA (0: SUBITO)"), 0, 240, 1, 0, "MIN"));
             unita_scelta_ = bersaglio_scelto_ = -1;
             punto_.reset();
             passo_ = dopo(Passo::tipo);
@@ -331,9 +332,9 @@ std::optional<RichiestaIntervento> PannelloInterventi::comandi(const Comandi& c,
 void PannelloInterventi::disegna(Tela& t, const Font& f, Rettangolo r) const {
     if (!aperto_) return;
     // il titolo: dove si e' (il gruppo, poi l'intervento), tagliato alla larghezza del riquadro
-    const std::string titolo = passo_ == Passo::gruppo     ? "INTERVENTI"
-                               : passo_ == Passo::tipo      ? "INTERVENTI - " + gruppo_
-                               : passo_ == Passo::bersaglio ? "IL BERSAGLIO"
+    const std::string titolo = passo_ == Passo::gruppo     ? std::string(tr("INTERVENTI"))
+                               : passo_ == Passo::tipo      ? tr("INTERVENTI") + std::string(" - ") + tr(gruppo_)
+                               : passo_ == Passo::bersaglio ? std::string(tr("IL BERSAGLIO"))
                                                             : tipo_scelto().testo;
     // la cornice del kit (grafica/cornici): la prima volta per l'area delle voci, che da' le righe di una pagina; la
     // seconda con la fascia accesa sulla riga del cursore, nella pagina che lo contiene
@@ -354,7 +355,7 @@ void PannelloInterventi::disegna(Tela& t, const Font& f, Rettangolo r) const {
     switch (passo_) {
         case Passo::gruppo: {
             const auto g = gruppi();
-            for (int i = 0; i < static_cast<int>(g.size()); ++i) voce(i, g[static_cast<std::size_t>(i)]);
+            for (int i = 0; i < static_cast<int>(g.size()); ++i) voce(i, tr(g[static_cast<std::size_t>(i)]));
             break;
         }
         case Passo::tipo: {
@@ -367,26 +368,26 @@ void PannelloInterventi::disegna(Tela& t, const Font& f, Rettangolo r) const {
             const auto v = passo_ == Passo::unita ? unita_adatte() : bersagli();
             for (int i = inizio; i < static_cast<int>(v.size()) && i < inizio + righe; ++i) {
                 const UnitaPannello& u = unita_[static_cast<std::size_t>(v[static_cast<std::size_t>(i)])];
-                voce(i, u.nome, u.parte);
+                voce(i, u.nome, tr(u.parte));
             }
             break;
         }
         case Passo::punto:
             if (istruzione_punto_) {
-                f.scrivi(t, a.x + 6, y, "CLIC SULLA CARTA: IL PUNTO", colori::GIALLO, 1);
+                f.scrivi(t, a.x + 6, y, tr("CLIC SULLA CARTA: IL PUNTO"), colori::GIALLO, 1);
                 y += h;
             }
-            if (tipo_scelto().punto_facoltativo) f.scrivi(t, a.x + 6, y, "INVIO: SENZA PUNTO", fosforo(6), 1);
+            if (tipo_scelto().punto_facoltativo) f.scrivi(t, a.x + 6, y, tr("INVIO: SENZA PUNTO"), fosforo(6), 1);
             break;
         case Passo::parametri: {
             const int n = static_cast<int>(valori_.size());
             for (int i = inizio; i <= n && i < inizio + righe; ++i)
-                if (i == n) voce(i, "APPLICA");
+                if (i == n) voce(i, tr("APPLICA"));
                 else voce(i, valori_[static_cast<std::size_t>(i)].testo, valore_testo(valori_[static_cast<std::size_t>(i)]));
             break;
         }
     }
-    const char* aiuto = passo_ == Passo::parametri ? "TAB VOCE  FRECCE VALORE  INVIO  ESC" : "TAB VOCE  INVIO SCEGLI  ESC INDIETRO";
+    const char* aiuto = passo_ == Passo::parametri ? tr("TAB VOCE  FRECCE VALORE  INVIO  ESC") : tr("TAB VOCE  INVIO SCEGLI  ESC INDIETRO");
     f.scrivi(t, a.x + 6, r.y + r.h - 13, taglia(f, aiuto, a.w - 12), fosforo(4), 1);   // fra il filo e il fondo
 }
 

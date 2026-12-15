@@ -466,8 +466,8 @@ transitori dell'Enhanced sostituiscono, per la regola di simulazione, gli eventi
 
 ## 6. Taratura e prove
 
-- Portate al traverso alle Fær Øer d'inverno, TB-16 a 5 nodi (capitolo C1): 688 a 5 nodi 6,1 km, Victor III 13,6 km,
-  Alfa a 20 nodi 175 km.
+- Portate al traverso alle Fær Øer d'inverno, TB-16 a 5 nodi (capitolo C1): 688 a 5 nodi 6,4 km, Victor III 13,6 km,
+  Alfa a 20 nodi 161 km.
 - Implosione dello Scorpion: circa 6 t di TNT equivalente a 470 m, come Rule.
 
 Prove:

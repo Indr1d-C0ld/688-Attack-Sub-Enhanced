@@ -1,6 +1,7 @@
 #include "nucleo/analisi_acustica.hpp"
 
 #include "nucleo/interferenza.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/schiera.hpp"
 
 #include <algorithm>
@@ -728,14 +729,14 @@ std::string numero_breve(double x) {
 
 // `rete`: la fondamentale della rete di bordo della classe (la sua riga di rete piu' bassa)
 std::string etichetta_riga(const RigaFirma& r, double rete) {
-    std::string e = std::string(nome_tipo_riga(r.tipo)) + " " + numero_breve(r.hz) + " Hz";
+    std::string e = std::string(tr(nome_tipo_riga(r.tipo))) + " " + numero_breve(r.hz) + " Hz";
     if (r.tipo == TipoRiga::rete && rete > 0.0) {
         const double k = r.hz / rete;
-        if (std::fabs(k - std::round(k)) < 1e-6 && k >= 2.0) e = "rete " + numero_breve(rete) + " Hz x" + numero_breve(std::round(k));
+        if (std::fabs(k - std::round(k)) < 1e-6 && k >= 2.0) e = trf("rete {} Hz x{}", numero_breve(rete), numero_breve(std::round(k)));
     }
     if (r.v_min_kn > 0.0 && r.v_max_kn < 1e8) e += " (" + numero_breve(r.v_min_kn) + "-" + numero_breve(r.v_max_kn) + " kn)";
-    else if (r.v_min_kn > 0.0) e += " (da " + numero_breve(r.v_min_kn) + " kn)";
-    else if (r.v_max_kn < 1e8) e += " (fino a " + numero_breve(r.v_max_kn) + " kn)";
+    else if (r.v_min_kn > 0.0) e += trf(" (da {} kn)", numero_breve(r.v_min_kn));
+    else if (r.v_max_kn < 1e8) e += trf(" (fino a {} kn)", numero_breve(r.v_max_kn));
     return e;
 }
 
@@ -747,18 +748,18 @@ std::string categoria_scheda(const std::string& categoria_sorgente) {
 std::string descrivi_ritmo(const Ritmo& r) {
     std::string s;
     switch (r.processo) {
-        case Processo::continuo: return "continuo";
-        case Processo::singolo: s = "una volta"; break;
-        case Processo::periodico: s = "ogni " + numero_breve(r.intervallo_min_s) + "-" + numero_breve(r.intervallo_max_s) + " s"; break;
-        case Processo::poisson: s = numero_breve(r.tasso_h) + " eventi all'ora, a caso"; break;
+        case Processo::continuo: return tr("continuo");
+        case Processo::singolo: s = tr("una volta"); break;
+        case Processo::periodico: s = trf("ogni {}-{} s", numero_breve(r.intervallo_min_s), numero_breve(r.intervallo_max_s)); break;
+        case Processo::poisson: s = trf("{} eventi all'ora, a caso", numero_breve(r.tasso_h)); break;
         case Processo::treno:
-            s = "ogni " + numero_breve(r.intervallo_min_s) + "-" + numero_breve(r.intervallo_max_s) + " s in serie di " +
-                numero_breve(r.serie_min) + " min con pause di " + numero_breve(r.pausa_s) + " s";
+            s = trf("ogni {}-{} s in serie di {} min con pause di {} s", numero_breve(r.intervallo_min_s),
+                    numero_breve(r.intervallo_max_s), numero_breve(r.serie_min), numero_breve(r.pausa_s));
             break;
     }
     if (r.gruppo_max > 1)
-        s += ", a gruppi di " + std::to_string(r.gruppo_min) + "-" + std::to_string(r.gruppo_max) + " a " +
-             numero_breve(r.interno_min_s) + "-" + numero_breve(r.interno_max_s) + " s";
+        s += trf(", a gruppi di {}-{} a {}-{} s", r.gruppo_min, r.gruppo_max, numero_breve(r.interno_min_s),
+                 numero_breve(r.interno_max_s));
     return s;
 }
 
@@ -776,24 +777,24 @@ VoceLibreria voce_da_firma(const FirmaRumore& f) {
     }
     v.pale = f.pale; v.giri_per_nodo = f.giri_per_nodo;
     if (f.pale > 0 && f.giri_per_nodo > 0.0)
-        v.indizi.push_back("elica a " + std::to_string(f.pale) + " pale: pala = " + std::to_string(f.pale) + " x giri/60");
+        v.indizi.push_back(trf("elica a {} pale: pala = {} x giri/60", f.pale, f.pale));
     if (f.pale > 0 && f.giri_costanti > 0.0)
-        v.indizi.push_back("passo variabile: l'asse gira a " + numero_breve(f.giri_costanti) + " giri al minuto a ogni velocita', asse e pala fissi");
+        v.indizi.push_back(trf("passo variabile: l'asse gira a {} giri al minuto a ogni velocita', asse e pala fissi", numero_breve(f.giri_costanti)));
     for (const RigaFirma& r : f.righe)
         if (r.multiplo_asse > 0.0 && r.tipo == TipoRiga::diesel && f.pale > 0) {   // la prima: le accensioni del motore
-            v.indizi.push_back("diesel in presa diretta: accensioni a " + numero_breve(r.multiplo_asse) + " volte l'asse, " +
-                               numero_breve(r.multiplo_asse / f.pale) + " volte la pala a ogni velocita'");
+            v.indizi.push_back(trf("diesel in presa diretta: accensioni a {} volte l'asse, {} volte la pala a ogni velocita'",
+                                   numero_breve(r.multiplo_asse), numero_breve(r.multiplo_asse / f.pale)));
             break;
         }
     {   // turbina e riduttore legati all'asse (i sottomarini nucleari, blocco 2 del sonar)
         std::string legate;
         for (const RigaFirma& r : f.righe)
             if (r.multiplo_asse > 0.0 && (r.tipo == TipoRiga::turbina || r.tipo == TipoRiga::riduttore))
-                legate += (legate.empty() ? "" : ", ") + std::string(nome_tipo_riga(r.tipo)) + " " + numero_breve(r.multiplo_asse);
+                legate += (legate.empty() ? "" : ", ") + std::string(tr(nome_tipo_riga(r.tipo))) + " " + numero_breve(r.multiplo_asse);
         if (!legate.empty())
-            v.indizi.push_back("righe deboli che salgono coi giri, in volte la frequenza d'asse: " + legate);
+            v.indizi.push_back(tr("righe deboli che salgono coi giri, in volte la frequenza d'asse: ") + legate);
     }
-    v.ritmo = "continuo"; v.fonte = f.fonte; v.confidenza = "bassa";
+    v.ritmo = tr("continuo"); v.fonte = f.fonte; v.confidenza = tr("bassa");
     return v;
 }
 
@@ -807,22 +808,23 @@ VoceLibreria voce_da_sorgente(const SorgenteLibreria& f) {
     for (const Componente& c : f.componenti)
         switch (c.tipo) {
             case TipoComponente::tonale:
-                v.righe.push_back({c.hz, c.livello_rel_db, tipo, "tonale " + numero_breve(c.hz) + " Hz"});
+                v.righe.push_back({c.hz, c.livello_rel_db, tipo, trf("tonale {} Hz", numero_breve(c.hz))});
                 break;
             case TipoComponente::famiglia:
                 for (int k = 1; k <= std::max(c.armoniche, 1); ++k)
                     v.righe.push_back({k * c.hz, c.livello_rel_db - c.decadimento_db * (k - 1), tipo,
-                                       "famiglia " + numero_breve(c.hz) + " Hz x" + std::to_string(k)});
+                                       trf("famiglia {} Hz x{}", numero_breve(c.hz), k)});
                 break;
             case TipoComponente::sweep:
-                v.righe.push_back({c.f_da, c.livello_rel_db, tipo, "sweep " + numero_breve(c.f_da) + "-" + numero_breve(c.f_a) + " Hz",
+                v.righe.push_back({c.f_da, c.livello_rel_db, tipo, trf("sweep {}-{} Hz", numero_breve(c.f_da), numero_breve(c.f_a)),
                                    c.f_a, c.durata_s});
                 break;
             case TipoComponente::banda:
             case TipoComponente::impulso: v.bande.emplace_back(c.f_lo, c.f_hi); break;
         }
-    v.indizi = f.indizi; v.confonde_con = f.confonde_con;
-    v.ritmo = descrivi_ritmo(f.ritmo); v.aurale = f.aurale; v.fonte = f.fonte; v.confidenza = f.confidenza;
+    for (const auto& x : f.indizi) v.indizi.push_back(tr(x));   // testi di acustica.toml (sorgenti: indizi, confonde_con,
+    for (const auto& x : f.confonde_con) v.confonde_con.push_back(tr(x));   // aurale, confidenza)
+    v.ritmo = descrivi_ritmo(f.ritmo); v.aurale = tr(f.aurale); v.fonte = f.fonte; v.confidenza = tr(f.confidenza);
     return v;
 }
 
@@ -846,8 +848,8 @@ std::optional<VoceLibreria> voce_libreria(const CatalogoAcustico& c, const std::
         if (const TipoCivile* t = c.tipo_civile(id)) {   // i tipi del traffico: il nome e gli intervalli dell'individuo
             v.nome = t->nome;
             v.sottocategoria = "civile";
-            v.indizi.push_back("ogni nave e' diversa: pale " + numero_breve(t->pale.min) + "-" + numero_breve(t->pale.max) +
-                               ", rete a 50 o 60 Hz, giri e cilindri propri; le righe sono di una nave tipica");
+            v.indizi.push_back(trf("ogni nave e' diversa: pale {}-{}, rete a 50 o 60 Hz, giri e cilindri propri; le righe sono di "
+                                   "una nave tipica", numero_breve(t->pale.min), numero_breve(t->pale.max)));
             v.fonte = t->fonte;
             v.confidenza = t->confidenza;
         }
@@ -1022,19 +1024,19 @@ std::vector<FamigliaArmonica> famiglie_armoniche(const std::vector<RigaOsservata
         std::sort(f.armoniche.begin(), f.armoniche.end());
         f.copertura = static_cast<double>(x->m.size()) / std::max(1.0, std::floor(f_max / x->f1));
         const auto vicino = [&](double base) { return std::fabs(x->f1 - base) <= 0.01 * base; };
-        if (vicino(60.0)) f.indizio = "rete 60 Hz";
-        else if (vicino(50.0)) f.indizio = "rete 50 Hz";
-        else if (vicino(400.0)) f.indizio = "rete 400 Hz";
+        if (vicino(60.0)) f.indizio = tr("rete 60 Hz");
+        else if (vicino(50.0)) f.indizio = tr("rete 50 Hz");
+        else if (vicino(400.0)) f.indizio = tr("rete 400 Hz");
         // l'etichetta della libreria solo se si vedono abbastanza armoniche di quella famiglia
         if (f.indizio.empty() && c)
             for (const auto& [id, s] : c->sorgenti)
                 for (const Componente& k : s.componenti) {
                     if (k.tipo != TipoComponente::famiglia || std::fabs(x->f1 - k.hz) > 0.02 * k.hz || !f.indizio.empty()) continue;
                     const auto viste = std::count_if(f.armoniche.begin(), f.armoniche.end(), [&](int m) { return m <= k.armoniche; });
-                    if (viste >= std::max(3, (k.armoniche + 1) / 2)) f.indizio = s.nome_breve;
+                    if (viste >= std::max(3, (k.armoniche + 1) / 2)) f.indizio = tr(s.nome_breve);   // acustica.toml, nome_breve
                 }
         if (f.indizio.empty() && x->f1 < 30.0) {
-            f.indizio = "elica (pala)";
+            f.indizio = tr("elica (pala)");
             f.pala_hz = x->f1;
             for (const auto& o : righe) {   // la riga d'asse sotto la pala: pala / asse = pale
                 if (o.hz >= x->f1 * 0.9) continue;
@@ -1043,7 +1045,7 @@ std::vector<FamigliaArmonica> famiglie_armoniche(const std::vector<RigaOsservata
                 if (zi >= 3 && zi <= 9 && std::fabs(z - zi) < 0.15) { f.pale_stimate = zi; break; }
             }
         }
-        if (f.indizio.empty()) f.indizio = "ignota";
+        if (f.indizio.empty()) f.indizio = tr("ignota");
         out.push_back(std::move(f));
     }
     return out;

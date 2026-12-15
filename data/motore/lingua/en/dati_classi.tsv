@@ -1,0 +1,74 @@
+# dati_classi: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+Oliver Hazard Perry (FFG-7)	Oliver Hazard Perry (FFG-7)
+Kidd (DDG-993)	Kidd (DDG-993)
+Spruance (DD-963)	Spruance (DD-963)
+Iowa (BB-61)	Iowa (BB-61)
+Nimitz (CVN-68)	Nimitz (CVN-68)
+Sacramento (AOE-1)	Sacramento (AOE-1)
+Krivak II (Progetto 1135M)	Krivak II (Project 1135M)
+Kara (Progetto 1134B)	Kara (Project 1134B)
+Kirov (Progetto 1144)	Kirov (Project 1144)
+Slava (Progetto 1164)	Slava (Project 1164)
+Koni (Progetto 1159)	Koni (Project 1159)
+Udaloy (Progetto 1155)	Udaloy (Project 1155)
+Grisha III (Progetto 1124M)	Grisha III (Project 1124M)
+Ticonderoga (CG-47)	Ticonderoga (CG-47)
+Knox (FF-1052)	Knox (FF-1052)
+Type 22 Broadsword (Batch 1)	Type 22 Broadsword (Batch 1)
+Type 22 Boxer (Batch 2)	Type 22 Boxer (Batch 2)
+Nanuchka I (Progetto 1234)	Nanuchka I (Project 1234)
+Ugra (Progetto 1886)	Ugra (Project 1886)
+Hauk (motocannoniera norvegese)	Hauk (Norwegian fast attack craft)
+Oslo (F300)	Oslo (F300)
+Kitty Hawk (CV-63)	Kitty Hawk (CV-63)
+Stockholm (K11)	Stockholm (K11)
+Petroliera (Sea Isle City, 1981)	Tanker (Sea Isle City, 1981)
+Mercantile (Ravenstvo, tipo Leninskiy Komsomol)	Merchant ship (Ravenstvo, Leninskiy Komsomol type)
+Portacontainer (Cpl. Louis J. Hauge Jr., ex Estelle Maersk)	Container ship (Cpl. Louis J. Hauge Jr., ex Estelle Maersk)
+AGI classe Okean (LINZA)	Okean-class AGI (LINZA)
+Peschereccio d'altura (Atlantic Peace, 1987)	Distant-water trawler (Atlantic Peace, 1987)
+BGM/UGM-109 Tomahawk	BGM/UGM-109 Tomahawk
+RGM/UGM-84 Harpoon	RGM/UGM-84 Harpoon
+P-700 Granit (SS-N-19)	P-700 Granit (SS-N-19)
+BQM-74C Chukar (bersaglio)	BQM-74C Chukar (target drone)
+P-3C Orion	P-3C Orion
+Il-38 May	Il-38 May
+Tu-142MK Bear-F	Tu-142MK Bear-F
+Los Angeles (SSN-688, Flight I)	Los Angeles (SSN-688, Flight I)
+Victor III (Progetto 671RTM)	Victor III (Project 671RTM)
+Kilo (Progetto 877)	Kilo (Project 877)
+Alfa (Progetto 705)	Alfa (Project 705)
+Akula I (Progetto 971)	Akula I (Project 971)
+Oscar II (Progetto 949A)	Oscar II (Project 949A)
+Charlie II (Progetto 670M)	Charlie II (Project 670M)
+Typhoon (Progetto 941)	Typhoon (Project 941)
+Foxtrot (Progetto 641)	Foxtrot (Project 641)
+Sturgeon (SSN-637)	Sturgeon (SSN-637)
+Trafalgar (Royal Navy)	Trafalgar (Royal Navy)
+Victor I (Progetto 671)	Victor I (Project 671)
+Delta III (Progetto 667BDR)	Delta III (Project 667BDR)
+Sierra I (Progetto 945)	Sierra I (Project 945)
+Ohio (SSBN-726)	Ohio (SSBN-726)
+Type 206 (U 13-30)	Type 206 (U 13-30)
+Nacken (A14)	Nacken (A14)
+SH-60B Seahawk (LAMPS III)	SH-60B Seahawk (LAMPS III)
+Ka-25PL Hormone-A	Ka-25PL Hormone-A
+S-3A Viking	S-3A Viking
+S-3B Viking	S-3B Viking
+SH-3H Sea King	SH-3H Sea King
+SH-60F Ocean Hawk	SH-60F Ocean Hawk
+Ka-27PL Helix-A	Ka-27PL Helix-A
+Be-12 Mail	Be-12 Mail
+SH-2F Seasprite (LAMPS I)	SH-2F Seasprite (LAMPS I)
+Hkp 4 (Vertol 107)	Hkp 4 (Vertol 107)
+Lynx HAS.3	Lynx HAS.3
+Portarinfuse	Bulk carrier
+Petroliera costiera e chimichiera	Coastal tanker and chemical tanker
+Traghetto ro-ro e passeggeri	Ro-ro passenger ferry
+Rimorchiatore d'altura	Ocean-going tug
+Rompighiaccio diesel-elettrico	Diesel-electric icebreaker
+Nave oceanografica	Oceanographic research ship
+Grande peschereccio sovietico (BMRT)	Soviet large freezer trawler (BMRT)
+Peschereccio costiero (palangaro, reti da posta)	Coastal fishing boat (longliner, gillnetter)
+Cianciolo	Purse seiner

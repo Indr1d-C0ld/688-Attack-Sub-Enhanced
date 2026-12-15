@@ -1,0 +1,83 @@
+PROPRIETARY FILES: PERSONAL USE ONLY, DO NOT DISTRIBUTE
+=======================================================
+
+43 files derived from the original game (688 Attack Sub, Electronic Arts, 1989; software (c) 1988
+  John W. Ratcliff). They are here only for the personal use of those who own the game: they must
+  not be redistributed.
+
+688 Attack Sub (1989): font, title screens, palettes and shipboard texts
+  authors: software di John W. Ratcliff, grafica di Michael Kosaka e Wilfredo J. Aguilar; Electronic
+    Arts (1988-1989)
+  note: Copied or converted from the original game files: not redistributable. They must be
+    extracted from the player's copy on first start (or supplied separately by whoever holds the
+    rights)
+  files:
+    data/motore/font/originale.fnt
+    data/motore/immagini/MAIN.img
+    data/motore/immagini/MAIN.pal
+    data/motore/immagini/TITLE.img
+    data/motore/immagini/TITLE.pal
+    data/motore/lingua/en/classico.tsv
+    data/motore/palette/giorno.pal
+    data/motore/palette/notte.pal
+    data/motore/testi/messaggi_bordo.tsv
+    data/motore/testi/messaggi_bordo_en.tsv
+
+688 Attack Sub (1989): mission scenarios (SCENE*.LZA) converted to Lua
+  authors: John W. Ratcliff, Paul Grace e Randall Breen (progetto); Electronic Arts (1988-1989)
+  note: Conversion of the original scenarios: same constraints as the files they derive from
+  files:
+    data/missioni/SCENE0A.lua
+    data/missioni/SCENE1A.lua
+    data/missioni/SCENE1B.lua
+    data/missioni/SCENE1C.lua
+    data/missioni/SCENE2A.lua
+    data/missioni/SCENE2B.lua
+    data/missioni/SCENE2C.lua
+    data/missioni/SCENE3B.lua
+    data/missioni/SCENE4A.lua
+    data/missioni/SCENE5A.lua
+    data/missioni/SCENE5B.lua
+    data/missioni/SCENE5C.lua
+    data/missioni/SCENE6A.lua
+    data/missioni/SCENE7A.lua
+    data/missioni/SCENE7B.lua
+    data/missioni/SCENE7C.lua
+    data/missioni/SCENE8A.lua
+    data/missioni/SCENE8B.lua
+    data/missioni/SCENE8C.lua
+    data/missioni/SCENE9A.lua
+    data/missioni/SCENE9B.lua
+    data/missioni/SCENE9C.lua
+
+688 Attack Sub (1989): title music (AdLib, Tandy, Covox)
+  authors: Rob Hubbard (musica); Electronic Arts (1988-1989)
+  note: Copied or converted from the original game files: not redistributable. They must be
+    extracted from the player's copy on first start (or supplied separately by whoever holds the
+    rights). Rendered from the CALLS.EXE sequencer
+  files:
+    data/motore/musica/titolo_adlib.wav
+    data/motore/musica/titolo_covox.wav
+    data/motore/musica/titolo_tandy.wav
+
+688 Attack Sub (1989): the six .T samples of the Classic
+  authors: Rob Hubbard (effetti sonori, crediti della scatola); Electronic Arts (1988-1989)
+  note: Copied or converted from the original game files: not redistributable. They must be
+    extracted from the player's copy on first start (or supplied separately by whoever holds the
+    rights). Copied unchanged
+  files:
+    data/motore/suoni_classici/exp1.t
+    data/motore/suoni_classici/prop2.t
+    data/motore/suoni_classici/propv2.t
+    data/motore/suoni_classici/sonar1.t
+    data/motore/suoni_classici/torpramp.t
+    data/motore/suoni_classici/whale2.t
+
+Derived from the 1989 missions: the quick mission kit
+  authors: melchior-688, dalle missioni di John W. Ratcliff, Paul Grace e Randall Breen; Electronic
+    Arts (1988-1989)
+  note: Extracted from the code of the converted missions: same constraints. The importer rebuilds
+    it
+  files:
+    data/motore/missioni_rapide/kit_urss.lua
+    data/motore/missioni_rapide/kit_usa.lua

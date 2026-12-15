@@ -152,17 +152,18 @@ radar.top_plate:
 
 radar.spy1a:
   it: >-
-    L'AN/SPY-1A è il radar del sistema Aegis degli incrociatori Ticonderoga, quindici in servizio alla fine del 1989.
-    Non ha un'antenna che gira: quattro pannelli ottagonali fissi, due sulla tuga prodiera e due su quella poppiera
-    sopra l'hangar. A bordo lavora con l'SPS-49 di ricerca aerea, l'SPS-55
-    di superficie e l'SPQ-9. Nel gioco è in banda E, intorno a 2,5 GHz, con i pannelli a 20 metri; il gioco del 1989
-    non aveva l'SPY-1, che entra con l'Enhanced.
+    L'AN/SPY-1A è il radar del sistema Aegis degli incrociatori Ticonderoga: alla fine del 1989 ne erano in servizio
+    quindici, ma solo i primi dodici (da CG-47 a CG-58) lo avevano, perché dal CG-59 Princeton c'è lo SPY-1B. Non ha
+    un'antenna che gira: quattro pannelli ottagonali fissi, due sulla tuga prodiera e due su quella poppiera sopra
+    l'hangar. A bordo lavora con l'SPS-49 di ricerca aerea, l'SPS-55 di superficie e l'SPQ-9. Nel gioco è in banda E,
+    intorno a 2,5 GHz, con i pannelli a 20 metri; il gioco del 1989 non aveva l'SPY-1, che entra con l'Enhanced.
   en: >-
-    The AN/SPY-1A is the Aegis system radar of the Ticonderoga cruisers, fifteen in service at the end of 1989. It has
-    no rotating antenna: four fixed octagonal panels, two on the forward deckhouse and two on the after one above the
-    hangar. On board it works with the SPS-49 air search radar, the SPS-55
-    surface radar and the SPQ-9. In the game it is in E band, around 2.5 GHz, with the panels at 20 metres; the 1989
-    game did not have the SPY-1, which comes in with the Enhanced.
+    The AN/SPY-1A is the Aegis system radar of the Ticonderoga cruisers: fifteen were in service at the end of 1989,
+    but only the first twelve (CG-47 to CG-58) had it, because from CG-59 Princeton on the ships have the SPY-1B. It
+    has no rotating antenna: four fixed octagonal panels, two on the forward deckhouse and two on the after one above
+    the hangar. On board it works with the SPS-49 air search radar, the SPS-55 surface radar and the SPQ-9. In the
+    game it is in E band, around 2.5 GHz, with the panels at 20 metres; the 1989 game did not have the SPY-1, which
+    comes in with the Enhanced.
   uso_it: >-
     All'ESM il gioco lo rende con un passaggio al secondo: una firma unica, anche se per errore può finire sull'SPS-48 o
     sull'Head Net-C della stessa banda. Le navi della NATO partono col solo radar di navigazione, quindi se lo senti il
@@ -177,7 +178,8 @@ radar.spy1a:
     6, and with one pass per second even a 10-second exposure gives it ten chances.
   fonti: ['dossier 32 §2', 'dossier 11 §1.1 (nota), §3.2, §5.3, §6.2 e §6.3', 'extracted/navi/ticonderoga/RAPPORTO.md',
     'libretto.toml [ticonderoga]', 'tools/pipeline/emettitori.py (dotazioni dei lotti 1 e 2)',
-    'emettitori.toml (radar.spy1a, suite.ticonderoga)']
+    'emettitori.toml (radar.spy1a, suite.ticonderoga)',
+          'Wikipedia EN «Ticonderoga-class cruiser»; FAS «AN/SPY-1» (consultati il 14/12/2026)']
 
 radar.tipo967:
   it: >-

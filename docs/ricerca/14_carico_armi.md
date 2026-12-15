@@ -250,7 +250,8 @@ Fonti: [WPMk48]; `01` §6.1; la tabella `siluri.toml` del motore (`tools/pipelin
 ### 2.11 URSS: RPK-2 Vyuga (SS-N-15)
 
 - Missile antisom dal tubo da 533 mm, come il SUBROC; 35–45 km; carica di profondità o testata nucleare da 200 kt;
-  servizio dal 1969 (Wikipedia) o dal 1973 (altre fonti) [WPVyuga]. L'elenco delle piattaforme comprende l'Alfa solo in
+  adottato il 4/8/1969, provato sul sottomarino diesel S-65, primi vettori il K-64 (Pr.705) e i Victor I (671V)
+  [WPVyuga] (corretto il 14/12/2026: prima «1969 o 1973»). L'elenco delle piattaforme comprende l'Alfa solo in
   Wikipedia; le altre fonti nominano Akula, Oscar, Typhoon, Delta, Kilo e Charlie [WPVyuga]. [bassa per l'Alfa]
 - Il successore RPK-6/7 (SS-N-16) usa i tubi da 650 mm (Victor III, Akula, Oscar).
 - **Nel remake:** con la testata convenzionale (un siluro) è un'arma dell'IA del Victor III; sull'Alfa come variante.

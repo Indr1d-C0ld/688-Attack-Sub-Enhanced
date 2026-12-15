@@ -7,18 +7,20 @@
 
 #include <toml.hpp>
 
+#include "nucleo/lingua.hpp"
+
 namespace m688 {
 
 const char* nome_condotta(PianoOriginale::Condotta c) {
     switch (c) {
-        case PianoOriginale::Condotta::transito: return "transito";
-        case PianoOriginale::Condotta::caccia: return "caccia";
-        case PianoOriginale::Condotta::scorta: return "scorta";
-        case PianoOriginale::Condotta::pedinamento: return "pedinamento";
-        case PianoOriginale::Condotta::ricognizione: return "ricognizione";
-        case PianoOriginale::Condotta::minamento: return "minamento";
-        case PianoOriginale::Condotta::evasione: return "evasione";
-        case PianoOriginale::Condotta::attacco_terra: return "attacco_terra";
+        case PianoOriginale::Condotta::transito: return N_("transito");
+        case PianoOriginale::Condotta::caccia: return N_("caccia");
+        case PianoOriginale::Condotta::scorta: return N_("scorta");
+        case PianoOriginale::Condotta::pedinamento: return N_("pedinamento");
+        case PianoOriginale::Condotta::ricognizione: return N_("ricognizione");
+        case PianoOriginale::Condotta::minamento: return N_("minamento");
+        case PianoOriginale::Condotta::evasione: return N_("evasione");
+        case PianoOriginale::Condotta::attacco_terra: return N_("attacco_terra");
     }
     return "?";
 }

@@ -78,6 +78,16 @@ ParametriRitratto ritratto_comandante(const RegoleCarriera& r, const Fascicolo& 
 std::string nome_grado_comandante(const RegoleCarriera& r, const Fascicolo& f);
 // «1989-10» -> «OTTOBRE 1989»
 std::string data_estesa(const std::string& d);
+// Le voci della carriera nella lingua scelta (docs/traduzione_en). Il grado per esteso come nei dati, in minuscolo:
+// in inglese il nome US Navy, per la VMF l'equivalente inglese dal catalogo (chiave: il nome italiano)
+std::string nome_grado_lingua(const Grado& g, Marina m);
+// L'incarico del fascicolo (salvato in italiano): in inglese l'incarico_en della fase con lo stesso incarico
+std::string incarico_lingua(const RegoleCarriera& r, Marina m, const std::string& incarico);
+// Gli id salvati che si mostrano (provvedimento, esito della commissione, stato, categoria d'esito): l'id con gli spazi
+// al posto di '_', tradotto
+std::string voce_carriera(std::string id);
+// Il motivo di un provvedimento (salvato in italiano, anche con «(<tipo> sospesa)» della seconda possibilita')
+std::string motivo_provvedimento(const std::string& motivo);
 
 class SchermateEsito {
 public:

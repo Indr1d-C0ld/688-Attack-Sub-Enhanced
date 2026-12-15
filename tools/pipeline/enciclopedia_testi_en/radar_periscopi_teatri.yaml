@@ -1,0 +1,652 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «radar_periscopi_teatri»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/radar_periscopi_teatri.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+radar.aps116:
+  nome: 'AN/APS-116'
+  en: >-
+    The X-band radar of the S-3A Viking, the carriers' anti-submarine aircraft. It has a mode built for periscopes:
+    the antenna turns at 300 rpm with 2,000 pulses per second, a 2.4-degree beam and one-foot resolution, and an
+    automatic detector confirms a target that appears in 13 sweeps out of 25. It was the American answer to submarine
+    ESM: many sweeps in a few seconds to catch even a very short exposure. In 1989 it still flies from Pacific
+    carriers; on the Atlantic ones the S-3As are giving way to S-3Bs.
+  uso_en: >-
+    On the ESM its signature is unmistakable: an almost continuous buzz, one sweep every 0.2 seconds. Against this
+    radar even five seconds of exposure mean 25 chances of being seen: if you hear it, lower everything and go deep.
+    The Viking switches it on in short bursts, one or two sweeps, then stays silent for minutes.
+  fonti:
+    - 'dossier 11 §3.3 and §5.1 [APL97]'
+    - 'dossier 17 §2.5 [WPS3] [TWZS3] and §8.2'
+    - 'emettitori.toml (radar.aps116)'
+
+radar.aps124:
+  nome: 'AN/APS-124'
+  en: >-
+    The surface search radar of the SH-60B Seahawk, the US Navy's LAMPS III helicopter, in service from 1983. It works
+    in X band with 350 kW peak power and a narrow 1.2-degree beam, and the antenna can turn at up to 120 rpm;
+    instrumented range is 160 miles. Its main job is finding ships and designating them beyond the mother ship's
+    horizon; when hunting submarines the helicopter works with sonobuoys and MAD.
+  uso_en: >-
+    On the ESM it is a fast, recognizable signature, one sweep every half second or so: a helicopter is close. It is
+    switched on for 30-60 seconds and then off for a few minutes, so silence does not mean it has gone. In a calm sea
+    it sees a periscope at about 5 miles, and at 2 in sea state 4.
+  fonti:
+    - 'dossier 11 §1.4 [ARMSAPS124] [MPAPS124], §3.3 and §6.1-6.2'
+    - 'dossier 17 §8.2'
+    - 'emettitori.toml (radar.aps124)'
+
+radar.aps137:
+  nome: 'AN/APS-137 ISAR'
+  en: >-
+    The ISAR radar of the S-3B Viking, operational from July 1988: besides searching, it forms an image of a ship to
+    classify it. It inherits the APS-116's periscope mode, with 300 rpm and 2,000 pulses per second. In 1989 it is on
+    the S-3Bs of Atlantic carriers; P-3Cs will only receive it with the upgrades of the late 1990s, so in this period
+    the Orion still carries the APS-115.
+  uso_en: >-
+    It is the most dangerous radar in the game for a periscope: in a calm sea it sees you at about 10 miles, and the
+    0.2-second sweep piles up chances with every second of exposure. Its ESM signature is unique: when it appears the
+    aircraft is hunting periscopes specifically. Lower everything and change depth.
+  fonti:
+    - 'dossier 11 §1.4 and §2 [APL97]'
+    - 'dossier 17 §1 and §2.5 [FASS3] [FASP3]'
+    - 'emettitori.toml (radar.aps137)'
+
+radar.bps15:
+  nome: 'AN/BPS-15'
+  en: >-
+    The navigation and surface search radar of the 688s. It works in X band with 35 kW peak but barely 13 W average,
+    very short pulses and a resolution of about 30 meters. It is used for navigation and for a quick surface search:
+    from periscope depth or surfaced it sees ships at 10-12 miles. In the game the same model also serves the Sturgeon
+    and Trafalgar classes.
+  uso_en: >-
+    Switching it on while on patrol is almost always a mistake: its emission travels much farther than the radar can
+    see, and large Soviet ships carry dedicated intercept stations. Near a Soviet anti-submarine group it would almost
+    certainly be intercepted. Use it for a few sweeps, when the surface picture is worth the risk.
+  fonti:
+    - 'dossier 11 §1.5 [NAVYBPS15] [ARMSBPS] [NT688], §3.4 and §6.1'
+    - 'emettitori.toml (radar.bps15)'
+
+radar.dsq28:
+  nome: 'AN/DSQ-28 (Harpoon, TASM)'
+  en: >-
+    The Texas Instruments AN/DSQ-28 active radar head, the seeker of the Harpoon (Block 1B and 1C) and the anti-ship
+    Tomahawk. It works in J band, is frequency agile and moves its antenna on two axes. It switches on at a range set
+    before launch or immediately, searching a sector of 45 degrees each side; the anti-ship Tomahawk adds a passive
+    receiver and turns on its seeker only in the final phase. A ship that hears it knows the missile is already close.
+  uso_en: >-
+    When the missile is yours, the head switches on by itself at the chosen range: a late switch-on leaves the enemy
+    less time to react. If you play the other side, a J-band signature that scans a sector and then settles on you is
+    an incoming missile, not a contact.
+  fonti:
+    - 'dossier 11 §1.6 [DSHARP] [PROC77] and §2'
+    - 'dossier 05 [DS84] [DS109]'
+    - 'emettitori.toml (radar.dsq28)'
+
+radar.fc:
+  nome: 'fire-control radar'
+  en: >-
+    Under this entry the game groups all fire-control and illumination radars: American ones such as the SPG-60, STIR
+    and SPG-51, Soviet ones such as Pop Group, Head Light, Eye Bowl, Top Dome, Front Door, Kite Screech and Bass Tilt.
+    They work in the high bands, from G to K, and do not rotate: they point at a target already detected to guide guns
+    and missiles. They stay off until an engagement begins, and their useful range is 10-40 miles. The Eye Bowl of the
+    Krivaks and the Kirov guides the SS-N-14 anti-submarine missile.
+  uso_en: >-
+    A fire-control radar switched on means an engagement in progress: on the ESM it is a threat alarm, not a mere
+    contact. If the beam is pointed at you, you are already detected, whatever the range; lower everything and go
+    deep.
+  fonti:
+    - 'dossier 11 §1.1-1.2, §2 and §6.1-6.3'
+    - 'emettitori.toml (radar.fc)'
+
+radar.granit:
+  nome: 'Granit seeker'
+  en: >-
+    The active radar head of the P-700 Granit (SS-N-19), the big anti-ship missile of the Oscars and the Kirov. It can
+    also home on the source of electronic jamming. It switches on in the final phase of flight; sources describe a
+    networked salvo in which one missile climbs to search and designate while the others fly low, but the same
+    literature warns that there are doubts about this mechanism. The J band is an estimate.
+  uso_en: >-
+    For the 688 it is an alarm: a J-band seeker signature means a Granit salvo is already flying toward the ships you
+    are escorting. By then the launcher is somewhere below you: look for it with the sonar.
+  fonti:
+    - 'dossier 11 §1.6 [WPGRANIT] and §2'
+    - 'dossier 05 §3.3 [RWP700] [WPGranit]'
+    - 'emettitori.toml (radar.granit)'
+
+radar.head_net_c:
+  nome: 'Head Net-C / Strut Curve'
+  en: >-
+    The MR-310A “Angara-A” radar, NATO name Head Net-C: air and surface search for the Kara cruisers and Krivak II
+    frigates, with a range of about 200 km. Sources disagree on the band, E/F for some, L for others. In the game the
+    same entry covers the Strut Curve (MR-302 “Rubka”) of the Koni frigates. Against a periscope it sees little: it is
+    built for aircraft.
+  uso_en: >-
+    On the ESM it reveals a Soviet escort or anti-submarine group, which keeps it on almost all the time. It can be
+    confused with the American SPS-48, which shares the band. Against the periscope it is not very dangerous, about
+    1.5 miles in a calm sea, but the ship carrying it also has navigation radars better suited to seeing you.
+  fonti:
+    - 'dossier 11 §1.2 [RW1134B] [RW1135] [MPHEAD] [RTHEAD], §2, §3.4 and §6.1'
+    - 'emettitori.toml (radar.head_net_c)'
+
+radar.initsiativa2b:
+  nome: 'Initsiativa-2B'
+  en: >-
+    The centimetric X-band radar of the Be-12 “Mail” amphibian, the anti-submarine aircraft for the zone close to the
+    Soviet coast. The Be-12 uses it to survey the surface before laying buoys, which it drops from 500 meters after a
+    radar check from 2,000, to read the buoys' transponders and to aim. It always flies in pairs and in the Barents it
+    operates from Safonovo.
+  uso_en: >-
+    On the ESM it shows up intermittently but often, and it resembles the other X-band airborne radars. It is the
+    least capable anti-submarine radar in the game: in a calm sea it sees a periscope at about 3.5 miles. If you hear
+    it, expect buoys in the water and a low MAD pass.
+  fonti:
+    - 'dossier 17 §3.3 [ART-Be12], §5 and §8.2'
+    - 'emettitori.toml (radar.initsiativa2b)'
+
+radar.initsiativa2k:
+  nome: 'Initsiativa-2K “Short Horn”'
+  en: >-
+    The radar of the Ka-25PL “Hormone-A”, part of the “Baikal” system: centimetric X band, 55 kW peak. Soviet data
+    credit it with ships and large aircraft out to 220 km and a periscope at 10-20 km. The NATO name is uncertain:
+    some sources call it Puff Ball, while the CIA in 1972 called it Short Horn. In search-and-attack pairs the attack
+    helicopter uses the radar to reach the point marked by its partner.
+  uso_en: >-
+    It stays on throughout the search legs and goes off when the helicopter hovers with its dipping sonar: if the
+    signal disappears, it may be listening right above you. On the ESM it is easily confused with a navigation radar.
+  fonti:
+    - 'dossier 11 §1.4 [RWKA25] [MPPUFF], §3.4 and §5.1'
+    - 'dossier 17 §1 [CIA72] and §3.1'
+    - 'emettitori.toml (radar.initsiativa2k)'
+
+radar.initsiativa2km:
+  nome: 'Initsiativa-2KM'
+  en: >-
+    The radar of the Ka-27PL “Helix-A”, the anti-submarine helicopter that entered service in 1981 with the “Osminog”
+    system. From an altitude of 100-500 meters it sees a 250 m² target beyond 25 km and a 2 m² target beyond 5 km. It
+    is embarked in groups on the aircraft-carrying cruisers Kiev and Minsk, and singly or in small numbers on Udaloy,
+    Kirov and Slava; the Sovremenny embarks a Ka-27, but which version is not certain.
+  uso_en: >-
+    Like the Ka-25's it stays on in flight and falls silent when the helicopter stops to lower its sonar. The Ka-27
+    rarely uses active sonar: if the radar goes off and then you hear a ping, it probably already has a contact.
+  fonti:
+    - 'dossier 17 §3.2 [RW-Ka27] [ART-Ka27] and §8.2'
+    - 'emettitori.toml (radar.initsiativa2km)'
+    - 'Wikipedia EN “Sovremenny-class destroyer”; ru.wikipedia, Project 956 (one Ka-27, version not given)'
+
+radar.korshun:
+  nome: 'Korshun'
+  en: >-
+    The radar of the “Korshun-K” search-and-attack system of the Tu-142M “Bear-F”, the Northern Fleet's long-range
+    anti-submarine aircraft, flying from Kipelovo toward the North Atlantic and the Norwegian Sea. It sits in a radome
+    under the fuselage and changes frequency from one pulse to the next, which makes it hard to identify. The Tu-142M
+    also carries an ELINT receiver: it can in turn hear a submarine's radar.
+  uso_en: >-
+    On the ESM identification is slow and often stays generic, “X-band ASW airborne radar”. It is kept on for long
+    periods, minutes at a time; when it goes off, the aircraft is working with buoys and MAD. Do not switch on the
+    BPS-15 with a Bear in the area.
+  fonti:
+    - 'dossier 11 §1.4 [RWTU142] [MPWETEYE] and §3.4'
+    - 'dossier 17 §3.5 [ART-Tu142] [RW-Tu142] and §8.2'
+    - 'emettitori.toml (radar.korshun)'
+
+radar.mk92_cas:
+  nome: 'Mk 92 CAS'
+  en: >-
+    The combined search and tracking radar of the Mk 92 fire-control system on the Oliver Hazard Perry frigates,
+    derived from the Dutch WM-25, working together with the STIR illuminator. Its band, probably I/J, and its range,
+    estimated at 20-30 miles, are not confirmed by open sources.
+  uso_en: >-
+    It rotates very fast, one sweep per second, and in the game it has a signature of its own: on the ESM it points to
+    a Perry ready to fire. Against a periscope it sees about 4 miles in a calm sea; if you hear it, the frigate is on
+    alert.
+  fonti:
+    - 'dossier 11 §1.1 [FASMK92], §2 and §6.1'
+    - 'emettitori.toml (radar.mk92_cas)'
+
+radar.nav_civ:
+  nome: 'civilian navigation radar (X + S)'
+  en: >-
+    The navigation radars of merchant ships: almost always one in X band, and on larger ships and tankers a second in
+    S band. They have modest power, the antenna 25-40 meters above the water and a fast rotation, one sweep every
+    2.5-3 seconds. They stay on whenever the ship is under way. A merchant's operator is not looking for periscopes,
+    but the screen shows them anyway.
+  uso_en: >-
+    They are the ESM's background noise on busy routes, and Soviet navigation radars, Don-2 and Palm Frond, share the
+    same band: an “I-band navigation radar” contact may be a freighter or a cruiser. They pose little danger to the
+    periscope, about 2 miles in a calm sea.
+  fonti:
+    - 'dossier 11 §1.3, §2 and §6.1-6.4'
+    - 'emettitori.toml (radar.nav_civ)'
+
+radar.nav_sov:
+  nome: 'Don-2 / Don Kay / Palm Frond'
+  en: >-
+    The navigation radars of Soviet ships: the Don-2 and Don Kay (“Volga”) on Kara, Krivak II and Koni, the Palm Frond
+    (MR-212 “Vaygach”) on Kirov and Slava. They work in I band, around 9.4 GHz, and turn once every 2.5-3 seconds.
+    Soviet ships keep them on almost all the time, and anti-submarine groups add their air search radars.
+  uso_en: >-
+    On the ESM they are easily mistaken for civilian radars: it takes a few sweeps to tell a merchant from a warship.
+    Against the periscope they are among the most dangerous shipborne radars, about 4 miles in a calm sea and 1.5 in
+    sea state 4: keep exposures short.
+  fonti:
+    - 'dossier 11 §1.2 [RW1134B] [QSL] [WPNATO], §2, §3.4 and §6.1'
+    - 'emettitori.toml (radar.nav_sov)'
+
+radar.peel_pair:
+  nome: 'Peel Pair / Plank Shave'
+  en: >-
+    The surface radar of the Nanuchka III missile corvettes, in I/J band, between 8 and 10 GHz. In the game the entry
+    also covers the Plank Shave (“Garpun”), in service from 1979, which besides searching designates targets for the
+    missiles and has a passive channel. Designation for the SS-N-9s, however, comes from another radar, the Band
+    Stand.
+  uso_en: >-
+    On the ESM it resembles a navigation radar: a Nanuchka can pass for a fishing boat. Against the periscope it rates
+    like Soviet navigation radars, about 4 miles in a calm sea.
+  fonti:
+    - 'dossier 11 §1.2 [MPPEEL] [MPPLANK] [WPNAN], §2 and §6.1'
+    - 'emettitori.toml (radar.peel_pair)'
+
+radar.snoop:
+  nome: 'Snoop Tray / Snoop Pair'
+  en: >-
+    The family of Soviet submarine surface radars, in I band, mounted on a mast: from Snoop Tray (RLK-101 “Albatros”)
+    to Snoop Pair (MRK-50 “Kaskad”), in use from the Whiskeys of the early 1950s onward. Victor III, Charlie II, Oscar
+    and Typhoon carry them; the diesel Kilo and Foxtrot have similar versions. The Alfa and Akula mount the “Chibis”,
+    which the game treats the same way. Sources match names to classes inconsistently.
+  uso_en: >-
+    A Soviet submarine on patrol almost never switches on its radar: if you hear it on the ESM, there is a boat at
+    periscope depth or surfaced within about ten miles. The signal gives you a bearing without your having to make any
+    noise.
+  fonti:
+    - 'dossier 11 §1.5 [MPSNOOP] [WPORANGE] [NAVYP387] [DSRM705], §3.4 and §6.1'
+    - 'emettitori.toml (radar.snoop)'
+
+radar.spq9:
+  nome: 'AN/SPQ-9'
+  en: >-
+    The surface search and fire-control radar of the Spruance and Kidd destroyers: it works in I/J band with a fast
+    rotation and a useful range of 10-20 miles. Exact band, power and period are not published.
+  uso_en: >-
+    On the ESM it has its own signature, one sweep per second, and points to an American destroyer. Precisely because
+    it watches the nearby surface, in a calm sea it sees a periscope at about 4 miles.
+  fonti:
+    - 'dossier 11 §1.1 [WPKIDD] [WPSPRU], §2 and §6.1'
+    - 'emettitori.toml (radar.spq9)'
+
+radar.sps10_67:
+  nome: 'AN/SPS-10/67'
+  en: >-
+    The US Navy's G-band surface search radars: the old SPS-10, of 190-280 kW and 43 miles' range, and its replacement
+    the SPS-67, of 280 kW and 56 miles. They are fitted to the Iowa battleships, the Nimitz carriers and the
+    Sacramento replenishment ships. The antenna turns once every 4 seconds; the SPS-67 can also turn once every 2.
+  uso_en: >-
+    In the game the G band belongs to them alone: on the ESM it means a large American ship, almost always the heart
+    of a group. In a calm sea they see a periscope at about 4 miles, and at 1.5 in sea state 4.
+  fonti:
+    - 'dossier 11 §1.1 [WPSPS10] [WPSPS67] [NAVYSPS67], §2 and §6.1'
+    - 'emettitori.toml (radar.sps10_67)'
+
+radar.sps40:
+  nome: 'AN/SPS-40'
+  en: >-
+    The two-dimensional air search radar of the Spruance destroyers and the Sacramento replenishment ships: in B band,
+    between 0.40 and 0.45 GHz, with 200-300 kW and about 250 miles' range against aircraft. The antenna turns at 7.5
+    or 15 rpm. In the late 1980s the SPS-49 replaces it on some Spruances.
+  uso_en: >-
+    With its wavelength it does not see a periscope, and a snorkel only at a couple of miles: for you it is mostly a
+    signal. On the ESM the B-band signature is unmistakable and means the group has given up radar silence.
+  fonti:
+    - 'dossier 11 §1.1 [WPSPS40] [WPSPRU], §2, §3.2 and §6.1'
+    - 'emettitori.toml (radar.sps40)'
+
+radar.sps48:
+  nome: 'AN/SPS-48'
+  en: >-
+    The US Navy's three-dimensional air search radar: in E/F band, with electronic scanning in elevation and more than
+    250 miles' range. In 1989 it is fitted to the Kidd destroyers, in the SPS-48C version that becomes the SPS-48E
+    between 1988 and 1990 with the New Threat Upgrade, and to the Nimitz carriers.
+  uso_en: >-
+    On the ESM it can be mistaken for the Soviet Head Net, which shares the band. For the periscope it is not very
+    dangerous, about 1.5 miles in a calm sea; when on, it says the group has already been detected or fears an air
+    attack.
+  fonti:
+    - 'dossier 11 §1.1 [WPSPS48] [WPKIDD], §2, §3.2 and §6.1'
+    - 'emettitori.toml (radar.sps48)'
+
+radar.sps49:
+  nome: 'AN/SPS-49'
+  en: >-
+    The US Navy's long-range two-dimensional air search radar: in C band, between 0.85 and 0.94 GHz, 360 kW peak and
+    up to 256 miles' range. The antenna turns once every 5 or 10 seconds. It is fitted to the Perry frigates, the Iowa
+    battleships and the Nimitz carriers.
+  uso_en: >-
+    Its ESM signature is clear and easy to identify. Against a periscope it sees little, about a mile in a calm sea
+    and nothing in sea state 4; a snorkel it sees at 4 miles. When on, it marks a group that is no longer hiding.
+  fonti:
+    - 'dossier 11 §1.1 [WPSPS49], §2, §3.2 and §6.1'
+    - 'emettitori.toml (radar.sps49)'
+
+radar.sps55:
+  nome: 'AN/SPS-55'
+  en: >-
+    The surface search radar of the Perry frigates and the Spruance and Kidd destroyers: in I/J band, between 9.05 and
+    10 GHz, with at least 130 kW and a 1.5-degree beam. The antenna turns once every 3.75 seconds. Even when the group
+    is silent, a ship under attack switches it on to look for the periscope of whoever fired a torpedo at it.
+  uso_en: >-
+    It is the American shipborne radar most dangerous to the periscope: about 5 miles in a calm sea, 2 in sea state 4.
+    On the ESM it is easily mistaken for civilian and Soviet navigation radars. After you fire, expect it to come on.
+  fonti:
+    - 'dossier 11 §1.1 [FASSPS55], §2, §3.2 and §6.1'
+    - 'emettitori.toml (radar.sps55)'
+
+radar.top_sail:
+  nome: 'Top Sail / Top Pair / Top Steer'
+  en: >-
+    The big three-dimensional air search radars of the major Soviet units: the Top Sail (MR-600 “Voskhod”) of the Kara
+    cruisers, in D band with about 300 km of range; the Top Pair (MR-800), which joins a Top Sail and a Big Net back
+    to back, and the Top Steer (MR-700 “Fregat”) of the Kirov and the Slavas. In the game they are a single entry.
+  uso_en: >-
+    On the ESM the signature is unique and slow, one sweep every 6-10 seconds: there is a Soviet cruiser on the
+    horizon. It does little harm to the periscope, about a mile in a calm sea, but the ship also carries navigation
+    and fire-control radars.
+  fonti:
+    - 'dossier 11 §1.2 [RW1134B] [QSL] [MPTOPSAIL] [WPSLAVA] [RTTOP], §2 and §6.1'
+    - 'emettitori.toml (radar.top_sail)'
+
+radar.wet_eye:
+  nome: 'Wet Eye'
+  en: >-
+    The surface search radar of the Il-38 “May”, part of the “Berkut-38” system, in service since 1959: a radome under
+    the fuselage, full rotation or sectors of 60 and 150 degrees, and a mode that scans a square 20 km on a side. The
+    same radar is on the basic Tu-142. Russian sources judge it archaic; according to the CIA it could detect an
+    exposed mast at 25 miles in the best conditions. The I band is an estimate.
+  uso_en: >-
+    On the ESM it is easily mistaken for the P-3C's APS-115. The Il-38 keeps it on for long stretches, minutes at a
+    time, and also uses it before laying buoys: a frequent signal means the aircraft is preparing a buoy field. In a
+    calm sea it sees a periscope at about 4 miles.
+  fonti:
+    - 'dossier 11 §1.4 [MPWETEYE] [WPIL38] [RWIL38], §3.4 and §6.1'
+    - 'dossier 17 §3.4 [ART-Il38] [CIA72] and §8.2'
+    - 'emettitori.toml (radar.wet_eye)'
+
+periscopio.type2:
+  nome: 'Type 2 (attack)'
+  en: >-
+    The attack periscope of the 688 and Sturgeon classes: it is the same design described in the US Navy's 1946
+    manual, updated and still in service in the 1990s. The head is very slim, little more than 6 centimeters in the
+    1959 2D version, and makes little feather and little radar echo. It has two magnifications, 1.5× with a 32-degree
+    field and 6× with 8, the split-image stadimeter and a line of sight that elevates to 74.5 degrees, in effect the
+    whole sky. It has neither night vision nor ESM.
+  uso_en: >-
+    At the Periscope station select the Type 2 and raise it (6 seconds). For an air search make three sweeps in low
+    power, at the 14- and 44-degree stops and at maximum elevation; for range bring the ghost image's waterline onto
+    the masthead and read the stadimeter. At night it sees only what is lit. It is the periscope for the last stage of
+    an attack: exposures of about ten seconds, below 6 knots.
+  fonti:
+    - 'dossier 20 §2.1 [PSM] [NSL2] [NOVA-P] [KOL], §7 and §8.1'
+    - 'periscopi.toml (periscopi.type2)'
+
+periscopio.ch84:
+  nome: 'CH84 (attack)'
+  en: >-
+    The attack periscope of the British Trafalgar class, by Barr & Stroud: together with the CK34 it was presented as
+    one of the first electronic periscopes, in 1983. Compared with its CH83 predecessor it has an image intensifier,
+    TV and thermal camera as standard, a wider tube and optics that damp vibration. Magnifications and fields are not
+    known; the game uses 1.5× and 6× like the other periscopes of the period.
+  uso_en: >-
+    In 1989 it is the only periscope with a thermal camera: at night a Trafalgar sees better than any other boat in
+    the game. If you play the Alfa against a British boat, darkness does not protect you.
+  fonti:
+    - 'dossier 20 §1, §3 [RNS] and §8.3'
+    - 'periscopi.toml (periscopi.ch84)'
+
+periscopio.ck34:
+  nome: 'CK34 (search)'
+  en: >-
+    The search periscope of the Trafalgars, by Barr & Stroud: binocular, with the “Morthoe” ESM in the head, a camera,
+    low-light TV and a heated window. Remote control would come only with the CH85 and CK35 pair of the Upholders.
+    Magnifications and dimensions are not known; a more recent account describes a huge head full of sensors, perhaps
+    a later fit.
+  uso_en: >-
+    Like the Type 18, it listens for radars while raised and pays for it with a large head: more radar echo and more
+    feather than the attack periscope. A Trafalgar at periscope depth, around 18 meters, will hear you if you switch
+    on your radar.
+  fonti:
+    - 'dossier 20 §3 [RNS] [SD] and §5'
+    - 'periscopi.toml (periscopi.ck34)'
+
+periscopio.signal:
+  nome: '“Signal” (universal, TV-1 system)'
+  en: >-
+    The “Signal” is the Alfa's only periscope: universal and automated, in service since 1972, it is part of the TV-1
+    television system. The commander sees the outside on a screen at his console and moves the periscope remotely; a
+    vertical camera in the sail shows the sky even with the periscope lowered. Once the periscope froze in the Arctic
+    and the boat navigated by radar alone. Optical data are not known: the cooled night channel existed on Soviet
+    periscopes from 1965 and is plausible here too.
+  uso_en: >-
+    With the Alfa, at the Periscope station, raise the Signal (8 seconds): magnifications 1.5× and 6×, and at night
+    the intensifier with its yellow-green image. Range is estimated with the reticle, choosing the target's height
+    and counting divisions: it is less precise than the American stadimeter. Soviet procedure calls for the radar
+    warning antenna first and then the periscope, at low speed.
+  fonti:
+    - 'dossier 20 §4.1 and §4.4 [APA] [DS705] [SOB] [KOL705] [MM], §7 and §8.2'
+    - 'periscopi.toml (periscopi.signal)'
+
+periscopio.signal3:
+  nome: '“Signal-3” (universal TV)'
+  en: >-
+    The “Signal-3” is the universal television periscope of the Soviet third-generation nuclear submarines: Akula I,
+    Oscar II and Typhoon. It is paired with a commander's periscope, the “Lebed” or the PZNS-10. Its role is known,
+    its optics are not; for the game it has two magnifications, a night intensifier and TV.
+  uso_en: >-
+    An enemy search head is large, so it is visible to your periscope and radar by the same rules that apply to you.
+    The Soviets raise the radar warning antenna first: if you switch on the BPS-15, they know.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] [RW-971] [RW-949] and §8.3'
+    - 'periscopi.toml (periscopi.signal3)'
+
+periscopio.lebed:
+  nome: '“Lebed-11/21” (commander''s)'
+  en: >-
+    The “Lebed-11” and “Lebed-21” are the commander's, that is attack, periscopes of the Soviet third-generation
+    submarines: the Akula I has one or the other, the Typhoon the Lebed-21. They accompany the “Signal-3” television
+    periscope. Magnifications, field and head are not published; in the game they have a slim head, two magnifications
+    and a night intensifier.
+  uso_en: >-
+    It is the hardest Soviet head to see: little feather and little radar echo. An Akula attacking you looks through
+    this one, for about ten seconds every few minutes.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] [RW-971] and §8.3'
+    - 'periscopi.toml (periscopi.lebed)'
+
+periscopio.pzns10:
+  nome: 'PZNS-10 (universal, zenithal)'
+  en: >-
+    The PZNS-10 descends from the first Soviet universal periscope, the PZNS that entered service in 1965 on
+    second-generation boats, with a cooled intensifier in the night channel. The meaning of the designation is not
+    certain: probably zenithal and navigation. It is fitted to the Charlie II, with the MT-70 TV system, and in the
+    PZNS-10S version to the Oscar II as the commander's periscope.
+  uso_en: >-
+    It looks up to the zenith and has an intensifier at night: a Charlie II or Oscar at periscope depth also sees
+    aircraft, even in darkness. The head is large: your periscope and radar can find it.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] [MM] [RW-949]'
+    - 'periscopi.toml (periscopi.pzns10)'
+
+periscopio.pzng10m:
+  nome: 'PZNG-10M (zenithal and navigation)'
+  en: >-
+    The zenithal and navigation periscope of the Victor III, accompanied by the periscope of the MT-70-10 television
+    system. Its role is known, its optics are not. For scale, wartime Soviet zenithal periscopes had 1.5× and 6× with
+    40 and 10 degree fields and looked straight up, with a bigger head than the commander's.
+  uso_en: >-
+    Before raising the periscope a Soviet boat sweeps with passive sonar and raises the radar warning antenna; then it
+    exposes a large head, which in a calm sea your radar and periscope can catch.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] [PAT-RU], §7 [SPR74] and §8.3'
+    - 'periscopi.toml (periscopi.pzng10m)'
+
+periscopio.mt70:
+  nome: 'MT-70 (TV system)'
+  en: >-
+    The MT-70 is the television system of the Soviet second-generation nuclear submarines, the Victor III (MT-70-10)
+    and Charlie II: a camera for watching the surface and the ice. In good weather it works down to a depth of about
+    fifty meters, looking at the surface and the ice from below. It may be the same system called “Kefal”.
+  uso_en: >-
+    By day and in good weather a Victor III or Charlie II can watch the surface and sky without raising anything: you
+    will not see its periscope, but it can see a silhouette on the surface. Against them do not rely on the sea being
+    clear of masts.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] [PAV] and §8.3'
+    - 'periscopi.toml (periscopi.mt70)'
+
+periscopio.pk85:
+  nome: 'PK-8.5 (attack)'
+  en: >-
+    The PK-8.5 is the commander's, that is attack, periscope of the Soviet Kilo and Foxtrot diesel submarines, paired
+    with the PZNG-8 zenithal and navigation periscope. Its optics are not published; in the game it has a slim head
+    and two magnifications, daylight only. Like other Soviet periscopes it measures range with a graduated reticle,
+    not with a split image.
+  uso_en: >-
+    A slim head, little feather: a Kilo lying in wait is hard to see when it looks. In the game this periscope is
+    blind at night, and the Kilo looks through the PZNG-8M, which has an intensifier.
+  fonti:
+    - 'dossier 20 §4.1-4.3 [APA] [KP]'
+    - 'periscopi.toml (periscopi.pk85)'
+
+periscopio.pzng8:
+  nome: 'PZNG-8 (zenithal and navigation)'
+  en: >-
+    The zenithal and navigation periscope of the Foxtrots, their second after the PK-8.5 attack periscope. Its optics
+    are not known; for scale, wartime zenithal periscopes had 1.5× and 6× and looked straight up, with a bigger head
+    than the commander's. In the game it is daylight only.
+  uso_en: >-
+    It is the periscope a Foxtrot uses to watch the sky, and its large head is easier to see than the attack one. The
+    diesel boat must then recharge on the snorkel, which radar detects at 12-15 miles against 4-5 for a periscope.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] and §5 [RW-OBN]'
+    - 'periscopi.toml (periscopi.pzng8)'
+
+periscopio.pzng8m:
+  nome: 'PZNG-8M (zenithal and navigation)'
+  en: >-
+    The PZNG-8M version of the zenithal and navigation periscope, fitted to the Kilos alongside the PK-8.5 attack
+    periscope. Its optics are not published; in the game, compared with the Foxtrot's PZNG-8, it has a night
+    intensifier.
+  uso_en: >-
+    At night a Kilo looks through the big periscope, so it exposes the more visible head. From the Soviet point of
+    view a snorkel head is detected by radar at 12-15 miles, a periscope at 4-5: the best moment to find a Kilo is
+    while it is charging its batteries.
+  fonti:
+    - 'dossier 20 §4.1-4.2 [APA] and §5 [RW-OBN]'
+    - 'periscopi.toml (periscopi.pzng8m)'
+
+teatro.barents:
+  nome: 'Barents Sea (Kola approaches)'
+  en: >-
+    The approaches to the Kola Peninsula, heart of the Northern Fleet: Severomorsk, the Alfa and Victor base at
+    Zapadnaya Litsa, the ballistic-missile submarine bases. Western intelligence saw it as the “bastion” of the Deltas
+    and Typhoons, and American SSNs spied and trailed Soviet boats there, sometimes to the point of collision. The
+    bottom is shallow, 100-350 meters, a mix of mud, sand and rock below the steep Murman coast; the Atlantic current
+    keeps the Kola coast ice-free all year. In winter there is polar night, snow and sudden polar lows.
+  uso_en: >-
+    In winter the water is mixed to the bottom and there is no layer to hide under; in summer a warm layer 20-40
+    meters thick creates a shadow zone beneath it. The bottom is close and reflective: no convergence zones, and watch
+    your depth.
+  fonti:
+    - 'dossier 03 §A2'
+    - 'dossier 02 §3.6'
+    - 'dossier 21 §3.1-3.3'
+    - 'teatri.yaml (barents)'
+
+teatro.gibilterra:
+  nome: 'Strait of Gibraltar'
+  en: >-
+    The strait between the Atlantic and the Mediterranean, a NATO chokepoint with the American base at Rota; according
+    to some sources the Soviet 5th Squadron anchored near Alborán Island. The bottom rises to the Camarinal sill, at
+    284 meters, with the Tarifa narrows over 800 deep; Atlantic water flows east at the surface, while the saltier
+    Mediterranean water flows west beneath it. There are internal waves over a hundred meters high and some of the
+    densest traffic in the world, about 300 transits a day. The wind alternates Levante and Poniente, with Levante
+    fogs in summer.
+  uso_en: >-
+    To exit westward stay below the interface between the two waters, deeper than 150-200 meters, where the
+    Mediterranean current pushes you along; mind the sills. Traffic noise covers you too: a merchant's wake is a good
+    hiding place.
+  fonti:
+    - 'dossier 03 §A3'
+    - 'dossier 02 §3.6'
+    - 'dossier 21 §3.1-3.2'
+    - 'teatri.yaml (gibilterra)'
+
+teatro.otranto:
+  nome: 'Mouth of the Adriatic (Strait of Otranto)'
+  en: >-
+    The mouth of the Adriatic, some seventy kilometers wide, between the Italian bases of Taranto and Brindisi and the
+    Albanian coast, where Soviet Whiskeys had a base between 1958 and 1961. The sill lies at about 780 meters; beyond
+    it the South Adriatic Pit opens out, at about 1,200; the bottom is almost all mud and clay, which absorbs sound.
+    As early as 1915-1918 the strait was barred against submarines. In winter the Bora and the Sirocco blow; in
+    summer the sea is calm and clear.
+  uso_en: >-
+    In summer the thermocline at 20-50 meters is very sharp: below 50 meters you are well hidden from anyone listening
+    above, but the calm sea helps radars spot the periscope. In winter the water mixes deep and the layer disappears.
+  fonti:
+    - 'dossier 03 §A4'
+    - 'dossier 21 §3.1-3.2'
+    - 'teatri.yaml (otranto)'
+
+teatro.kunashir:
+  nome: 'Kunashir Passage – Sea of Okhotsk'
+  en: >-
+    The passage through the southern Kurils into the Sea of Okhotsk, the bastion of the Pacific Fleet's
+    ballistic-missile submarines. Here the USSR remilitarized the islands in 1978, and in 1971, in the Okhotsk, the
+    American submarine Halibut laid the device that tapped the Soviet cable: Operation Ivy Bells. Depths range from
+    straits a few hundred meters deep to the Kuril Basin, over 3,000, and the Pacific trench, over 9,000; the Nemuro
+    Strait toward Hokkaido is too shallow for a submarine. Tidal currents in the straits reach 6.5 knots; in summer
+    there is the most frequent fog in the world, in winter the Okhotsk pack ice.
+  uso_en: >-
+    In the Okhotsk a sound channel with its axis at 80-100 meters carries sounds very far: whoever is inside it hears
+    and is heard. In winter the pack ice prevents surfacing; in summer the fog hides the periscope from the eye, not
+    from radar.
+  fonti:
+    - 'dossier 03 §A5'
+    - 'dossier 02 §3.6 and §4'
+    - 'dossier 21 §3.1-3.3'
+    - 'teatri.yaml (kunashir)'
+
+teatro.celtica:
+  nome: 'Celtic Shelf margin'
+  en: >-
+    The edge of the Celtic shelf, the Western Approaches: here ran the sea lanes between the United States and Europe
+    and the REFORGER reinforcement convoys, watched by the SOSUS station at Brawdy and by Nimrods, and here French
+    ballistic-missile submarines sailed from Brest. The shelf lies at 100-180 meters, with long sand ridges; at its
+    edge, at 200 meters, the slope plunges beyond 4,000 in 50-100 km, cut by canyons such as the Whittard. Traffic is
+    extremely heavy; in winter Atlantic gales come one after another, almost as off the Faroes.
+  uso_en: >-
+    In summer, on the shelf, below the thermocline at 30-50 meters you are invisible to anyone pinging from the
+    surface; internal waves at the shelf edge make contacts come and go. Offshore, in deep water, look for convergence
+    zones at 30-35 miles.
+  fonti:
+    - 'dossier 03 §A6'
+    - 'dossier 21 §3.1-3.2'
+    - 'teatri.yaml (celtica)'
+
+teatro.baltico:
+  nome: 'Southwestern Baltic Sea'
+  en: >-
+    The southwestern Baltic, between the East German coast, Denmark and Bornholm: the Warsaw Pact's sea, with the
+    Soviet Baltic Fleet, the Volksmarine and the Polish Navy, against NATO's Danish and West German navies. American
+    SSNs effectively did not go there. It is extremely shallow: the Darss sill is at 18 meters, the Drogden sill in
+    the Øresund at 7-9, and the basins reach 50 meters at Arkona and 100 at Bornholm; the bottom is sand, glacial till
+    and boulders. The surface water is brackish; there was ice in the hard winters of 1985-1987, and a short, steep
+    sea with westerly gales.
+  uso_en: >-
+    A 688 needs 25-30 meters of water to stay at periscope depth with a margin: the straits must be crossed at
+    periscope depth or on the surface. In basins deep enough there is a sound channel at 30-50 meters, above the
+    halocline, a good hiding place; elsewhere watch the bottom.
+  fonti:
+    - 'dossier 03 §A7'
+    - 'dossier 21 §3.1-3.2'
+    - 'teatri.yaml (baltico)'

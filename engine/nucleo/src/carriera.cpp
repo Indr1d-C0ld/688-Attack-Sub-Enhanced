@@ -8,6 +8,7 @@
 #include <tuple>
 
 #include <toml.hpp>
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -669,23 +670,23 @@ EsitoCarriera Carriera::chiudi_missione(const ContestoMissione& c, const EsitoPe
         stato_fine = "morto";
     } else if (e.neutrali_colpiti > 0 || e.amici_colpiti > 0) {
         pr = Provvedimento{f_.data, usn ? (e.infrazioni_roe > 0 ? "corte_marziale" : "rimozione") : "degradazione",
-                           e.amici_colpiti > 0 ? "unita' amica colpita" : "unita' neutrale colpita", c.missione};
+                           e.amici_colpiti > 0 ? N_("unita' amica colpita") : N_("unita' neutrale colpita"), c.missione};
         fatale = true;
         stato_fine = "rimosso";
     } else if (morte) {   // arcade: il battello perso e' solo un malus
-        pr = Provvedimento{f_.data, "malus", "battello perso", c.missione};
+        pr = Provvedimento{f_.data, "malus", N_("battello perso"), c.missione};
     } else if (e.battello_perso) {   // perso con l'equipaggio salvo: commissione d'inchiesta
         const bool colpa = out.punti < regole_->soglia_mediocre || out.punteggio.violazioni < 0;
         pr = Provvedimento{f_.data, colpa ? (usn ? "rimozione" : "congedo") : "inchiesta",
-                           colpa ? "battello perso per colpa" : "battello perso per fatalita'", c.missione};
+                           colpa ? N_("battello perso per colpa") : N_("battello perso per fatalita'"), c.missione};
         fatale = colpa;
         if (colpa) stato_fine = usn ? "rimosso" : "congedo";
     } else if (e.incaglio || e.danno_nucleare || c.richiamato || ((e.fuoco_senza_ordine > 0 || c.fuoco_senza_ordine) && c.situazione != Situazione::guerra)
                || (e.scoperto_in_acque && c.situazione != Situazione::guerra && !c.operazione_speciale)) {
         const bool fuoco = e.fuoco_senza_ordine > 0 || c.fuoco_senza_ordine;
         pr = Provvedimento{f_.data, usn ? "richiamo" : "biasimo",
-                           e.incaglio ? "incaglio" : e.danno_nucleare ? "danno al reattore" : fuoco ? "fuoco senza ordine"
-                           : c.richiamato ? "richiamato dalla missione" : "incidente diplomatico nelle acque territoriali",
+                           e.incaglio ? N_("incaglio") : e.danno_nucleare ? N_("danno al reattore") : fuoco ? N_("fuoco senza ordine")
+                           : c.richiamato ? N_("richiamato dalla missione") : N_("incidente diplomatico nelle acque territoriali"),
                            c.missione};
         f_.blocco_promozioni = 2;
     }
@@ -693,7 +694,7 @@ EsitoCarriera Carriera::chiudi_missione(const ContestoMissione& c, const EsitoPe
     if (!fatale && stato_fine.empty()) {
         f_.mediocri_di_fila = out.punti < regole_->soglia_mediocre ? f_.mediocri_di_fila + 1 : 0;
         if (f_.mediocri_di_fila >= regole_->mediocri_per_trasferimento) {
-            pr = Provvedimento{f_.data, "trasferimento", "esiti mediocri ripetuti", c.missione};
+            pr = Provvedimento{f_.data, "trasferimento", N_("esiti mediocri ripetuti"), c.missione};
             fatale = true;
             stato_fine = "trasferito";
             f_.mediocri_di_fila = 0;
@@ -704,7 +705,7 @@ EsitoCarriera Carriera::chiudi_missione(const ContestoMissione& c, const EsitoPe
         fatale = false;
         stato_fine.clear();
     } else if (fatale && f_.indulgenza == Indulgenza::indulgente && !f_.seconda_possibilita_usata) {
-        pr->motivo += " (" + pr->tipo + " sospesa)";
+        pr->motivo += " (" + pr->tipo + " sospesa)";   // si mostra con motivo_provvedimento (app/esito)
         pr->tipo = "seconda_possibilita";
         f_.seconda_possibilita_usata = true;
         f_.blocco_promozioni = 2;

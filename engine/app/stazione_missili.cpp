@@ -8,6 +8,7 @@
 #include "grafica/palette.hpp"
 #include "grafica/simboli_carta.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 #include "nucleo/missili.hpp"
 
 namespace m688 {
@@ -45,14 +46,16 @@ Ordine ordine_campo(double t, int tubo, CampoMissile c, double valore) {
 const char* nome_fonte(FonteDati f) {
     switch (f) {
         case FonteDati::tma: return "TMA";
-        case FonteDati::periscopio: return "PERISCOPIO";
+        case FonteDati::periscopio: return tr("PERISCOPIO");
         case FonteDati::esm: return "ESM";
-        case FonteDati::radio: return "RAPPORTO RADIO";
+        case FonteDati::radio: return tr("RAPPORTO RADIO");
     }
     return "?";
 }
 
-const char* nome_taglia(Taglia g) { return g == Taglia::piccola ? "PICCOLA" : g == Taglia::media ? "MEDIA" : "GRANDE"; }
+const char* nome_taglia(Taglia g) {
+    return g == Taglia::piccola ? trc("ricerca", "PICCOLA") : g == Taglia::media ? trc("ricerca", "MEDIA") : trc("ricerca", "GRANDE");
+}
 
 std::string tempo_mm_ss(double s) {
     char r[16];
@@ -64,12 +67,14 @@ std::string tempo_mm_ss(double s) {
 std::string km(double m) {
     char r[24];
     std::snprintf(r, sizeof r, m < 10000.0 ? "%.1f KM" : "%.0f KM", m / 1000.0);
-    for (char* c = r; *c; ++c) if (*c == '.') *c = ',';
+    if (!inglese())
+        for (char* c = r; *c; ++c) if (*c == '.') *c = ',';
     return r;
 }
 
-std::string virgola_s(std::string s) {
-    for (char& c : s) if (c == '.') c = ',';
+std::string virgola_s(std::string s) {   // la virgola decimale in italiano, il punto in inglese
+    if (!inglese())
+        for (char& c : s) if (c == '.') c = ',';
     return s;
 }
 
@@ -179,7 +184,7 @@ std::vector<Ordine> StazioneMissili::cambia(const Missione& m, int tubo, int ver
 }
 
 std::optional<std::string> StazioneMissili::rifiuto_lancio() const {
-    if (!coperchio_) return std::string("COPERCHIO CHIUSO");
+    if (!coperchio_) return std::string(tr("COPERCHIO CHIUSO"));
     return std::nullopt;
 }
 
@@ -334,7 +339,7 @@ void StazioneMissili::disegna_carta(Tela& t, const Font& f, const Missione& m, c
         const Vec2 a = q(x.stima.pos);
         pn.linea(q(x.piano.lancio), a, inchiostro, 2);
         simboli::disegna_oggetto(pn, a, simboli::Oggetto::missile, inchiostro, x.piano.rotta);
-        scritte.push_back({{a.x + 6.0, a.y - 3.0}, "STIMA"});
+        scritte.push_back({{a.x + 6.0, a.y - 3.0}, tr("STIMA")});
     }
     pn.stendi(t);
     // i contatti nell'area di ricerca, nell'ordine in cui il seeker li vedrebbe
@@ -375,12 +380,16 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
     t.linea_orizzontale(0, LARGHEZZA_TELA - 1, y0, colori::GRIGIO);
     char buf[200];
     const auto r = m.tiro_missile(k.tubo);
-    std::snprintf(buf, sizeof buf, "ARMI - MISSILI  TUBO %d  %s", k.tubo, r && r->dati ? r->dati->nome.c_str() : "");
-    f.scrivi(t, 12, y0 + 4, buf, colori::CIANO_CHIARO, 1);
+    f.scrivi(t, 12, y0 + 4, trf("ARMI - MISSILI  TUBO {}  {}", k.tubo, r && r->dati ? r->dati->nome : std::string()), colori::CIANO_CHIARO, 1);
     const int ore = static_cast<int>(k.ora_s / 3600.0) % 24, minuti = static_cast<int>(k.ora_s / 60.0) % 60,
               secondi = static_cast<int>(k.ora_s) % 60;
-    std::snprintf(buf, sizeof buf, "ora %02d:%02d:%02dZ  tempo x%g", ore, minuti, secondi, k.compressione);
-    f.scrivi(t, LARGHEZZA_TELA - 12 - f.larghezza(buf, 1), y0 + 4, buf, colori::CIANO_CHIARO, 1);
+    {
+        char ora[24], comp[24];
+        std::snprintf(ora, sizeof ora, "%02d:%02d:%02dZ", ore, minuti, secondi);
+        std::snprintf(comp, sizeof comp, "%g", k.compressione);
+        const std::string s = trf("ora {}  tempo x{}", ora, comp);
+        f.scrivi(t, LARGHEZZA_TELA - 12 - f.larghezza(s, 1), y0 + 4, s, colori::CIANO_CHIARO, 1);
+    }
 
     // la consolle di tiro, a sinistra: testo al fosforo su vetro nero, una riga per parametro
     const Rettangolo vetro{8, y0 + 14, 404, 92};
@@ -392,7 +401,7 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
     f.scrivi(t, vetro.x + 4, y, testata(k.consolle), colori::VERDE, 1);
     y += PASSO;
     if (!r || !r->dati) {
-        testo(vetro.x + 4, "NESSUN MISSILE NEL TUBO", colori::VERDE_CHIARO);
+        testo(vetro.x + 4, tr("NESSUN MISSILE NEL TUBO"), colori::VERDE_CHIARO);
     } else {
         const DatiMissile& d = *r->dati;
         const PianoTiro& p = r->piano;
@@ -415,7 +424,7 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
             y += PASSO;
         };
         if (antinave(d)) {
-            std::string b = k.bersaglio < 0 ? "NESSUNO" : "N. " + std::to_string(k.bersaglio);
+            std::string b = k.bersaglio < 0 ? std::string(tr("NESSUNO")) : trf("N. {}", k.bersaglio);
             if (r->bersaglio) {   // rilevamento, distanza, rotta e velocita' della fonte
                 const double ril = r->bersaglio->distanza_nota ? rilevamento(battello(m), r->bersaglio->pos) : r->bersaglio->rilevamento;
                 std::snprintf(buf, sizeof buf, "  %03d°", static_cast<int>(std::lround(normalizza_360(ril))) % 360);
@@ -427,40 +436,39 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
                     b += buf;
                 }
             }
-            riga_letta("BERSAGLIO", b);
-            riga_scelta(Riga::fonte, "FONTE", nome_fonte(r->fonte));
+            riga_letta(tr("BERSAGLIO"), b);
+            riga_scelta(Riga::fonte, tr("FONTE"), nome_fonte(r->fonte));
             if (r->fonte == FonteDati::periscopio) {
                 const auto dist = distanza_bersaglio(m, *r);
-                std::snprintf(buf, sizeof buf, dist ? "%.0f M" : "MANCA LO STADIMETRO", dist.value_or(0.0));
-                riga_scelta(Riga::distanza, "DISTANZA", buf);
+                if (dist) std::snprintf(buf, sizeof buf, "%.0f M", *dist);
+                riga_scelta(Riga::distanza, tr("DISTANZA"), dist ? std::string(buf) : std::string(tr("MANCA LO STADIMETRO")));
             }
-            riga_scelta(Riga::modo, "MODO", r->imp.modo == ModoLancio::rbl ? "RBL" : "BOL");
+            riga_scelta(Riga::modo, tr("MODO"), r->imp.modo == ModoLancio::rbl ? "RBL" : "BOL");
             if (r->imp.modo == ModoLancio::rbl) {
-                riga_scelta(Riga::ricerca, "RICERCA", nome_taglia(r->imp.taglia));
+                riga_scelta(Riga::ricerca, tr("RICERCA"), nome_taglia(r->imp.taglia));
             } else {
-                riga_scelta(Riga::srch, "SRCH", (r->imp.srch_m > 0.0 ? nm(r->imp.srch_m) : "PREDEF.") + (p.accensione_m > 0.0 ? "  (" + km(p.accensione_m) + ")" : ""));
-                riga_scelta(Riga::dstr, "DSTR", r->imp.dstr_m > 0.0 ? nm(r->imp.dstr_m) : "FINO ALLA PORTATA");
+                riga_scelta(Riga::srch, "SRCH", (r->imp.srch_m > 0.0 ? nm(r->imp.srch_m) : std::string(tr("PREDEF."))) + (p.accensione_m > 0.0 ? "  (" + km(p.accensione_m) + ")" : ""));
+                riga_scelta(Riga::dstr, "DSTR", r->imp.dstr_m > 0.0 ? nm(r->imp.dstr_m) : std::string(tr("FINO ALLA PORTATA")));
             }
-            std::string volo = d.terminale == Terminale::pop_up ? "POP-UP" : "RADENTE";
-            if (p.tempo_volo_s > 0.0) volo += "  VOLO " + tempo_mm_ss(p.tempo_volo_s) + "  " + km(p.distanza_m);
-            riga_letta("TERMINALE", volo);
+            std::string volo = d.terminale == Terminale::pop_up ? "POP-UP" : tr("RADENTE");
+            if (p.tempo_volo_s > 0.0) volo += "  " + trf("VOLO {}  {}", tempo_mm_ss(p.tempo_volo_s), km(p.distanza_m));
+            riga_letta(tr("TERMINALE"), volo);
             if (r->bersaglio && (p.distanza_m > 0.0 || !p.area.contorno.empty())) {
-                std::snprintf(buf, sizeof buf, "%.2f  (AREA %.2f  PRIMO %.2f)", p.p_successo, p.p_area, p.p_primo);
-                for (char* c = buf; *c; ++c) if (*c == '.') *c = ',';
-                riga_letta("P SUCCESSO", buf, p.p_successo >= 0.4 ? colori::VERDE_CHIARO : colori::GIALLO);
+                riga_letta(tr("P SUCCESSO"), trf("{}  (AREA {}  PRIMO {})", num(p.p_successo, 2), num(p.p_area, 2), num(p.p_primo, 2)),
+                           p.p_successo >= 0.4 ? colori::VERDE_CHIARO : colori::GIALLO);
             } else {
-                riga_letta("P SUCCESSO", "-");
+                riga_letta(tr("P SUCCESSO"), "-");
             }
             // i controlli: verde se va, ambra se e' un avviso, rosso se blocca
-            testo(vetro.x + 14, "CONTROLLI", colori::VERDE);
+            testo(vetro.x + 14, tr("CONTROLLI"), colori::VERDE);
             int x = vetro.x + 110;
             const auto controllo = [&](const char* nome, bool rosso_, bool ambra) {
                 x = testo(x, nome, rosso_ ? ROSSO_CHIARO : ambra ? colori::GIALLO : colori::VERDE_CHIARO) + 8;
             };
-            controllo("QUOTA", c_e(p, Avviso::quota), c_e(p, Avviso::quota_bassa));
-            controllo("VEL", false, c_e(p, Avviso::velocita));
-            controllo("MARE", false, c_e(p, Avviso::mare));
-            controllo("DIST", c_e(p, Avviso::fuori_portata) || c_e(p, Avviso::troppo_vicino), false);
+            controllo(tr("QUOTA"), c_e(p, Avviso::quota), c_e(p, Avviso::quota_bassa));
+            controllo(tr("VEL"), false, c_e(p, Avviso::velocita));
+            controllo(tr("MARE"), false, c_e(p, Avviso::mare));
+            controllo(tr("DIST"), c_e(p, Avviso::fuori_portata) || c_e(p, Avviso::troppo_vicino), false);
             y += PASSO;
         } else {   // TLAM (§3.4): la missione della libreria, lo stato sulla posizione stimata, l'ordine d'esecuzione
             const auto ora_utc = [&](double t_missione) {   // l'ora del giorno di un istante della missione
@@ -468,52 +476,52 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
                 std::snprintf(buf, sizeof buf, "%02d:%02dZ", static_cast<int>(x / 3600.0), static_cast<int>(std::fmod(x, 3600.0) / 60.0));
                 return std::string(buf);
             };
-            std::string mis = m.libreria_tlam().empty() ? "LIBRERIA VUOTA" : "NESSUNA   (DESTRA SCEGLIE)";
+            std::string mis = m.libreria_tlam().empty() ? tr("LIBRERIA VUOTA") : tr("NESSUNA   (DESTRA SCEGLIE)");
             if (r->tlam) {
                 std::snprintf(buf, sizeof buf, "%s  TOT %s +-%.0f MIN", r->tlam->id.c_str(), ora_utc(r->tlam->tot_s).c_str(), r->tlam->finestra_s / 60.0);
                 mis = buf;
             }
-            riga_scelta(Riga::missione, "MISSIONE", mis);
+            riga_scelta(Riga::missione, tr("MISSIONE"), mis);
             if (r->tlam && r->stato_tlam) {
                 const StatoTlam& st = *r->stato_tlam;
                 const int col = st.validita == ValiditaTlam::valida ? colori::VERDE_CHIARO
                                 : st.validita == ValiditaTlam::ripianifica ? colori::GIALLO : ROSSO_CHIARO;
-                std::string stato = std::string(nome_validita(st.validita)) + "  PLP " + virgola_nm(st.distanza_plp_m);
+                std::string stato = std::string(tr(nome_validita(st.validita))) + "  PLP " + virgola_nm(st.distanza_plp_m);
                 if (st.validita == ValiditaTlam::ripianifica) stato += "  +" + tempo_mm_ss(st.ripianifica_s);
-                riga_letta("STATO", stato, col);
+                riga_letta(tr("STATO"), stato, col);
                 std::snprintf(buf, sizeof buf, "P TERCOM %.2f", st.p_landfall);
-                riga_letta("NAVIGAZIONE", virgola_s(buf), st.p_landfall >= 0.8 ? colori::VERDE_CHIARO : colori::GIALLO);
-                riga_letta("LANCIO", ora_utc(st.ora_lancio_s) + "  VOLO " + tempo_mm_ss(st.tempo_volo_s));
+                riga_letta(tr("NAVIGAZIONE"), virgola_s(buf), st.p_landfall >= 0.8 ? colori::VERDE_CHIARO : colori::GIALLO);
+                riga_letta(tr("LANCIO"), ora_utc(st.ora_lancio_s) + "  " + trf("VOLO {}", tempo_mm_ss(st.tempo_volo_s)));
             } else {
-                riga_letta("STATO", "-");
+                riga_letta(tr("STATO"), "-");
             }
             // l'ordine: ricevuto, oppure arrivato solo con l'autenticazione che non torna (I12: non arma la missione)
-            riga_letta("ORDINE",
-                       r->ordine_esecuzione      ? "ESECUZIONE RICEVUTA"
-                       : r->ordine_non_autentico ? "NON AUTENTICATO: NON ESEGUIRE"
-                                                 : "IN ATTESA DELL'ORDINE",
+            riga_letta(tr("ORDINE"),
+                       r->ordine_esecuzione      ? tr("ESECUZIONE RICEVUTA")
+                       : r->ordine_non_autentico ? tr("NON AUTENTICATO: NON ESEGUIRE")
+                                                 : tr("IN ATTESA DELL'ORDINE"),
                        r->ordine_esecuzione ? colori::VERDE_CHIARO : r->ordine_non_autentico ? ROSSO_CHIARO : colori::GIALLO);
             // i controlli del lancio: la quota (rosso oltre la massima) e la velocita' (ambra oltre la massima)
             const auto* g = m.giocatore();
             const bool profondo = g && g->quota > d.quota_lancio_max_m, veloce = g && std::fabs(g->velocita) > d.velocita_lancio_max_kn;
-            testo(vetro.x + 14, "CONTROLLI", colori::VERDE);
+            testo(vetro.x + 14, tr("CONTROLLI"), colori::VERDE);
             int x = vetro.x + 110;
-            x = testo(x, "QUOTA", profondo ? ROSSO_CHIARO : colori::VERDE_CHIARO) + 8;
-            testo(x, "VEL", veloce ? colori::GIALLO : colori::VERDE_CHIARO);
+            x = testo(x, tr("QUOTA"), profondo ? ROSSO_CHIARO : colori::VERDE_CHIARO) + 8;
+            testo(x, tr("VEL"), veloce ? colori::GIALLO : colori::VERDE_CHIARO);
             y += PASSO;
         }
-        std::string prep = r->fase == FasePreparazione::pronto ? "PRONTO" : r->fase == FasePreparazione::spento ? "SPENTO   (DESTRA AVVIA)" : "";
-        if (prep.empty()) prep = std::string(r->fase == FasePreparazione::accensione ? "ACCENSIONE " : "ALLINEAMENTO ") + tempo_mm_ss(r->residuo_s);
-        riga_scelta(Riga::preparazione, "PREPARAZIONE", prep);
+        std::string prep = r->fase == FasePreparazione::pronto ? tr("PRONTO") : r->fase == FasePreparazione::spento ? tr("SPENTO   (DESTRA AVVIA)") : "";
+        if (prep.empty()) prep = std::string(r->fase == FasePreparazione::accensione ? tr("ACCENSIONE") : tr("ALLINEAMENTO")) + " " + tempo_mm_ss(r->residuo_s);
+        riga_scelta(Riga::preparazione, tr("PREPARAZIONE"), prep);
         // gli avvisi del piano, i bloccanti per primi, in fondo al vetro
         std::string avvisi;
         int col = colori::VERDE_CHIARO;
         for (const Avviso a : p.avvisi) {
             if (!avvisi.empty()) avvisi += "  ";
-            avvisi += nome_avviso(a);
+            avvisi += tr(nome_avviso(a));
             col = bloccante(p.avvisi.front()) ? ROSSO_CHIARO : colori::GIALLO;
         }
-        if (avvisi.empty()) avvisi = p.valido ? "DATI DI TIRO VALIDI" : "";
+        if (avvisi.empty()) avvisi = p.valido ? tr("DATI DI TIRO VALIDI") : "";
         while (f.larghezza(avvisi, 1) > vetro.w - 8 && avvisi.size() > 3) avvisi.pop_back();
         y = vetro.y + vetro.h - PASSO;
         testo(vetro.x + 4, avvisi, col);
@@ -542,14 +550,14 @@ void StazioneMissili::disegna_pannello(Tela& t, const Font& f, const Missione& m
     const bool pronto = r && r->rdy && r->slide_libera;
     f.scrivi(t, fuoco.x + fuoco.w / 2 - f.larghezza("FIRE", 1) / 2, y0 + 28, "FIRE", pronto ? colori::BIANCO : colori::GRIGIO, 1);
     pulsante_coperto(t, fuoco, coperchio_, false);
-    const char* stato_coperchio = coperchio_ ? "ALZATO" : "COPERTO";
+    const char* stato_coperchio = coperchio_ ? tr("ALZATO") : tr("COPERTO");
     f.scrivi(t, fuoco.x + fuoco.w / 2 - f.larghezza(stato_coperchio, 1) / 2, fuoco.y + fuoco.h + 3, stato_coperchio,
              coperchio_ ? colori::GIALLO : colori::GRIGIO, 1);
     area(fuoco.x, fuoco.y, fuoco.w, fuoco.h, "missili_fuoco");
 
     // ultima riga: il messaggio di bordo, o l'aiuto dei tasti
     if (k.messaggio.empty())
-        f.scrivi(t, 12, y0 + 108, "FRECCE RIGA E VALORE   MAIUSC+L COPERCHIO  L LANCIA   I O SCALA  C CENTRO  G BERSAGLIO  TAB SILURI",
+        f.scrivi(t, 12, y0 + 108, tr("FRECCE RIGA E VALORE   MAIUSC+L COPERCHIO  L LANCIA   I O SCALA  C CENTRO  G BERSAGLIO  TAB SILURI"),
                  colori::GRIGIO, 1);
     else
         f.scrivi(t, 12, y0 + 108, k.messaggio, colori::VERDE_CHIARO, 1);

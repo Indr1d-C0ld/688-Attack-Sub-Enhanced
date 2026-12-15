@@ -1,0 +1,221 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «lotto_31_10_sottomarini»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/lotto_31_10_sottomarini.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+sottomarino.victor1:
+  nome: 'Victor I (Project 671)'
+  en: >-
+    Project 671 “Ersh” (Victor I to NATO) is in 1989 the most numerous Soviet nuclear attack submarine. At 93 meters
+    and 4,700 tons submerged, it has two VM-4 reactors and a turbine of about 31,000 hp on a single shaft, with a
+    5-blade propeller and two small auxiliary propellers on the electric motors; submerged it reaches 32 knots. It was
+    the first Soviet submarine with a 50 Hz alternating-current electrical supply. Its sonar is the MGK-300 “Rubin”,
+    with no towed array, and only two boats received the Rubikon in the mid-1980s; its machinery is not mounted on
+    anti-vibration rafts and coatings only came with the later boats. Its trade is trailing: according to Russian
+    sources it was a Victor I, K-306, that struck the American SSBN James Madison as she left Holy Loch in 1974, and
+    in March 1984 K-314, coming up blind to periscope depth on the track of the Kitty Hawk it had been trailing for
+    days, was run down by the carrier, lost a propeller and had to be towed.
+  uso_en: >-
+    It is the loudest submarine in the catalog: about 135 dB at quiet speed, more than 20 dB above the 688, with a
+    strong 250 Hz tonal and 50 Hz power-line tonals; near the surface it cavitates at as little as 3 knots. It has
+    second-generation Soviet sensors, with no towed array, and the “Rubin” intercept receiver, which has only two
+    bands and many false alarms, and it is deaf astern: you usually hear it long before it hears you. In the game it
+    cannot exceed 32 knots and its test depth is 400 meters (an estimate); some boats can carry the Vyuga
+    ASW rocket, nuclear only.
+  fonti:
+    - 'dossier 31 §1 [navypedia ru_ss_k38] [ru.wikipedia 671] [naval-encyclopedia, Conway]'
+    - 'dossier 23 E13 [WP-JM], E20 [WP-K314] [NI-K314]'
+    - 'dossier 03 §C3 [WIKI K-314]'
+    - 'dossier 05 §3.1 [RWVyuga]'
+    - 'extracted/navi/victor1/RAPPORTO.md'
+    - 'acustica.toml (firme.victor1, suite.victor1, intercettatori.rubin)'
+    - 'scafi/victor1.toml (test depth, ESTIMATE)'
+  armi_tipiche:
+    voci: [missile.vyuga]
+    altre:
+      - '533 mm torpedoes from 6 tubes (types not specified in the dossiers)'
+      - 'RPK-2 Vyuga (SS-N-15) nuclear-tipped ASW rocket, on the 671V only'
+    fonte: 'dossier 05 §3.1 [RWVyuga] (671V); libretto.toml (6 × 533 mm tubes, SS-N-15)'
+
+sottomarino.delta3:
+  nome: 'Delta III (Project 667BDR)'
+  en: >-
+    Project 667BDR “Kal'mar” (Delta III to NATO) is a Soviet ballistic-missile submarine about 156 meters long,
+    displacing 13,700 tons submerged. Behind the sail, which carries the fairwater planes, the missile-tube hump
+    houses 16 SS-N-18 missiles; two VM-4S reactors drive two 5-blade propellers designed for lower noise, and
+    submerged it reaches 24 knots. Its sonar is the MGK-400 “Rubikon”, except on one boat that keeps the old MGK-100
+    “Kerch”; its “Paravan” towed buoy is for receiving radio traffic, most probably on VLF (ELF has a separate towed
+    antenna), and is not a sonar. In Miasnikov's studies it lies between 125 and 130 dB at about 4 knots: less than
+    the Delta I and II, more than the Delta IV. With intercontinental-range missiles it has no need to go out into the
+    ocean: like the other Soviet SSBNs, in wartime it would have waited in the “bastions” of the Barents Sea and the
+    Arctic or of the Sea of Okhotsk, guarded by attack submarines, ships, aircraft and mines.
+  uso_en: >-
+    At quiet speed it makes about 127 dB, as loud as the Alfa and a little louder than the Typhoon, with 50 Hz
+    power-line tonals; its two shafts with 5-blade propellers set it apart in a blade count, and its long hull returns
+    a strong echo on the beam. It has no towed array and its “Rubikon” intercept receiver is less sensitive than those
+    of newer boats: the real danger is the attack submarines escorting it. In the game it cannot exceed 24 knots and
+    its test depth is 320 meters; with four 533 mm tubes, however, it can fight back against a trailer.
+  fonti:
+    - 'dossier 31 §0 (Miasnikov) and §2 [dewiki Projekt_667BDR] [navypedia ru_ss_k424]'
+    - 'dossier 01 §3.1 (Miasnikov, table A2)'
+    - 'dossier 02 §7.3 [CIA-bastion] [NSL-bastion]'
+    - 'dossier 23 E31 [CIMSEC-DIS] [NSL-BAS]'
+    - 'extracted/navi/delta3/RAPPORTO.md'
+    - 'acustica.toml (firme.delta3, suite.delta3, intercettatori.rubikon)'
+    - 'scafi/delta3.toml (test depth)'
+    - 'dossier 08 (Paravan, VLF) [HIS] [RUSNAVY] [ONL]; ru.wikipedia “Podvodnye lodki proekta 667BDR” (Paravan and Lastochka antennas)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '16 SS-N-18 ballistic missiles'
+      - '533 mm torpedoes from 4 tubes (types not specified in the dossiers)'
+    fonte: 'extracted/navi/delta3/RAPPORTO.md (16 missile tubes); dossier 02 §7.3 (SS-N-18); libretto.toml (4 × 533 mm tubes)'
+
+sottomarino.sierra:
+  nome: 'Sierra I (Project 945)'
+  en: >-
+    Project 945 “Barrakuda” (Sierra I to NATO) is a Soviet nuclear attack submarine with a titanium pressure hull that
+    allows it to dive to 550 meters. With a length of 107.2 meters and a beam of 12.3, it has an OK-650A reactor and a
+    single shaft, plus two auxiliary thrusters, and submerged it reaches 35 knots; sources disagree on its
+    displacement. Its machinery sits on an anti-vibration raft and the hull has an anechoic coating: according to some
+    sources it is as quiet as the early Los Angeles boats. With the Akula and the Mike it is one of the three new
+    classes of the mid-1980s that, for the CIA, mark a leap in Soviet quieting, and that greatly narrow the American
+    acoustic advantage. Its sonar is the MGK-503 “Skat-KS”, which according to Russian sources detects at more than
+    twice the range of the previous generation; no confirmation has been found that it has a towed array.
+  uso_en: >-
+    At quiet speed it makes about 117 dB, 5 dB above the 688 and as loud as a Sturgeon, with 50 Hz power-line tonals
+    and a 7-blade propeller (an estimate); the anechoic coating makes its active sonar echo weak. In the game it has
+    third-generation Soviet sensors and the “Skat” intercept receiver, but no towed array: the pod on the rudder is
+    there, the array is not, and its baffles stay 40 degrees wide: from behind it is easier to approach
+    than an Akula. It is faster than the 688, up to 35 knots, and its test depth is 450 meters: going deep is not
+    enough to shake it off.
+  fonti:
+    - 'dossier 31 §3 [ru.wikipedia 945] [Wikipedia EN]'
+    - 'dossier 02 §1.4 and §7.2 [CIA-NS]'
+    - 'dossier 03 §C2 (Cote)'
+    - 'dossier 09 §1.2 [RU-SKAT]'
+    - 'dossier 04 §3 [RU-SKAT] [WP-Sierra]'
+    - 'extracted/navi/sierra/RAPPORTO.md'
+    - 'acustica.toml (firme.sierra, suite.sierra, intercettatori.skat_ogs)'
+    - 'scafi/sierra.toml (test depth, ESTIMATE)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '533 and 650 mm torpedoes (types not specified in the dossiers)'
+      - 'RPK-6 Vodopad (SS-N-16) ASW missiles, attested with reservations'
+      - 'S-10 Granat (SS-N-21) cruise missiles'
+    fonte: 'dossier 05 §3.1 [RWVodopad] [WPRK55]; dossier 01 §6.4 [WPRK55]; libretto.toml (533 and 650 mm tubes)'
+
+sottomarino.ohio:
+  nome: 'Ohio (SSBN-726)'
+  en: >-
+    The Ohio (SSBN-726) is the US Navy's ballistic-missile submarine: 170.7 meters long, it displaces 18,750 tons
+    submerged and carries 24 Trident missile tubes behind the sail. The S8G reactor, 220 MW thermal, drives two
+    turbines and a single shaft with a 7-blade propeller; officially it makes more than 20 knots, and about 25 are
+    reported. The reactor can run at a considerable share of its power by natural circulation, without the primary
+    pumps and so without their noise. Noise figures are classified: it is only said that at 20 knots it is as quiet as
+    a Lafayette at 6. Its sonar is the BQQ-6, the 688's BQQ-5 without the active part, with the separate BQS-13 active
+    set and the TB-16 towed array.
+  uso_en: >-
+    It is an ally, and the quietest boat in the catalog: about 105 dB at quiet speed, 7 dB below the 688, with no
+    pump lines below 10 knots and the weakest shaft lines of all; it has 60 Hz power-line tonals and a 7-blade
+    propeller. In the game it has the 688's sensors, towed array included, cannot exceed 25 knots and its test depth
+    is 250 meters, an estimate. For a player in the Alfa it is the hardest prey: it is heard best when it speeds up,
+    because the pumps come in above 10 and 18 knots.
+  fonti:
+    - 'dossier 32 §1 [Wikipedia EN] [seaforces.org] [nuke.fas.org ssbn-726]'
+    - 'dossier 04 §1.1 [NC-BQR15]'
+    - 'extracted/navi/ohio/RAPPORTO.md'
+    - 'acustica.toml (firme.ohio, suite.ohio)'
+    - 'scafi/ohio.toml (test depth, ESTIMATE)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '24 Trident ballistic missiles'
+      - '533 mm torpedoes from 4 tubes (type not specified in the dossiers)'
+    fonte: 'extracted/navi/ohio/RAPPORTO.md (24 missile tubes); libretto.toml (24 Trident, 4 × 533 mm tubes)'
+
+sottomarino.type206:
+  nome: 'Type 206 (U 13-30)'
+  en: >-
+    The Type 206 is the Bundesmarine's small diesel-electric submarine for the Baltic: in 1989 there are 18, from U 13
+    to U 30. With a length of 48.5 meters and a beam of 4.6, it displaces about 500 tons submerged; its hull is of
+    non-magnetic steel, as protection against magnetic mines and aircraft MAD. Two MTU diesels and a Siemens electric
+    motor drive a single shaft with a 5-blade propeller, and submerged it reaches 17 knots; sources disagree on its
+    operating depth, 200 meters or more according to some, 100 according to others. Twelve boats are due for
+    conversion to the Type 206A, with a 7-blade propeller: by the end of 1989 U 29, U 23 and U 16 are ready. The
+    DBQS-21 (CSU 83) sonar, active and passive in the tall bow dome, trialed on the 206s from 1985, comes with the
+    conversion, alongside a DUUX 2 passive set and a mine-avoidance sonar.
+  uso_en: >-
+    On battery it makes about 110 dB, a couple of dB below the 688, and it is so small that its active sonar echo is
+    weak. When snorkeling its noise rises by 22.5 dB and the diesel lines at 16.5, 33 and 49.5 Hz appear; in the game
+    its electrical supply is at 60 Hz, as on the other NATO boats, and that is how to tell it from a Kilo. It has the
+    CSU-83 sonar with a flank array, no towed array, and the Western WLR-9 intercept receiver. In the game it cannot
+    exceed 17 knots and its test depth is 200 meters.
+  fonti:
+    - 'dossier 32 §5 [seaforces] [Wikipedia EN and DE]'
+    - 'dossier 35 §4 [Military Periscope] [Watts 2000]'
+    - 'extracted/navi/type206/RAPPORTO.md'
+    - 'acustica.toml (firme.type206, suite.type206)'
+    - 'scafi/type206.toml (test depth)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '533 mm torpedoes from 8 tubes (types not specified in the dossiers)'
+      - 'mines'
+    fonte: 'libretto.toml (8 × 533 mm tubes, mines)'
+
+sottomarino.nacken:
+  nome: 'Nacken (A14)'
+  en: >-
+    The Nacken class (A14) is the Swedish Navy's submarine of the 1980s: three boats, Nacken, Najad and Neptun,
+    commissioned in 1980-81. Short and broad, 49.5 meters by 5.7, it displaces about 1,085 tons submerged; it has an X
+    rudder, an MTU diesel and an electric motor on a single shaft, and submerged it reaches 20 knots, with an
+    operating depth of 300 meters. Its sonar is the CSU-83, the sonar of the German U-boats, with the bow cylinder and
+    a flank array. In 1988-89 Nacken alone receives two Stirling engines, which need no air: the hull is lengthened to
+    57.5 meters and the boat can stay submerged for 14 days. In the same years the Swedish Navy hunts unknown
+    submarines in its archipelagos: in 1982, near the Musko base, it set off dozens of depth charges and a few mines,
+    in an affair that remains disputed.
+  uso_en: >-
+    A boat of a neutral navy, it must be identified carefully. On battery it makes about 108 dB, less than the 688 and
+    among the quietest in the catalog; when snorkeling it rises by 22.5 dB, with diesel lines at 12.5, 25 and 75 Hz.
+    The Kilo has the 12.5 and 25 Hz lines too: what tells them apart is the electrical supply, at 60 Hz on the Nacken
+    (a game choice) and at 50 on the Soviet boat. It has the same sensors as the Type 206, with no towed array; in the
+    game it reaches 20 knots, its test depth is 300 meters and there is no Stirling: to recharge it must come up to
+    snorkel.
+  fonti:
+    - 'dossier 35 §1 [Navypedia sw_ss_nacken] [Wikipedia], §2, §4 and §5'
+    - 'dossier 23 E15 [WP-SWE] [CSM82] [FM08]'
+    - 'extracted/navi/nacken/RAPPORTO.md'
+    - 'acustica.toml (firme.nacken, suite.nacken, firme.kilo)'
+    - 'scafi/nacken.toml (test depth, ESTIMATE)'
+  armi_tipiche:
+    voci: []
+    altre:
+      - '6 × 533 mm and 2 × 400 mm tubes (torpedo types not specified in the dossiers)'
+      - 'mines'
+    fonte: 'libretto.toml (6 × 533 mm and 2 × 400 mm tubes, mines)'
+
+siluro.tp42:
+  nome: 'Tp 42 (Tp 422)'
+  en: >-
+    The Tp 42 is the Swedish 400 mm lightweight torpedo, introduced in 1975 and made by FFV. The Tp 422 is the version
+    for anti-submarine helicopters, which drop it without a parachute. Its performance has never been published:
+    speed, range, warhead and seeker remain unknown in open sources. In the Swedish Navy it is carried by the Hkp 4
+    helicopter, the naval Vertol 107, which carries two and hunts submarines with the HS-73 dipping sonar.
+  uso_en: >-
+    In the game it is dropped by the Hkp 4, which lays no buoys: first it lowers the HS-73 on the datum and pings at
+    around 10 kHz, and that ping is the alarm. The figures are all estimates: it runs at 30 knots for 10 km or at 20
+    knots for 20 km, it is not wire-guided, it acquires within 500 m active and 800 m passive with a head that looks
+    40 degrees to each side, and it does not follow below 200 meters; it is not dropped where the bottom is shallower
+    than 15 meters. The defense: decoy, hard turn and flank speed, because at 32 knots the 688 is faster than the
+    torpedo; where the bottom allows, go below 200 meters. The warhead weight is not published: in the game it is 45
+    kg (ESTIMATE), like the Mk 46's (44 kg).
+  fonti:
+    - 'dossier 35 §5 [Jane''s, summarized] [Military Periscope]'
+    - 'dossier 35 §1-2 [AEROSEUM-HKP4] [AVROSYS-HKP4]'
+    - 'siluri.toml (siluri.tp42)'
+    - 'asw_aereo.toml (mezzi.hkp4)'
+    - 'dossier 01 §6.2 (Mk 46: 44 kg warhead) [FASMk46]'

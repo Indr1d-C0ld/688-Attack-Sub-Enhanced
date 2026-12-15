@@ -1,4 +1,5 @@
 #include "nucleo/sonarista.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -239,7 +240,7 @@ std::vector<RapportoSonar> Sonarista::passo(double t, const std::vector<AscoltoS
     const auto smaschera = [&](TracciaSonar& x, const char* perche_it, const char* perche_en) {
         x.classe.clear();
         x.confidenza = Confidenza::nonsub;
-        x.tipo = "falso contatto";
+        x.tipo = N_("falso contatto");   // italiano nel dato (si confronta): a schermo tr()
         x.errata = false;
         x.stato = TracciaSonar::Stato::classificata;
         x.t_classificata = t;

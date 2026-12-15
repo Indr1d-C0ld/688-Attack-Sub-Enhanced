@@ -21,6 +21,7 @@
 #include <variant>
 #include <vector>
 
+#include "nucleo/lingua.hpp"
 #include "missioni/interventi.hpp"
 #include "missioni/registro_missione.hpp"
 #include "nucleo/acustica.hpp"
@@ -345,7 +346,8 @@ public:
     Missione& operator=(const Missione&) = delete;
 
     const std::string& id() const { return id_; }
-    const std::string& titolo() const { return titolo_; }
+    // il titolo nella lingua del gioco (nucleo/lingua.hpp): l'inglese se la missione lo ha
+    const std::string& titolo() const { return inglese() && !titolo_en_.empty() ? titolo_en_ : titolo_; }
     const std::string& teatro() const { return teatro_; }
     int variante() const { return variante_; }
     double tempo() const { return tempo_; }
@@ -2122,7 +2124,7 @@ private:
     int chiama_lua(int argomenti, int risultati);   // lua_pcall coi limiti degli script
     lua_State* L_ = nullptr;
     int rif_missione_ = 0, rif_script_ = 0;
-    std::string id_, titolo_, teatro_;
+    std::string id_, titolo_, titolo_en_, teatro_;
     int variante_ = 0;
     double metri_per_unita_ = 37.04;
     double m_s_per_nodo_ = NODO;

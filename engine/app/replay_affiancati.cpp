@@ -7,6 +7,7 @@
 #include "grafica/lamiera.hpp"
 #include "grafica/quadro.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 #include "trascina_carta.hpp"
 
 namespace m688 {
@@ -133,11 +134,11 @@ void ReplayAffiancati::palette(Palette& p) const {
 void ReplayAffiancati::disegna(Tela& t, const Font& f) const {
     namespace q = quadro;
     const Font& fg = fosforo_ ? *fosforo_ : f;
-    q::consolle(t, targa_ ? *targa_ : f, "SALA ANALISI - A/B AFFIANCATI");
-    const std::string seme = seme_ ? "SEME " + std::to_string(seme_) : std::string();
+    q::consolle(t, targa_ ? *targa_ : f, tr("SALA ANALISI - A/B AFFIANCATI"));
+    const std::string seme = seme_ ? tr("SEME ") + std::to_string(seme_) : std::string();
     for (int k = 0; k < 2; ++k) {
         const SchermataReplay& r = k == 0 ? *a_ : *b_;
-        const Rettangolo s = q::schermo(t, schermo_lato(k), fg, k == 0 ? "A  SENZA INTERVENTI" : "B  CON GLI INTERVENTI", seme);
+        const Rettangolo s = q::schermo(t, schermo_lato(k), fg, k == 0 ? tr("A  SENZA INTERVENTI") : tr("B  CON GLI INTERVENTI"), seme);
         const Rettangolo c{s.x + 2, s.y + 2, s.w - 4, s.h - 8 - RIGHE_REGISTRO * 10};
         carte_[k] = c;
         r.disegna_carta_in(t, f, c);
@@ -150,7 +151,8 @@ void ReplayAffiancati::disegna(Tela& t, const Font& f) const {
         for (std::size_t i = da; i < ultimi.size(); ++i, y += 10) {
             const EventoTraccia& e = *ultimi[i];
             const bool dopo = t_div_ >= 0.0 && e.tempo >= t_div_ - 0.5;
-            scrivi_q(t, fg, s.x + 4, y, taglia(fg, orologio(e.tempo).substr(2) + " " + maiu(e.testo_it.empty() ? e.tipo : e.testo_it), s.w - 8),
+            const std::string testo = bil(e.testo_it, e.testo_en);   // la traccia ha le due lingue
+            scrivi_q(t, fg, s.x + 4, y, taglia(fg, orologio(e.tempo).substr(2) + " " + maiu(testo.empty() ? e.tipo : testo), s.w - 8),
                      dopo ? colori::GIALLO : fosforo(6));
         }
     }
@@ -158,15 +160,15 @@ void ReplayAffiancati::disegna(Tela& t, const Font& f) const {
     std::vector<q::TaccaTempo> tacche;
     for (const RecordIntervento& x : b_->traccia().interventi)
         if (x.fase == RecordIntervento::FASE_APPLICATO && durata_ > 0.0) tacche.push_back({x.t / durata_, colore_intervento(x.tipo), 100});
-    const std::string sinistra = orologio(t_) + "  X" + std::to_string(static_cast<int>(velocita_)) + (pausa_ ? "  PAUSA" : "");
-    const std::string destra = t_div_ >= 0.0 ? "DIVERGONO A " + orologio(t_div_) + "  (D)" : std::string("NON DIVERGONO");
+    const std::string sinistra = orologio(t_) + "  X" + std::to_string(static_cast<int>(velocita_)) + (pausa_ ? tr("  PAUSA") : "");
+    const std::string destra = t_div_ >= 0.0 ? tr("DIVERGONO A ") + orologio(t_div_) + "  (D)" : std::string(tr("NON DIVERGONO"));
     const Rettangolo b = barra_ = q::fascia_tempo(t, {8, FASCIA_Y, 624, FASCIA_H}, fg, sinistra, destra, durata_ > 0.0 ? t_ / durata_ : 0.0, tacche);
     if (t_div_ >= 0.0 && durata_ > 0.0) {
         const int x = b.x + static_cast<int>(t_div_ / durata_ * b.w);
         t.linea_verticale(x, b.y - 3, b.y + b.h + 2, colori::GIALLO);
     }
-    lamiera::piede(t, f, PIEDE_Y, "P MARCIA   FRECCE 30 S   + - VELOCITA'   I O ZOOM   D LA DIVERGENZA   CLIC SULLA LINEA",
-                   {{"P  MARCIA O PAUSA", ColoreLampada::ambra}, {"ESC  INDIETRO", ColoreLampada::verde}}, 1);
+    lamiera::piede(t, f, PIEDE_Y, tr("P MARCIA   FRECCE 30 S   + - VELOCITA'   I O ZOOM   D LA DIVERGENZA   CLIC SULLA LINEA"),
+                   {{tr("P  MARCIA O PAUSA"), ColoreLampada::ambra}, {tr("ESC  INDIETRO"), ColoreLampada::verde}}, 1);
 }
 
 }  // namespace m688

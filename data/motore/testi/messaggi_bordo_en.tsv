@@ -1,0 +1,344 @@
+1	welcome to the game
+2	torpedo launched captain
+3	periscope lowered captain
+4	we've reached a waypoint captain
+5	weapon armed and ready to fire
+6	autopilot turned off captain
+7	a torpedo has reached its target
+8	active sonar
+9	smashed into the bottom captain
+10	torpedo armed
+11	torpedo armed
+12	missile armed
+13	missile armed
+14	missile armed
+15	noisemaker ready to launch
+17	towed array deployed sir
+18	towed array retrieved sir
+19	underwater explosion captain!
+20	damaged by a depth charge sir
+21	game over
+22	the other player ran aground
+23	guidance cable cut captain
+24	a torpedo ran out of fuel sir
+25	game over
+26	we've been hit and damaged sir!
+27	active sonar captain
+28	the other player was hit!
+29	the other player is dead
+30	we scraped bottom, hull damaged!
+31	we crossed a thermal layer sir
+32	we were detected
+33	we can launch another captain
+34	times up captain
+35	mission successfully completed
+36	we are being pinged hard sir
+37	antenna lowered captain
+38	a torpedo was lost captain
+39	torpedo about to go off guidance
+40	no contacts displayed
+41	search program started
+42	directed weapon reached destination
+43	noisemaker released
+44	noisemaker no longer active
+45	adjusting engine speed sir
+46	the other player scraped bottom
+47	slowing down to make a turn
+48	detected a missile launch captain!
+49	missile launched captain
+50	a missile has reached its target
+51	surface vessel defending itself
+52	backfire bomber attacking
+53	captain, emergency surface!!!!!
+54	submarine flooded and destroyed!!!
+55	detected sonar target marker
+56	other player hit by depth charge
+57	adjusting engine speed
+60	signal analzyer damaged
+61	the towed array is gone
+62	the periscope has been damaged
+63	targeting sonar is damaged
+64	maximum engine speed not available
+65	the antenna has been damaged
+66	she canna stand the strain jim
+67	we just hit a friendly.....sir?
+200	Breaking-up noises from the target, {COMANDANTE}.
+201	Secondary explosion aboard the target!
+202	Target has stopped: screws stopped, {COMANDANTE}.
+203	Target is listing and taking on water.
+204	Target has sunk, {COMANDANTE}.
+205	Intercepted a distress call: they are abandoning ship.
+206	Enemy units closing the attack position.
+207	Intercepted from the target's radio: fire in the magazine.
+208	Intercepted from the target's radio: flooding the magazine.
+210	Too close to the surface to go faster, {COMANDANTE}: above 100 feet, two-thirds at most.
+211	No waypoint set for the autopilot, {COMANDANTE}.
+212	Periscope and antenna only go up at periscope depth, {COMANDANTE}.
+213	With the towed array out it must be cut: Enter to cut it, Esc to cancel.
+214	Rudder not responding, {COMANDANTE}.
+215	Dive planes not responding, {COMANDANTE}.
+216	Bottoming the boat, {COMANDANTE}: all stop, slow descent.
+217	We can't bottom with the towed array deployed, {COMANDANTE}.
+218	The bottom here is too steep to settle on, {COMANDANTE}.
+219	The bottom here is below test depth, {COMANDANTE}.
+270	Flooding aboard, {COMANDANTE}!
+271	System casualties after the collision: report at the Status station.
+272	Reactor SCRAM: we are on the emergency propulsion motor, {COMANDANTE}.
+273	Reactor critical again: propulsion restored.
+274	Repairs complete, {COMANDANTE}.
+275	Leak plugged.
+276	A bulkhead has failed: water is getting into the next compartment!
+277	Emergency blow!
+278	HP air banks exhausted, {COMANDANTE}.
+279	Pressure hull rupture!
+280	Breaking-up noises from a submarine, {COMANDANTE}.
+281	Implosions at depth: the submarine is destroyed.
+282	We are on the bottom and heavy, {COMANDANTE}: we can't rise without blowing the tanks.
+283	Enemy submarine blowing tanks: she is emergency surfacing!
+284	Fire aboard, {COMANDANTE}! Fire parties with breathing masks.
+285	Explosion aboard!
+286	Fire out, {COMANDANTE}.
+287	Chlorine from the flooded battery: masks on!
+288	A high-pressure air line is feeding the fire!
+289	Explosion aboard an enemy submarine, {COMANDANTE}.
+263	Torpedo seeker active, {COMANDANTE}.
+264	Torpedo has acquired a target, {COMANDANTE}.
+265	Torpedo has lost contact, {COMANDANTE}.
+266	Torpedo shut down by wire: sinking without detonating.
+267	Stadimeter: range taken, {COMANDANTE}.
+268	Stadimeter: need a surface target in the raised periscope, {COMANDANTE}.
+269	Radio: transmitting needs the antenna raised at periscope depth, {COMANDANTE}.
+370	Sonar: new tracker assigned, {COMANDANTE}.
+371	Sonar: tracker lost.
+372	Sonar: possible submarine, {COMANDANTE}.
+373	Sonar: probable submarine, {COMANDANTE}!
+374	Sonar: certain submarine, {COMANDANTE}!
+375	Sonar: the contact is not a submarine.
+376	Sonar: all trackers in use.
+377	Radio: no SLOT buoy to launch with that delay, {COMANDANTE}.
+378	Navigation: the bottom shoals along our course, past the safety margin, {COMANDANTE}!
+379	Navigation: the course enters an area to avoid, {COMANDANTE}.
+310	Sonar: new contact, {COMANDANTE}.
+311	Sonar: torpedo in the water!
+312	We're being pinged, {COMANDANTE}.
+313	We are cavitating, {COMANDANTE}.
+314	Array is blind in the turn.
+315	Radio: incoming message.
+316	Radio: FLASH message received, {COMANDANTE}!
+317	Radio: IMMEDIATE message received, {COMANDANTE}.
+318	Radio: message received.
+319	Radio: a message is missing from the broadcast series.
+320	ELF call: command wants us at communications depth.
+321	The floating wire has parted, {COMANDANTE}.
+322	Floating wire has no signal.
+323	Satellite not available.
+324	Transmission complete.
+325	Satellite traffic received.
+326	Radio: the orders in force have changed, {COMANDANTE}.
+327	Radio: intelligence contact plotted on the chart.
+331	Radio: support inbound.
+332	The SLOT buoy has transmitted.
+333	Captain, that launch violates the rules of engagement.
+334	ESM: new radar emitter.
+335	ESM: ASW aircraft radar!
+336	ESM: high counter-detection risk, {COMANDANTE}.
+337	ESM: we are being painted by a fire-control radar!
+338	ESM: emitter lost.
+328	We have entered a protected area, {COMANDANTE}.
+329	Radio: the tasking has expired.
+330	Radio: missed a schedule, command is asking for news.
+339	Radio: the authentication group does not match. False message.
+340	Sonar: contact classified, submarine.
+341	Sonar: contact classified, surface ship.
+342	Analyzer: classification ready, {COMANDANTE}.
+343	Analyzer: class not identified.
+344	Sonar: the contact is cavitating.
+345	Sonar: transient from the contact.
+346	Sonar: biologic contact.
+347	Sonar: new line on the LOFAR.
+348	Torpedo room: reload started.
+349	Torpedo room: two reloads in progress, the tube is queued.
+350	Torpedo room: reload cancelled, weapon back in the rack.
+351	Ultra-quiet: reloads slowed, {COMANDANTE}.
+352	Secure from ultra-quiet.
+353	Torpedo room: tube 1 reloaded.
+354	Torpedo room: tube 2 reloaded.
+355	Torpedo room: tube 3 reloaded.
+356	Torpedo room: tube 4 reloaded.
+357	Torpedo room: tube 5 reloaded.
+358	Torpedo room: tube 6 reloaded.
+359	Torpedo room: tube 7 reloaded.
+360	Torpedo room: tube disarmed, the weapon stays in the tube.
+361	Torpedo room: weapon change, reload started.
+362	Torpedo room: weapon chosen for the tube.
+363	Torpedo room: tube is armed, disarm it first.
+364	Mine: cannot lay it here, {COMANDANTE}.
+365	Torpedo room: weapon not in the racks.
+366	Mine armed.
+367	Mine laid.
+368	Mine laid on unsuitable bottom: it stays inert.
+369	Mine explosion.
+380	Captain, ASW aircraft in the area.
+381	Sonar: splash on the surface, bearing {RIL}.
+382	Sonar: aircraft overhead, {COMANDANTE}.
+383	Sonar: dipping sonar, bearing {RIL}, {COMANDANTE}!
+384	Periscope: smoke marker on the surface, {COMANDANTE}.
+385	Sonar: SUS signal, simulated attack.
+386	Sonar: active buoy ping, bearing {RIL}.
+387	Sonar: air-dropped torpedo in the water, bearing {RIL}!
+388	ESM: aircraft radar in periscope mode, {COMANDANTE}!
+389	Radio: friendly aircraft is passing us a contact.
+390	Sonar: line locked on the vernier.
+391	Sonar: vernier released.
+392	Sonar: put the cursor on the line first (9), {COMANDANTE}.
+393	Sonar: listening recorded.
+394	Sonar: listening not recorded.
+395	Stadimeter: line up the ghost masthead with the waterline, then H.
+396	Array is dragging on the bottom, {COMANDANTE}.
+397	The array is damaged: poor reception.
+398	We have lost the towed array.
+399	A fishing net has snagged the array!
+400	Periscope selected.
+401	Periscope up.
+402	Periscope: too much speed, the image is shaking, {COMANDANTE}.
+403	Periscope damaged by speed!
+404	Periscope casualty: it won't raise, {COMANDANTE}.
+405	Captain, we have been exposed for thirty seconds.
+406	Enemy periscope in sight!
+407	Photo taken.
+408	Captain, the sail is broaching!
+409	Sonar: impulsive transient, no contact.
+410	Sonar: new contact, Sierra {SIERRA}, bearing {RIL}.
+411	Sonar: Sierra {SIERRA} classified {CLASSE}.
+412	Sonar: lost contact with Sierra {SIERRA}.
+413	Sonar: regained Sierra {SIERRA}, bearing {RIL}.
+414	Sonar: the last ping hasn't come back yet, {COMANDANTE}.
+420	Sonar: surface explosions at a steady rate, gunfire, bearing {RIL}!
+421	Lookout: gun flashes, bearing {RIL}!
+422	Shell splashes close aboard, {COMANDANTE}!
+423	Warning shots across our bow, {COMANDANTE}.
+424	The attack periscope isn't responding!
+425	The search periscope is hit!
+426	Splinters on the periscope head: glass cracked, water coming in!
+427	A mast has been hit, {COMANDANTE}!
+428	Direct hit on the sail, {COMANDANTE}!
+429	Flares in the sky, bearing {RIL}: they're looking for us.
+430	Emergency deep! All ahead full, to safe depth.
+431	Sonar: contact on a steady bearing, closing, bearing {RIL}!
+432	Collision alarm! Contact very close, bearing {RIL}!
+433	Near collision with a unit we didn't hold, {COMANDANTE}!
+434	Near collision, {COMANDANTE}: we passed within two hundred meters.
+435	Sonar: the ship bearing {RIL} is streaming a towed array, the cable is close!
+436	We're fouled in a cable! The screw won't turn, {COMANDANTE}.
+437	We touched a towed array cable, {COMANDANTE}.
+438	Select the point for the torpedo, {COMANDANTE}.
+439	Torpedo directed to the point.
+440	Akkord down: no usable weapon, {COMANDANTE}.
+441	Akkord back in service: weapons available.
+442	Akkord: target designated.
+443	Tan engaged: automatic trim.
+444	Tan disengaged.
+445	Tan out of service: pump casualty.
+446	Ballast tank casualty!
+447	Boksit: program leg reached.
+448	Boksit: program complete.
+449	Vents open.
+450	BQS-15 transmitting: anyone listening can hear us, {COMANDANTE}.
+451	BQS-15: mine ahead, {COMANDANTE}!
+452	BQS-15 off.
+453	We have entered another country's territorial waters, {COMANDANTE}.
+454	We are out of territorial waters.
+455	Explosions in the water: warning charges, {COMANDANTE}!
+456	Hit with the exercise torpedo.
+457	Hit by an exercise torpedo, {COMANDANTE}!
+458	Radar on: we can be intercepted, {COMANDANTE}.
+459	Radar off: the mast is under water.
+415	Clearing the compartment: doors close in one minute, {COMANDANTE}.
+416	Compartment isolated: doors shut.
+417	Compartment reopened, the parties can go back in.
+418	The control room can't be isolated, {COMANDANTE}.
+419	The men shut in the compartment are lost, {COMANDANTE}.
+468	That compartment is lost: nothing left to isolate, {COMANDANTE}.
+469	Helm: below 3 knots the planes won't lift us, we need speed, {COMANDANTE}.
+500	Periscope and antenna only go up at periscope depth: Ctrl+P and at least 3 knots, {COMANDANTE}.
+460	Sonar: a weapon in the water bearing {RIL}, not aimed at us.
+461	Sonar: gunfire, bearing {RIL}.
+462	Lookout: gun flashes, bearing {RIL}.
+463	Sonar: collision noise between two hulls, bearing {RIL}.
+464	Sonar: decoys in the water, bearing {RIL}: a submarine is defending itself.
+465	Sonar: the contact bearing {RIL} is speeding up and opening.
+466	Sonar: the contact bearing {RIL} is following us, {COMANDANTE}.
+467	A ship is passing within a thousand yards, bearing {RIL}.
+470	Navigator: fix taken, dead reckoning corrected, {COMANDANTE}.
+471	Navigator: waiting for the satellite pass.
+472	Navigator: no fix possible now.
+473	Navigator: fix interrupted.
+474	Navigator: inertial down, navigating by dead reckoning.
+475	Sonar: TORPEDO IN ACQUISITION!
+476	The mud is holding us on the bottom, {COMANDANTE}.
+477	The hull is grinding on rock: rudder and sonar dome at risk.
+478	Sea suctions clogged with mud: cooling casualty.
+479	The missile has acquired the target, {COMANDANTE}.
+480	Fathometer: less than a hundred meters under the keel.
+481	Fathometer: less than thirty meters under the keel, {COMANDANTE}!
+482	Fathometer: the bottom is shoaling.
+483	BQS-15: obstacle ahead!
+484	BQS-15: too fast for what we can see ahead, {COMANDANTE}.
+485	Fathometer: no bottom echo.
+486	Ice sounder: low ice overhead, {COMANDANTE}.
+487	Ice sonar: keel ahead!
+488	Ice sounder: open water overhead.
+489	Ice overhead: masts and periscope can't go up.
+490	BQS-8 on.
+491	BQS-8 off.
+493	MG-70 transmitting: anyone listening can hear us, {COMANDANTE}.
+494	MG-70: mine ahead, {COMANDANTE}!
+495	MG-70 off.
+496	MG-24 transmitting: anyone listening can hear us, {COMANDANTE}.
+497	MG-24: mine ahead, {COMANDANTE}!
+498	MG-24 off.
+492	Rangefinder: waterline on the middle line, cursor on the masthead ([ ]), then H.
+220	tube cleared
+221	weapon being armed
+222	torpedo tube selected
+223	missile tube selected
+224	auxilary tube selected
+225	we are out of that weapon type
+226	weapon not armed captain
+227	you must have a target selected
+228	only fire missles at surface vessels
+229	need range information to launch
+230	target too close to launch missile at
+231	you must be at periscope depth sir!
+232	can't launch another yet, captain
+233	no weapon selected sir!
+234	not a guided weapon sir!
+235	select weapon destination
+236	weapon directed captain
+237	target acquired
+238	no target acquired
+239	no guided weapons displayed
+240	sending active sonar ping captain
+241	still deploying towed array
+242	still retrieving towed array
+243	we cut the towed array captain
+244	cannot deploy towed array captain
+245	high pass filter activated sir
+246	band pass filter activated sir
+247	performing analysis captain
+248	can't analzye air contacts sir
+249	towed array cut captain
+250	you must have a target selected
+251	contact has been lost
+252	cannot zoom further in captain!
+253	cannot zoom further out captain
+254	cannot set any more waypoints captain
+255	waypoint cleared captain
+256	no waypoints set captain
+257	select waypoint captain
+258	waypoint set captain
+259	waypoint set and autopilot turned on
+260	select target
+261	selection cancelled
+262	updating image first
+499	New ice overhead, {COMANDANTE}: the polynya is closing.

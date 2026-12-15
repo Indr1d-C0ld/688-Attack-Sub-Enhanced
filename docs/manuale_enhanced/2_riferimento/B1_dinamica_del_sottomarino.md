@@ -18,8 +18,8 @@ Il codice è in `nucleo/dinamica_sottomarino.hpp` e `nucleo/src/dinamica_sottoma
 `Missione::muovi_con_dinamica` (`missioni/src/missione.cpp`); gli ordini del giocatore li traduce
 `StazioniMissione::consegna_dinamica` (`missioni/src/stazioni_missione.cpp`).
 
-Il modello ha tre gradi di libertà. Li integra `Missione::navigazione` al passo della missione: il passo fisso del
-motore (1/30 s, capitolo A1), spezzato in sottopassi di al più 1/9 s (`PASSO_S`) quando il motore avanza di più.
+Il modello ha tre gradi di libertà. Li integra `Missione::navigazione` al passo della missione: il passo fisso delle
+missioni (1/9 s, capitolo A1), spezzato in sottopassi di al più 1/9 s (`PASSO_S`) quando il motore avanza di più.
 - l'avanzo lungo l'asse;
 - l'imbardata, cioè la rotazione attorno alla verticale;
 - il beccheggio, con la quota che ne segue.

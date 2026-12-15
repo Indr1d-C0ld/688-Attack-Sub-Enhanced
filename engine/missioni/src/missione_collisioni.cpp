@@ -6,6 +6,7 @@
 #include <toml.hpp>
 
 #include "missioni/collisioni_missione.hpp"
+#include "nucleo/lingua.hpp"
 #include "missioni/periscopi_missione.hpp"
 #include "nucleo/acustica_urto.hpp"
 #include "nucleo/battello.hpp"
@@ -280,7 +281,7 @@ void Missione::passo_cavi() {
             if (vicino_elica <= d / 2.0 + IMPIGLIO_OLTRE_M) {   // il cavo sulla poppa all'altezza dell'elica: la prende
                 S.impigliati.insert(chiave);
                 incidenti_cavo_.push_back({tempo_, sid, nid, true, dove});
-                guasti_.push_back({sid, static_cast<int>(Sistema::propulsione), PERDITA_ELICA, "Cavo nell'elica"});
+                guasti_.push_back({sid, static_cast<int>(Sistema::propulsione), PERDITA_ELICA, N_("Cavo nell'elica")});
                 s.ordine.velocita_max_kn = VELOCITA_IMPIGLIATO_KN;
                 s.ordine.fino_a = 1e18;
                 UnitaClassica& nave = unita_.at(nid);

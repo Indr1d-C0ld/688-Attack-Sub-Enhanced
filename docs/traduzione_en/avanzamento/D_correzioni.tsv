@@ -1,0 +1,42 @@
+# Correzioni D all'inglese delle missioni (formato: D_controllo.py applica()). Applicate il 14/12/2026.
+# grafia americana
+s	\bTheatre\b	Theater
+s	\btheatre\b	theater
+s	\bmetres\b	meters
+s	\bkilometre\b	kilometer
+s	\brecognise\b	recognize
+s	\btowards\b	toward
+s	\bharbours\b	harbors
+s	\bafterwards\b	afterward
+s	SELF-DEFENCE	SELF-DEFENSE
+s	ACKNOWLEDGEMENT	ACKNOWLEDGMENT
+s	\b(north|south)-(east|west)\b	\1\2
+# termini uniformi
+s	\bweapons tight\b	weapons hold
+s	\bWEAPONS TIGHT\b	WEAPONS HOLD
+s	(?<!Y)\bEkaterina\b	Yekaterina
+s	(?<!Y)\bEKATERINA\b	YEKATERINA
+s	\bPOLYARNYY\b	POLYARNY
+s	Celtic shelf	Celtic Shelf
+s	the Kithira «point»	the Kithira 'point'
+s	CAPTOR mines in the channel, Captain\.	CAPTOR mines in the channel, Comrade Captain.
+# unità come nell'italiano (convenzioni §5)
+s	LAYER AT 400 FEET	LAYER AT 120 METERS
+s	ABOVE LAYER AT 300 FEET	ABOVE LAYER AT 90 METERS
+s	ATLANTIC WATER ABOVE 330 FEET	ATLANTIC WATER ABOVE 100 METERS
+s	MEDITERRANEAN WATER BELOW 500 FEET	MEDITERRANEAN WATER BELOW 150 METERS
+s	LAYER AT 160 FEET	LAYER AT 50 METERS
+s	LAYER AT 200 FEET	LAYER AT 60 METERS
+s	LAYER AT 260 FEET	LAYER AT 80 METERS
+s	LAYER AT 230 FEET	LAYER AT 70 METERS
+s	at four hundred feet	at a hundred and twenty meters
+s	a steel arm three miles long	a steel arm five kilometers long
+s	The 688 1\.5 nm off	The 688 2.5 km off
+# titoli con le maiuscole dei titoli inglesi
+=	Shallow water, taut nerves	Shallow Water, Taut Nerves
+=	The defector	The Defector
+=	Wounded wolf	Wounded Wolf
+=	The first echo	The First Echo
+=	Launch window	Launch Window
+# piu' vicini all'italiano
+=	Destroy any threatening warship in the area	Destroy the enemy warships in the area

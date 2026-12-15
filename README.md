@@ -12,16 +12,19 @@ https://www.youtube.com/watch?v=CFubJLEGWzI
 > original only suggested: sonar and acoustics (waterfalls, LOFAR, DEMON, towed arrays), weather and sea state, real
 > bathymetry for seven theatres, real periscopes, a radio room, damage and flooding, and an AI that sees and does what
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
-> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.3.0-anteprima`) is
+> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.4.0-anteprima`) is
 > self-contained: binaries, data, FM and MT-32 music, and a four-volume PDF manual.
-> Not affiliated with or endorsed by Electronic Arts, who own the *688 Attack Sub* trademark. Documentation and code
-> comments are in Italian.
+> **The game is fully playable in English or Italian**: press `L` in the menu (*Lingua / Language*) or start it with
+> `--lingua en`. Everything is translated: interface, stations, crew reports, missions, briefings, career, museum and
+> encyclopedia; the Classic mode in English uses the original 1989 texts. The four-volume manual comes in English too
+> (`manuale/en/` in the package). Developer documentation and code comments are in Italian.
+> Not affiliated with or endorsed by Electronic Arts, who own the *688 Attack Sub* trademark.
 
 ---
 
 **Remake non ufficiale e amatoriale.** Non è affiliato a Electronic Arts, titolare del marchio *688 Attack Sub*, né
-approvato da essa. Il gioco originale (Electronic Arts, 1989) resta dei suoi proprietari. Questo repository è privato:
-in `data/` ci sono file ricavati dal gioco originale, elencati in [`LICENZE/PROPRIETARI.txt`](LICENZE/PROPRIETARI.txt),
+approvato da essa. Il gioco originale (Electronic Arts, 1989) resta dei suoi proprietari.
+In `data/` ci sono file ricavati dal gioco originale, elencati in [`LICENZE/PROPRIETARI.txt`](LICENZE/PROPRIETARI.txt),
 che non vanno ridistribuiti.
 
 ## Che cos'è
@@ -93,6 +96,22 @@ finestra si ingrandisce a multipli interi.
 | Il Classico: la carta com'era nel 1989. | Il Classico: la vista del sonar del 1989. |
 | ![Centrale del Los Angeles disegnata con PixelLab](docs/immagini_readme/11_centrale_688.png) | ![Albo dei comandanti coi ritratti PixelLab](docs/immagini_readme/12_albo_comandanti.png) |
 | La centrale del 688 nell'Enhanced, disegnata con PixelLab; di notte prende la luce rossa. | L'albo dei comandanti: i ritratti PixelLab, con gradi e decorazioni disegnati dal gioco. |
+| ![The Enhanced sonar in English](docs/immagini_readme/13_sonar_inglese.png) | ![The briefing room in English](docs/immagini_readme/14_briefing_inglese.png) |
+| Il sonar Enhanced in inglese (`--lingua en`, o tasto `L` nel menu). | La sala briefing in inglese. |
+
+## Novità della v0.4.0
+
+- **Il gioco in inglese.** Si sceglie la lingua col tasto `L` nel menu (*Lingua / Language*), con `--lingua en` o con
+  `lingua` in `~/.config/melchior688/preferenze.toml`; la scelta resta. Tutto è tradotto: interfaccia e stazioni,
+  messaggi di bordo e rapporti del sonarista, radio, missioni (originali, libreria, rapide, prove della sandbox),
+  briefing e debriefing, carriera, albo e statistiche, museo ed enciclopedia, editor, carte e crediti. In italiano il
+  gioco non cambia.
+- **Il Classico in inglese coi testi del 1989:** interfaccia, messaggi, briefing ed esiti originali. Il rilievo dà 0
+  partite diverse su 110 in tutte e due le lingue.
+- **Il manuale in inglese:** i quattro volumi tradotti per intero, con le tabelle generate dai dati, le schermate del
+  gioco in inglese e i rimandi cliccabili, nel pacchetto in `manuale/en/`.
+- **Correzioni trovate traducendo:** una trentina di errori di fatto e di testo nel manuale, nell'enciclopedia e nei
+  dossier (elenco in `docs/31_traduzione_inglese.md`), più la cadenza del BQS-15 nel catalogo delle emissioni.
 
 ## Novità della v0.3.0
 
@@ -109,13 +128,14 @@ finestra si ingrandisce a multipli interi.
 
 ## Scaricare l'anteprima
 
-La release [`v0.3.0-anteprima`](../../releases/tag/v0.3.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz` (235 MB) e il suo `.sha256`.
+La release [`v0.4.0-anteprima`](../../releases/tag/v0.4.0-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz` (260 MB) e il suo `.sha256`. Per giocare in inglese:
+tasto `L` nel menu, oppure `bin/melchior688 --lingua en`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-11-25-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -204,12 +224,15 @@ F1 apre la scheda del Museo e F11 l'elenco dei comandi. Il manuale (volume 1) li
 | `engine/importatore/` | L'importatore del gioco originale: formati MLB, LZW, EXEPACK e zip, SHA-1 e SHA-256, conversione degli scenari. Le ricette sono in `data/motore/importazione/`. |
 | `engine/terzi/` | Lua, toml++, doctest, ymfm, geodesic (PROJ). |
 | `data/motore/` | I dati del gioco esportati dalla pipeline: classi, sprite, modelli, teatri, carte, testi, musica, enciclopedia, crediti. |
+| `data/motore/lingua/en/` | Il catalogo dei testi inglesi: una riga «italiano, inglese, contesto» per ogni testo del gioco che non ha un campo inglese proprio. |
 | `data/missioni/` | Le 22 missioni originali in Lua, la libreria delle nuove, le prove, l'API (`API.md`). |
 | `data/teatri/`, `data/basi/`, `data/suoni/` | Batimetrie sorgenti, basi e fari, campioni sonori. |
 | `docs/` | Analisi dell'originale, progetto di ogni sottosistema (`00_ROADMAP.md` e i capitoli numerati), dossier di ricerca, sorgenti del manuale (`manuale_enhanced/`), regole della traduzione, crediti. |
 | `tools/pipeline/` | Dai sorgenti ai dati del gioco: `esporta_motore.py`, carte d'epoca, toponimi, crediti e licenze. |
 | `tools/navi/` | Il kit delle navi: modelli 3D, sprite, compartimenti. |
 | `tools/manuale/`, `tools/pdf/` | Figure del manuale e impaginazione dei PDF (HTML con Node e markdown-it, poi `tools/pipeline/manuale_pdf.py`; caratteri Charis SIL in `tools/pdf/caratteri/`, licenza OFL). |
+| `tools/lingua/` | Il catalogo dei testi (`catalogo.py --aggiorna`, `--controlla`) e il Classico in inglese coi testi del 1989 (`classico_en.py`). |
+| `docs/traduzione_en/`, `docs/manuale_enhanced_en/` | Convenzioni e termini della traduzione inglese; il manuale inglese. |
 | `tools/regressione/` | Casi, rilievo del Classico, suite, partite sandbox, verifica completa. |
 | `tools/rilascio/` | Pacchetto, verifica nell'isola, questa copia del repository (`esporta_repo.sh`). |
 | `tools/mt32/` | Resa dei brani con l'MT-32 emulato (Munt, LGPL), con le ROM dell'utente. Le ROM non sono mai nel repository. |
@@ -235,9 +258,12 @@ che il gioco usa sono in `data/`.
   all'originale.
 - **Scene della sandbox** (`tools/regressione/sandbox_scene.sh`): ogni scena di prova giocata fino in fondo.
 - **Verifica completa** (`tools/regressione/verifica_completa.sh`): build pulita e tutte le prove qui sopra.
+- **Verifica in inglese** (`tools/regressione/verifica_lingue.sh`, dopo la completa): casi con le stesse impronte
+  dell'italiano, rilievo del Classico, scene della sandbox, prove della lingua e controllo del catalogo dei testi.
 
 Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1386
-casi passati, 0 falliti e 20 saltati, 72 scene sandbox tutte con uscita 0. Il pacchetto estratto è stato verificato
+casi passati, 0 falliti e 20 saltati, 72 scene sandbox tutte con uscita 0. In inglese: stesse impronte dei casi,
+rilievo 0 su 110, 72 scene con uscita 0, catalogo di 3644 testi senza voci mancanti. Il pacchetto estratto è stato verificato
 nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto.
 
 ## Manuale
@@ -249,7 +275,11 @@ Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
 4. **Tattiche** (53 pagine).
 
-I sorgenti sono in `docs/manuale_enhanced/`; i PDF li impagina `tools/pdf/`.
+In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (125 pagine), *Reference* (440), *History* (299),
+*Tactics* (53).
+
+I sorgenti sono in `docs/manuale_enhanced/` e, in inglese, in `docs/manuale_enhanced_en/`; i PDF li impagina
+`tools/pdf/` (`tools/pipeline/manuale_pdf.py --lingua en` per l'inglese).
 
 ## Crediti e licenze
 

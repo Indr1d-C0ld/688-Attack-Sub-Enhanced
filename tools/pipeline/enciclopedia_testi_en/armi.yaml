@@ -1,0 +1,510 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «armi»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/armi.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+siluro.mk48_adcap:
+  nome: 'Mk 48 ADCAP'
+  en: >-
+    The Mk 48 ADCAP (Mod 5) is the successor of the Mk 48 Mod 4: the program was accelerated precisely because the
+    West feared the Alfa's speed and depth. In production from 1985, it entered service in 1988, so in 1989 the 688s
+    carried only a few, alongside the Mod 4s. It is still wire-guided, but with a digital, electronically scanned
+    active and passive seeker. Open-source estimates give 55-65 knots, about 27 km at top speed and 50 km at 40
+    knots, and a depth beyond 800 meters; it weighs 1,676 kg, with a warhead of about 295 kg.
+  uso_en: >-
+    It is loaded and fired like the Mk 48 from the Weapons station, with the same settings: course, seeker mode, speed
+    (high: 60 knots and 32 km; low: 40 knots and 50 km), RTE, ceiling, search pattern and anti-circular run. Compared
+    with the Mod 4 the seeker acquires from farther away (2 km active, 5 km passive) and the torpedo dives to 800
+    meters. The loadout offers it only in missions from 1988 on, and in the first years at most 6 per load.
+  fonti:
+    - 'dossier 14 §2.1 and §5.1-5.2 [WPMk48]'
+    - 'dossier 01 §2.4 (historical note) and §6.1 [WPMk48] [NWUS] [HIS]'
+    - 'siluri.toml (siluri.mk48_adcap)'
+    - 'carico.toml (armi.mk48_adcap)'
+
+siluro.tigerfish:
+  nome: 'Tigerfish Mk 24 Mod 1'
+  en: >-
+    The Mk 24 Tigerfish is the British heavyweight torpedo of Royal Navy submarines such as the Trafalgars of 1989:
+    wire-guided, then homing with a passive and, optionally, active seeker. The first model (Mod 0, 1980) was
+    unreliable and often lost its wire at launch, so that it worked only about 40% of the time; the Mods 1 and 2 of
+    1987 improved it. It is slow compared with the Mk 48: about 35 knots for 13-21 km, or 24 knots for 27-39 km. It
+    dives to 442 meters and carries a Torpex charge of between 134 and 340 kg, depending on the source.
+  uso_en: >-
+    It cannot be loaded on the 688 or the Alfa: it is the weapon of the computer-controlled British boats. In the game
+    it runs at 35 knots for 17 km or 24 knots for 33 km, and over the wire the operator can correct its course and
+    reject decoys. Against a torpedo still on the wire a decoy alone is of little use: force the firing boat to
+    maneuver until the wire breaks, then fire decoys, turn hard and change depth.
+  fonti:
+    - 'dossier 01 §2.3 and §6.1 [WPTiger] [NWBR]'
+    - 'dossier 14 §1.4'
+    - 'dossier 05 §5.3-5.4'
+    - 'siluri.toml (siluri.tigerfish)'
+
+siluro.spearfish:
+  nome: 'Spearfish'
+  en: >-
+    The Spearfish is the British heavyweight torpedo meant to replace the Tigerfish: it entered full production in
+    1988 but entered service only in 1992-94, so in 1989 it was not yet aboard. It is wire-guided, with an active and
+    passive seeker, and its 300 kg warhead is aluminized PBX explosive. The 1981 requirement called for over 60 knots
+    for about 21 km; 80 knots have also been reported, and at low speed the range reaches about 56 km. Its speed
+    drops with depth.
+  uso_en: >-
+    It is a “what-if” weapon: it appears only in scenarios set after 1989, on computer-controlled British boats, and
+    cannot be loaded. In the game it does 60 knots for 21 km or 30 knots for 56 km, acquires from 2 km active and 5
+    km passive and turns tighter than the Mk 48. While it is on the wire, defend against it as against the Tigerfish
+    (break the wire, then decoys and maneuvering), but it is too fast to hope to outrun it.
+  fonti:
+    - 'dossier 01 §1 and §6.1 [WPSpear] [NWBR]'
+    - 'dossier 14 §5.2'
+    - 'siluri.toml (siluri.spearfish)'
+
+siluro.uset80:
+  nome: 'USET-80'
+  en: >-
+    The USET-80 is the Soviet 533 mm anti-submarine torpedo of the 1980 generation, with an active and passive seeker;
+    sources also credit it with wake homing. Sources give 43-50 knots and 18-20 km, with a warhead of 200 to 300 kg.
+    They disagree on depth: 1,000 meters according to the Russian source, “over 400” according to another. Open
+    sources do not show it aboard the Alfa, and it is the anti-submarine “Type 53” of the original game.
+  uso_en: >-
+    When you command the Alfa it is loaded only if the mission provides for it. It is not wire-guided: before launch,
+    at the Weapons station, set course, seeker mode (active, passive or both), speed (high: 45 knots and 18 km; low:
+    35 knots and 24 km), RTE, ceiling and pattern, then the torpedo runs on its own. It dives to 1,000 meters, so no
+    boat escapes it by going deep.
+  fonti:
+    - 'dossier 14 §2.9'
+    - 'dossier 01 §6.1 [RWUSET80] [NWRU]'
+    - 'siluri.toml (siluri.uset80)'
+    - 'carico.toml (armi.uset80)'
+
+siluro.test71m:
+  nome: 'TEST-71M'
+  en: >-
+    The TEST-71 (1971) and its TEST-71M version (about 1977) are the Soviet 533 mm wire-guided torpedoes, with the
+    KTU-71 wire and the “Sapfir” active and passive seeker, which acquires within about 800 meters. Sources give 40
+    knots for 15 km; the Russian one distinguishes 35 knots for attack and 24 knots for cruise, for 15 km. It dives
+    to 400 meters and carries a 205 kg warhead. Its presence aboard the Alfa is not confirmed.
+  uso_en: >-
+    When you command the Alfa it is loaded only if the mission declares it; it is the Soviet boat's only wire-guided
+    torpedo. It is set up like the Mk 48 (course, seeker, high speed 40 knots and 15 km or low speed 24 knots and 20
+    km, RTE, ceiling, pattern), and while the wire holds, up to 20 km from the torpedo and 2 km from the boat, you can
+    correct its course and reject decoys. The seeker hears little: bring it close to the target over the wire before
+    enabling it.
+  fonti:
+    - 'dossier 01 §2.4 and §6.1 [RWTEST71] [NWRU]'
+    - 'dossier 14 §2.9'
+    - 'siluri.toml (siluri.test71m)'
+    - 'carico.toml (armi.test71m)'
+
+siluro.set65:
+  nome: 'SET-65'
+  en: >-
+    The SET-65 is the Soviet 533 mm anti-submarine torpedo that entered service in 1965, with an active and passive
+    acoustic seeker that acquires at about 800 meters. It runs at 40 knots for 15-16 km at depths between 20 and 400
+    meters, with a 205-240 kg warhead. Together with the 53-65K it was the Alfa's main load in 1989, about twenty
+    weapons in all according to the sources.
+  uso_en: >-
+    It is the Alfa's default anti-submarine torpedo: it is loaded into the five torpedo tubes and fired from the
+    Weapons station. It has no wire and a single speed (40 knots, 16 km): before launch choose course, seeker mode,
+    RTE, ceiling and pattern, then it runs on its own. The seeker hears little (800 meters active, 1,500 passive):
+    you need a good firing solution and an RTE close to the target.
+  fonti:
+    - 'dossier 14 §1.3 and §2.9 [NavEnc705] [Legion705]'
+    - 'dossier 01 §6.1 [RWSET65] [NWRU]'
+    - 'siluri.toml (siluri.set65)'
+    - 'carico.toml (armi.set65, carichi.alfa)'
+
+siluro.saet60m:
+  nome: 'SAET-60M'
+  en: >-
+    The SAET-60M is a 1969 Soviet 533 mm torpedo with a passive-only acoustic seeker that listens for the target's
+    noise. It runs at 40 knots for about 15 km; the warhead is 300 kg, though one source gives 100. Sources describe
+    it as an anti-ship weapon or a dual-purpose anti-ship and anti-submarine one, and some list it in the Alfa's load
+    alongside the SET-65.
+  uso_en: >-
+    When you command the Alfa it is loaded into the torpedo tubes and fired with course, RTE, ceiling and pattern;
+    the seeker is passive only and there is a single speed (40 knots, 15 km). It suits noisy, fast targets, ships or
+    submarines running at full speed; a slow, quiet boat, or a decoy, fools it easily. It does not dive below 200
+    meters (ESTIMATE).
+  fonti:
+    - 'dossier 14 §1.3 and §2.9 [NavEnc705]'
+    - 'dossier 01 §6.1 [NWRU]'
+    - 'dossier 05 §5.3'
+    - 'siluri.toml (siluri.saet60m)'
+    - 'carico.toml (armi.saet60m)'
+
+siluro.type53_65k:
+  nome: '53-65K'
+  en: >-
+    The 53-65K is a 1969 Soviet 533 mm anti-ship torpedo that homes not on noise but on the ship's wake: the seeker
+    detects the wake and follows it to the target. It runs at 45 knots for about 19 km, with a 300 kg warhead (one
+    source gives higher figures, considered doubtful). Precisely because it ignores sound, no acoustic decoy fools it;
+    for the same reason it is useless against a submerged submarine.
+  uso_en: >-
+    When you command the Alfa it is the anti-ship torpedo: load it into the tubes and fire it on a course that
+    crosses the target's wake, because the seeker does not hear noise and locks onto the wake only. A single speed,
+    45 knots for 19 km, and a running depth of no more than 100 meters. The ship's decoys do not stop it; the ship
+    escapes only with a last-moment course change.
+  fonti:
+    - 'dossier 14 §2.9'
+    - 'dossier 01 §6.1 (game notes) [WPType53] [NWRU]'
+    - 'dossier 05 §5.3'
+    - 'siluri.toml (siluri.type53_65k)'
+    - 'carico.toml (armi.type53_65k)'
+
+siluro.mk46:
+  nome: 'Mk 46 Mod 5'
+  en: >-
+    The Mk 46 is NATO's 324 mm lightweight torpedo, launched from aircraft, helicopters and ships; in 1989 the version
+    in service is the Mod 5. Official figures said “over 28 knots”, but it runs at about 45 knots for 11 km and dives
+    to about 450 meters, with an active or passive/active seeker and a snake or circle search. The warhead is small,
+    44 kg. It is carried by the P-3C (4-8), the S-3 (4), the SH-60B and SH-3H helicopters (2) and by frigates in Mk
+    32 tubes; it is also the torpedo inside the Mk 60 CAPTOR mine.
+  uso_en: >-
+    It comes from above: a P-3C drops it a few hundred meters ahead of the boat, a helicopter from the hover or on a
+    pass, always by parachute. The splash and, 5-10 seconds later, the motor and the seeker's pings are the “torpedo
+    in the water” warning; then it searches for 6-8 minutes, acquiring within about 1.5 km. The defense: fire a decoy
+    at once, speed up and change course, go below the layer or deeper than 450 meters; an alerted boat with decoys
+    has a good chance of getting away.
+  fonti:
+    - 'dossier 01 §6.2 [FASMk46] [NWUS]'
+    - 'dossier 17 §1, §2.1-2.5, §6.2, §6.7 and §8.3 [FASMK46] [HARPHAAWC] [COTE]'
+    - 'dossier 14 §2.7'
+    - 'dossier 01 §4.1'
+    - 'siluri.toml (siluri.mk46)'
+
+siluro.at1:
+  nome: 'AT-1M'
+  en: >-
+    The AT-1 (and AT-1M) is the Soviet 450 mm air-dropped torpedo of the 1960s, carried by the Ka-25 and Ka-27
+    helicopters and by the Tu-142. It descends by parachute, then turns left in a 60-70 meter circle at 12 degrees per
+    second, searching for the target at depths between 20 and 200 meters. It is slow and short-ranged: 27 knots for 5
+    km, acquisition at about 500 meters, a 70 kg warhead, and it self-destructs after 9 minutes. In state trials it
+    hit only 15-18% of the time.
+  uso_en: >-
+    A Soviet helicopter or aircraft drops it; you hear the splash and then the pings coming from above while the
+    torpedo circles. It is the easiest enemy torpedo to avoid: it searches only down to 200 meters, so just go below
+    that depth; at 27 knots, moreover, it is left behind by a 688 at flank speed. A decoy and a few minutes of running
+    away are enough: after 9 minutes it destroys itself.
+  fonti:
+    - 'dossier 17 §3.1-3.2, §3.5, §6.7, §8.3 and §9 [ART-Be12] [RW-Ka25]'
+    - 'dossier 01 §6.2 [RWKa25] [NWRU]'
+    - 'siluri.toml (siluri.at1)'
+
+siluro.at2:
+  nome: 'AT-2M'
+  en: >-
+    The AT-2 (and its AT-2M and AT-2U versions) is the Soviet 533 mm air-dropped torpedo for anti-submarine aircraft:
+    it entered service in 1965, the improved version in 1973. It weighs 1,030 kg, descends under a multi-stage
+    parachute and acquires the target at 600-1,000 meters with its active and passive seeker. Sources give about 40
+    knots for 7 km and an 80-150 kg warhead. It is carried by the Il-38 and Tu-142, and ships launch it out to about
+    50 km with the Metel missile (SS-N-14) from the Kara, Krivak and Kirov.
+  uso_en: >-
+    It comes from a Soviet patrol aircraft or atop a missile fired by a ship: the first warning is the splash. In the
+    game it does 40 knots for 10 km, acquires at 800 meters active and passive and dives to 600 meters (ESTIMATE).
+    Evade it like the Mk 46: a decoy at once, then speed and a change of course and of depth across the layer, so
+    that the seeker finds the decoy and not the boat.
+  fonti:
+    - 'dossier 17 §3.4-3.5 and §6.7 [ART-Il38] [ART-Tu142]'
+    - 'dossier 01 §6.2-6.3 [NWRU] [WPKara]'
+    - 'dossier 05 §5.3-5.4'
+    - 'siluri.toml (siluri.at2)'
+
+siluro.umgt1:
+  nome: 'UMGT-1 Orlan'
+  en: >-
+    The UMGT-1 “Orlan” is the 1981 Soviet 400 mm lightweight torpedo, with an active and passive seeker: it runs at
+    41 knots for 8 km and dives to 500-550 meters, with a warhead of about 60 kg. The Ka-27 helicopter drops it, and
+    it is also the payload of the Vodopad anti-submarine missile (SS-N-16), launched from the tubes of the Victor III,
+    Akula and Oscar out to 50 km. It enters the water at 60-65 meters per second with the motor already running,
+    descends to 40-50 meters and starts turning left.
+  uso_en: >-
+    It is the most serious stand-off threat: a Victor III or an Akula fires it with the Vodopad from tens of
+    kilometers away, and the first sign is the rocket, then the splash of the torpedo under its parachute; between
+    splashdown and the seeker going active there are 20-40 seconds (ESTIMATE). Get moving at once: fire a decoy, speed
+    away from the splash point and change depth. The torpedo dives to 550 meters, so depth alone is not enough.
+  fonti:
+    - 'dossier 17 §3.2, §6.7 and §8.3 [ART-Be12] [RW-UMGT1] [ART-Ka27]'
+    - 'dossier 01 §6.2-6.3 [NWRU] [WPRPK6]'
+    - 'dossier 05 §0.1 item 7, §3.1-3.2 [RWVodopad] [DSRM671]'
+    - 'siluri.toml (siluri.umgt1)'
+
+siluro.apr2:
+  nome: 'APR-2 Yastreb-M'
+  en: >-
+    The APR-2 “Yastreb-M” (1976) is a Soviet 350 mm air-dropped rocket torpedo, the weapon of anti-submarine
+    helicopters and aircraft in 1985-91 (the APR-3 came later). After splashdown it glides downward in a spiral,
+    listening passively down to 150 meters; then it ignites its rocket motor and goes active, at 43-60 knots. It hits
+    targets between 15 and 600 meters, but only at close range: the underwater run is 1.5-2 km. Russian sources give
+    it a 70-85% hit probability with a designation error of 300-500 meters.
+  uso_en: >-
+    The Ka-27, Ka-25 and Il-38 drop it almost on top of the boat, and it is the most dangerous air-dropped torpedo in
+    the game: very fast, deep-diving and with a seeker that sees in a wide cone. While it glides it only listens:
+    that is the moment to fire a decoy, slow down and go quiet, because once the rocket is lit you cannot outrun it.
+    Its run is short (3 km in the game): slipping quietly away from where it fell is the best defense.
+  fonti:
+    - 'dossier 17 §1, §3.1-3.4 and §6.7 [RW-APR2] [ART-Ka27] [ART-Il38]'
+    - 'dossier 01 §6.2 [RWKa25] [NWRU]'
+    - 'dossier 05 §5.4'
+    - 'siluri.toml (siluri.apr2)'
+
+siluro.shkval:
+  nome: 'VA-111 Shkval'
+  en: >-
+    The VA-111 Shkval is a Soviet 533 mm supercavitating rocket torpedo: it runs at about 200 knots, but only for
+    about 11 km, with a 210 kg warhead. It had been in service since 1977, but the West learned of it only in the
+    1990s: in 1989 it was a secret weapon. Alfa data sheets mention “20 Shkval instead of torpedoes”, but no source
+    names a boat that actually carried them; one describes it as an unguided weapon against incoming torpedoes.
+  uso_en: >-
+    It cannot be loaded: it is a computer-only weapon, in selected missions, and the American library does not know
+    it. It has neither seeker nor wire and runs straight, so decoys are useless and you cannot outrun it: the only
+    defense is not to be on its track. It is dangerous only at close range, within ten kilometers or so: against an
+    Alfa, keep your distance and shoot first.
+  fonti:
+    - 'dossier 14 §1.3 and §2.10 [WPShkval] [WPAlfa] [GS705] [Legion705] [NavEnc705]'
+    - 'carico.toml (armi.shkval)'
+
+missile.harpoon:
+  nome: 'UGM-84 Harpoon'
+  en: >-
+    The UGM-84 Sub-Harpoon has been the anti-ship missile of American attack submarines since 1981; in 1989 the A, C
+    (sea-skimming, from 1982) and D (Block 1C, from 1985) versions were aboard. It leaves the tube in a capsule that
+    rises to the surface by buoyancy; only on broaching do the caps come off and the rocket ignite, then a turbojet
+    carries it at about Mach 0.85, skimming the sea. The J-band active radar switches on at a preset distance from the
+    predicted point; the warhead is 221 kg and the range from a submarine about 110-140 km. Each capsule takes the
+    place of a torpedo.
+  uso_en: >-
+    It is loaded into a tube like a torpedo and fired from the Weapons station against ships only: it needs an
+    identified target with a solid track, at least 5 miles of range and periscope depth. The missile flies straight to
+    the predicted point and then searches with its radar, so a good estimate of the target's range and course pays
+    off. The launch can be seen and heard (capsule, rocket smoke), and the straight flight path gives away the launch
+    point: after the salvo, get away.
+  fonti:
+    - 'dossier 14 §2.2 and §3.6 [DSM84]'
+    - 'dossier 05 §0.1 item 1, §1.1-1.7 and §7.2 [DS84] [USNI77]'
+    - 'dossier 01 §6.4'
+    - 'carico.toml (armi.harpoon)'
+
+missile.tasm:
+  nome: 'UGM-109B Tomahawk TASM'
+  en: >-
+    The UGM-109B TASM is the anti-ship version of the Tomahawk, in service from 1983 and retired in the early 1990s.
+    From a torpedo tube it leaves in a canister and ignites its rocket while still underwater; from the VLS tubes of
+    the Flight II boats it is launched without taking any torpedo room slots. It flies at about 245 meters per second
+    and has a useful range of about 460 km, with a 450 kg warhead. It was an area weapon: after up to half an hour of
+    flight it searched in a serpentine pattern with ESM and radar, and in 1980s simulations it hit other ships more
+    often than the designated target.
+  uso_en: >-
+    It is the “Tomahawk” of the original missions: load it into a tube (one slot) or into the VLS tubes of the Flight
+    II and 688I boats, and fire it against ships from periscope depth with a solid-track contact. In half an hour of
+    flight the target moves several miles and the missile settles for the first ship it finds: watch out for neutral
+    and friendly ships in the area. After launch, as with the Harpoon, leave the launch point.
+  fonti:
+    - 'dossier 14 §2.3 and §3.6 [DSM109]'
+    - 'dossier 05 §0.1 items 2 and 4, §2.1-2.3 [DS109] [NG2] [GAO95]'
+    - 'dossier 01 §6.4'
+    - 'carico.toml (armi.tasm, predefinite.usa)'
+
+missile.tlam_c:
+  nome: 'UGM-109C Tomahawk TLAM-C'
+  en: >-
+    The UGM-109C TLAM-C is the conventional land-attack Tomahawk, in service from 1986, with a 450 kg warhead. It
+    flies over the sea on inertial navigation, corrects its course at the coast by comparing radar altimeter readings
+    with terrain maps (TERCOM), and in the final phase with images of the target (DSMAC). From a submarine the range
+    drops by about 30%, from 1,250 to about 875 km, because the booster takes the place of part of the fuel. Mission
+    planning ashore could take up to 72 hours, and aboard it took about an hour to launch.
+  uso_en: >-
+    It is embarked only if the mission calls for a land attack: in the tubes on Flight I boats, at the expense of
+    torpedo slots, or in the 12 VLS tubes on Flight II and 688I boats. It is not fired at a target in sight: the
+    mission comes already planned, and the boat must reach the planned launch area (5-10 mile radius, ESTIMATE) and
+    launch there after the preparation. The launch reveals the boat's position: then get away quickly.
+  fonti:
+    - 'dossier 14 §2.3 and §3.6 [DSM109]'
+    - 'dossier 05 §0.1 item 3, §2.2 and §2.4 [DS109] [GAO95] [FASCMSA]'
+    - 'carico.toml (armi.tlam_c, carichi.los_angeles_flight2)'
+
+missile.sea_lance:
+  nome: 'UUM-125 Sea Lance'
+  en: >-
+    The UUM-125 Sea Lance was conceived in 1980 as the successor to SUBROC and ASROC: a 21-inch capsule fired from the
+    torpedo tube that carries a Mk 50 lightweight torpedo out to a distant point and lowers it there by parachute;
+    the Mk 50 itself was not yet in service in 1989 either. Boeing won the contract in 1982; the nuclear version was
+    deferred, and the conventional one was canceled in 1990 while still in development. So in 1989 it was not in
+    service, but the original game included it in the load of two missions.
+  uso_en: >-
+    It is a “what-if” weapon: it is loaded (one slot, like a torpedo) only with the corresponding option or in the two
+    original missions that include it. It is fired from the Weapons station against a submarine with a solid-track
+    contact, under the same conditions as the tube 7 missiles; the weapon reaches the predicted point in a few
+    minutes, where the Mk 50 starts searching on its own. Range and performance are ESTIMATES (about 185 km in the
+    game).
+  fonti:
+    - 'dossier 14 §2.5, §4.2 and §5.2 [WPSeaLance] [DSM125]'
+    - 'dossier 01 §6.2-6.3 [WPSUBROC] [WPMk50]'
+    - 'carico.toml (armi.sea_lance)'
+
+missile.vyuga:
+  nome: 'RPK-2 Vyuga (SS-N-15)'
+  en: >-
+    The RPK-2 Vyuga (SS-N-15) is a Soviet anti-submarine missile fired from the 533 mm tube, the counterpart of the
+    American SUBROC: it leaves the water, flies unguided to the computed point and drops its payload there. It was
+    adopted in 1969 (Western estimates say 1973), with a range of 10 to 45 km; tested on the diesel submarine S-65,
+    its first carriers were the Project 705 boat K-64 and the Victor Is (Project 671V), and the other Victors, the
+    Akulas, the Oscars and the Typhoons also carried it. In 1989 it carried a nuclear warhead (dossier 05), whose
+    large area of effect makes up for the lack of guidance; the conventional depth-charge version, cited by a single
+    source, is a simplification in the game.
+  uso_en: >-
+    It cannot be loaded: in the game it is a computer-controlled weapon and carries a conventional depth charge, a
+    simplification of the load (dossier 14) in place of the real nuclear warhead; it is used mainly by the Victor III
+    and, only as a variant, by the Alfa. The enemy boat fires it from a depth of 50-60 meters at the 688's estimated
+    position: you hear the launch and then the rocket. It has no seeker, so decoys are useless: all that matters is
+    getting quickly away from where the enemy thinks you are.
+  fonti:
+    - 'dossier 14 §1.3 and §2.11 [WPVyuga]'
+    - 'dossier 05 §0.1 item 7, §3.1-3.2 and §7.2 [RWVyuga]'
+    - 'dossier 01 §6.3 [WPRPK6]'
+    - 'carico.toml (armi.vyuga)'
+    - 'ru.wikipedia “Vyuga (raketny kompleks)” (adopted August 4, 1969); ot-a-do-ya.org RPK-2; russianships.info, Project 671'
+
+missile.p700:
+  nome: 'P-700 Granit (SS-N-19)'
+  en: >-
+    The P-700 Granit (SS-N-19) is the large Soviet anti-ship missile that entered service in 1983: 24 on the Oscars,
+    20 on the cruiser Kirov, 12 on the carrier Kuznetsov, launched from inclined canisters that are flooded before
+    firing. It flies high at Mach 2.5 for most of its route and drops to about 25 meters, at Mach 1.5-1.6, after
+    finding its targets; the range is about 550 km, the warhead 750 kg or nuclear. Sources describe salvos of up to
+    24 missiles that share data and divide the targets among themselves, but there are doubts on this point. By 1989
+    the last Soviet radar satellite had already been launched: a naval group keeping radar silence was hard to
+    locate.
+  uso_en: >-
+    It does not threaten the boat but the ships the 688 is escorting: in escort missions an Oscar or a Kirov may fire
+    a salvo at the group. The launch is easy to hear: regular transients every 3-5 seconds and the noise of the
+    rockets, out to tens of kilometers (ESTIMATE). In flight the missile reveals itself only when it switches on its
+    seeker radar, which the ESM recognizes: the real defense is to find and sink the Oscar before it fires.
+  fonti:
+    - 'dossier 01 §6.4 [WPGranit]'
+    - 'dossier 05 §0.1 item 8, §3.1, §3.3 and §3.5 [RWP700] [NPK206] [WPUSA]'
+    - 'emettitori.toml (radar.granit)'
+    - 'classi.toml (p700)'
+
+mina.mk60:
+  nome: 'Mk 60 CAPTOR'
+  en: >-
+    The Mk 60 CAPTOR is an American anti-submarine mine: a Mk 46 lightweight torpedo enclosed in a moored capsule,
+    which is released and gives chase when the mine hears a submarine passing. The submarine-laid version is 3.35
+    meters long and weighs 935 kg, the aircraft and ship version 3.68 meters and 1,077 kg; the diameter is 533 mm.
+    In 1989 it was in service, on the 688s, the Sturgeons and the P-3C and S-3 patrol aircraft.
+  uso_en: >-
+    It is loaded into the tubes like a torpedo (one slot) and laid where enemy submarines will pass, in deep water,
+    200 to 900 meters (ESTIMATE). It arms after 10 minutes; it ignores surface ships and boats shallower than 30
+    meters, and against a submerged submarine within about 1 km it releases its Mk 46. Once laid it can no longer be
+    controlled: lay it away from the routes of friendly submarines.
+  fonti:
+    - 'dossier 14 §2.7 [WPCaptor]'
+    - 'dossier 01 §2.1-2.2 [FAS688] [WPSturgeon]'
+    - 'dossier 17 §2.4-2.5 [FASP3] [TWZS3]'
+    - 'carico.toml (armi.mk60, mine.mk60)'
+
+mina.pmr1:
+  nome: 'PMR-1 Kal''mar'
+  en: >-
+    The PMR-1 “Kal'mar” is a Soviet anti-submarine rocket rising mine in service from 1970: instead of a torpedo, when
+    it detects a submarine acoustically it fires an underwater rocket at it. It is as long as a torpedo, 7.8 meters
+    by 533 mm and 1,700 kg, with a 200 kg charge, and is laid from submarine tubes. It hits boats between 30 and 400
+    meters moving at 6-30 knots; covering all depths required two lines of mines. One source described it as a 400
+    mm torpedo mine, also used against ships, but Russian sources contradict this.
+  uso_en: >-
+    When you command the Alfa it is loaded into the tubes in place of a torpedo (one slot) and laid on seabeds of
+    200-1,000 meters; the mine sits at about 300 meters (ESTIMATE). After 10 minutes it arms and attacks only
+    submerged submarines passing above it within about 100 meters, ignoring ships. Blocking a passage takes several
+    of them, laid close together.
+  fonti:
+    - 'dossier 14 §2.12 [RuPMR1] [AMPMR2] [NavEnc705]'
+    - 'carico.toml (armi.pmr1, mine.pmr1)'
+
+mina.pmr2:
+  nome: 'PMR-2'
+  en: >-
+    The PMR-2 (PMK-1 in the Soviet Union), from 1972 or 1973, is the successor of the PMR-1: an anti-submarine rocket
+    rising mine 7.83 meters long, 533 mm in diameter and weighing 1,850 kg, with a 175 kg charge (the export version
+    carries more). It is laid on seabeds of 200-1,000 meters and sits at a depth of 200-400 meters; when it hears a
+    submarine running at a depth of 50 to 200 meters, in an upward-looking 160-degree sector, it fires a rocket at it
+    at 80-100 meters per second, and the attack lasts at most 7 seconds. Its radius, about 200 meters, is double that
+    of the PMR-1.
+  uso_en: >-
+    It is the Alfa's default mine: it is loaded into the tubes (one slot) and laid on deep seabeds, 200-1,000 meters.
+    After 10 minutes it arms and attacks only submerged submarines passing above it within about 200 meters; ships do
+    not set it off. Lay it in the channels the enemy must pass through, away from friendly routes: once in the water
+    it can no longer be controlled.
+  fonti:
+    - 'dossier 14 §2.12 [AMPMR2] [WFPMR2]'
+    - 'carico.toml (armi.pmr2, mine.pmr2, predefinite.urss)'
+    - 'forum.allmines.net (PMR-2: submarines at 50-200 m depth)'
+
+mina.mdt:
+  nome: 'MDT'
+  en: >-
+    The MDT is a Soviet bottom mine laid from the torpedo tube, designed by TsKB-145 and in service from 1953: it
+    detonates by acoustic and magnetic influence within about 50 meters. It is short, about 2.57 meters by 534.5 mm
+    and 1,050 kg, with as much as 600 kg of explosive, and two fit in one tube, joined by a coupling that separates at
+    launch. It works only in shallow water, on seabeds down to 50 meters, and is laid at 4 knots surfaced or 8
+    submerged. It still appears in a Soviet text of 1984, and with it the Alfa can carry 36 mines instead of 18
+    weapons.
+  uso_en: >-
+    When you command the Alfa it takes half a slot: two mines per tube. It does not run: it settles directly beneath
+    the boat, on seabeds between 8 and 50 meters, so you have to go into the shallow water to be mined, slowly and
+    carefully. After 10 minutes it arms and hits ships and submarines passing within about 50 meters; it does not
+    tell friend from foe.
+  fonti:
+    - 'dossier 14 §2.12 [WPMDT] [AMMDT]'
+    - 'carico.toml (armi.mdt, mine.mdt, carichi.alfa.minamento)'
+
+esca.mg74:
+  nome: 'MG-74 Korund'
+  en: >-
+    The MG-74 “Korund” is the Soviet self-propelled decoy of 1974: it has the shape and battery of a short electric
+    torpedo, 3.9 meters long, and is launched from the 533 mm tube. It runs down to 250 meters depth and does three
+    things: it jams the torpedo's sonar, imitates the submarine's echo or imitates its noise. It maneuvers on its own
+    like a boat, with depth and speed set before launch, and changes mode according to the pings it receives.
+  uso_en: >-
+    When you command the Alfa it is always aboard: it takes the place of a torpedo, in the tube or in the racks. Fire
+    it when a torpedo has acquired you, then turn, change depth and slow down: the decoy must remain more interesting
+    than the boat. Against a wire-guided torpedo the operator may notice, and against a wake homer it is useless.
+  fonti:
+    - 'dossier 05 §5.2 [WARFOR] [KREM]'
+    - 'carico.toml (armi.mg74)'
+
+esca.moss_mk70:
+  nome: 'MOSS Mk 70'
+  en: >-
+    The MOSS Mk 70 (Mobile Submarine Simulator) is the American self-propelled decoy, in service from 1976: a 10-inch
+    vehicle built on the Mk 37 torpedo, with no warhead, launched from the 533 mm tube inside a sleeve. It imitates
+    the submarine's noise and echo and moves away from it. In the 1980s it was carried by the SSBNs, until its
+    retirement in the mid-1990s: the 688 of 1989 did not have it.
+  uso_en: >-
+    Only in the modern mode, as a “what-if” option: it takes the place of a torpedo. Fire it to one side and move
+    away to the other, slowly: a passive torpedo follows the loudest signature, an active one the nearest echo. In the
+    1989 mode the 688 has only the ADC Mk 2 decoys from the ejector.
+  fonti:
+    - 'dossier 05 §5.1 [WPMOSS] [GOVT]'
+    - 'carico.toml (armi.moss_mk70)'
+
+esca.mg84:
+  nome: 'MG-84 Korund'
+  en: >-
+    According to a popular source, the MG-84 “Korund-705” is the 400 mm decoy of the Alfa submarines (1974), able to
+    jam the torpedo's sonar or imitate the boat's signature. The more reliable Soviet sources describe a “Korund”
+    family of the same year, the MG-74: a self-propelled decoy launched from the 533 mm tube, 3.9 meters long, which
+    runs down to 250 meters depth jamming, imitating the submarine's echo or noise and maneuvering like it. No data on
+    the MG-84 as such are public.
+  uso_en: >-
+    When you command the Alfa there are 4 decoys, fired from the sixth tube as in the original game; they take no
+    torpedo slots, but count among the weapons in the water (6 at most). Fire one as soon as you hear an enemy
+    torpedo, then change course and depth and slow down so that it stays louder than the boat. Against a Mk 48 still
+    guided by its wire it is of little use, and against a wake-homing torpedo it is useless.
+  fonti:
+    - 'dossier 14 §2.13 and §4.2-4.3 [NavEnc705]'
+    - 'dossier 05 §5.2-5.4 [WARFOR] [KREM]'
+    - 'dossier 01 §6.6'
+    - 'carico.toml (armi.mg84, locali.alfa)'

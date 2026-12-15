@@ -25,6 +25,8 @@
 # - manuale/: i quattro volumi in PDF del kit (rilascio/manuale/manuale_[1-4]_*.pdf), insieme perche' i rimandi fra
 #   volumi valgano; il Markdown no. Il colophon rimanda a LICENZE/CREDITI.txt, che licenze.py deve scrivere;
 # - 688.sh: facoltativo, lancia bin/melchior688 con le opzioni date.
+# - LEGGIMI.txt in italiano e README.txt in inglese, lo stesso contenuto (traduzione inglese, 14/12/2026); i PDF inglesi
+#   del manuale, se ci sono (rilascio/manuale/en), in manuale/en.
 # Il gioco scrive solo nella casa dell'utente (~/.local/share, ~/.config), mai nel pacchetto.
 # xz: -9 a blocchi da 32 MiB, cosi' usa 6 fili (15 s invece di 111 s, stessa dimensione).
 # I file di lavoro vanno in rilascio/.lavoro.PID (su disco, non in /tmp) e si tolgono alla fine.
@@ -99,6 +101,8 @@ echo "dati: $(du -sm "$P/data" | cut -f1) MB; $(wc -l < "$L/originali.txt") voci
 # --- il lanciatore, facoltativo ---
 cat > "$P/688.sh" <<'FINE'
 #!/bin/sh
+# 688 Attack Sub, remake: starts the game (with no options, the menu). Same as bin/melchior688, which finds the data
+# and libraries in this folder by itself; options given here go to the game (for example ./688.sh --lingua en).
 # 688 Attack Sub, remake: avvia il gioco (senza opzioni, il menu). Equivale a bin/melchior688, che trova da solo i
 # dati e le librerie di questa cartella; le opzioni date qui vanno al gioco (per esempio ./688.sh --missione SCENE1A).
 exec "$(dirname "$(readlink -f "$0")")/bin/melchior688" "$@"
@@ -109,6 +113,7 @@ chmod 755 "$P/688.sh" "$P/bin/"*
 MANUALE=$R/rilascio/manuale
 mkdir -p "$P/manuale"
 for v in 1_uso 2_riferimento 3_storia 4_tattiche; do cp "$MANUALE/manuale_$v.pdf" "$P/manuale/"; done
+if ls "$MANUALE"/en/*.pdf > /dev/null 2>&1; then mkdir -p "$P/manuale/en"; cp "$MANUALE"/en/*.pdf "$P/manuale/en/"; fi
 if [ "$BASE" != si ]; then
     mkdir -p "$P/data/mt32"
     cp "$MT32"/*.wav "$P/data/mt32/"
@@ -144,6 +149,10 @@ AVVIO
 Si apre il menu. Tutto quello che serve e' in questa cartella: dati, musica, librerie SDL3 e sndio (lib/).
 Le opzioni date sulla riga di comando vanno al gioco.
 
+LINGUA
+Italiano (predefinito) o inglese: tasto L nel menu (Lingua / Language), o bin/melchior688 --lingua en. La scelta resta
+in ~/.config/melchior688/preferenze.toml. In inglese il Classico usa i testi originali del 1989.
+
 MUSICA
 FM dal vivo (predefinita), MT-32 (i brani di data/mt32) o i titoli del 1989: si sceglie col tasto M nel menu.
 FINE
@@ -175,6 +184,62 @@ In LICENZE/: le librerie e i crediti di foto, disegni e suoni.
 FINE
 [ "$BASE" = si ] || echo "In LICENZE/PROPRIETARI.txt: i file ricavati dal gioco originale."
 } > "$P/LEGGIMI.txt"
+
+# --- README (in inglese, lo stesso contenuto del LEGGIMI) ---
+{
+[ "$BASE" = si ] || printf '%s\n\n' "Personal use only, do not distribute: contains data derived from the original game (Electronic Arts, 1989)."
+cat <<FINE
+688 Attack Sub - remake (Melchior)    PREVIEW of $DATA, Linux x86-64
+
+This is a preview: it is not the final version, it may have bugs and it will change.
+
+REQUIREMENTS
+- A recent x86-64 Linux: built on Debian 13. It needs glibc $GLIBC or newer and libstdc++ with
+  GLIBCXX_$GLIBCXX (GCC 13 or newer): Debian 13, Ubuntu 24.04, Fedora 39 or later.
+- The desktop graphics and audio libraries: X11 or Wayland, PulseAudio or PipeWire, ALSA, libdecor, libgbm,
+  libxkbcommon. SDL3 and sndio are in the package (lib/).
+
+STARTING
+  bin/melchior688      (or ./688.sh, which does the same)
+The menu opens. Everything it needs is in this folder: data, music, the SDL3 and sndio libraries (lib/).
+Options given on the command line go to the game.
+
+LANGUAGE
+Italian (default) or English: key L in the menu (Lingua / Language), or bin/melchior688 --lingua en. The choice is
+kept in ~/.config/melchior688/preferenze.toml. In English the Classic uses the original 1989 texts.
+
+MUSIC
+Live FM (default), MT-32 (the tracks in data/mt32) or the 1989 title themes: choose with the M key in the menu.
+FINE
+[ "$BASE" = si ] && cat <<'FINE'
+
+ORIGINAL GAME FILES
+This package contains no Electronic Arts files. To play you need your own copy of 688 Attack Sub (DOS, 1989):
+on first start the game looks for it by itself (in your home folder and on attached drives) or lets you pick it,
+and extracts once and for all the font, palettes, screens, missions and title music into
+~/.local/share/melchior688/originale/. From the command line:
+  bin/melchior688 --importa "GAME_FOLDER"      (the zip works too)
+It needs GAME.EXE, CALLS.EXE, TITLE.PAK, TITLE.PAL, DISK1.MLB and DISK2.MLB. Those files are for personal use.
+Details: manual, volume 1, "Installation and the original game files".
+FINE
+cat <<FINE
+
+MANUAL
+In manuale/, four volumes in PDF (Italian; the English ones, where present, in manuale/en): 1 use, 2 technical
+reference, 3 history and units, 4 tactics. Keep them in the same folder: cross-references between volumes look
+for them there.
+
+WHERE IT WRITES
+Never in the package folder. In the user's home:
+  ~/.local/share/melchior688/   service records, career, replays, editor missions, quick and imported missions
+                                (or \$XDG_DATA_HOME/melchior688)
+  ~/.config/melchior688/        preferenze.toml and tasti.toml
+
+LICENSES
+In LICENZE/: the libraries and the credits for photos, drawings and sounds.
+FINE
+[ "$BASE" = si ] || echo "In LICENZE/PROPRIETARI.txt: the files derived from the original game."
+} > "$P/README.txt"
 
 # --- il tar ---
 mkdir -p "$USCITA"

@@ -133,27 +133,27 @@ vengono dal motore (`tools/manuale/esempi_acustica.cpp`).
 
 | Distanza | Sensore | Banda | SL | TL | NL | DI | DT | SE |
 |---|---|---|---|---|---|---|---|---|
-| 3 km | TB-16 | riga a 250 Hz | 118,0 | 64,7 | 65,8 | 13,9 | 1,8 | **+12,6** |
-| 3 km | sfera BQQ-5 | 1 kHz | 103,3 | 64,9 | 64,1 | 19,7 | −13,5 | **+7,6** |
-| 10 km | TB-16 | riga a 250 Hz | 118,0 | 73,7 | 65,8 | 13,9 | 1,8 | **+3,6** |
-| 10 km | sfera BQQ-5 | 1 kHz | 103,3 | 74,3 | 64,1 | 19,7 | −13,5 | **−1,9** |
-| 20 km | TB-16 | riga a 250 Hz | 118,0 | 80,3 | 65,8 | 13,9 | 1,8 | **−3,0** |
+| 3 km | TB-16 | riga a 250 Hz | 118,0 | 64,5 | 65,8 | 13,9 | 1,8 | **+12,7** |
+| 3 km | sfera BQQ-5 | 1 kHz | 103,3 | 64,7 | 64,1 | 19,7 | −13,5 | **+7,7** |
+| 10 km | TB-16 | riga a 250 Hz | 118,0 | 74,6 | 65,8 | 13,9 | 1,8 | **+2,6** |
+| 10 km | sfera BQQ-5 | 1 kHz | 103,3 | 75,3 | 64,1 | 19,7 | −13,5 | **−2,8** |
+| 20 km | TB-16 | riga a 250 Hz | 118,0 | 80,2 | 65,8 | 13,9 | 1,8 | **−2,9** |
 
 - A 10 km la schiera sente il Victor dalla riga della rete di bordo; la sfera no.
 - Oltre i 3 km il suono viaggia nello strato superficiale (il condotto, capitolo C2).
-- Lo stesso Victor pingato dal BQQ-5 attivo a 10 km dà SE +4,4 dB, e il Victor sente il ping da molto più lontano.
+- Lo stesso Victor pingato dal BQQ-5 attivo a 10 km dà SE +4,3 dB, e il Victor sente il ping da molto più lontano.
 
 Portate al traverso, stesso ambiente, TB-16 (fra parentesi la sfera):
 
 | Bersaglio | Portata |
 |---|---|
-| Los Angeles a 5 kn | 6,1 km (1,8) |
-| Akula a 5 kn | 4,2 km (1,8) |
-| Kilo a 3 kn | 4,1 km (2,5) |
-| Victor III a 5 kn | 13,6 km (8,1) |
-| Akula a 15 kn | 26,1 km (15,0) |
-| Charlie II a 5 kn | 70 km (33) |
-| Alfa a 20 kn | 175 km (135) |
+| Los Angeles a 5 kn | 6,4 km (1,8) |
+| Akula a 5 kn | 4,3 km (1,8) |
+| Kilo a 3 kn | 4,2 km (2,6) |
+| Victor III a 5 kn | 13,6 km (8,0) |
+| Akula a 15 kn | 26,1 km (15,3) |
+| Charlie II a 5 kn | 68 km (32) |
+| Alfa a 20 kn | 161 km (125) |
 
 Questi esempi usano il livello A, senza raggi: non dipendono dalla griglia, che nella missione arriva a 300 km (capitolo C2 §7).
 

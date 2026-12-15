@@ -1,0 +1,593 @@
+# Testi inglesi dell'enciclopedia (Museo e schede F1), gruppo «basi_sistemi»: stesse voci e stessi campi di
+# tools/pipeline/enciclopedia_testi/basi_sistemi.yaml, tutto in inglese (inglese americano, terminologia NATO e US Navy).
+# nome e' il nome inglese della voce (per nome_en). I campi it e uso_it non ci sono: il loro inglese e' en e uso_en.
+# fonti, armi_tipiche.altre e armi_tipiche.fonte sono tradotti (gli id dei cataloghi e i nomi dei file restano);
+# armi_tipiche.voci sono id e restano uguali.
+# Sessione C della traduzione (docs/31_traduzione_inglese.md). Controllo: python3 controlla_en.py <radice>
+
+base.keflavik:
+  nome: 'Keflavík'
+  en: >-
+    The US naval air station in Iceland was the linchpin of surveillance of the GIUK gap. From 1966 a SOSUS listening
+    station operated there, and a P-3 squadron rotated in from Brunswick, Maine. For its aircraft the Iceland-Faroe
+    gap is 250-400 miles away, close enough to spend 6-7 hours on station per sortie.
+  uso_en: >-
+    When SOSUS detects you in the gap, the P-3 that reaches the datum has usually taken off from here.
+  fonti:
+    - 'dossier 03 §A1'
+    - 'dossier 17 §5.1 [WPVP11] [HOLLER] [CALC]'
+    - 'dossier 08 §2.1'
+
+base.kinloss:
+  nome: 'Kinloss'
+  en: >-
+    RAF station, home of the Nimrod maritime patrol aircraft. It was one of the links in the chain with which NATO
+    kept watch on Soviet submarines heading into the Atlantic, together with SOSUS, the Keflavík P-3s and allied
+    submarine barriers. Its aircraft also covered the Western Approaches.
+  uso_en: >-
+    Around the Faroes a British aircraft may appear overhead even with no American P-3s in the area.
+  fonti:
+    - 'dossier 03 §A1 (Cote, The Third Battle)'
+    - 'dossier 03 §A6'
+
+base.severomorsk:
+  nome: 'Severomorsk'
+  en: >-
+    Northern Fleet headquarters, on the eastern shore of the Kola Inlet. Il-38 ASW aircraft flew from the
+    Severomorsk-1 airfield, and near Severomorsk-3 stood ZEVS, the 82 Hz transmitter that reached submarines at depth.
+    In the game's mission 3 it is the port the Alfa must make safe before returning.
+  uso_en: >-
+    In the Kola approaches military traffic is heavy and ASW aircraft take off from the same inlet.
+  fonti:
+    - 'dossier 03 §0, §A2 (Polmar & Moore 2004)'
+    - 'dossier 17 §3.4 [RW-Il38]'
+    - 'dossier 08 §6.1 [WPZEVS] [RUCOM]'
+
+base.polyarny:
+  nome: 'Polyarny'
+  en: >-
+    Naval base on the western shore of the Kola Inlet, toward its mouth. Together with Severomorsk and Gadzhiyevo it
+    feeds the Soviet military traffic that makes the Kola approaches noisy. In mission 3 the player's Alfa patrols its
+    coast hunting for intruders.
+  uso_en: >-
+    Near Polyarny, traffic noise masks the intruder, but it masks you as well.
+  fonti:
+    - 'dossier 03 §A2'
+    - 'dossier 10 radio §5.4'
+    - 'data/missioni/SCENE3B.lua (briefing)'
+
+base.gadzhievo:
+  nome: 'Gadzhiyevo'
+  en: >-
+    Northern Fleet ballistic missile submarine base, in a bay next to the mouth of the Kola Inlet. Its SSBNs patrolled
+    the Barents Sea, which Western intelligence called the “bastion”: a sea defended by aircraft, surface ships and
+    attack submarines, where the missile boats no longer had to get past the allied barriers.
+  uso_en: >-
+    An SSBN sailing from here is the most valuable target in the Barents Sea, and the best protected.
+  fonti:
+    - 'dossier 03 §A2 (Polmar & Moore 2004; CIA 2017)'
+    - 'dossier 17 §5.6'
+
+base.zapadnaya_litsa:
+  nome: 'Zapadnaya Litsa'
+  en: >-
+    Submarine base in a fjord west of the Kola Inlet, home of the Project 705 Alfas and of the Victors. The fastest
+    boats of the Cold War sailed from here. By 1989, however, almost all the Alfas were in reserve or laid up, and
+    five were stricken the following year.
+  uso_en: >-
+    It is the home port of the Soviet player's Alfa.
+  fonti:
+    - 'dossier 03 §A2 (Polmar & Moore 2004)'
+    - 'dossier 01 §2.4 [DS705]'
+
+base.gremikha:
+  nome: 'Gremikha'
+  en: >-
+    Northern Fleet SSBN base on the eastern coast of the Kola Peninsula, farther east than the other ports. Together
+    with Gadzhiyevo it was home to the missile submarines of the Barents bastion.
+  uso_en: >-
+    It lies outside the theater chart: it is one of the bastion's bases, not a battleground.
+  fonti:
+    - 'dossier 03 §A2 (Polmar & Moore 2004)'
+
+base.murmansk:
+  nome: 'Murmansk'
+  en: >-
+    The big port at the head of the Kola Inlet, home of the fishing fleets and the icebreakers. Thanks to the North
+    Cape Current and the Murman Coastal Current it never freezes, like the whole Kola coast. In winter there is the
+    polar night, roughly from December 2 to January 11; in summer the midnight sun and frequent fog.
+  uso_en: >-
+    Trawlers and icebreakers fill the sonar with contacts that are not warships.
+  fonti:
+    - 'dossier 03 §A2'
+    - 'dossier 09 (noise by theater)'
+    - 'dossier 21 §3'
+
+base.gibilterra:
+  nome: 'Gibraltar'
+  en: >-
+    The British Rock on the north side of the strait hosted NATO's GIBMED command, which watched the passage between
+    the Atlantic and the Mediterranean. The strait is one of the busiest stretches of water in the world, with about
+    300 transits a day plus the ferries to Tangier.
+  uso_en: >-
+    In the strait, merchant traffic noise is the best hiding place, for you and for your opponent.
+  fonti:
+    - 'dossier 03 §A3'
+
+base.rota:
+  nome: 'Rota'
+  en: >-
+    US naval base on the Gulf of Cadiz, west of the strait. Until 1979 US SSBNs were based there. It also housed one
+    of the Fleet Weather Centrals that provided routing and forecasts for ships at sea.
+  uso_en: >-
+    In the Gibraltar missions it is the theater's US base.
+  fonti:
+    - 'dossier 03 §A3'
+    - 'dossier 21 §5.2'
+
+base.alboran:
+  nome: 'Alborán anchorage'
+  en: >-
+    Off Alborán Island, just east of the chart, the Soviet 5th Mediterranean Eskadra kept an anchorage. It was not a
+    shore base but an anchorage point. The information comes from an amateur source and needs to be verified.
+  uso_en: >-
+    Soviet ships at anchor east of the strait are plausible, not an invention of the game.
+  fonti:
+    - 'dossier 03 §A3 (amateur source; FAS, 5th Eskadra)'
+
+base.taranto:
+  nome: 'Taranto'
+  en: >-
+    Italian Navy base, on the western edge of the Strait of Otranto chart. Together with Brindisi it closes the
+    western side of the mouth of the Adriatic.
+  uso_en: >-
+    Italian NATO ships may show up in the strait even in an American mission.
+  fonti:
+    - 'dossier 03 §A4'
+
+base.brindisi:
+  nome: 'Brindisi'
+  en: >-
+    Italian Navy base on the Apulian coast. Ferries to Greece sailed from its port and from Bari, giving the strait
+    medium-to-heavy traffic in the 1980s, while Albania remained closed.
+  uso_en: >-
+    Ferry traffic runs along the Italian side: the Albanian side is quieter.
+  fonti:
+    - 'dossier 03 §A4'
+
+base.tivat:
+  nome: 'Tivat (Bay of Kotor)'
+  en: >-
+    Yugoslav Navy base in the Bay of Kotor: Yugoslavia was a non-aligned country. In mission 6 “Goulash” the 688
+    escorts six merchant ships all the way here; the manual spells it “Trivat”. The mission's Soviet blockade is 1989
+    fiction.
+  uso_en: >-
+    It is the convoy's destination: you win the mission by bringing the merchant ships here.
+  fonti:
+    - 'dossier 03 §0, §A4'
+
+base.pasha_liman:
+  nome: 'Pasha Liman (Vlorë)'
+  en: >-
+    Base in the Bay of Vlorë, behind Sazan Island. From 1958 to 1961 it hosted Soviet Whiskey-class submarines. When
+    Moscow and Tirana broke off relations, Albania kept four boats.
+  uso_en: >-
+    In 1989 Albania is closed and outside both blocs: its side of the strait helps nobody.
+  fonti:
+    - 'dossier 03 §A4'
+
+base.vladivostok:
+  nome: 'Vladivostok'
+  en: >-
+    The great Soviet port on the Sea of Japan, far from the Kuril Islands chart. In mission 7 “Cat Walk” the SSBN at
+    the heart of the game sailed from here. The manual gets the geography wrong: the Kunashir straits connect the
+    Pacific not with the Sea of Japan but with the Sea of Okhotsk.
+  uso_en: >-
+    It explains where the mission 7 SSBN comes from, not where the fight takes place.
+  fonti:
+    - 'dossier 03 §0 (manual, ch. 3; errors, item 1)'
+
+base.rybachiy:
+  nome: 'Rybachiy (Kamchatka)'
+  en: >-
+    Submarine base on Kamchatka. From here and from Primorye the Pacific Fleet Deltas sailed to patrol the Sea of
+    Okhotsk, the SSBN bastion in the Far East.
+  uso_en: >-
+    The Kunashir straits are one of the gateways to that bastion: anyone going through them is watched.
+  fonti:
+    - 'dossier 03 §A5 (CIA 2017)'
+
+base.ile_longue:
+  nome: 'Île Longue (Brest)'
+  en: >-
+    Base of the French SSBNs in the Brest roadstead. Soviet submarines watched their exits into the Atlantic, in or
+    near the Celtic Shelf chart.
+  uso_en: >-
+    A Soviet SSN in this theater may be there to trail a French boat, not you.
+  fonti:
+    - 'dossier 03 §A6'
+
+base.brawdy:
+  nome: 'Brawdy'
+  en: >-
+    SOSUS Naval Facility (NAVFAC) in Wales, active roughly from 1974 to 1995. It was the listening post for the
+    Western Approaches, through which the REFORGER convoys passed between America and Europe.
+  uso_en: >-
+    An Alfa going for a convoy here risks being detected from shore before it even makes contact.
+  fonti:
+    - 'dossier 03 §A6 (globalsecurity)'
+
+base.st_mawgan:
+  nome: 'St Mawgan'
+  en: >-
+    RAF station from which Nimrods patrolled the Western Approaches. Together with Kinloss it covered the routes of
+    American reinforcements to Europe.
+  uso_en: >-
+    On the Celtic Shelf the Alfa should expect British aircraft over the convoys.
+  fonti:
+    - 'dossier 03 §A6'
+
+base.lann_bihoue:
+  nome: 'Lann-Bihoué'
+  en: >-
+    French naval air station, home of the Atlantic maritime patrol aircraft. Along the edge of the Celtic Shelf its
+    aircraft worked alongside the British Nimrods.
+  uso_en: >-
+    In the mission with the convoy bound for France, friendly aircraft may be French.
+  fonti:
+    - 'dossier 03 §0, §A6'
+
+base.baltijsk:
+  nome: 'Baltiysk'
+  en: >-
+    Main base of the Soviet Baltic Fleet. It lies east of the theater chart, far from the Danish straits.
+  uso_en: >-
+    In the Baltic the Warsaw Pact bases lie to the east and south: the 688's way out is to the west.
+  fonti:
+    - 'dossier 03 §A7'
+
+base.peenemunde:
+  nome: 'Peenemünde'
+  en: >-
+    Base of the Volksmarine, the navy of the German Democratic Republic. Together with Warnemünde and Sassnitz it put
+    GDR forces on the coast closest to the Danish straits.
+  uso_en: >-
+    Along the GDR coast every port can send surface units after you.
+  fonti:
+    - 'dossier 03 §A7'
+
+base.warnemunde:
+  nome: 'Warnemünde (Rostock)'
+  en: >-
+    Volksmarine base at Rostock. The fast ferries to Gedser cross off the harbor, on fixed routes and schedules.
+  uso_en: >-
+    The ferries keep fixed routes: learn to recognize them so you do not waste time on false contacts.
+  fonti:
+    - 'dossier 03 §A7'
+    - 'dossier 09 (noise sources)'
+
+base.sassnitz:
+  nome: 'Sassnitz'
+  en: >-
+    Volksmarine base on Rügen, and terminal of the ferries to Trelleborg in Sweden. It lies on the GDR coast, off
+    which the 688 launches its Tomahawks in mission 10.
+  uso_en: >-
+    In the shallow waters off Arkona, ferry noise is one of the few sources of cover.
+  fonti:
+    - 'dossier 03 §0, §A7'
+
+base.gdynia:
+  nome: 'Gdynia'
+  en: >-
+    Base of the Polish Navy, the third Warsaw Pact navy in the Baltic after the Soviet Navy and the Volksmarine. It
+    lies outside the theater chart, to the east.
+  uso_en: >-
+    For the 688, Polish ships are Warsaw Pact too, like the Soviet and East German ones.
+  fonti:
+    - 'dossier 03 §A7'
+
+base.kiel:
+  nome: 'Kiel'
+  en: >-
+    West German Navy base, under NATO's BALTAP command together with the Danish Navy. In wartime NATO planned to mine
+    the Danish straits, where the Drogden sill has only 7-9 meters of water.
+  uso_en: >-
+    In the Baltic the 688's safety lies to the west, but the straits can only be transited on the surface or nearly
+    so.
+  fonti:
+    - 'dossier 03 §0 (errors, item 2), §A7'
+
+base.eckernforde:
+  nome: 'Eckernförde'
+  en: >-
+    Base of the West German U-boats, the Type 205s and 206s. They were NATO's submarines in the Baltic, since American
+    SSNs did not in practice operate there.
+  uso_en: >-
+    A friendly diesel contact in the Baltic is more likely than another US SSN.
+  fonti:
+    - 'dossier 03 §A7'
+
+sistema.calcolatore_sonar:
+  nome: 'Sonar computer'
+  en: >-
+    The part that turns hydrophone signals into waterfalls and tracks. On the 1989 688 it was the BQQ-5's UYK-7
+    computer, with three or four consoles with monochrome displays; color arrived only with the 688I. On the Alfa the
+    same job was done by the Okean automated sonar suite, which did not even have a recorder to log targets.
+  uso_en: >-
+    Below 30% efficiency the sonar shuts down, even if the sphere is intact. It is in the forward compartment: if you
+    have to fight, move its repair to the top of the list, otherwise the damage control party gets to it after
+    propulsion and steering.
+  fonti:
+    - 'dossier 19 §2.3 [FI-BQQ5], §3.3 [TTX] [BOG]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.3, §10.7'
+
+sistema.schiera:
+  nome: 'Towed array'
+  en: >-
+    The TB-16 towed array is a hose of hydrophones about 73 meters long, towed some 730 meters astern of the 688 to
+    listen away from the boat's own noise. It was a passive subsystem of the BQQ-5, fitted to every 688; the thinner
+    TB-23 arrived only in the late 1980s. The Alfa had none: the array the original game gave it was a mistake.
+  uso_en: >-
+    Damage counts only when it is total: as long as anything is left the array works; at zero it is lost. It is the
+    farthest-aft system, so it is exposed to fires and explosions in the engine room.
+  fonti:
+    - 'dossier 04 [FAS-TB16] [WP-Alfa] [Legion-705]'
+    - 'dossier 01 §2.1'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7, §10.13'
+
+sistema.periscopio:
+  nome: 'Periscope'
+  en: >-
+    The 688 has two on the periscope stand in the control room: the slim, day-only Type 2 attack periscope and the
+    stabilized Type 18 search periscope, with low-light capability, a camera and an ESM antenna that also receives
+    radio. The Alfa had a single universal periscope, the “Signal”, plus a camera in the sail. Only the commanding
+    officer, the executive officer and the officer of the watch looked through it; if it failed, only the sonar was
+    left.
+  uso_en: >-
+    Below 50% the periscope can no longer be raised. Raising it at too high a speed damages it: slow down before
+    coming to periscope depth.
+  fonti:
+    - 'dossier 19 §2.1 [NOVA-C] [SR-2002], §3.1, §3.2 [MET] [KOL]'
+    - 'dossier 08 §3.3 [SCMP]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7'
+    - 'engine/missioni/src/missione_periscopi.cpp (periscope bent by speed)'
+
+sistema.sonar_tiro:
+  nome: 'Targeting sonar'
+  en: >-
+    In the 1989 game the “targeting sonar” was one of the six systems a hit could knock out. The dossiers do not match
+    it to any specific equipment: the closest active sonars are the 688's BQS-15, high-frequency and short-range, for
+    obstacles, ice and mines, and the active modes of the Alfa's Okean with the “Luch” mine-detection set.
+  uso_en: >-
+    As in the original, the failure is reported on the Status station without taking away any other function. It is
+    forward, and damage control repairs it after propulsion, steering and the main sonar.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688]'
+    - 'dossier 19 §3.3 [TTX] [BAR]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.1, §10.7'
+
+sistema.motori:
+  nome: 'Main engines'
+  en: >-
+    On the 688 two turbines drive a single shaft with 30,000-35,000 shp, and there is also a 325 hp retractable
+    auxiliary propulsion motor. The boat makes over 30 knots but is quiet only up to about 5-8. The Alfa has a single
+    turbine of about 40,000 shp and reaches 41 knots, but is very noisy at high speed.
+  uso_en: >-
+    Top speed falls with efficiency: with the engines at 75% you get 3/4 of the speed you had before, and the engine
+    order telegraph refuses orders beyond the limit. The engines are near the top of the repair list.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688] [WP688], §2.4 [DS705] [WPAlfa] [GS705]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.3, §10.8'
+
+sistema.antenna:
+  nome: 'Antennas and radio masts'
+  en: >-
+    The 688 has two BRA-34 multifunction masts for two-way HF and UHF plus VLF and LF reception; aboard are the WSC-3
+    satcom set, the HF sets and the teletype. To transmit it must come to periscope depth, about 18 meters keel depth,
+    with the mast raised. The Alfa concentrated radio and intercept on a single console in the central command post.
+  uso_en: >-
+    Below 50% the antenna can no longer be raised: no transmitting and no receiving through the mast. It is part of
+    communications, last in the repair order: move it up if you are waiting for an important message.
+  fonti:
+    - 'dossier 08 §3.3 [SCMP], §3.4 [FASBRT6]'
+    - 'dossier 19 §2.5 [FAS-SCMP], §3.2 [SOB]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7'
+    - 'dossier 02 §9.2'
+
+sistema.idroplani:
+  nome: 'Diving planes'
+  en: >-
+    The planes control depth. The 688 Flight I has them on the sail (fairwater planes) and at the stern, with no bow
+    planes, which is why it cannot surface through the ice. The planesman works them with an aircraft-style yoke: push
+    forward to dive, pull back to rise. On the Alfa course and depth were held by the “Boksit” automatic system, with
+    “Tan” for trim.
+  uso_en: >-
+    Below 30% the planes jam at whatever angle they had: if they were on dive, the boat keeps going down. Against
+    flooding the planes count for more than ballast: ahead flank and full rise on the planes before you blow.
+  fonti:
+    - 'dossier 19 §2.2 [NSTM-561], §3.1 [SOB] [PRJ]'
+    - 'dossier 01 §2.1 [WP688]'
+    - 'dossier 02 §9.2'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.3, §10.7'
+
+sistema.timone:
+  nome: 'Rudder'
+  en: >-
+    The rudder controls course. On the 688 the helmsman uses a wheel: 3.5 degrees of wheel per degree of rudder, with
+    an indicator read in 5-degree steps and an emergency tiller. On the Alfa course and depth were mostly controlled
+    from the “Boksit” ship-control console, automatic mode included.
+  uso_en: >-
+    Below 30% the rudder jams and the boat keeps turning the same way or keeps going straight. Steering comes right
+    after propulsion on the repair list.
+  fonti:
+    - 'dossier 19 §2.2 [NSTM-561], §3.2 [FLOT]'
+    - 'dossier 02 §9.2'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7'
+
+sistema.propulsione:
+  nome: 'Propulsion plant'
+  en: >-
+    The chain that runs from the reactor to the propeller. On the 688 the S6G reactor feeds two turbines on one shaft;
+    on the Alfa a lead-bismuth reactor feeds a single turbine. The Alfa left the reactor, the electrical plant and the
+    auxiliary systems to the “Ritm” automatic system, with hundreds of sensors monitored from the central command
+    post.
+  uso_en: >-
+    Top speed is set by whichever is worse, engines or propulsion. It is the first thing the crew repairs, as doctrine
+    requires: without way on, you cannot get back up.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688], §2.4 [DS705]'
+    - 'dossier 19 §3.1 [SOB]'
+    - 'dossier 02 §9.2'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7'
+
+sistema.aria:
+  nome: 'High-pressure air'
+  en: >-
+    The high-pressure air flasks blow the tanks and bring the boat back to the surface. On the 688 the emergency blow
+    is a switch on the Ballast Control Panel, operated only by the Chief of the Watch; the Alfa had a push-button
+    station instead. At depth the air does little, because the pressure compresses it: at 300 meters it blows out
+    about a thirtieth of what it would at the surface. On Thresher, in 1963, ice in the valves reduced even that
+    little.
+  uso_en: >-
+    The air is for the emergency blow (Ctrl+E): first reduce depth with the planes, then blow, because the shallower
+    you are the more the air does. In a fire, a ruptured air line feeds the flames and drains the flasks.
+  fonti:
+    - 'dossier 19 §2.2 [SI-637], §3.2 [SUT]'
+    - 'dossier 02 §9.1 [USNI21] [USNI23], §9.2'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.3, §10.6, §10.13'
+
+sistema.pompe:
+  nome: 'Drain and trim pumps'
+  en: >-
+    The drain and trim pumps remove the water taken aboard and shift weight between the variable ballast tanks to keep
+    the boat in trim. On the 688 the Chief of the Watch runs them from the Ballast Control Panel. At depth they
+    achieve very little: on Thresher, at test depth, they could do almost nothing, and doctrine puts them last in the
+    response to flooding.
+  uso_en: >-
+    Their capacity falls with efficiency and with depth, and drops to zero at 200 meters: to pump the water out you
+    must first come up. They are also needed to lighten the boat after bottoming.
+  fonti:
+    - 'dossier 02 §9.1 [USNI21], §9.2'
+    - 'dossier 19 §2.2 [NOVA-C]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7, §10.10'
+
+sistema.sonar_prua:
+  nome: 'Bow sonar'
+  en: >-
+    The main sonar is in the bow. On the 688 it is the BQQ-5's BQS-13 sphere, with over a thousand hydrophones, backed
+    by a conformal array on the hull. On the Alfa it was the “Yenisei” passive set of the Okean suite, powerful on
+    paper but limited by the boat's own noise: the Victor III and the Los Angeles detected at longer ranges.
+  uso_en: >-
+    Below 30% the sonar shuts down, as with the computer. A fire forward damages it, so a hit in the bow can leave you
+    blind right in the middle of a fight.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688] [WP688]'
+    - 'dossier 19 §3.3 [TTX] [KOL]'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7, §10.13'
+
+sistema.reattore:
+  nome: 'Reactor'
+  en: >-
+    The 688 has an S6G reactor of about 150-165 thermal megawatts; the Alfa a lead-bismuth liquid-metal reactor, the
+    OK-550 and later the BM-40A. A violent shock can cause an emergency shutdown (SCRAM): the boat proceeds slowly on
+    the battery with the emergency propulsion motor until the reactor is critical again, in about 5-20 minutes.
+  uso_en: >-
+    It is not a system to repair but a condition: during a SCRAM you have at most 15% of top speed, then power comes
+    back by itself. In those minutes you can neither run nor fight flooding with the planes, so keep your depth
+    shallow.
+  fonti:
+    - 'dossier 01 §2.1 [FAS688], §2.4 [DS705] [WPAlfa]'
+    - 'dossier 02 §9.2, §9.4'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.7'
+
+sistema.direzione_tiro:
+  nome: 'Fire control'
+  en: >-
+    On the 688 the Mk 117 fire control system, the first all-digital one, came in with Dallas and replaced the Mk 113
+    on many older boats in the 1980s. The operators at the Mk 81 consoles turned knobs to build the firing solution
+    and set up the weapons; the red button was on the Weapons Control Panel. On the Alfa “Akkord” computed the motion
+    of three targets and “Sargan” controlled the tubes, but data passed only electrically.
+  uso_en: >-
+    It is not one of the damageable systems in the model. In the design of the Alfa's Weapons station an Akkord
+    failure locks out every weapon, as it did in reality: without Akkord nothing can be fired.
+  fonti:
+    - 'dossier 19 §2.1 [NOVA-C], §2.4 [SR-1993] [WIKI-688] [SR-1984], §3.1, §3.4 [SOB] [KOL] [BAR], §6.5'
+    - 'dossier 01 §2.1'
+
+sistema.filo_galleggiante:
+  nome: 'Floating wire antenna'
+  en: >-
+    The OE-315 floating wire antenna lets the 688 receive VLF and LF while staying deep. The cable, over 300 meters
+    long, carries the antenna up to the surface, where it sticks out a few centimeters at most. It is receive-only,
+    with no UHF, and above all the boat has to go slow and straight. There is no open source on the Alfa's antennas.
+  uso_en: >-
+    Reception works down to about 120 meters keel depth and up to 8 knots; between 8 and 12 knots half the messages
+    are lost, and a wide turn leaves the wire without signal for a couple of minutes. Above 20 knots the wire can
+    break and stays lost until the end of the mission.
+  fonti:
+    - 'dossier 08 §3.3 [SCMP], §3.4 [APL99] [NSL99] [ALT], §6.3, §9.1'
+    - 'dossier 10 radio §1.1'
+
+sistema.boa_radio:
+  nome: 'Expendable radio buoy'
+  en: >-
+    An expendable buoy lets the boat transmit without raising an antenna. The SLOT records a message of up to 5
+    minutes, rises to the surface and, after a delay, sends it on VHF to nearby aircraft; in 1982 it cost a few
+    hundred dollars. The BRT-6 satellite buoy reached the 688s after some 637s, and for 1989 it is unverified. The 688
+    Flight I had no towed buoys.
+  uso_en: >-
+    The buoy calls for help without exposing the boat: the message goes out when you are already clear, but it reaches
+    only a friendly aircraft in range and brings back no reply. With enemy ESM nearby it is better than the mast.
+  fonti:
+    - 'dossier 08 §3.3 [FASBRT6] [SCMP] [TWZBRR6], §4.1'
+    - 'dossier 10 radio §1.5 [NSL4604] [WPSLOT], §4.4'
+
+sistema.centrale:
+  nome: 'Control room'
+  en: >-
+    The 688's control room is on the upper level of the forward compartment and doubles as the attack center: the
+    periscope stand in the middle, ship control with four men to port, the row of fire control consoles to starboard.
+    At night the room is darkened or rigged for red. The Alfa instead had a horseshoe-shaped central command post in
+    the refuge compartment, with no separate radio, sonar or plotting rooms, and 8 men on watch.
+  uso_en: >-
+    It is not a damageable system, but periscope, antenna, rudder and planes are housed there: flooding or fire in the
+    compartment threatens them all at once, and a hit amidships can take away both sight and control.
+  fonti:
+    - 'dossier 19 §2.1 [FAS-688] [NOVA-C] [NOVA-S], §2.2, §3.1, §3.2 [SOB] [PRJ] [BOG]'
+    - 'dossier 02 §9.3'
+    - 'docs/10_danni_affondamento_esplosioni.md §10.13'
+
+base.wakkanai:
+  nome: 'Wakkanai (radar)'
+  en: >-
+    On the northern tip of Hokkaido, Japan kept a radar watching the Sōya Strait, one of the passages between the Sea
+    of Okhotsk and the Sea of Japan. Together with the P-3 patrol aircraft from Hachinohe and Misawa it completed the
+    allied watch south of the Soviet bastion.
+  uso_en: >-
+    In the Kunashir theater the south is watched by the allies: keep an eye on any Soviet boat heading out toward
+    Japan.
+  fonti:
+    - 'dossier 03 §A5'
+
+base.hachinohe:
+  nome: 'Hachinohe'
+  en: >-
+    Air base in northern Honshu, near the Tsugaru Strait, home of the Japanese navy's maritime patrol aircraft (P-3C
+    from 1985-86, P-2J before). They watched the straits: Tsugaru, between the Sea of Japan and the Pacific, and Sōya,
+    the Sea of Okhotsk's outlet toward the Sea of Japan; the American P-3s were at Misawa.
+  uso_en: >-
+    Allied patrol aircraft come from the south: in the Kunashir theater the sky is not only Soviet.
+  fonti:
+    - 'dossier 03 §A5'
+    - 'Wikipedia EN “JMSDF Hachinohe Air Base”; Wikipedia EN “VP-9” (Misawa)'
+
+base.misawa:
+  nome: 'Misawa'
+  en: >-
+    Air base in northern Honshu, near the Tsugaru Strait, where US Navy P-3 squadrons took turns. Together with the
+    Wakkanai radar and the Japanese aircraft at Hachinohe it kept watch on the Tsugaru and Sōya straits.
+  uso_en: >-
+    Like Hachinohe: allied patrol aircraft come from the south.
+  fonti:
+    - 'dossier 03 §A5'
+    - 'Wikipedia EN “VP-9”; Wikipedia EN “JMSDF Hachinohe Air Base”'

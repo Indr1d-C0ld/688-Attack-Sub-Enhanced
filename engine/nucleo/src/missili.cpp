@@ -1,4 +1,5 @@
 #include "nucleo/missili.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -318,53 +319,53 @@ bool bloccante(Avviso a) {
 
 const char* nome_avviso(Avviso a) {
     switch (a) {
-        case Avviso::fuori_portata: return "BERSAGLIO FUORI PORTATA";
-        case Avviso::troppo_vicino: return "BERSAGLIO TROPPO VICINO";
-        case Avviso::quota: return "QUOTA DI LANCIO TROPPO PROFONDA";
-        case Avviso::solo_bol: return "DISTANZA IGNOTA: SOLO BOL";
-        case Avviso::senza_bersaglio: return "NESSUN BERSAGLIO";
-        case Avviso::velocita: return "VELOCITA' DI LANCIO ALTA";
-        case Avviso::quota_bassa: return "QUOTA DI LANCIO TROPPO BASSA";
-        case Avviso::mare: return "MARE OLTRE IL LIMITE DEL SEEKER";
-        case Avviso::dato_vecchio: return "DATO DEL BERSAGLIO VECCHIO";
-        case Avviso::neutrali_in_area: return "NEUTRALI NELL'AREA DI RICERCA";
-        case Avviso::rotta_ignota: return "ROTTA DEL BERSAGLIO IGNOTA";
-        case Avviso::amici_in_area: return "AMICI NELL'AREA DI RICERCA";
+        case Avviso::fuori_portata: return N_("BERSAGLIO FUORI PORTATA");
+        case Avviso::troppo_vicino: return N_("BERSAGLIO TROPPO VICINO");
+        case Avviso::quota: return N_("QUOTA DI LANCIO TROPPO PROFONDA");
+        case Avviso::solo_bol: return N_("DISTANZA IGNOTA: SOLO BOL");
+        case Avviso::senza_bersaglio: return N_("NESSUN BERSAGLIO");
+        case Avviso::velocita: return N_("VELOCITA' DI LANCIO ALTA");
+        case Avviso::quota_bassa: return N_("QUOTA DI LANCIO TROPPO BASSA");
+        case Avviso::mare: return N_("MARE OLTRE IL LIMITE DEL SEEKER");
+        case Avviso::dato_vecchio: return N_("DATO DEL BERSAGLIO VECCHIO");
+        case Avviso::neutrali_in_area: return N_("NEUTRALI NELL'AREA DI RICERCA");
+        case Avviso::rotta_ignota: return N_("ROTTA DEL BERSAGLIO IGNOTA");
+        case Avviso::amici_in_area: return N_("AMICI NELL'AREA DI RICERCA");
     }
     return "?";
 }
 
 const char* nome_fase(FasePreparazione f) {
     switch (f) {
-        case FasePreparazione::spento: return "spento";
-        case FasePreparazione::accensione: return "accensione";
-        case FasePreparazione::allineamento: return "allineamento";
-        case FasePreparazione::pronto: return "pronto";
+        case FasePreparazione::spento: return N_("spento");
+        case FasePreparazione::accensione: return N_("accensione");
+        case FasePreparazione::allineamento: return N_("allineamento");
+        case FasePreparazione::pronto: return N_("pronto");
     }
     return "?";
 }
 
 const char* nome_fase(FaseMissile f) {
     switch (f) {
-        case FaseMissile::salita: return "salita";
-        case FaseMissile::boost: return "boost";
-        case FaseMissile::crociera: return "crociera";
-        case FaseMissile::ricerca: return "ricerca";
-        case FaseMissile::inseguimento: return "inseguimento";
-        case FaseMissile::terminale: return "terminale";
-        case FaseMissile::impatto: return "impatto";
-        case FaseMissile::esaurito: return "esaurito";
-        case FaseMissile::guasto: return "guasto";
+        case FaseMissile::salita: return N_("salita");
+        case FaseMissile::boost: return N_("boost");
+        case FaseMissile::crociera: return N_("crociera");
+        case FaseMissile::ricerca: return N_("ricerca");
+        case FaseMissile::inseguimento: return N_("inseguimento");
+        case FaseMissile::terminale: return N_("terminale");
+        case FaseMissile::impatto: return N_("impatto");
+        case FaseMissile::esaurito: return N_("esaurito");
+        case FaseMissile::guasto: return N_("guasto");
     }
     return "?";
 }
 
 const char* nome_validita(ValiditaTlam v) {
     switch (v) {
-        case ValiditaTlam::valida: return "VALIDA";
-        case ValiditaTlam::ripianifica: return "RIPIANIFICA";
-        case ValiditaTlam::non_valida: return "NON VALIDA";
-        case ValiditaTlam::fuori_finestra: return "FUORI FINESTRA";
+        case ValiditaTlam::valida: return N_("VALIDA");
+        case ValiditaTlam::ripianifica: return N_("RIPIANIFICA");
+        case ValiditaTlam::non_valida: return N_("NON VALIDA");
+        case ValiditaTlam::fuori_finestra: return N_("FUORI FINESTRA");
     }
     return "?";
 }

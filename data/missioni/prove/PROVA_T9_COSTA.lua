@@ -55,7 +55,7 @@ local missione = {
   },
   briefing = {
     it = { "PROVA T9", "Il 688 a 2,5 km dalla costa del Jebel Musa: le alture al periscopio di giorno, al crepuscolo e con la luna." },
-    en = { "TEST T9", "The 688 1.5 nm off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight." },
+    en = { "TEST T9", "The 688 2.5 km off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight." },
   },
   esiti = {
     [20] = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." },
@@ -87,7 +87,7 @@ local missione = {
     },
     aerei_asw = {
     },
-    briefing = { it = { "PROVA T9", "Il 688 a 2,5 km dalla costa del Jebel Musa: le alture al periscopio di giorno, al crepuscolo e con la luna.", }, en = { "TEST T9", "The 688 1.5 nm off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight.", } },
+    briefing = { it = { "PROVA T9", "Il 688 a 2,5 km dalla costa del Jebel Musa: le alture al periscopio di giorno, al crepuscolo e con la luna.", }, en = { "TEST T9", "The 688 2.5 km off the Jebel Musa coast: the high ground through the periscope by day, at dusk and by moonlight.", } },
     esito_fine = { it = "Missione conclusa: rientrare alla base per il rapporto.", en = "Mission over: return to base for debriefing." }, esito_tempo = { it = "Tempo scaduto: la missione si chiude qui.", en = "Time is up: the mission ends here." },
     chiusura = { tipo = "solo_tempo", unita = {  }, zona = { x = 0, y = 0, r = 0 }, fuori = { x = 0, y = 0, r = 0 } },
     zone = {

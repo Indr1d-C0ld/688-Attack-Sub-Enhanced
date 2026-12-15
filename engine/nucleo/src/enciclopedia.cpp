@@ -82,6 +82,13 @@ Enciclopedia carica_enciclopedia(const std::string& percorso) {
         v.uso_en = s(*t, "uso_en");
         v.fonti = elenco(*t, "fonti");
         v.armi_tipiche_altre = elenco(*t, "armi_tipiche_altre");
+        v.fonti_en = elenco(*t, "fonti_en");
+        if (v.fonti_en.empty()) v.fonti_en = v.fonti;
+        v.armi_tipiche_altre_en = elenco(*t, "armi_tipiche_altre_en");
+        if (v.armi_tipiche_altre_en.empty()) v.armi_tipiche_altre_en = v.armi_tipiche_altre;
+        v.armi_tipiche_fonte = s(*t, "armi_tipiche_fonte");
+        v.armi_tipiche_fonte_en = s(*t, "armi_tipiche_fonte_en");
+        if (v.armi_tipiche_fonte_en.empty()) v.armi_tipiche_fonte_en = v.armi_tipiche_fonte;
         if (const auto* a = (*t)["scheda"].as_array())
             for (const auto& n : *a)
                 if (const auto* r = n.as_table()) {
@@ -94,6 +101,11 @@ Enciclopedia carica_enciclopedia(const std::string& percorso) {
                     x.unita = s(*r, "unita");
                     x.fonte = s(*r, "fonte");
                     x.conf = s(*r, "conf");
+                    x.fonte_en = s(*r, "fonte_en");
+                    if (x.fonte_en.empty()) x.fonte_en = x.fonte;
+                    x.nota = s(*r, "nota");
+                    x.nota_en = s(*r, "nota_en");
+                    if (x.nota_en.empty()) x.nota_en = x.nota;
                     x.gioco_testo_it = s(*r, "gioco_testo_it");
                     x.gioco_testo_en = s(*r, "gioco_testo_en");
                     x.testo_lat = s(*r, "testo_lat");

@@ -7,6 +7,7 @@
 #include "grafica/consolle.hpp"
 #include "grafica/lamiera.hpp"
 #include "grafica/tema_stazioni.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688::quadro {
 
@@ -187,13 +188,13 @@ void profilo_quota(Tela& t, Rettangolo area, const Font& f, const ProfiloQuota& 
             y_alto = std::min(y_alto, y_di(fondo));
         }
         if (x_scritta >= 0 && r.y + r.h - y_alto > f.righe() + 6)
-            scrivi(t, f, x_scritta, r.y + r.h - f.righe() - 3, "FONDO DALL'ECOSCANDAGLIO", fosforo(5));
+            scrivi(t, f, x_scritta, r.y + r.h - f.righe() - 3, tr("FONDO DALL'ECOSCANDAGLIO"), fosforo(5));
     }
     // lo strato, a tratti in ciano
     if (p.strato_m > 0.0) {
         for (int x = r.x; x < r.x + r.w; ++x)
             if ((x / 4) % 2 == 0) t.pixel(x, y_di(p.strato_m), 11);
-        const std::string s = "STRATO " + std::to_string(static_cast<int>(std::lround(p.strato_m))) + " M";
+        const std::string s = trf("STRATO {} M", static_cast<int>(std::lround(p.strato_m)));
         scrivi(t, f, r.x + r.w - largo(f, s) - 2, y_di(p.strato_m) - f.righe() - 2, s, 11);
     }
     // la traccia del battello, continua
@@ -208,17 +209,17 @@ void profilo_quota(Tela& t, Rettangolo area, const Font& f, const ProfiloQuota& 
     // la quota periscopica, a tratti in verde, sopra la traccia
     if (p.periscopica_m > 0.0) {
         for (int x = r.x; x < r.x + r.w; x += 2) t.pixel(x, y_di(p.periscopica_m), 10);
-        scrivi(t, f, r.x + 4, y_di(p.periscopica_m) - f.righe() - 2, "QUOTA PERISCOPICA", 10);
+        scrivi(t, f, r.x + 4, y_di(p.periscopica_m) - f.righe() - 2, tr("QUOTA PERISCOPICA"), 10);
     }
 }
 
 DisposizioneVivo consolle_vivo(Tela& t, const Font& targa, const Font& f, std::string_view titolo, std::string_view destra,
                                std::string_view filtro, int colonna, int piede_y) {
-    const Rettangolo u = consolle(t, targa, "SALA ANALISI - DAL VIVO");
+    const Rettangolo u = consolle(t, targa, tr("SALA ANALISI - DAL VIVO"));
     const int bh = f.righe() + 6, by = piede_y - 3 - bh;
     DisposizioneVivo d;
     d.carta = schermo(t, {u.x, u.y, u.w - colonna - 4, by - 3 - u.y}, f, titolo, destra);
-    d.registro = schermo(t, {u.x + u.w - colonna, u.y, colonna, by - 3 - u.y}, f, "REGISTRO", filtro);
+    d.registro = schermo(t, {u.x + u.w - colonna, u.y, colonna, by - 3 - u.y}, f, tr("REGISTRO"), filtro);
     d.fascia = {u.x, by, u.w, bh};
     return d;
 }

@@ -58,7 +58,7 @@ Atrina, 1987: cinque Victor III attorno alla Groenlandia) (capitolo 10, episodi 
 
 ## 6.6 L'accordo INCSEA (1972) e quello del 1989
 
-Il 25 maggio 1972, a Mosca, l'ammiraglio Warner e l'ammiraglio Gorškov firmano l'accordo sulla **prevenzione degli
+Il 25 maggio 1972, a Mosca, il segretario alla Marina John Warner e l'ammiraglio Gorškov firmano l'accordo sulla **prevenzione degli
 incidenti in mare e sopra il mare** (INCSEA). Stare ben discosti; non intralciare le formazioni; chi sorveglia sta a
 distanza; niente attacchi simulati, niente armi puntate, niente proiettori sui ponti di comando; gli aerei si
 avvicinano con cautela. Dal 1973 vale anche verso le navi civili dell'altra parte. Prima dell'accordo si contano circa

@@ -12,7 +12,7 @@ return {
   { id = "INT1", dopo_s = 240, precedenza = "immediate", da = "KP SF", oggetto = "KONTAKT",
     classifica = "SEKRETNO",
     testo = { it = "STAZIONE COSTIERA DI KIL'DIN: CONTATTO SUBACQUEO PROBABILE A NORD DELLA COSTA DI POLJARNYJ. CLASSE SCONOSCIUTA.",
-              en = "KILDIN COASTAL STATION: PROBABLE SUBMERGED CONTACT NORTH OF THE POLYARNYY COAST. CLASS UNKNOWN." },
+              en = "KILDIN COASTAL STATION: PROBABLE SUBMERGED CONTACT NORTH OF THE POLYARNY COAST. CLASS UNKNOWN." },
     contatto = { unita = { 2 }, eta_s = 600, errore_m = 9000, sensore = "costiera", rotta_err = 60, velocita_err_kn = 4 } },
   { id = "MOV1", dopo_s = 540, precedenza = "priority", da = "KP SF", oggetto = "DVIZHENIE PL",
     classifica = "SOV. SEKRETNO",

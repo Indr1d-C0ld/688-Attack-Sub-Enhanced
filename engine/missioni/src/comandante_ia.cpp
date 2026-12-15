@@ -2,6 +2,7 @@
 // DI GIOCO, dalla dottrina gia' usata dall'IA (docs/18, fase 4) e dal dossier 02 §5.
 
 #include "missioni/comandante_ia.hpp"
+#include "nucleo/lingua.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -65,22 +66,33 @@ Vec2 lungo(Vec2 p, double rotta_deg, double d) {
 
 const char* nome_fase_comandante(StatoComandante::Fase f) {
     switch (f) {
-        case StatoComandante::Fase::transito: return "transito";
-        case StatoComandante::Fase::pattuglia: return "pattuglia";
-        case StatoComandante::Fase::tma: return "tma";
-        case StatoComandante::Fase::attacco: return "attacco";
-        case StatoComandante::Fase::difesa: return "difesa";
-        case StatoComandante::Fase::punto_nave: return "punto_nave";
-        case StatoComandante::Fase::ritirata: return "ritirata";
-        case StatoComandante::Fase::radio: return "radio";
-        case StatoComandante::Fase::mine: return "mine";
-        case StatoComandante::Fase::scorta: return "scorta";
-        case StatoComandante::Fase::pedinamento: return "pedinamento";
-        case StatoComandante::Fase::seminare: return "seminare";
-        case StatoComandante::Fase::attesa: return "attesa";
-        case StatoComandante::Fase::attacco_terra: return "attacco_terra";
+        case StatoComandante::Fase::transito: return N_("transito");
+        case StatoComandante::Fase::pattuglia: return N_("pattuglia");
+        case StatoComandante::Fase::tma: return N_("tma");
+        case StatoComandante::Fase::attacco: return N_("attacco");
+        case StatoComandante::Fase::difesa: return N_("difesa");
+        case StatoComandante::Fase::punto_nave: return N_("punto_nave");
+        case StatoComandante::Fase::ritirata: return N_("ritirata");
+        case StatoComandante::Fase::radio: return N_("radio");
+        case StatoComandante::Fase::mine: return N_("mine");
+        case StatoComandante::Fase::scorta: return N_("scorta");
+        case StatoComandante::Fase::pedinamento: return N_("pedinamento");
+        case StatoComandante::Fase::seminare: return N_("seminare");
+        case StatoComandante::Fase::attesa: return N_("attesa");
+        case StatoComandante::Fase::attacco_terra: return N_("attacco_terra");
     }
     return "?";
+}
+
+std::string testo_motivo_comandante(const std::string& motivo) {
+    static constexpr const char* PIANO = N_("piano della missione: {}");
+    static constexpr const char* MINE = N_("posa delle mine da {} km");
+    const std::string piano(PIANO, std::string_view(PIANO).size() - 2);
+    if (motivo.rfind(piano, 0) == 0) return trf(PIANO, tr(motivo.substr(piano.size())));   // la condotta del piano
+    const std::string mine(MINE, std::string_view(MINE).find("{}"));
+    if (motivo.rfind(mine, 0) == 0 && motivo.size() > mine.size() + 3)
+        return trf(MINE, motivo.substr(mine.size(), motivo.size() - mine.size() - 3));
+    return tr(motivo);
 }
 
 ComandanteIa::ComandanteIa(const Missione& m, OpzioniComandante o, std::uint64_t seme) : o_(o), caso_(seme ^ 0xC0DA17E5ull) {
@@ -304,7 +316,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
             }
         }
         if (piano) {   // V3: area, bersagli e dottrina dal piano della missione originale
-            stato_.obiettivo = std::string("piano: ") + nome_condotta(piano->condotta);
+            stato_.obiettivo = componi(N_("piano: {}"), {nome_condotta(piano->condotta)});   // italiano nel dato (come gli id): a schermo trf + tr(condotta)
             area_.reset();
             raggio_area_m_ = 0.0;
             if (piano->area) area_ = piano->area->centro, raggio_area_m_ = piano->area->raggio_m;
@@ -317,9 +329,9 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
         // i tubi carichi li arma il passo, qui sotto (carica_tubo e' un interruttore: due nello stesso passo disarmano)
         if (!piano)
             cambia(t, area_ ? StatoComandante::Fase::transito : StatoComandante::Fase::pattuglia,
-                   area_ ? "verso l'area dell'obiettivo" : "pattuglia sul posto", m);
+                   area_ ? N_("verso l'area dell'obiettivo") : N_("pattuglia sul posto"), m);
         else
-            cambia(t, StatoComandante::Fase::transito, std::string("piano della missione: ") + nome_condotta(piano->condotta), m);
+            cambia(t, StatoComandante::Fase::transito, componi(N_("piano della missione: {}"), {nome_condotta(piano->condotta)}), m);
     }
 
     // colpito: ritirata verso la partenza
@@ -361,7 +373,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
         }
         if (!fuggite_.insert(c.id).second) continue;   // una fuga per arma (anche per quelle viste durante i lanci)
         stato_.bersaglio = -1;
-        cambia(t, StatoComandante::Fase::difesa, "siluro in arrivo: fuga e cambio di quota", m);
+        cambia(t, StatoComandante::Fase::difesa, N_("siluro in arrivo: fuga e cambio di quota"), m);
         fine_fase_ = t + DIFESA_S;
         rotta_data_ = -1.0;
         rotta(v, t, normalizza(c.rilevamento + 180.0), g->avanti_tutta, *g);
@@ -382,10 +394,10 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
     if (stato_.fase == StatoComandante::Fase::difesa) {
         if (t < fine_fase_) return v;
         quota(v, t, quota_crociera_);
-        cambia(t, StatoComandante::Fase::pattuglia, "fine della fuga", m);
+        cambia(t, StatoComandante::Fase::pattuglia, N_("fine della fuga"), m);
     }
     if (colpito_ || (siluri == 0 && !classi_obiettivo_.empty())) {
-        cambia(t, StatoComandante::Fase::ritirata, colpito_ ? "colpiti: rientro" : "senza siluri: rientro", m);
+        cambia(t, StatoComandante::Fase::ritirata, colpito_ ? N_("colpiti: rientro") : N_("senza siluri: rientro"), m);
         rotta(v, t, rilevamento_da(io, partenza_), 0.7 * g->avanti_tutta, *g);
         return v;
     }
@@ -394,7 +406,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
 
     // V3: l'attesa sul posto, e i Tomahawk prima di tutto il resto
     if (piano && t < piano->attesa_s) {
-        cambia(t, StatoComandante::Fase::attesa, "attesa sul posto, come da ordini", m);
+        cambia(t, StatoComandante::Fase::attesa, N_("attesa sul posto, come da ordini"), m);
         rotta(v, t, rotta_data_ >= 0.0 ? rotta_data_ : g->rotta, VELOCITA_DERIVA_KN, *g);
         return v;
     }
@@ -429,7 +441,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
                     scatola_sporca = std::any_of(tm->piano.avvisi.begin(), tm->piano.avvisi.end(),
                                                  [](Avviso a) { return a == Avviso::neutrali_in_area || a == Avviso::amici_in_area; });
             if (tubo >= 0 && !scatola_sporca) {   // il missile parte solo da quota periscopica (StazioneArmi::lancia)
-                cambia(t, StatoComandante::Fase::attacco, "missile sulla nave", m);
+                cambia(t, StatoComandante::Fase::attacco, N_("missile sulla nave"), m);
                 quota(v, t, QUOTA_ORDINE_PERISCOPICA_M);
                 rotta(v, t, rotta_data_ >= 0.0 ? rotta_data_ : g->rotta, VELOCITA_QUOTA_PERISCOPICA_KN, *g);
                 if (g->bersaglio != c.id) {
@@ -448,7 +460,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
             quota(v, t, quota_crociera_);
         }
         if (dist > DISTANZA_LANCIO_M) {   // avvicinamento sulla soluzione
-            cambia(t, StatoComandante::Fase::attacco, "avvicinamento alla distanza di lancio", m);
+            cambia(t, StatoComandante::Fase::attacco, N_("avvicinamento alla distanza di lancio"), m);
             rotta(v, t, rilevamento_da(io, *dove), VELOCITA_AVVICINAMENTO_KN, *g);
             return v;
         }
@@ -461,7 +473,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
                 for (int k = 1; k <= armi.numero_tubi(); ++k)
                     if (e_siluro(armi.arma(k)) && armi.stato(k) == StatoTubo::carico) { v.push_back({t, TipoOrdine::carica_tubo, 0.0, 0.0, k}); break; }
             } else {
-                cambia(t, StatoComandante::Fase::attacco, "lancio sulla soluzione", m);
+                cambia(t, StatoComandante::Fase::attacco, N_("lancio sulla soluzione"), m);
                 const double r = rilevamento_da(io, *dove);
                 v.push_back({t, TipoOrdine::designa_bersaglio, 0.0, 0.0, c.id});
                 v.push_back({t, TipoOrdine::imposta_siluro, r, static_cast<double>(CampoSiluro::rotta), tubo});
@@ -485,7 +497,7 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
         const auto in_corso = m.punto_nave_in_corso();
         // sotto la banchisa non si sale: niente punto nave con l'antenna (missione_ghiaccio.cpp)
         if (sigma && *sigma > SIGMA_PUNTO_NAVE_M && in_corso && !in_corso->in_corso && !m.sotto_banchisa(g->id)) {
-            cambia(t, StatoComandante::Fase::punto_nave, "la stima e' cresciuta: punto nave", m);
+            cambia(t, StatoComandante::Fase::punto_nave, N_("la stima e' cresciuta: punto nave"), m);
             quota(v, t, QUOTA_ORDINE_PERISCOPICA_M);
             rotta(v, t, g->rotta, 4.0, *g);
             if (g->quota <= QUOTA_PERISCOPICA_M) {
@@ -520,9 +532,9 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
         }
         if (in_tubo == 0 && armi.scorte(Arma::mina) == 0) {
             minare_ = false;
-            cambia(t, StatoComandante::Fase::pattuglia, "mine posate", m);
+            cambia(t, StatoComandante::Fase::pattuglia, N_("mine posate"), m);
         } else {
-            cambia(t, StatoComandante::Fase::mine, "posa delle mine da " + std::to_string(static_cast<int>(distanza(io, *area_) / 1000.0)) + " km", m);
+            cambia(t, StatoComandante::Fase::mine, componi(N_("posa delle mine da {} km"), {std::to_string(static_cast<int>(distanza(io, *area_) / 1000.0))}), m);
             rotta(v, t, rilevamento_da(io, *area_), VELOCITA_PATTUGLIA_KN, *g);
             if (tubo >= 0 && t - ultimo_lancio_ >= TRA_MINE_S) {
                 // il punto: sul cerchio del campo, a ventaglio attorno al centro
@@ -545,11 +557,11 @@ std::vector<Ordine> ComandanteIa::passo(Missione& m, const StazioniMissione& st)
 
     // transito verso l'area, poi pattuglia con gli sprint and drift
     if (area_ && distanza(io, *area_) > std::max(ARRIVO_AREA_M, 0.5 * raggio_area_m_)) {
-        cambia(t, StatoComandante::Fase::transito, "verso l'area dell'obiettivo", m);
+        cambia(t, StatoComandante::Fase::transito, N_("verso l'area dell'obiettivo"), m);
         rotta(v, t, rilevamento_da(io, verso(m, t, io, *area_)), velocita_crociera_ > 0.0 ? std::max(velocita_crociera_, VELOCITA_TRANSITO_KN) : VELOCITA_TRANSITO_KN, *g);
         return v;
     }
-    cambia(t, StatoComandante::Fase::pattuglia, area_ ? "pattuglia nell'area" : "pattuglia sul posto", m);
+    cambia(t, StatoComandante::Fase::pattuglia, area_ ? N_("pattuglia nell'area") : N_("pattuglia sul posto"), m);
     const double ciclo = SPRINT_S + DERIVA_S;
     const double nel_ciclo = std::fmod(t, ciclo);
     const Vec2 centro = area_.value_or(partenza_);
@@ -606,7 +618,7 @@ bool ComandanteIa::tma(Missione& m, std::vector<Ordine>& v, double t, Vec2 io, c
             v.push_back({t, TipoOrdine::impulso_sonar, 0.0, 0.0, 0});
             ultimo_ping_ = t;
         }
-        cambia(t, StatoComandante::Fase::tma, "TMA a gambe sul contatto", m);
+        cambia(t, StatoComandante::Fase::tma, N_("TMA a gambe sul contatto"), m);
         if (d.rinuncia == DecisioneTma::Rinuncia::no && !d.soluzione_pronta) rotta(v, t, d.rotta, d.velocita_kn, g);
         return true;
     }
@@ -673,12 +685,12 @@ bool ComandanteIa::semina(Missione& m, std::vector<Ordine>& v, double t, const s
         quota(v, t, nuova_quota());
     }
     if (t < fine_scatto_) {
-        cambia(t, StatoComandante::Fase::seminare, coda ? "seminare: scatto oltre lo strato" : "pulizia del cono: scatto", m);
+        cambia(t, StatoComandante::Fase::seminare, coda ? N_("seminare: scatto oltre lo strato") : N_("pulizia del cono: scatto"), m);
         rotta(v, t, rotta_scatto_, VELOCITA_SCATTO_KN, g);
         return true;
     }
     if (t < fine_deriva_) {
-        cambia(t, StatoComandante::Fase::seminare, "seminare: deriva silenziosa", m);
+        cambia(t, StatoComandante::Fase::seminare, N_("seminare: deriva silenziosa"), m);
         rotta(v, t, rotta_deriva_, VELOCITA_DERIVA_KN, g);
         return true;
     }
@@ -705,7 +717,7 @@ bool ComandanteIa::attacco_terra(Missione& m, std::vector<Ordine>& v, double t, 
         quota(v, t, quota_crociera_ > QUOTA_PERISCOPICA_M + 10.0 ? quota_crociera_ : QUOTA_PATTUGLIA_M);
         return false;
     }
-    cambia(t, StatoComandante::Fase::attacco_terra, "Tomahawk da quota periscopica", m);
+    cambia(t, StatoComandante::Fase::attacco_terra, N_("Tomahawk da quota periscopica"), m);
     quota(v, t, QUOTA_ORDINE_PERISCOPICA_M);
     rotta(v, t, rotta_data_ >= 0.0 ? rotta_data_ : g.rotta, VELOCITA_DERIVA_KN, g);   // piano: lontano dalla costa il punto si perde
     // il periscopio: il punto di partenza dei missili si vede da li' (il manuale della 0A: «raise your periscope... select TARGET»)
@@ -765,7 +777,7 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
         verso_uscita_ = !p.limite || !p.limite->dentro(p.uscita->centro);
         if (distanza(io, p.uscita->centro) <= std::max(PUNTO_RAGGIUNTO_M, 0.5 * p.uscita->raggio_m)) uscito_ = true;
         if (uscito_) {
-            cambia(t, StatoComandante::Fase::pattuglia, "arrivati all'uscita", m);
+            cambia(t, StatoComandante::Fase::pattuglia, N_("arrivati all'uscita"), m);
             rotta(v, t, rotta_data_ >= 0.0 ? rotta_data_ : g.rotta, VELOCITA_DERIVA_KN, g);
             return true;
         }
@@ -775,7 +787,7 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
     };
     switch (p.condotta) {
         case PianoOriginale::Condotta::attacco_terra:
-            return missili_terra_finiti_ && verso_uscita("missili lanciati: verso l'uscita");
+            return missili_terra_finiti_ && verso_uscita(N_("missili lanciati: verso l'uscita"));
         case PianoOriginale::Condotta::transito: {
             while (punto_ < p.punti.size() && distanza(io, p.punti[punto_]) <= PUNTO_RAGGIUNTO_M) ++punto_;
             const std::optional<Vec2> prossimo = punto_ < p.punti.size() ? std::optional<Vec2>(p.punti[punto_])
@@ -784,15 +796,15 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
                 return true;
             if (punto_ < p.punti.size()) {
                 verso_uscita_ = p.limite && !p.limite->dentro(p.punti[punto_]);
-                cambia(t, StatoComandante::Fase::transito, "transito sui punti del piano", m);
+                cambia(t, StatoComandante::Fase::transito, N_("transito sui punti del piano"), m);
                 rotta(v, t, rilevamento_da(io, verso(m, t, io, p.punti[punto_])), crociera, g);
                 return true;
             }
-            return verso_uscita("verso l'uscita");
+            return verso_uscita(N_("verso l'uscita"));
         }
         case PianoOriginale::Condotta::evasione:
             if (semina(m, v, t, cc, g, true, std::nullopt)) return true;
-            cambia(t, StatoComandante::Fase::seminare, "lento e silenzioso", m);
+            cambia(t, StatoComandante::Fase::seminare, N_("lento e silenzioso"), m);
             rotta(v, t, rotta_data_ >= 0.0 ? rotta_data_ : g.rotta, VELOCITA_DERIVA_KN, g);
             return true;
         case PianoOriginale::Condotta::scorta: {
@@ -801,10 +813,10 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
             const double d = distanza(io, stazione);
             const double pim_kn = p.pim->velocita_kn;
             if (d > STAZIONE_M) {   // verso la stazione, piu' svelti del convoglio
-                cambia(t, StatoComandante::Fase::scorta, "verso la stazione davanti al convoglio", m);
+                cambia(t, StatoComandante::Fase::scorta, N_("verso la stazione davanti al convoglio"), m);
                 rotta(v, t, rilevamento_da(io, verso(m, t, io, stazione)), std::min(VELOCITA_STAZIONE_KN, pim_kn + 2.0 + d / 1000.0), g);
             } else {                // in stazione: la rotta del convoglio alla sua velocita'
-                cambia(t, StatoComandante::Fase::scorta, "in stazione davanti al convoglio", m);
+                cambia(t, StatoComandante::Fase::scorta, N_("in stazione davanti al convoglio"), m);
                 rotta(v, t, r, std::max(VELOCITA_DERIVA_KN, pim_kn), g);
             }
             return true;
@@ -817,7 +829,7 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
             if (c == cc.end()) {
                 if (!ultima_vista_) return false;   // mai visto: la ricerca nell'area
                 if (distanza(io, *ultima_vista_) <= PUNTO_RAGGIUNTO_M) { ultima_vista_.reset(); return false; }
-                cambia(t, StatoComandante::Fase::pedinamento, "contatto perso: verso l'ultima posizione", m);
+                cambia(t, StatoComandante::Fase::pedinamento, N_("contatto perso: verso l'ultima posizione"), m);
                 rotta(v, t, rilevamento_da(io, *ultima_vista_), crociera, g);
                 return true;
             }
@@ -835,12 +847,12 @@ bool ComandanteIa::condotta(Missione& m, std::vector<Ordine>& v, double t, Vec2 
             }
             const double vicino = p.ping_m > 0.0 && !ping_fatto_ ? 0.8 * p.ping_m : 0.4 * p.distanza_m;
             if (d > vicino) {
-                cambia(t, StatoComandante::Fase::pedinamento, "pedinamento: avvicinamento", m);
+                cambia(t, StatoComandante::Fase::pedinamento, N_("pedinamento: avvicinamento"), m);
                 rotta(v, t, rilevamento_da(io, *dove), d > 0.8 * p.distanza_m ? VELOCITA_AVVICINAMENTO_KN : crociera, g);
             } else {
                 const auto s = stime_.find(c->id);
                 const double r = s != stime_.end() ? s->second.soluzione.rotta : rilevamento_da(io, *dove);
-                cambia(t, StatoComandante::Fase::pedinamento, "pedinamento: in coda", m);
+                cambia(t, StatoComandante::Fase::pedinamento, N_("pedinamento: in coda"), m);
                 rotta(v, t, r, VELOCITA_PATTUGLIA_KN, g);
             }
             return true;
@@ -918,7 +930,7 @@ bool ComandanteIa::radio(Missione& m, std::vector<Ordine>& v, double t, const Un
         return a_quota && (g.flag54 & 4) != 0;   // l'antenna e' fuori
     };
     if (da_riferire_ && t - ultimo_rapporto_ >= RAPPORTO_OGNI_S) {
-        cambia(t, StatoComandante::Fase::radio, "rapporto di contatto: quota periscopica", m);
+        cambia(t, StatoComandante::Fase::radio, N_("rapporto di contatto: quota periscopica"), m);
         if (su()) {
             v.push_back({t, TipoOrdine::designa_bersaglio, 0.0, 0.0, *da_riferire_});
             v.push_back({t, TipoOrdine::radio_trasmetti, 0.0, 0.0, static_cast<int>(TipoTrasmissione::contatto)});
@@ -932,7 +944,7 @@ bool ComandanteIa::radio(Missione& m, std::vector<Ordine>& v, double t, const Un
     if (stato_.fase != StatoComandante::Fase::tma && f >= 0.0 && t >= f - ASCOLTO_PRIMA_S && t <= f + r->tolleranza_finestra_s() &&
         (ascolto_ || t - ultimo_ascolto_ >= ASCOLTO_OGNI_S)) {
         ascolto_ = true;
-        cambia(t, StatoComandante::Fase::radio, "ascolto del broadcast", m);
+        cambia(t, StatoComandante::Fase::radio, N_("ascolto del broadcast"), m);
         su();
         return true;
     }

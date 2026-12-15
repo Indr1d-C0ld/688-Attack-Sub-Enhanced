@@ -7,6 +7,7 @@
 
 #include "nucleo/collisioni.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -80,12 +81,25 @@ std::vector<Poligono> cerchi(const Stazione& s) {
 // Area di un poligono fra y0 e y1
 double area_fra(const Poligono& p, double y0, double y1) { return area_poligono(taglia(taglia(p, -1, 0, -y0), 1, 0, y1)); }
 
+// Il testo di un evento da un modello del catalogo (marcato N_ dove si scrive): l'italiano resta identico a prima
+TestiEvento testi(const char* modello, const std::vector<std::string>& a) { return {componi(modello, a), componi(tr(modello), a)}; }
+// Lo stesso con argomenti che si traducono anche loro (nomi dei sistemi, parti dello scafo)
+TestiEvento testi(const char* modello, const std::vector<std::string>& it, const std::vector<std::string>& tradotti) {
+    return {componi(modello, it), componi(tr(modello), tradotti)};
+}
+// Un numero come lo scriveva snprintf (col punto, come prima anche in italiano)
+std::string cifre(const char* formato, double v) {
+    char b[32];
+    std::snprintf(b, sizeof b, formato, v);
+    return b;
+}
+
 }  // namespace
 
 const char* nome_sistema(Sistema s) {
-    static const char* NOMI[] = {"calcolatore del sonar", "schiera", "periscopio", "sonar di tiro", "motori", "antenna",
-                                 "idroplani", "timone", "propulsione", "aria ad alta pressione", "pompe", "sonar di prua",
-                                 "navigatore inerziale"};
+    static const char* NOMI[] = {N_("calcolatore del sonar"), N_("schiera"), N_("periscopio"), N_("sonar di tiro"), N_("motori"),
+                                 N_("antenna"), N_("idroplani"), N_("timone"), N_("propulsione"), N_("aria ad alta pressione"),
+                                 N_("pompe"), N_("sonar di prua"), N_("navigatore inerziale")};
     const auto i = static_cast<std::size_t>(s);
     return i < std::size(NOMI) ? NOMI[i] : "?";
 }
@@ -184,7 +198,7 @@ void BattelloDanni::imbarca(int compartimento, double m3) {
     const bool riferito = std::any_of(eventi_.begin(), eventi_.end(), [&](const EventoBattello& e) {
         return e.tipo == EventoBattello::Tipo::allagamento && e.compartimento == compartimento;
     });
-    if (!riferito) evento(EventoBattello::Tipo::allagamento, compartimento, "acqua dalla canna del periscopio nel compartimento " + c.nome);
+    if (!riferito) evento(EventoBattello::Tipo::allagamento, compartimento, testi(N_("acqua dalla canna del periscopio nel compartimento {}"), {c.nome}));
 }
 
 int BattelloDanni::compartimento_vicino(double x) const {
@@ -199,16 +213,22 @@ void BattelloDanni::danneggia(Sistema s, double perdita) {
     if (perdita <= 0 || st.efficienza <= 0) return;
     st.efficienza = std::max(0.0, st.efficienza - perdita);
     if (perdita > 0.7) st.massimo = std::min(st.massimo, std::max(0.5, 1.3 - perdita));   // danno grave: parte resta
-    char t[96];
-    std::snprintf(t, sizeof t, "guasto: %s al %.0f%%", nome_sistema(s), 100 * st.efficienza);
-    evento(EventoBattello::Tipo::guasto, -1, t);
+    const std::string pc = cifre("%.0f", 100 * st.efficienza);
+    evento(EventoBattello::Tipo::guasto, -1, testi(N_("guasto: {} al {}%"), {nome_sistema(s), pc}, {tr(nome_sistema(s)), pc}));
     eventi_.back().sistema = static_cast<int>(s);
 }
 
 void BattelloDanni::guasto_sistema(Sistema s, double perdita, const std::string& testo) {
+    guasto_sistema(s, perdita, TestiEvento{testo, tr(testo)});
+}
+
+void BattelloDanni::guasto_sistema(Sistema s, double perdita, const TestiEvento& testo) {
     const std::size_t prima = eventi_.size();
     danneggia(s, perdita);
-    if (!testo.empty() && eventi_.size() > prima) eventi_.back().testo = testo + " (" + eventi_.back().testo + ")";
+    if (!testo.it.empty() && eventi_.size() > prima) {
+        eventi_.back().testo = testo.it + " (" + eventi_.back().testo + ")";
+        eventi_.back().testo_tr = testo.tr + " (" + eventi_.back().testo_tr + ")";
+    }
 }
 
 double BattelloDanni::urto(double tnt_kg, double distanza_m, double angolo_rad, double x_m, double quota_m) {
@@ -218,9 +238,7 @@ double BattelloDanni::urto(double tnt_kg, double distanza_m, double angolo_rad, 
     const double riduzione = std::max(0.25, 1 - 0.5 * std::max(quota_m, 0.0) / dati_.sottomarino.quota_collaudo_m);
     const double k = ksf / riduzione;
     if (k < 0.05 || perso_) return k;
-    char t[96];
-    std::snprintf(t, sizeof t, "scossa (fattore d'urto %.2f)", k);
-    evento(EventoBattello::Tipo::scossa, -1, t);
+    evento(EventoBattello::Tipo::scossa, -1, testi(N_("scossa (fattore d'urto {})"), {cifre("%.2f", k)}));
     eventi_.back().intensita = k;
     // sistemi: piu' probabili e piu' gravi con l'urto
     const double p = std::clamp((k - 0.05) / 0.8, 0.0, 1.0);
@@ -234,7 +252,7 @@ double BattelloDanni::urto(double tnt_kg, double distanza_m, double angolo_rad, 
     // SCRAM del reattore (0,1-0,3: possibile)
     if (nucleare_ && k >= 0.1 && fine_scram_ < tempo_ && caso_.uniforme() < std::min(0.8, (k - 0.1) / 0.3 * 0.8)) {
         fine_scram_ = tempo_ + caso_.uniforme(300.0, 1200.0);
-        evento(EventoBattello::Tipo::scram, -1, "SCRAM del reattore: motore d'emergenza");
+        evento(EventoBattello::Tipo::scram, -1, N_("SCRAM del reattore: motore d'emergenza"));
     }
     // perdite da tenute e tubolature (0,1-0,3: 1-2"), allagamenti da rotture localizzate (0,3-0,6: 2-5" e oltre)
     const int c = compartimento_vicino(x_m);
@@ -259,7 +277,7 @@ double BattelloDanni::urto(double tnt_kg, double distanza_m, double angolo_rad, 
     if (k >= 0.6 && caso_.uniforme() < std::clamp((k - 0.6) / 0.4, 0.0, 1.0)) {
         danno_scafo_ = 1.0;
         aggiungi_falla(c, caso_.uniforme(0.3, 1.0));
-        evento(EventoBattello::Tipo::collasso, c, "rottura dello scafo resistente");
+        evento(EventoBattello::Tipo::collasso, c, N_("rottura dello scafo resistente"));
     }
     // i contenitori dei missili fra i due scafi (Oscar II, Charlie II) entro 5 m dallo scoppio: le testate saltano per
     // simpatia col 50% al piu', oltre un urto di 0,3 (STIMA); il loro scoppio fuori dallo scafo resistente e' un altro urto,
@@ -273,9 +291,8 @@ double BattelloDanni::urto(double tnt_kg, double distanza_m, double angolo_rad, 
                 ct.carica_kg = 0.0;
             }
     if (W > 0.0) {
-        char e[112];
-        std::snprintf(e, sizeof e, "esplodono i missili nei contenitori fra i due scafi (%.0f kg)", W);
-        evento(EventoBattello::Tipo::esplosione, compartimento_vicino(xw), e, W);
+        evento(EventoBattello::Tipo::esplosione, compartimento_vicino(xw),
+               testi(N_("esplodono i missili nei contenitori fra i due scafi ({} kg)"), {cifre("%.0f", W)}), W);
         urto(W, 1.0 + dati_.sottomarino.intercapedine_m, 0.0, xw, quota_m);
     }
     return k;
@@ -286,9 +303,11 @@ void BattelloDanni::urto_meccanico(const DanniUrtoUnita& d) {
     char t[128];
     std::snprintf(t, sizeof t, "collisione: urto sul%s %s (%.1f MJ)", d.parte == ParteUrto::eliche ? "le" : d.parte == ParteUrto::alberi ||
                   d.parte == ParteUrto::timoni ? "" : "la", nome_parte_urto(d.parte), d.energia_mj);
-    evento(EventoBattello::Tipo::scossa, -1, t);
+    // in inglese un modello solo (l'italiano accorda la preposizione con la parte)
+    evento(EventoBattello::Tipo::scossa, -1, TestiEvento{t, inglese() ? trf("collisione: urto su {} ({} MJ)", tr(nome_parte_urto(d.parte)),
+                                                                             cifre("%.1f", d.energia_mj)) : std::string(t)});
     eventi_.back().intensita = std::clamp(d.scossa_g / 2.0, 0.05, 1.0);
-    for (const auto& [s, p] : d.sistemi) guasto_sistema(s, p, "collisione");
+    for (const auto& [s, p] : d.sistemi) guasto_sistema(s, p, N_("collisione"));
     if (d.falla_resistente_m2 > 0.0) {   // nel compartimento al punto; uno squarcio lungo la divide fra i suoi estremi
         const int c0 = compartimento_vicino(d.x_m - d.squarcio_m / 2), c1 = compartimento_vicino(d.x_m + d.squarcio_m / 2);
         if (c0 == c1) aggiungi_falla(c0, d.falla_resistente_m2);
@@ -346,19 +365,18 @@ void BattelloDanni::incendio(int compartimento, double intensita, bool aria) {
     if (c.imploso || c.acqua > 0.5 * c.volume) return;
     const bool nuovo = c.fuoco <= 0.0;
     c.fuoco = std::clamp(std::max(c.fuoco, intensita), 0.0, 1.0);
-    if (nuovo) evento(EventoBattello::Tipo::incendio, compartimento, "incendio nel compartimento " + c.nome);
+    if (nuovo) evento(EventoBattello::Tipo::incendio, compartimento, testi(N_("incendio nel compartimento {}"), {c.nome}));
     if (aria && !c.aria_nell_incendio) {
         c.aria_nell_incendio = true;
         evento(EventoBattello::Tipo::aria_nell_incendio, compartimento,
-               "una tubolatura dell'aria ad alta pressione alimenta l'incendio nel compartimento " + c.nome);
+               testi(N_("una tubolatura dell'aria ad alta pressione alimenta l'incendio nel compartimento {}"), {c.nome}));
     }
 }
 
 void BattelloDanni::esplosione_interna(int compartimento, double tnt_kg) {
     if (compartimento < 0 || compartimento >= static_cast<int>(comp_.size()) || perso_ || tnt_kg <= 0) return;
-    char t[96];
-    std::snprintf(t, sizeof t, "esplosione nel compartimento %s (%.0f kg)", comp_[static_cast<std::size_t>(compartimento)].nome.c_str(), tnt_kg);
-    evento(EventoBattello::Tipo::esplosione, compartimento, t, tnt_kg);
+    evento(EventoBattello::Tipo::esplosione, compartimento,
+           testi(N_("esplosione nel compartimento {} ({} kg)"), {comp_[static_cast<std::size_t>(compartimento)].nome, cifre("%.0f", tnt_kg)}), tnt_kg);
     // sovrappressione (gamma - 1) E / V nell'aria dei compartimenti raggiunti: le paratie cedono a cascata
     const double energia = 4.184e6 * tnt_kg;
     std::vector<int> raggiunti{compartimento};
@@ -372,8 +390,8 @@ void BattelloDanni::esplosione_interna(int compartimento, double tnt_kg) {
             if (pa.ceduta || in_a == in_b || p <= SOVRAPPRESSIONE_PARATIE * pa.resistenza_Pa) continue;
             pa.ceduta = true;
             const int altro = in_a ? pa.b : pa.a;
-            evento(EventoBattello::Tipo::paratia_ceduta, altro, "l'esplosione sfonda la paratia fra " +
-                   comp_[static_cast<std::size_t>(pa.a)].nome + " e " + comp_[static_cast<std::size_t>(pa.b)].nome);
+            evento(EventoBattello::Tipo::paratia_ceduta, altro, testi(N_("l'esplosione sfonda la paratia fra {} e {}"),
+                   {comp_[static_cast<std::size_t>(pa.a)].nome, comp_[static_cast<std::size_t>(pa.b)].nome}));
             raggiunti.push_back(altro);
             volume += std::max(comp_[static_cast<std::size_t>(altro)].aria(), 1.0);
             cresce = true;
@@ -386,7 +404,7 @@ void BattelloDanni::esplosione_interna(int compartimento, double tnt_kg) {
         c.fumo = 1.0;
         if (r == compartimento) c.distrutto = true;
         if (!c.imploso && c.acqua < 0.5 * c.volume) {
-            if (c.fuoco <= 0.0) evento(EventoBattello::Tipo::incendio, r, "incendio nel compartimento " + c.nome);
+            if (c.fuoco <= 0.0) evento(EventoBattello::Tipo::incendio, r, testi(N_("incendio nel compartimento {}"), {c.nome}));
             c.fuoco = 1.0;
         }
         for (int i = 0; i < static_cast<int>(Sistema::numero); ++i)
@@ -415,7 +433,7 @@ void BattelloDanni::passo_incendi(double h, double quota) {
         const int ic = static_cast<int>(i);
         // batterie allagate: cloro
         if (c.uso == "batterie" && c.acqua > 0.05 * c.volume && !c.imploso) {
-            if (!c.cloro) evento(EventoBattello::Tipo::cloro, ic, "cloro dalle batterie allagate nel compartimento " + c.nome);
+            if (!c.cloro) evento(EventoBattello::Tipo::cloro, ic, testi(N_("cloro dalle batterie allagate nel compartimento {}"), {c.nome}));
             c.cloro = true;
             c.fumo = std::min(1.0, c.fumo + h / 300.0);
         }
@@ -424,7 +442,7 @@ void BattelloDanni::passo_incendi(double h, double quota) {
         if (c.liquido_t > 0.0 && !c.reagito && !c.imploso && (c.acqua > 0.02 * c.volume || c.fuoco > 0.5) &&
             caso_.uniforme() < h / REAZIONE_S) {
             c.reagito = true;
-            evento(EventoBattello::Tipo::incendio, ic, "il propellente liquido di un missile reagisce nel silo, compartimento " + c.nome);
+            evento(EventoBattello::Tipo::incendio, ic, testi(N_("il propellente liquido di un missile reagisce nel silo, compartimento {}"), {c.nome}));
             esplosione_interna(ic, REAZIONE_LIQUIDO_KG);
             c.cloro = true;   // il fumo tossico dell'acido nitrico, come il cloro delle batterie
         }
@@ -477,7 +495,7 @@ void BattelloDanni::passo_incendi(double h, double quota) {
         if (c.fuoco <= 0.005) {
             c.fuoco = 0.0;
             c.aria_nell_incendio = false;
-            evento(EventoBattello::Tipo::incendio_spento, ic, "incendio spento nel compartimento " + c.nome);
+            evento(EventoBattello::Tipo::incendio_spento, ic, testi(N_("incendio spento nel compartimento {}"), {c.nome}));
         }
     }
     // fumo attraverso le paratie cedute
@@ -513,10 +531,10 @@ void BattelloDanni::isola(int compartimento) {
     if (c.senza_squadre()) return;
     if (senza_personale_) {
         c.isolato = true;
-        evento(EventoBattello::Tipo::isolamento, compartimento, "compartimento " + c.nome + " isolato");
+        evento(EventoBattello::Tipo::isolamento, compartimento, testi(N_("compartimento {} isolato"), {c.nome}));
     } else {
         c.porte_s = tempo_ + SGOMBERO_S;
-        evento(EventoBattello::Tipo::sgombero, compartimento, "sgombero del compartimento " + c.nome + ": porte chiuse fra un minuto");
+        evento(EventoBattello::Tipo::sgombero, compartimento, testi(N_("sgombero del compartimento {}: porte chiuse fra un minuto"), {c.nome}));
     }
 }
 
@@ -527,9 +545,7 @@ void BattelloDanni::chiudi_subito(int compartimento) {
     c.dentro = static_cast<int>(std::ceil(uomini_in(c) * std::max(c.porte_s - tempo_, 0.0) / SGOMBERO_S));   // escono a ritmo costante
     c.porte_s = -1.0;
     c.isolato = true;
-    char t[96];
-    std::snprintf(t, sizeof t, "compartimento %s isolato, %d uomini dentro", c.nome.c_str(), c.dentro);
-    evento(EventoBattello::Tipo::isolamento, compartimento, t);
+    evento(EventoBattello::Tipo::isolamento, compartimento, testi(N_("compartimento {} isolato, {} uomini dentro"), {c.nome, std::to_string(c.dentro)}));
 }
 
 void BattelloDanni::riapri(int compartimento) {
@@ -546,7 +562,7 @@ void BattelloDanni::riapri(int compartimento) {
     c.isolato = false;
     c.porte_s = -1.0;
     c.dentro = 0;
-    evento(EventoBattello::Tipo::riapertura, compartimento, "compartimento " + c.nome + " riaperto");
+    evento(EventoBattello::Tipo::riapertura, compartimento, testi(N_("compartimento {} riaperto"), {c.nome}));
 }
 
 // Le porte alla fine dello sgombero; chi e' rimasto dentro muore quando il compartimento diventa letale
@@ -556,12 +572,11 @@ void BattelloDanni::passo_isolamento() {
         if (c.porte_s >= 0.0 && tempo_ >= c.porte_s) {
             c.porte_s = -1.0;
             c.isolato = true;
-            evento(EventoBattello::Tipo::isolamento, static_cast<int>(i), "compartimento " + c.nome + " isolato");
+            evento(EventoBattello::Tipo::isolamento, static_cast<int>(i), testi(N_("compartimento {} isolato"), {c.nome}));
         }
         if (c.dentro > 0 && (c.fumo >= 0.95 || c.ossigeno < OSSIGENO_MINIMO || c.acqua > 0.5 * c.volume || c.imploso || c.distrutto)) {
-            char t[96];
-            std::snprintf(t, sizeof t, "perduti i %d uomini chiusi nel compartimento %s", c.dentro, c.nome.c_str());
-            evento(EventoBattello::Tipo::caduti, static_cast<int>(i), t);
+            evento(EventoBattello::Tipo::caduti, static_cast<int>(i),
+                   testi(N_("perduti i {} uomini chiusi nel compartimento {}"), {std::to_string(c.dentro), c.nome}));
             eventi_.back().uomini = c.dentro;
             caduti_ += c.dentro;
             c.dentro = 0;
@@ -622,7 +637,7 @@ void BattelloDanni::equipaggio(double h, double quota) {
         if (f.area <= 0) {
             f.area = 0;
             evento(EventoBattello::Tipo::falla_tamponata, f.compartimento,
-                   "falla tamponata nel compartimento " + comp_[static_cast<std::size_t>(f.compartimento)].nome);
+                   testi(N_("falla tamponata nel compartimento {}"), {comp_[static_cast<std::size_t>(f.compartimento)].nome}));
         }
     }
     // 2. incendi: tutte le squadre libere, divise fra i focolai; nel fumo (maschere EAB) rendono la meta', su un fuoco
@@ -665,8 +680,8 @@ void BattelloDanni::equipaggio(double h, double quota) {
         const bool fuoco = r.fuoco > 0.5, acqua = r.acqua > 0.1 * r.volume;
         if (fuoco || acqua) {
             if (fine_scram_ < tempo_)
-                evento(EventoBattello::Tipo::scram, ir, std::string("SCRAM del reattore: ") + (fuoco ? "incendio" : "acqua") +
-                       " nel compartimento " + r.nome + ", motore d'emergenza");
+                evento(EventoBattello::Tipo::scram, ir, fuoco ? testi(N_("SCRAM del reattore: incendio nel compartimento {}, motore d'emergenza"), {r.nome})
+                                                              : testi(N_("SCRAM del reattore: acqua nel compartimento {}, motore d'emergenza"), {r.nome}));
             fine_scram_ = std::max(fine_scram_, tempo_ + 300.0);
         }
         // la batteria di riserva: allagata, bruciata o sventrata e' persa; durante lo SCRAM regge il motore d'emergenza
@@ -674,23 +689,23 @@ void BattelloDanni::equipaggio(double h, double quota) {
         for (const auto& c : comp_)
             if (c.uso == "batterie" && batteria_ > 0.0 && (c.acqua > 0.05 * c.volume || c.fuoco > 0.7 || c.distrutto || c.imploso)) {
                 batteria_ = 0.0;
-                evento(EventoBattello::Tipo::guasto, static_cast<int>(&c - comp_.data()), "batteria di riserva perduta nel compartimento " + c.nome);
+                evento(EventoBattello::Tipo::guasto, static_cast<int>(&c - comp_.data()), testi(N_("batteria di riserva perduta nel compartimento {}"), {c.nome}));
             }
         if (fine_scram_ >= tempo_) batteria_ = std::max(0.0, batteria_ - h / BATTERIA_S);
         const bool energia = limiti().energia;
-        if (!energia && !senza_energia_) evento(EventoBattello::Tipo::guasto, ir, "reattore fermo e batteria scarica: niente energia, motore e pompe fermi");
+        if (!energia && !senza_energia_) evento(EventoBattello::Tipo::guasto, ir, N_("reattore fermo e batteria scarica: niente energia, motore e pompe fermi"));
         senza_energia_ = !energia;
     }
     // reattore di nuovo critico
     if (fine_scram_ >= 0 && tempo_ >= fine_scram_) {
         fine_scram_ = -1.0;
-        evento(EventoBattello::Tipo::riparazione, -1, "reattore di nuovo critico: propulsione ripristinata");
+        evento(EventoBattello::Tipo::riparazione, -1, N_("reattore di nuovo critico: propulsione ripristinata"));
     }
     // l'inerziale sta nel comando: con l'acqua oltre il 20% del locale si ferma (giroscopi ed elettronica bagnati)
     const auto& comando = comp_[static_cast<std::size_t>(compartimento_di(Sistema::inerziale))];
     const bool inerziale_bagnato = comando.acqua > 0.2 * comando.volume;   // e finche' resta bagnato non si ripara
     if (const double e = sistemi_[static_cast<std::size_t>(Sistema::inerziale)].efficienza; inerziale_bagnato && e > 0.0)
-        guasto_sistema(Sistema::inerziale, e, "acqua nel compartimento " + comando.nome);
+        guasto_sistema(Sistema::inerziale, e, testi(N_("acqua nel compartimento {}"), {comando.nome}));
     // 2-5. sistemi, nell'ordine delle priorita'
     for (const Sistema s : priorita_) {
         if (squadre <= 0) break;
@@ -710,24 +725,27 @@ void BattelloDanni::equipaggio(double h, double quota) {
                     break;
                 }
         if (st.efficienza >= st.massimo && riferire) {
-            char t[96];
-            std::snprintf(t, sizeof t, "riparato: %s al %.0f%%", nome_sistema(s), 100 * st.efficienza);
-            evento(EventoBattello::Tipo::riparazione, -1, t);
+            const std::string pc = cifre("%.0f", 100 * st.efficienza);
+            evento(EventoBattello::Tipo::riparazione, -1, testi(N_("riparato: {} al {}%"), {nome_sistema(s), pc}, {tr(nome_sistema(s)), pc}));
             eventi_.back().sistema = static_cast<int>(s);
         }
     }
 }
 
 void BattelloDanni::evento(EventoBattello::Tipo t, int comp, const std::string& testo, double tnt) {
+    evento(t, comp, TestiEvento{testo, tr(testo)}, tnt);
+}
+
+void BattelloDanni::evento(EventoBattello::Tipo t, int comp, const TestiEvento& testo, double tnt) {
     EventoBattello e;
-    e.tempo = tempo_; e.tipo = t; e.compartimento = comp; e.tnt_kg = tnt; e.testo = testo;
+    e.tempo = tempo_; e.tipo = t; e.compartimento = comp; e.tnt_kg = tnt; e.testo = testo.it; e.testo_tr = testo.tr;
     eventi_.push_back(std::move(e));
 }
 
 void BattelloDanni::aggiungi_falla(int compartimento, double area_m2) {
     if (compartimento < 0 || compartimento >= static_cast<int>(comp_.size())) return;
     falle_.push_back({compartimento, area_m2});
-    evento(EventoBattello::Tipo::allagamento, compartimento, "allagamento nel compartimento " + comp_[static_cast<std::size_t>(compartimento)].nome);
+    evento(EventoBattello::Tipo::allagamento, compartimento, testi(N_("allagamento nel compartimento {}"), {comp_[static_cast<std::size_t>(compartimento)].nome}));
 }
 
 void BattelloDanni::squarcia_cassa(int cassa) {
@@ -735,13 +753,13 @@ void BattelloDanni::squarcia_cassa(int cassa) {
     auto& c = casse_[static_cast<std::size_t>(cassa)];
     if (c.squarciata) return;
     c.squarciata = true;
-    evento(EventoBattello::Tipo::cassa_squarciata, -1, "cassa zavorra " + c.nome + " squarciata");
+    evento(EventoBattello::Tipo::cassa_squarciata, -1, testi(N_("cassa zavorra {} squarciata"), {c.nome}));
 }
 
 void BattelloDanni::esaurisci() {
     if (soffia_ || aria_bombole_ <= 0) return;
     soffia_ = true;
-    evento(EventoBattello::Tipo::esaurimento, -1, "esaurimento d'emergenza delle casse zavorra");
+    evento(EventoBattello::Tipo::esaurimento, -1, N_("esaurimento d'emergenza delle casse zavorra"));
 }
 
 void BattelloDanni::ferma_esaurimento() { soffia_ = false; }
@@ -803,9 +821,7 @@ ForzeIdrostatiche BattelloDanni::avanza(double dt, const StatoMoto& moto) {
         if (!perso_ && moto.quota_m > quota_collasso_m()) {
             perso_ = true;
             prossima_implosione_ = tempo_;
-            char t[96];
-            std::snprintf(t, sizeof t, "collasso dello scafo resistente a %.0f m", moto.quota_m);
-            evento(EventoBattello::Tipo::collasso, -1, t);
+            evento(EventoBattello::Tipo::collasso, -1, testi(N_("collasso dello scafo resistente a {} m"), {cifre("%.0f", moto.quota_m)}));
         }
         if (perso_ && tempo_ >= prossima_implosione_) {
             std::vector<int> asciutti;
@@ -817,7 +833,7 @@ ForzeIdrostatiche BattelloDanni::avanza(double dt, const StatoMoto& moto) {
                 const double e = std::max(0.0, p_mare - pressione_aria(c)) * c.aria();   // J: p V
                 c.imploso = true;
                 c.acqua = c.volume;
-                evento(EventoBattello::Tipo::implosione, k, "implosione del compartimento " + c.nome, e / 4.184e6);
+                evento(EventoBattello::Tipo::implosione, k, testi(N_("implosione del compartimento {}"), {c.nome}), e / 4.184e6);
                 prossima_implosione_ = tempo_ + caso_.uniforme(1.0, 30.0);
             } else {
                 prossima_implosione_ = 1e30;
@@ -839,7 +855,7 @@ ForzeIdrostatiche BattelloDanni::avanza(double dt, const StatoMoto& moto) {
             const double dp = pressione_aria(a) - pressione_aria(b);
             if (!pa.ceduta && std::fabs(dp) > pa.resistenza_Pa && !a.imploso && !b.imploso) {
                 pa.ceduta = true;
-                evento(EventoBattello::Tipo::paratia_ceduta, dp > 0 ? pa.b : pa.a, "cede la paratia fra " + a.nome + " e " + b.nome);
+                evento(EventoBattello::Tipo::paratia_ceduta, dp > 0 ? pa.b : pa.a, testi(N_("cede la paratia fra {} e {}"), {a.nome, b.nome}));
             }
             if (!pa.ceduta) continue;
             const double t = (b.volume * a.acqua - a.volume * b.acqua) / (a.volume + b.volume);   // da a verso b per pareggiare
@@ -861,7 +877,7 @@ ForzeIdrostatiche BattelloDanni::avanza(double dt, const StatoMoto& moto) {
             if (aria_bombole_ <= 1e-6) {
                 aria_bombole_ = 0;
                 soffia_ = false;
-                evento(EventoBattello::Tipo::aria_finita, -1, "aria delle bombole esaurita");
+                evento(EventoBattello::Tipo::aria_finita, -1, N_("aria delle bombole esaurita"));
             }
         }
         // sfoghi aperti: l'aria esce dalle casse principali (una cassa piena in SFOGO_S), poi si richiudono

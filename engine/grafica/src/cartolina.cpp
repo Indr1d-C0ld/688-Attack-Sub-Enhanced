@@ -7,6 +7,7 @@
 
 #include "grafica/cerimonia.hpp"
 #include "nucleo/geometria.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -275,7 +276,7 @@ void disegna_icona(Tela& t, const Font& f, Rettangolo r, Icona i, double tm, std
                 if (u > 0.52 && u < 0.64)   // vela
                     for (int y = static_cast<int>(-h) - 8; y < -h; ++y) metti(x0 + x, cy + y, GRIGI + 10);
             }
-            f.scrivi(t, r.x + 3, r.y + 2, "DANNI", GIALLO, 1);
+            f.scrivi(t, r.x + 3, r.y + 2, tr("DANNI"), GIALLO, 1);
             break;
         }
         case Icona::periscopio: {
@@ -343,7 +344,7 @@ void disegna_icona(Tela& t, const Font& f, Rettangolo r, Icona i, double tm, std
                 const double a = k * PI / 3 + 0.3;
                 for (int q = R; q <= R + 3; ++q) metti(mx + static_cast<int>(q * std::cos(a)), my + static_cast<int>(q * std::sin(a)), GRIGI + 12);
             }
-            f.scrivi(t, r.x + 3, r.y + 2, "MINA", GIALLO, 1);
+            f.scrivi(t, r.x + 3, r.y + 2, tr("MINA"), GIALLO, 1);
             break;
         }
         case Icona::aereo: {
@@ -375,7 +376,7 @@ void disegna_icona(Tela& t, const Font& f, Rettangolo r, Icona i, double tm, std
             }
             for (const double g : {-0.62, -0.3, 0.3, 0.62})   // gondole dei motori
                 pieno(cx + 0.12 * S, cy + g * S - 0.035 * S, cx + 0.38 * S, cy + g * S + 0.035 * S, GRIGI + 2);
-            f.scrivi(t, r.x + 3, r.y + 2, "SORVOLO", GIALLO, 1);
+            f.scrivi(t, r.x + 3, r.y + 2, tr("SORVOLO"), GIALLO, 1);
             break;
         }
         case Icona::boa:
@@ -409,7 +410,7 @@ void disegna_icona(Tela& t, const Font& f, Rettangolo r, Icona i, double tm, std
                             metti(cx + lato * static_cast<int>(raggio * std::cos(ang)), ya + static_cast<int>(raggio * std::sin(ang)), raggio < 10 ? GIALLO : GRIGI + 10);
                     }
                 }
-                f.scrivi(t, r.x + 3, r.y + 2, "BOA", GIALLO, 1);
+                f.scrivi(t, r.x + 3, r.y + 2, tr("BOA"), GIALLO, 1);
             } else {
                 // elicottero in hover sopra il pelo, il disco del rotore, l'anello di spruzzi, il cavo e i ping
                 const int hy = r.y + (pelo - r.y) / 3 + 3, L = std::max(18, r.w / 3);
@@ -465,7 +466,7 @@ void disegna_icona(Tela& t, const Font& f, Rettangolo r, Icona i, double tm, std
                 for (int y = pelo + 1; y < pelo + 10; y += 2)
                     if (caso(cx + dx, y + static_cast<int>(tm * 8), s) < 0.7) metti(cx + dx + (y % 4 == 1 ? 1 : 0), y, y < pelo + 5 ? GIALLO : 6);
             }
-            f.scrivi(t, r.x + 3, r.y + 2, "MARCATORE", GIALLO, 1);
+            f.scrivi(t, r.x + 3, r.y + 2, tr("MARCATORE"), GIALLO, 1);
             break;
         }
     }

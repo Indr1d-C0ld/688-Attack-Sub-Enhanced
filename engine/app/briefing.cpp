@@ -14,6 +14,7 @@
 #include "nucleo/radio.hpp"
 #include "stazione_radio.hpp"
 #include "trascina_carta.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -21,16 +22,16 @@ namespace {
 
 constexpr int PIEDE_Y = 428;                    // il piede comune: i tre tasti a 450-476, larghi 202 da x 8, 218, 428
 constexpr int SINISTRA_W = 420, RIGA_LIVELLO = 12;
-constexpr const char* NOMI[SchermataBriefing::LIVELLI] = {"ORDINI E OBIETTIVI", "ZONE OPERATIVE", "INTELLIGENCE",
-                                                          "BASI E RADAR COSTIERI", "PORTATE ASW NEMICHE", "SOSUS",
-                                                          "FONDALE", "EVENTI SPECIALI"};
+constexpr const char* NOMI[SchermataBriefing::LIVELLI] = {N_("ORDINI E OBIETTIVI"), N_("ZONE OPERATIVE"), N_("INTELLIGENCE"),
+                                                          N_("BASI E RADAR COSTIERI"), N_("PORTATE ASW NEMICHE"), "SOSUS",
+                                                          N_("FONDALE"), N_("EVENTI SPECIALI")};
 struct Pulsante {
     const char* testo;
     SchermataBriefing::Uscita uscita;
 };
-constexpr Pulsante PULSANTI[] = {{"ESC  RIFIUTA LA MISSIONE", SchermataBriefing::Uscita::rifiuta},
-                                 {"F7  SALA SILURI", SchermataBriefing::Uscita::armi},
-                                 {"INVIO  IN MARE", SchermataBriefing::Uscita::in_mare}};
+constexpr Pulsante PULSANTI[] = {{N_("ESC  RIFIUTA LA MISSIONE"), SchermataBriefing::Uscita::rifiuta},
+                                 {N_("F7  SALA SILURI"), SchermataBriefing::Uscita::armi},
+                                 {N_("INVIO  IN MARE"), SchermataBriefing::Uscita::in_mare}};
 
 std::string maiuscolo(std::string s) {
     for (auto& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
@@ -152,7 +153,7 @@ void SchermataBriefing::disegna(Tela& t, const Font& f, const Missione& m) const
     t.riempi(colori::NERO);
     // la consolle della sala briefing con la testata classificata: il timbro a sinistra, il gruppo data-ora a destra
     const Font& tg = targa_ ? *targa_ : f;
-    const Rettangolo u = quadro::consolle(t, tg, "SALA BRIEFING - " + maiuscolo(m.titolo()));
+    const Rettangolo u = quadro::consolle(t, tg, tr("SALA BRIEFING - ") + maiuscolo(m.titolo()));
     lamiera::testata_classificata(t, tg, urss_ ? "SEKRETNO" : "SECRET", m.radio() ? m.radio()->dtg(m.tempo()) : std::string());
     const auto oro = static_cast<std::uint8_t>(colori::GIALLO);
     // a sinistra la carta nel pannello, coi livelli scelti e la partenza
@@ -183,12 +184,12 @@ void SchermataBriefing::disegna(Tela& t, const Font& f, const Missione& m) const
     const int x0 = u.x + SINISTRA_W + 6, w0 = u.w - SINISTRA_W - 6;
     livelli_r_ = {x0, u.y, w0, LIVELLI * RIGA_LIVELLO + 26};
     lamiera::pannello(t, livelli_r_, 8);
-    lamiera::secondaria(t, f, x0 + 10, u.y + 8, "LIVELLI  1-8, 9 TUTTO");
+    lamiera::secondaria(t, f, x0 + 10, u.y + 8, tr("LIVELLI  1-8, 9 TUTTO"));
     for (int i = 0; i < LIVELLI; ++i) {
         const int yy = u.y + 22 + i * RIGA_LIVELLO;
         const bool ok = disponibile(m, i), acceso = ok && livelli_[static_cast<std::size_t>(i)];
         lamiera::spia_voce(t, {x0 + 9, yy - 1, 12, 9}, ColoreLampada::verde, acceso);
-        const std::string s = std::to_string(i + 1) + " " + NOMI[i];
+        const std::string s = std::to_string(i + 1) + " " + tr(NOMI[i]);
         if (acceso) lamiera::incisa(t, f, x0 + 26, yy, s, colori::BIANCO);
         else if (ok) lamiera::secondaria(t, f, x0 + 26, yy, s);
         else f.scrivi(t, x0 + 26, yy, s, smalto(5), 1);
@@ -220,28 +221,28 @@ void SchermataBriefing::disegna(Tela& t, const Font& f, const Missione& m) const
             righe.emplace_back("RADIO " + ora_dtg(r->dtg(r->prossima_finestra(m.tempo()))) + " +- " +
                                    std::to_string(static_cast<int>(r->tolleranza_finestra_s() / 60.0)) + " MIN",
                                colori::BIANCO);
-        campo("BATTELLO, TEATRO, RADIO", righe);
+        campo(tr("BATTELLO, TEATRO, RADIO"), righe);
     }
     if (const SalaRadio* r = m.radio()) {
         const Roe roe = r->roe_ricevute();
         std::string s;
-        static constexpr const char* BREVI[] = {"SOTT.", "NAVI", "MERC.", "NEUTR.", "AEREI"};
+        static constexpr const char* BREVI[] = {N_("SOTT."), N_("NAVI"), N_("MERC."), N_("NEUTR."), N_("AEREI")};
         for (int c = 0; c < static_cast<int>(CategoriaRoe::numero); ++c)
-            s += std::string(c ? "  " : "") + BREVI[c] + " " + maiuscolo(nome_stato_roe(roe.stato[static_cast<std::size_t>(c)]));
-        campo("REGOLE D'INGAGGIO", {{s, oro}});
+            s += std::string(c ? "  " : "") + tr(BREVI[c]) + " " + maiuscolo(tr(nome_stato_roe(roe.stato[static_cast<std::size_t>(c)])));
+        campo(tr("REGOLE D'INGAGGIO"), {{s, oro}});
     }
     {
         std::vector<std::pair<std::string, std::uint8_t>> righe;
         scrivi_meteo(m, [&](const std::string& s, std::uint8_t c) { righe.emplace_back(s, c); });
-        if (!righe.empty()) campo("METEO E PREVISIONE 12 H", righe);
+        if (!righe.empty()) campo(tr("METEO E PREVISIONE 12 H"), righe);
     }
-    if (!codice_.empty()) campo("CODICE DELLA PARTITA", {{codice_, colori::CIANO_CHIARO}});   // per rigiocarla, o darla a un amico
+    if (!codice_.empty()) campo(tr("CODICE DELLA PARTITA"), {{codice_, colori::CIANO_CHIARO}});   // per rigiocarla, o darla a un amico
     // il piede comune
     lamiera::piede(t, f, PIEDE_Y,
-                   ordini_ ? "1-8 LIVELLI   9 TUTTI   TAB CHIUDE GLI ORDINI   FRECCE PAGINA   MAIUSC ACCELERA"
-                           : "1-8 LIVELLI   9 TUTTI   TAB ORDINI   FRECCE SPOSTA   I O ZOOM",
-                   {{PULSANTI[0].testo, ColoreLampada::rossa}, {PULSANTI[1].testo, ColoreLampada::ambra},
-                    {PULSANTI[2].testo, ColoreLampada::verde}},
+                   ordini_ ? tr("1-8 LIVELLI   9 TUTTI   TAB CHIUDE GLI ORDINI   FRECCE PAGINA   MAIUSC ACCELERA")
+                           : tr("1-8 LIVELLI   9 TUTTI   TAB ORDINI   FRECCE SPOSTA   I O ZOOM"),
+                   {{tr(PULSANTI[0].testo), ColoreLampada::rossa}, {tr(PULSANTI[1].testo), ColoreLampada::ambra},
+                    {tr(PULSANTI[2].testo), ColoreLampada::verde}},
                    2);
 }
 
@@ -265,7 +266,7 @@ void SchermataBriefing::disegna_asw(Tela& t, const Font& f, const Missione& m, c
             const double ang = 2.0 * PI * k / n;
             t.pixel(static_cast<int>(q.x + r * std::sin(ang)), static_cast<int>(q.y - r * std::cos(ang)), ROSSO_CHIARO);
         }
-        std::string nome = a.classe + " " + a.missione;
+        std::string nome = a.classe + " " + trc("asw", a.missione);   // caccia, ricognizione, pattuglia
         for (auto& ch : nome) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
         f.scrivi(t, static_cast<int>(q.x) - f.larghezza(nome, 1) / 2, static_cast<int>(q.y - r) - 10, nome, ROSSO_CHIARO, 1);
         if (base) {
@@ -282,16 +283,18 @@ void SchermataBriefing::scrivi_meteo(const Missione& m, const std::function<void
     if (!me || !m.giocatore()) return;
     const auto riga = [&](const char* titolo, const StatoMeteo& s) {
         char b[200];
-        std::snprintf(b, sizeof b, "%s VENTO %03.0f° FORZA %d (%.0f M/S), MARE %d (%.1f M), VIS. %.0f KM, NUBI %.0f/8%s%s", titolo,
+        // il modello si traduce (in inglese col punto decimale: la virgola si mette solo in italiano)
+        std::snprintf(b, sizeof b, tr("%s VENTO %03.0f° FORZA %d (%.0f M/S), MARE %d (%.1f M), VIS. %.0f KM, NUBI %.0f/8%s%s"), titolo,
                       normalizza_360(s.vento_da_gradi), beaufort(s.vento_m_s), s.vento_m_s, s.stato_mare(), s.hs_m(),
-                      s.visibilita_m / 1000.0, s.nubi_ottavi, s.pioggia_mm_h > 0.5 ? ", PIOGGIA" : s.neve_mm_h > 0.2 ? ", NEVE" : "",
-                      s.nebbia != Nebbia::nessuna ? ", NEBBIA" : "");
+                      s.visibilita_m / 1000.0, s.nubi_ottavi, s.pioggia_mm_h > 0.5 ? tr(", PIOGGIA") : s.neve_mm_h > 0.2 ? tr(", NEVE") : "",
+                      s.nebbia != Nebbia::nessuna ? tr(", NEBBIA") : "");
         std::string r = b;
-        for (auto& ch : r) if (ch == '.') ch = ',';
+        if (!inglese())
+            for (auto& ch : r) if (ch == '.') ch = ',';
         return r;
     };
     const StatoMeteo ora = m.meteo_qui();
-    scrivi(riga("METEO:", ora), colori::CIANO_CHIARO);
+    scrivi(riga(tr("METEO:"), ora), colori::CIANO_CHIARO);
     scrivi(riga(urss_ ? "PROGNOZ 12 H:" : "WEAX 12 H:", me->previsione(m.tempo(), m.tempo() + 12.0 * 3600.0)), colori::GRIGIO);
 }
 
@@ -313,25 +316,25 @@ void SchermataBriefing::disegna_ordini(Tela& t, const Font& f, const Missione& m
     if (serie0) {
         const MessaggioRadio& msg = serie0->messaggio;
         classifica = maiuscolo(msg.classifica);
-        aggiungi("ORDINI DI MISSIONE  " + msg.dtg);
-        if (!msg.da.empty() || !msg.a.empty()) aggiungi("DA: " + msg.da + "   A: " + msg.a);
-        if (!msg.oggetto.empty()) aggiungi("OGG.: " + msg.oggetto);
+        aggiungi(tr("ORDINI DI MISSIONE  ") + msg.dtg);
+        if (!msg.da.empty() || !msg.a.empty()) aggiungi(trf("DA: {}   A: {}", msg.da, msg.a));
+        if (!msg.oggetto.empty()) aggiungi(tr("OGG.: ") + msg.oggetto);
         righe.emplace_back();
-        aggiungi(msg.testo.it.empty() ? msg.testo.en : msg.testo.it);
+        aggiungi(msg.testo.it.empty() ? msg.testo.en : bil(msg.testo.it, msg.testo.en));
     } else {
         aggiungi(m.titolo());
     }
     if (r) {
         righe.emplace_back();
-        aggiungi("REGOLE D'INGAGGIO");
+        aggiungi(tr("REGOLE D'INGAGGIO"));
         const Roe roe = r->roe_ricevute();
         for (int c = 0; c < static_cast<int>(CategoriaRoe::numero); ++c)
-            aggiungi(std::string("  ") + nome_categoria(static_cast<CategoriaRoe>(c)) + ": " +
-                     nome_stato_roe(roe.stato[static_cast<std::size_t>(c)]));
+            aggiungi(std::string("  ") + tr(nome_categoria(static_cast<CategoriaRoe>(c))) + ": " +
+                     tr(nome_stato_roe(roe.stato[static_cast<std::size_t>(c)])));
         righe.emplace_back();
-        aggiungi("COMUNICAZIONI");
-        aggiungi("  broadcast ogni " + std::to_string(static_cast<int>(r->parametri().ciclo_s / 60.0)) + " minuti; prima finestra alle " +
-                 ora_dtg(r->dtg(r->prossima_finestra(m.tempo()))));
+        aggiungi(tr("COMUNICAZIONI"));
+        aggiungi(trf("  broadcast ogni {} minuti; prima finestra alle {}", static_cast<int>(r->parametri().ciclo_s / 60.0),
+                     ora_dtg(r->dtg(r->prossima_finestra(m.tempo())))));
     }
     // a pagine: l'ultima riga del modulo e' per «(SEGUE)» e il numero della pagina
     const int per_pagina = std::max(1, a.h / passo - 1);
@@ -353,7 +356,7 @@ void SchermataBriefing::disegna_ordini(Tela& t, const Font& f, const Missione& m
         if (s.size() < intera) break;
     }
     char piede[48];
-    std::snprintf(piede, sizeof piede, "%s   %d/%d", pagina + 1 < pagine_ ? "(SEGUE)" : "(FINE)", pagina + 1, pagine_);
+    std::snprintf(piede, sizeof piede, "%s   %d/%d", pagina + 1 < pagine_ ? tr("(SEGUE)") : tr("(FINE)"), pagina + 1, pagine_);
     f.scrivi(t, a.x, a.y + per_pagina * passo, piede, colori::BLU, 1);
 }
 

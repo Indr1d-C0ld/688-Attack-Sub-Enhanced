@@ -59,7 +59,7 @@ Il tubo deve essere armato. Poi i controlli, nell'ordine dell'originale (`Stazio
   la loro preparazione per tubo (`Missione::tiro_missile`: PWR, ALN, RDY). Un missile del catalogo pronto, cioè RDY
   (piano di tiro valido e allineato) con la slide valve del suo lato libera, salta i controlli della tabella:
   traccia solida, distanza e quota li sostituisce il piano di tiro. Se non è pronto, il rifiuto è 232 «Non
-  ancora» (`SituazioneArmi::missile_tubo`, `StazioneArmi::lancia`). I tubi senza un missile del catalogo seguono la
+  possiamo ancora lanciarne un altro» (`SituazioneArmi::missile_tubo`, `StazioneArmi::lancia`). I tubi senza un missile del catalogo seguono la
   tabella. La preparazione, il piano e il volo sono nel §2.9.
 
 ### 2.3 Il volo e l'esito

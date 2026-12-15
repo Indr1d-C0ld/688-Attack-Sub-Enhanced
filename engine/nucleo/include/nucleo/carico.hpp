@@ -111,6 +111,10 @@ struct EsitoCarico {
     std::string motivo;        // "posti finiti", "non va nei pozzi", "tubo occupato", ... (vuoto se fatto)
 };
 
+// Il motivo di ArmaDisponibile o di EsitoCarico (italiano nel dato, si confronta) nella lingua del gioco, per lo schermo:
+// anche quelli con l'anno ("in servizio dal 1988")
+std::string motivo_carico(const std::string& motivo);
+
 // Quanto il carico si scosta dal carico standard del tipo di missione (0 uguale, 1 tutto diverso): meta' della somma
 // delle differenze per arma (tubi, rastrelliera e pozzi) sul totale. Per il debriefing e la carriera (M3). 0 se il
 // locale o il tipo non hanno un carico standard.

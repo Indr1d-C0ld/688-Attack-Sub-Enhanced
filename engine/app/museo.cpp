@@ -23,10 +23,33 @@
 #include "nucleo/geometria.hpp"
 #include "nucleo/periscopi.hpp"
 #include "stazione_radio.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
 namespace {
+
+// il nome della voce: in inglese quello inglese (la traslitterazione e' dell'italiano), se no come prima
+const std::string& nome_di(const VoceEnciclopedia& v) {
+    if (inglese() && !v.nome_en.empty()) return v.nome_en;
+    return v.nome_mostrato(false);
+}
+
+// la nazione: in italiano l'id com'e', in inglese il nome
+std::string nazione_di(const std::string& n) {
+    if (!inglese()) return n;
+    static const std::pair<const char*, const char*> NOMI[] = {
+        {"usa", "USA"}, {"urss", "USSR"}, {"uk", "UK"}, {"germania", "WEST GERMANY"}, {"norvegia", "NORWAY"},
+        {"svezia", "SWEDEN"}, {"jp", "JAPAN"}, {"nato", "NATO"}, {"neutrale", "NEUTRAL"}, {"entrambe", "BOTH SIDES"}};
+    for (const auto& [id, nome] : NOMI)
+        if (n == id) return nome;
+    return n;
+}
+
+// la lista inglese se c'e', se no l'italiana
+const std::vector<std::string>& lista_di(const std::vector<std::string>& it, const std::vector<std::string>& en) {
+    return inglese() && !en.empty() ? en : it;
+}
 
 constexpr int PIEDE_Y = 428;   // il piede comune: i tre tasti a 450-476, larghi 202 da x 8, 218, 428
 constexpr int ELENCO_W = 196, PASSO_ELENCO = 14, PASSO_TESTO = 11;
@@ -119,7 +142,7 @@ void SchermataMuseo::apri_sezione(int s) {
 
 std::string SchermataMuseo::nome_sezione(int s) const {
     const std::string& g = sezioni_[static_cast<std::size_t>(s)];
-    if (inglese_)
+    if (inglese())
         if (const auto v = e_.del_gruppo(g); !v.empty() && !v.front()->gruppo_en.empty()) return maiuscolo(v.front()->gruppo_en);
     return maiuscolo(g);
 }
@@ -186,7 +209,7 @@ bool SchermataMuseo::comandi(const Comandi& c, double dt) {
             if (x < 424 && v && !v->immagini.empty()) immagine_ = (immagine_ + 1) % static_cast<int>(v->immagini.size());
             if (x >= 424) scorri_ = scorri_ + 1 >= pagine_testo_ ? 0 : scorri_ + 1;
         }
-    if (c.lancia) inglese_ = !inglese_;   // L: la lingua
+    if (c.lancia) imposta_lingua(inglese() ? Lingua::it : Lingua::en);   // L: la lingua (quella di tutto il gioco)
     for (const int k : c.cifre)           // 1-9: il riferimento
         if (v && k >= 1 && k <= static_cast<int>(v->riferimenti.size()) && e_.voce(v->riferimenti[static_cast<std::size_t>(k - 1)].voce)) {
             storia_.push_back(v->id);
@@ -221,9 +244,9 @@ void SchermataMuseo::disegna(Tela& t, const Font& f) const {
     oculare_ = ParametriOculare{};
     tipo_mostrato_.clear();
     const Rettangolo u = quadro::consolle(t, targa_ ? *targa_ : f,
-                                          inglese_ ? "MUSEUM - ENCYCLOPEDIA OF THE SIMULATION" : "MUSEO - ENCICLOPEDIA DELLA SIMULAZIONE");
+                                          tr("MUSEO - ENCICLOPEDIA DELLA SIMULAZIONE"));
     if (sezioni_.empty()) {
-        f.scrivi(t, u.x + 8, u.y + 8, "ENCICLOPEDIA NON TROVATA (DATA/MOTORE/ENCICLOPEDIA.TOML)", colori::ROSSO, 1);
+        f.scrivi(t, u.x + 8, u.y + 8, tr("ENCICLOPEDIA NON TROVATA (DATA/MOTORE/ENCICLOPEDIA.TOML)"), colori::ROSSO, 1);
         return;
     }
     disegna_elenco(t, f);
@@ -234,14 +257,12 @@ void SchermataMuseo::disegna(Tela& t, const Font& f) const {
     const int n_imm = v ? static_cast<int>(v->immagini.size()) : 0;
     const int pag = std::clamp(scorri_, 0, pagine_testo_ - 1) + 1;
     lamiera::piede(t, f, PIEDE_Y,
-                   indice_ ? (inglese_ ? "UP DOWN SECTION   ENTER OR CLICK OPENS IT   ESC CLOSES THE INDEX"
-                                       : "SU GIÙ SEZIONE   INVIO O CLIC LA APRE   ESC CHIUDE L'INDICE")
-                           : (inglese_ ? "UP DOWN ENTRY   LEFT RIGHT SECTION   ENTER INDEX   1-9 SEE   L LANGUAGE"
-                                       : "SU GIÙ VOCE   SINISTRA DESTRA SEZIONE   INVIO INDICE   1-9 VEDI   L LINGUA"),
-                   {{inglese_ ? "ESC  BACK" : "ESC  INDIETRO", ColoreLampada::rossa},
-                    {(inglese_ ? "TAB  IMAGE " : "TAB  IMMAGINE ") + std::to_string(k_imm) + "/" + std::to_string(n_imm), ColoreLampada::ambra,
+                   indice_ ? tr("SU GIÙ SEZIONE   INVIO O CLIC LA APRE   ESC CHIUDE L'INDICE")
+                           : tr("SU GIÙ VOCE   SINISTRA DESTRA SEZIONE   INVIO INDICE   1-9 VEDI   L LINGUA"),
+                   {{tr("ESC  INDIETRO"), ColoreLampada::rossa},
+                    {tr("TAB  IMMAGINE ") + std::to_string(k_imm) + "/" + std::to_string(n_imm), ColoreLampada::ambra,
                      n_imm > 1 ? lamiera::Stato::normale : lamiera::Stato::disabilitato},
-                    {(inglese_ ? "PAG  MORE " : "PAG  SEGUE ") + std::to_string(pag) + "/" + std::to_string(pagine_testo_), ColoreLampada::verde,
+                    {tr("PAG  SEGUE ") + std::to_string(pag) + "/" + std::to_string(pagine_testo_), ColoreLampada::verde,
                      pagine_testo_ > 1 ? lamiera::Stato::normale : lamiera::Stato::disabilitato}},
                    pag < pagine_testo_ ? 2 : 0);
     // la lamiera nei grigi e negli EGA della vista, poi l'immagine coi suoi colori
@@ -265,10 +286,8 @@ void SchermataMuseo::disegna_elenco(Tela& t, const Font& f) const {
     std::string nome_sez = nome_sezione(sezione_);
     while (!nome_sez.empty() && f.larghezza(nome_sez, 1) > pl.w - 76) nome_sez.pop_back();
     lamiera::incisa(t, f, pl.x + pl.w / 2 - f.larghezza(nome_sez, 1) / 2, pl.y + 13, nome_sez, colori::BIANCO);
-    char riga[96];
-    if (indice_) std::snprintf(riga, sizeof riga, inglese_ ? "INDEX OF THE %zu SECTIONS" : "INDICE DELLE %zu SEZIONI", sezioni_.size());
-    else std::snprintf(riga, sizeof riga, inglese_ ? "SECTION %d OF %zu, %d ENTRIES" : "SEZIONE %d DI %zu, %d VOCI", sezione_ + 1, sezioni_.size(),
-                       static_cast<int>(v.size()));
+    const std::string riga = indice_ ? trf("INDICE DELLE {} SEZIONI", sezioni_.size())
+                                     : trf("SEZIONE {} DI {}, {} VOCI", sezione_ + 1, sezioni_.size(), static_cast<int>(v.size()));
     lamiera::secondaria(t, f, pl.x + 10, pl.y + 32, riga);
     std::vector<std::string> nomi;
     const auto aggiungi = [&](std::string nome) {
@@ -281,18 +300,17 @@ void SchermataMuseo::disegna_elenco(Tela& t, const Font& f) const {
     if (indice_) {
         for (int s = 0; s < quante_sezioni(); ++s) aggiungi(nome_sezione(s));
     } else {
-        for (const VoceEnciclopedia* x : v) aggiungi(maiuscolo(x->nome_mostrato(inglese_)));
+        for (const VoceEnciclopedia* x : v) aggiungi(maiuscolo(nome_di(*x)));
     }
     const int scelta = indice_ ? riga_indice_ : riga_;
     lamiera::elenco_vetro(t, ev, f, nomi, scelta, PASSO_ELENCO, prima_in_vista(scelta, static_cast<int>(nomi.size())));
 }
 
 void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia& v) const {
-    const auto tr = [&](const std::string& it, const std::string& en) -> const std::string& { return inglese_ && !en.empty() ? en : it; };
     const Rettangolo pr{6 + ELENCO_W + 6, 25, LARGHEZZA_TELA - 12 - ELENCO_W - 6, PIEDE_Y - 4 - 25};
     lamiera::pannello(t, pr, 8);
-    lamiera::incisa(t, targa_ ? *targa_ : f, pr.x + 10, pr.y + 8, maiuscolo(v.nome_mostrato(inglese_)), colori::BIANCO);
-    lamiera::secondaria(t, f, pr.x + 10, pr.y + 22, maiuscolo(tr(v.gruppo, v.gruppo_en) + " - " + v.nazione));
+    lamiera::incisa(t, targa_ ? *targa_ : f, pr.x + 10, pr.y + 8, maiuscolo(nome_di(v)), colori::BIANCO);
+    lamiera::secondaria(t, f, pr.x + 10, pr.y + 22, maiuscolo(bil(v.gruppo, v.gruppo_en) + " - " + nazione_di(v.nazione)));
     // l'immagine nel vetro (la disegna disegna(), dopo la rimappatura), la didascalia, TAB e il numero
     const Rettangolo iv{pr.x + 8, pr.y + 34, 240, 132};
     lamiera::vetro(t, iv);
@@ -301,9 +319,9 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
     if (!v.immagini.empty()) {
         const int k = std::clamp(immagine_, 0, static_cast<int>(v.immagini.size()) - 1);
         const ImmagineVoce& im = v.immagini[static_cast<std::size_t>(k)];
-        std::string did = maiuscolo(tr(im.didascalia_it, im.didascalia_en));
+        std::string did = maiuscolo(bil(im.didascalia_it, im.didascalia_en));
         if (did.empty() && im.tipo == "foto")
-            did = maiuscolo((inglese_ ? "PHOTO: " : "FOTO: ") + im.testo("autore") + " (" + im.testo("licenza") + ")");
+            did = maiuscolo(tr("FOTO: ") + im.testo("autore") + " (" + im.testo("licenza") + ")");
         while (!did.empty() && f.larghezza(did, 1) > iv.w - 62) did.pop_back();
         lamiera::secondaria(t, f, iv.x, iv.y + iv.h + 5, did);
         lamiera::tasto_tastiera(t, {iv.x + iv.w - 54, iv.y + iv.h + 3, 26, 12}, "TAB", f);
@@ -312,13 +330,13 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
     // la scheda tecnica battuta a macchina su un cartellino, i valori a penna (le STIME con l'asterisco)
     const Rettangolo fs = lamiera::foglio(t, {iv.x + iv.w + 6, iv.y, pr.x + pr.w - 8 - (iv.x + iv.w + 6), iv.h + 16});
     int y = fs.y;
-    f.scrivi(t, fs.x, y, inglese_ ? "DATA SHEET" : "SCHEDA TECNICA", colori::NERO, 1);
+    f.scrivi(t, fs.x, y, tr("SCHEDA TECNICA"), colori::NERO, 1);
     y += 14;
     int voci_scheda = 0;
     for (const auto& r : v.scheda) {
         if (voci_scheda >= 8 || y + 10 > fs.y + fs.h) break;
-        std::string etichetta = maiuscolo(tr(r.nome_it, r.nome_en));
-        std::string valore = maiuscolo(!r.testo_lat.empty() ? r.testo_lat : tr(r.testo_it, r.testo_en)) + (r.conf == "STIMA" ? " *" : "");
+        std::string etichetta = maiuscolo(bil(r.nome_it, r.nome_en));
+        std::string valore = maiuscolo(inglese() && !r.testo_en.empty() ? r.testo_en : !r.testo_lat.empty() ? r.testo_lat : bil(r.testo_it, r.testo_en)) + (r.conf == "STIMA" ? " *" : "");
         while (!etichetta.empty() && f.larghezza(etichetta, 1) > fs.w / 2) etichetta.pop_back();
         while (!valore.empty() && f.larghezza(valore, 1) > fs.w - f.larghezza(etichetta, 1) - 8) valore.pop_back();
         lamiera::voce_modulo(t, f, fs.x, y, fs.w, etichetta, valore, colori::BLU);
@@ -333,29 +351,29 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
         for (const auto& r : StazioneRadio::a_capo(f, maiuscolo(testo), ft.w - rientro)) righe.push_back({r, col, rientro, margine});
         righe.push_back({"", colori::NERO, 0, false});
     };
-    aggiungi(tr(v.testo_it, v.testo_en), colori::NERO);
-    if (const std::string& uso = tr(v.uso_it, v.uso_en); !uso.empty())
-        aggiungi(std::string(inglese_ ? "IN GAME: " : "IN GIOCO: ") + uso, colori::BLU, 6, true);
+    aggiungi(bil(v.testo_it, v.testo_en), colori::NERO);
+    if (const std::string uso = bil(v.uso_it, v.uso_en); !uso.empty())
+        aggiungi(std::string(tr("IN GIOCO: ")) + uso, colori::BLU, 6, true);
     if (!v.riferimenti.empty()) {
-        std::string rif = inglese_ ? "SEE:" : "VEDI:";
+        std::string rif = tr("VEDI:");
         for (std::size_t i = 0; i < v.riferimenti.size() && i < 9; ++i) {
             const auto& x = v.riferimenti[i];
             const VoceEnciclopedia* d = e_.voce(x.voce);
-            rif += "   " + std::to_string(i + 1) + " " + (d ? d->nome_mostrato(inglese_) : x.voce);
+            rif += "   " + std::to_string(i + 1) + " " + (d ? nome_di(*d) : x.voce);
         }
         aggiungi(rif, colori::ROSSO);
     }
-    if (!v.armi_tipiche_altre.empty()) {
-        std::string a = inglese_ ? "TYPICAL WEAPONS: " : "ARMI TIPICHE: ";
-        for (std::size_t i = 0; i < v.armi_tipiche_altre.size(); ++i) a += (i ? ", " : "") + v.armi_tipiche_altre[i];
+    if (const auto& armi = lista_di(v.armi_tipiche_altre, v.armi_tipiche_altre_en); !armi.empty()) {
+        std::string a = tr("ARMI TIPICHE: ");
+        for (std::size_t i = 0; i < armi.size(); ++i) a += (i ? ", " : "") + armi[i];
         aggiungi(a, colori::NERO);
     }
-    if (!v.fonti.empty()) {
-        std::string s = inglese_ ? "SOURCES: " : "FONTI: ";
-        for (std::size_t i = 0; i < v.fonti.size(); ++i) s += (i ? "; " : "") + v.fonti[i];
+    if (const auto& fonti = lista_di(v.fonti, v.fonti_en); !fonti.empty()) {
+        std::string s = tr("FONTI: ");
+        for (std::size_t i = 0; i < fonti.size(); ++i) s += (i ? "; " : "") + fonti[i];
         aggiungi(s, colori::GRIGIO_SCURO);
     }
-    for (const auto& c : v.crediti) aggiungi(std::string(inglese_ ? "PHOTO: " : "FOTO: ") + c.autore + " (" + c.licenza + ")", colori::GRIGIO_SCURO);
+    for (const auto& c : v.crediti) aggiungi(std::string(tr("FOTO: ")) + c.autore + " (" + c.licenza + ")", colori::GRIGIO_SCURO);
     // a pagine: l'ultima riga del foglio e' per «(SEGUE) k/n»
     const int per_pagina = std::max(1, ft.h / PASSO_TESTO - 1);
     pagine_testo_ = std::max(1, (static_cast<int>(righe.size()) + per_pagina - 1) / per_pagina);
@@ -368,7 +386,7 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
         yt += PASSO_TESTO;
     }
     if (pagina + 1 < pagine_testo_) {
-        const std::string segue = "(SEGUE) " + std::to_string(pagina + 1) + "/" + std::to_string(pagine_testo_);
+        const std::string segue = tr("(SEGUE) ") + std::to_string(pagina + 1) + "/" + std::to_string(pagine_testo_);
         f.scrivi(t, ft.x + ft.w - f.larghezza(segue, 1), ft.y + per_pagina * PASSO_TESTO, segue, colori::BLU, 1);
     }
 }
@@ -509,7 +527,7 @@ void SchermataMuseo::disegna_immagine(Tela& t, const Font& f, const ImmagineVoce
                     disegna_spaccato_sistema(c, q, sp, im.testo("sistema"));
                 }
             } catch (const std::exception&) {
-                const std::string d = maiuscolo(im.tipo) + (inglese_ ? ": NOT AVAILABLE" : ": NON DISPONIBILE");
+                const std::string d = maiuscolo(im.tipo) + tr(": NON DISPONIBILE");
                 f.scrivi(c, q.w / 2 - f.larghezza(d, 1) / 2, q.h / 2 - 3, d, colori::GRIGIO, 1);
             }
         }

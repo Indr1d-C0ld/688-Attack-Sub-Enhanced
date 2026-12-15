@@ -24,7 +24,7 @@ return {
   { id = "METEO", dopo_s = 1020, precedenza = "routine", da = "NAVOCEANCOM", oggetto = "WX OTRANTO",
     classifica = "UNCLASSIFIED",
     testo = { it = "CANALE D'OTRANTO: BORA 20 NODI IN CALO, MARE 3. STRATO TERMICO A 50 METRI.",
-              en = "STRAIT OF OTRANTO: BORA 20 KNOTS DECREASING, SEA STATE 3. LAYER AT 160 FEET." } },
+              en = "STRAIT OF OTRANTO: BORA 20 KNOTS DECREASING, SEA STATE 3. LAYER AT 50 METERS." } },
   { id = "TIVAT", dopo_s = 1500, precedenza = "priority", da = "CINCLANTFLT", oggetto = "TIVAT ARRIVAL",
     classifica = "CONFIDENTIAL",
     testo = { it = "TIVAT PRONTA A RICEVERE IL CONVOGLIO. PILOTI E RIMORCHIATORI IN ATTESA ALL'IMBOCCO DELLE BOCCHE DI CATTARO.",

@@ -40,7 +40,8 @@ Il Walrus olandese è escluso perché entra in servizio fra il 1990 e il 1992.
 
 ## 2. Ticonderoga (CG, Aegis)
 
-- **Unità:** 15 in servizio a fine 1989, da CG-47 a CG-62 (FAS: alta).
+- **Unità:** 15 in servizio a fine 1989, CG-47–60 e CG-62 (FAS: alta); lo SPY-1A solo sui primi
+  dodici (CG-47–58), dal CG-59 Princeton lo SPY-1B (corretto il 14/12/2026).
 - **Scafo:** 172,5 m fuori tutto; 16,8 m di larghezza; 9,6-10,5 m alla cupola; circa 9.600-10.000 t (navypedia, FAS,
   Wikipedia: alta).
 - **Propulsione:** 4 LM2500 su **2 assi**, eliche a passo variabile e reversibili, 80.000 shp, 30-32,5 nodi. Scafo e
