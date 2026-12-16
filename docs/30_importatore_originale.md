@@ -227,3 +227,14 @@ silenzio.
   (`app/schermata_importazione`); manuale, volume 1, capitolo 13 e appendice A.25.
 - **Prove:** `engine/build_*/prove_importatore` (la verifica completa la lancia sempre); il pacchetto con
   `tools/rilascio/verifica_pacchetto.sh` (impronte, importazione nell'isola).
+
+## 10. I testi inglesi del 1989 (14 e 15/12/2026)
+
+- Con la traduzione inglese (`docs/31_traduzione_inglese.md`) l'importatore rifà anche `testi/messaggi_bordo_en.tsv`
+  (l'inglese letto da `GAME.EXE` con la ricetta `messaggi_bordo_en.ricetta.tsv`): 42 file.
+- Dal 15/12/2026 rifà anche `lingua/en/classico.tsv`, l'interfaccia del Classico coi testi dei `.CLS` del 1989 (prima
+  restava fuori: il pacchetto base mostrava il Classico inglese con le scritte della traduzione, «BACK ... MAX» invece
+  di «REV ... FLANK»). Ricetta `classico_en.ricetta.tsv`: per ognuna delle 204 voci l'italiano e i pezzi dell'inglese
+  nei `.CLS` di `DISK1.MLB`/`DISK2.MLB` (`FILE.CLS:inizio:lunghezza`); il produttore li unisce con uno spazio, li pulisce
+  come `tools/lingua/classico_en.py` (via il markup `@TESTO:TASTO@`, spazi compressi) e controlla lo SHA-1 di ogni
+  voce. In tutto 43 file.

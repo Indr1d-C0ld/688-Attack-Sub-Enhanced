@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "nucleo/lingua.hpp"
+#include "nucleo/sistema.hpp"
 #include "missioni/danni_missione.hpp"
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/missione.hpp"
@@ -32,6 +33,7 @@
 using namespace m688;
 
 int main(int argc, char** argv) {
+    m688::prepara_console();   // Windows: a capo "\n" come su Linux (nucleo/sistema.hpp); Linux: niente
     bool impatti_originale = true, enhanced = false, asw = true, meteo_realistico = false, variazioni = false, senza_variazioni = false,
          navigazione = false, incagli = false;
     std::vector<std::string> arg;
@@ -130,14 +132,14 @@ int main(int argc, char** argv) {
                 for (const auto& [classe, n] : conti) v += (v.empty() ? "" : ",") + classe + "x" + std::to_string(n);
                 return v.empty() ? std::string("-") : v;
             };
-            std::printf("%s\t%d\t%d\t%s\t%.0f\t%d\t%d/%d\t%d\t%.0f\t%.0f\t%zu\t%.0f\t%s\t%s\n", std::filesystem::path(f).stem().c_str(),
+            std::printf("%s\t%d\t%d\t%s\t%.0f\t%d\t%d/%d\t%d\t%.0f\t%.0f\t%zu\t%.0f\t%s\t%s\n", std::filesystem::path(f).stem().string().c_str(),
                         seme, m.variante(), m.esito() ? std::to_string(*m.esito()).c_str() : "-", t_esito, armi, riusciti, attacchi,
                         distrutte, t_primo, t_scoperto, scopritori.size(), t_scopre, elenco(vittime).c_str(),
                         elenco(perdite).c_str());
             std::fflush(stdout);
             if (incagli)
                 std::fprintf(stderr, "#incagli\t%s\t%d\tincagli_sottomarini=%d\tincagli_navi=%d\tsul_fondo=%d\n",
-                             std::filesystem::path(f).stem().c_str(), seme, incagli_sub, incagli_navi, sul_fondo);
+                             std::filesystem::path(f).stem().string().c_str(), seme, incagli_sub, incagli_navi, sul_fondo);
         }
     return 0;
 }

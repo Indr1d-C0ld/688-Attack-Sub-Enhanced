@@ -103,7 +103,7 @@ TEST_CASE("importazione: i file rifatti identici a data/ (Tandy a tolleranza), i
     const Ricette r = carica_ricette(RICETTE);
     const Rapporto rap = importa(c, r, dest);
     CHECK(rap.versione == "dos-1989-06-12");
-    CHECK(rap.voci.size() == 42);   // 41 e, dal 14/12/2026, testi/messaggi_bordo_en.tsv
+    CHECK(rap.voci.size() == 43);   // 41, dal 14/12/2026 testi/messaggi_bordo_en.tsv, dal 15/12/2026 lingua/en/classico.tsv
     int installati = 0;
     for (const auto& v : rap.voci) {
         CAPTURE(v.percorso);
@@ -116,7 +116,7 @@ TEST_CASE("importazione: i file rifatti identici a data/ (Tandy a tolleranza), i
         }
         CHECK(leggi(dest / v.percorso) == leggi(fs::path(M688_DATI).parent_path() / v.percorso));
     }
-    CHECK(installati == 42);
+    CHECK(installati == 43);
     CHECK(fs::exists(dest / "importazione.toml"));
     CHECK_FALSE(fs::exists(dest / ".in_corso"));
     const Rapporto di_nuovo = importa(c, r, dest);
@@ -210,6 +210,16 @@ TEST_CASE("tipi d'unita' di GAME.EXE come re/tok/tipi_unita.txt" * doctest::skip
 }
 
 TEST_CASE("vista: lo specchio del pacchetto base con i file importati" * doctest::skip(!c_e_il_gioco())) {
+    // un elemento che rimanda al pacchetto: su Linux un collegamento simbolico; su Windows (importatore/src/vista.cpp,
+    // docs/32_windows.md) un file collegato fisicamente o una cartella rifatta vera
+    const auto collegato = [](const fs::path& p) {
+#ifdef _WIN32
+        std::error_code ec;
+        return fs::is_directory(p, ec) || (fs::is_regular_file(p, ec) && fs::hard_link_count(p, ec) > 1);
+#else
+        return fs::is_symlink(p);
+#endif
+    };
     // un pacchetto base finto: le ricette, un font proprio, gli obiettivi, i suoni; niente file del 1989
     const fs::path pac = cartella_prova("pacchetto_base") / "data";
     fs::create_directories(pac / "motore" / "importazione");
@@ -227,22 +237,22 @@ TEST_CASE("vista: lo specchio del pacchetto base con i file importati" * doctest
     StatoOriginale s0 = stato_originale(pac, imp);
     CHECK(s0.ricette);
     CHECK_FALSE(s0.giocabile());
-    CHECK(s0.mancanti.size() == 42);
+    CHECK(s0.mancanti.size() == 43);
     CHECK_FALSE(prepara_vista(pac, imp));   // niente importato: niente vista
     const Rapporto rap = importa(*apri_copia(ZIP), carica_ricette(pac / "motore" / "importazione"), imp);
-    CHECK(rap.quanti(Esito::installato) == 42);
+    CHECK(rap.quanti(Esito::installato) == 43);
     const StatoOriginale s1 = stato_originale(pac, imp);
     CHECK(s1.giocabile());
     std::string errore;
     const auto v = prepara_vista(pac, imp, &errore);
     REQUIRE(v);
     CAPTURE(errore);
-    CHECK(fs::is_symlink(*v / "motore" / "palette" / "giorno.pal"));
+    CHECK(collegato(*v / "motore" / "palette" / "giorno.pal"));
     CHECK(leggi(*v / "motore" / "palette" / "giorno.pal") == leggi(fs::path(M688_DATI) / "palette" / "giorno.pal"));
-    CHECK(fs::is_symlink(*v / "motore" / "font" / "fosforo688_5x7.fnt"));   // la cartella mista e' vera, i file collegati
+    CHECK(collegato(*v / "motore" / "font" / "fosforo688_5x7.fnt"));   // la cartella mista e' vera, i file collegati
     CHECK_FALSE(fs::is_symlink(*v / "motore" / "font"));
-    CHECK(fs::is_symlink(*v / "motore" / "importazione"));                 // le cartelle tutte del pacchetto: un collegamento
-    CHECK(fs::is_symlink(*v / "missioni" / "obiettivi"));
+    CHECK(collegato(*v / "motore" / "importazione"));                 // le cartelle tutte del pacchetto: un collegamento
+    CHECK(collegato(*v / "missioni" / "obiettivi"));
     CHECK(fs::exists(*v / "missioni" / "SCENE1A.lua"));
     CHECK(fs::exists(*v / "suoni"));
     // la stessa firma: si riusa; tanti processi insieme (le serie della sandbox) non si pestano
@@ -256,7 +266,7 @@ TEST_CASE("vista: lo specchio del pacchetto base con i file importati" * doctest
     for (auto& t : fili) t.join();
     CHECK(riusciti == 8);
     CHECK(fs::exists(*v / ".firma"));
-    CHECK(fs::is_symlink(*v / "motore" / "palette" / "giorno.pal"));
+    CHECK(collegato(*v / "motore" / "palette" / "giorno.pal"));
     CHECK(fs::exists(pac / "motore" / "font" / "fosforo688_5x7.fnt"));
     CHECK(fs::exists(imp / "motore" / "palette" / "giorno.pal"));
 }

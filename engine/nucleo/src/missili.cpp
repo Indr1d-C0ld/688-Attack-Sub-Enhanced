@@ -860,7 +860,10 @@ EsitoTlam esito_tlam(const DatiMissile& m, const MissioneTlam& t, const StatoTla
         // perso: sul mare se non vola, oltre il landfall in inerziale se non aggancia la prima mappa
         const double r = rilevamento(t.plp, t.landfall);
         if (!vola) e.caduta = avanti(t.plp, r, distanza(t.plp, t.landfall) * rng.uniforme());
-        else e.caduta = avanti(avanti(t.landfall, r, t.tratta_terra_m * rng.uniforme()), r + 90.0, (rng.uniforme() - 0.5) * 4.0 * t.mezza_mappa_m);
+        else {
+            const double laterale = rng.uniforme();   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+            e.caduta = avanti(avanti(t.landfall, r, t.tratta_terra_m * rng.uniforme()), r + 90.0, (laterale - 0.5) * 4.0 * t.mezza_mappa_m);
+        }
     }
     return e;
 }

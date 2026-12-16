@@ -104,6 +104,49 @@ def ricetta_messaggi_en(radice, img):
     return '\n'.join(out) + '\n'
 
 
+def ricetta_classico_en(radice):
+    """lingua/en/classico.tsv (l'interfaccia del Classico coi testi dei .CLS del 1989, tools/lingua/classico_en.py):
+    per ogni voce l'italiano e i pezzi dell'inglese nei .CLS di DISK1/DISK2.MLB (FILE.CLS:inizio:lunghezza, separati da
+    virgole). L'importatore unisce i pezzi con uno spazio, toglie il markup @TESTO:TASTO@, comprime gli spazi e controlla
+    l'impronta. Senza questa ricetta il pacchetto base mostrava il Classico inglese con le scritte della traduzione
+    (BACK ... MAX invece di REV ... FLANK), 15/12/2026."""
+    sys.path.insert(0, os.path.join(radice, 'tools', 'lingua'))
+    import classico_en as C
+    cls = {os.path.basename(f): open(f, 'rb').read() for f in glob.glob(f'{radice}/extracted/raw/DISK*/*.CLS')}
+    d = json.load(open(f'{radice}/docs/traduzione/verifica_spazi.json', encoding='utf-8'))
+    fonti = {}   # inglese pulito -> [(file, [testi grezzi])]
+    for t in d['testi']:
+        fonti.setdefault(C.pulito(t['en']), []).append((t['file'], [t['en']]))
+    for p in d['paragrafi']:
+        righe = p['en'].split(' / ')
+        fonti.setdefault(C.pulito(' '.join(righe)), []).append((p['file'], righe))
+    attuale = open(f'{radice}/data/motore/lingua/en/classico.tsv', encoding='utf-8').read()
+    assert attuale == C.produci(), 'classico.tsv non aggiornato: tools/lingua/classico_en.py'
+    out = ['# Ricetta di lingua/en/classico.tsv (tools/importatore/prepara_ricette.py: non modificare a mano).',
+           '# riga TAB testo da scrivere com\'e\' | voce TAB italiano TAB pezzi dell\'inglese nei .CLS TAB SHA-1[:10] dell\'inglese']
+    for riga in attuale.split('\n')[:-1]:
+        if riga.startswith('#'):
+            assert '\t' not in riga
+            out.append(f'riga\t{riga}\t\t')
+            continue
+        it, en, _ = riga.split('\t')
+        pezzi = None
+        for f, grezzi in fonti.get(en, []):
+            b, pz = cls[f], []
+            for g in grezzi:
+                i = b.find(g.encode('ascii'))
+                if i < 0:
+                    break
+                pz.append(f'{f}:{i}:{len(g)}')
+            else:
+                pezzi = pz
+                break
+        assert pezzi, f'classico.tsv: {en!r} non si trova nei .CLS'
+        assert C.codifica(en) == en
+        out.append(f'voce\t{it}\t{",".join(pezzi)}\t{impronta(en.encode("ascii"))}')
+    return '\n'.join(out) + '\n'
+
+
 # le versioni del gioco provate (docs/30_importatore_originale.md §2): id, nome, cartella in original-game
 VERSIONI = [('dos-1989-06-12', 'DOS 1989, GAME.EXE del 12/06/1989', 'original-game/688 attack sub')]
 NECESSARI = ['GAME.EXE', 'CALLS.EXE', 'TITLE.PAK', 'TITLE.PAL', 'DISK1.MLB', 'DISK2.MLB']
@@ -201,10 +244,9 @@ if __name__ == '__main__':
     assert len(file) == 43, len(file)
     # i 23 file scritti dal progetto (obiettivi e piano della sandbox) vanno nel pacchetto base (D2 del 18/11/2026):
     # l'importatore rifa' gli altri 41
-    # e classico.tsv (l'interfaccia dei .CLS del 1989 in inglese) non la rifa': il pacchetto base ne fa a meno
-    file = [f for f in file if not f.startswith('data/missioni/obiettivi/') and f != 'data/motore/sandbox_originali.toml'
-            and f != 'data/motore/lingua/en/classico.tsv']
-    assert len(file) == 42, len(file)
+    # e, dal 15/12/2026, anche classico.tsv (l'interfaccia dei .CLS del 1989 in inglese): sono 43
+    file = [f for f in file if not f.startswith('data/missioni/obiettivi/') and f != 'data/motore/sandbox_originali.toml']
+    assert len(file) == 43, len(file)
     img = immagine_exe(radice)
     open(f'{uscita}/attesi.toml', 'w').write(attesi(radice, file))
     open(f'{uscita}/versioni.toml', 'w').write(versioni(radice))
@@ -212,4 +254,6 @@ if __name__ == '__main__':
     open(f'{uscita}/scene_traduzioni.tsv', 'w').write(traduzioni_scene(radice))
     open(f'{uscita}/messaggi_bordo.ricetta.tsv', 'w').write(ricetta_messaggi(radice, img))
     open(f'{uscita}/messaggi_bordo_en.ricetta.tsv', 'w').write(ricetta_messaggi_en(radice, img))
-    print(f'{uscita}: attesi.toml ({len(file)} file), messaggi_bordo.ricetta.tsv, messaggi_bordo_en.ricetta.tsv')
+    open(f'{uscita}/classico_en.ricetta.tsv', 'w', encoding='utf-8').write(ricetta_classico_en(radice))
+    print(f'{uscita}: attesi.toml ({len(file)} file), messaggi_bordo.ricetta.tsv, messaggi_bordo_en.ricetta.tsv, '
+          'classico_en.ricetta.tsv')

@@ -9,6 +9,7 @@
 #include <thread>
 
 #include "nucleo/lingua.hpp"
+#include "nucleo/sistema.hpp"
 #include "nucleo/traccia_replay.hpp"
 #include "replay_affiancati.hpp"
 #include "schermata_confronto.hpp"
@@ -16,12 +17,6 @@
 namespace m688 {
 
 namespace {
-
-std::string virgolette(const std::string& s) {
-    std::string o = "'";
-    for (const char c : s) o += c == '\'' ? std::string("'\\''") : std::string(1, c);
-    return o + "'";
-}
 
 int tracce_in(const std::filesystem::path& d) {
     std::error_code ec;
@@ -43,20 +38,20 @@ std::optional<std::filesystem::path> gioca_esperimento(AnelloFinestra& w, Tela& 
         titolo = t["esperimento"]["titolo"].value_or(titolo);
         semi = static_cast<int>(t["esperimento"]["semi"].value_or(20));
     } catch (const std::exception& e) {
-        std::fprintf(stderr, "esperimento: %s: %s\n", m688v.c_str(), e.what());
+        std::fprintf(stderr, "esperimento: %s: %s\n", m688v.string().c_str(), e.what());
         return std::nullopt;
     }
     std::error_code ec;
     std::filesystem::create_directories(uscita, ec);
     const int lavori = std::clamp(static_cast<int>(std::thread::hardware_concurrency()) - 1, 1, 4);
-    const auto strumento = motore.parent_path() / "serie_ab";
-    const std::string cmd = virgolette(strumento.string()) + " --esperimento " + virgolette(std::filesystem::absolute(m688v).string()) +
-                            " --lavori " + std::to_string(lavori) + " --motore " + virgolette(motore.string()) + " --serie " +
-                            virgolette((motore.parent_path() / "serie_sandbox").string()) + " --uscita " + virgolette(uscita.string()) + " > " +
-                            virgolette((uscita / "serie_ab.txt").string()) + " 2>&1";
+    const auto strumento = motore.parent_path() / (std::string("serie_ab") + ESTENSIONE_ESEGUIBILE);   // nucleo/sistema.hpp
+    const std::vector<std::string> cmd{strumento.string(), "--esperimento", std::filesystem::absolute(m688v).string(), "--lavori", std::to_string(lavori),
+                                       "--motore", motore.string(), "--serie",
+                                       (motore.parent_path() / (std::string("serie_sandbox") + ESTENSIONE_ESEGUIBILE)).string(), "--uscita", uscita.string()};
     std::atomic<bool> fatto{false};
     std::thread filo([&] {
-        if (std::system(cmd.c_str()) != 0) std::fprintf(stderr, "esperimento: serie_ab non e' riuscito del tutto (%s)\n", (uscita / "serie_ab.txt").c_str());
+        if (esegui(cmd, uscita / "serie_ab.txt") != 0)
+            std::fprintf(stderr, "esperimento: serie_ab non e' riuscito del tutto (%s)\n", (uscita / "serie_ab.txt").string().c_str());
         fatto = true;
     });
     while (!fatto) {   // la finestra resta viva; l'esperimento non si interrompe

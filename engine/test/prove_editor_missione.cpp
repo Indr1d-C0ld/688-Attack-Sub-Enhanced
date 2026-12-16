@@ -154,6 +154,8 @@ TEST_CASE("editor: missione nuova, unita' col mouse, testi, salvataggio e rilett
     esc.esc = true;
     CHECK(r.comandi(esc, 0.05) == SchermataEditor::Uscita::nessuna);
     CHECK(r.comandi(esc, 0.05) == SchermataEditor::Uscita::menu);
+    in.close();   // su Windows un file aperto non si cancella (docs/32_windows.md)
+    pin.close();
     fs::remove_all(cartella);
 }
 

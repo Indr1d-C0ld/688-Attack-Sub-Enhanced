@@ -336,7 +336,8 @@ private:
     Vec2 trova(Vec2 c, double raggio, double minima, double massima = std::numeric_limits<double>::infinity()) {
         for (int giro = 0; giro < 3; ++giro, raggio *= 2.0)
             for (int i = 0; i < 300; ++i) {
-                const Vec2 q = polare(c, r_.uniforme(0.0, 360.0), raggio * std::sqrt(r_.uniforme()));
+                const double u = r_.uniforme();   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+                const Vec2 q = polare(c, r_.uniforme(0.0, 360.0), raggio * std::sqrt(u));
                 if (acqua(q, minima, massima)) return q;
             }
         std::optional<Vec2> meglio;
@@ -564,7 +565,8 @@ void Generatore::partenza(Vec2 zona, double distanza_m) {
     const double minima = baltico_ ? 25.0 : 80.0;
     Vec2 pos = zona;
     for (int i = 0; i < 40; ++i) {
-        const Vec2 q = polare(zona, r_.uniforme(0.0, 360.0), distanza_m * r_.uniforme(0.85, 1.15));
+        const double k = r_.uniforme(0.85, 1.15);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+        const Vec2 q = polare(zona, r_.uniforme(0.0, 360.0), distanza_m * k);
         pos = q;
         if (acqua(q, minima) && libero(q, zona, baltico_ ? 15.0 : 40.0)) break;
     }
@@ -644,15 +646,16 @@ void Generatore::caccia() {
     durata_ = (4.5 - 0.3 * p_.difficolta) * 3600.0;
     partenza(zona_, (8.0 + 3.0 * p_.difficolta) * MIGLIO);
     bersaglio_classe_ = classe_di(ostile_, "sottomarini");
-    const int b = aggiungi(bersaglio_classe_, "sottomarini", PARTI[ostile_], trova(zona_, 5000.0, sub_minima()), 0.0,
-                           r_.uniforme(4.0, 8.0));
+    const double velocita_b = r_.uniforme(4.0, 8.0);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+    const int b = aggiungi(bersaglio_classe_, "sottomarini", PARTI[ostile_], trova(zona_, 5000.0, sub_minima()), 0.0, velocita_b);
     rotta(b, giro(zona_, r_.uniforme(8000.0, 12000.0), sub_minima()), true, false);
     forze_briefing_ = {b};
     for (int i = 0; i < p_.forze - 1; ++i) {
         const std::string c = classe_di(ostile_, "scorte");
         if (c.empty()) break;
         const double minima = minima_classe(c, "nave");
-        const int id = aggiungi(c, "scorte", PARTI[ostile_], trova(zona_, 20000.0, minima), 0.0, r_.uniforme(8.0, 12.0));
+        const double velocita = r_.uniforme(8.0, 12.0);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+        const int id = aggiungi(c, "scorte", PARTI[ostile_], trova(zona_, 20000.0, minima), 0.0, velocita);
         rotta(id, giro(zona_, r_.uniforme(10000.0, 18000.0), minima), true, false);
         forze_briefing_.push_back(id);
     }
@@ -791,7 +794,8 @@ void Generatore::scorta() {
     for (int i = 0; i < p_.forze + (p_.difficolta >= 4 ? 1 : 0); ++i) {
         const std::string c = classe_di(ostile_, "sottomarini");
         if (c.empty()) break;
-        const Vec2 q = polare(polare(e, rotta_g, l_rotta * r_.uniforme(0.3, 0.75)), rotta_g + 90.0, r_.uniforme(-8000.0, 8000.0));
+        const double laterale = r_.uniforme(-8000.0, 8000.0);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+        const Vec2 q = polare(polare(e, rotta_g, l_rotta * r_.uniforme(0.3, 0.75)), rotta_g + 90.0, laterale);
         const Vec2 pos = trova(q, 5000.0, sub_minima());
         const int id = aggiungi(c, "sottomarini", PARTI[ostile_], pos, 0.0, r_.uniforme(3.0, 6.0));
         rotta(id, giro(pos, r_.uniforme(3000.0, 6000.0), sub_minima()), true, false);
@@ -849,7 +853,8 @@ void Generatore::minamento() {
     std::optional<Vec2> punto;
     for (const auto& m : mine) {
         for (int i = 0; i < 400 && !punto; ++i) {
-            const Vec2 q = polare(c, r_.uniforme(0.0, 360.0), 20000.0 * std::sqrt(r_.uniforme()));
+            const double u = r_.uniforme();   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+            const Vec2 q = polare(c, r_.uniforme(0.0, 360.0), 20000.0 * std::sqrt(u));
             if (acqua(q, m.minima, m.massima) && acqua(polare(q, 0.0, 1500.0), m.minima, m.massima) &&
                 acqua(polare(q, 180.0, 1500.0), m.minima, m.massima))
                 punto = q;
@@ -884,7 +889,8 @@ void Generatore::inserimento() {
     // lo sbarco: acqua da 15 a 40 m, il piu' vicino possibile alla costa
     std::optional<Vec2> sbarco;
     for (int i = 0; i < 600; ++i) {
-        const Vec2 q = polare(costa, r_.uniforme(0.0, 360.0), 12000.0 * std::sqrt(r_.uniforme()));
+        const double u = r_.uniforme();   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+        const Vec2 q = polare(costa, r_.uniforme(0.0, 360.0), 12000.0 * std::sqrt(u));
         if (acqua(q, 15.0, 40.0) && (!sbarco || distanza(q, costa) < distanza(*sbarco, costa))) sbarco = q;
     }
     zona_ = sbarco ? *sbarco : trova(costa, 12000.0, 15.0, 40.0);

@@ -125,6 +125,10 @@ Classificazione classifica_righe(const std::vector<RigaOsservata>& righe, std::o
         const auto voce = unica ? voce_libreria(c, k.classe) : std::nullopt;
         const bool demon_sub = pale && (*pale >= PALE_SOTTOMARINO || (voce && voce->pale > 0 && voce->pale == *pale));
         k.confidenza = sub == 0 ? Confidenza::nonsub : sub < mostrate || !demon_sub ? Confidenza::possub : Confidenza::probsub;
+        // la classe nominata e' un sottomarino e il DEMON ne conta le pale (o sette e piu'): e' la conferma che il PROBSUB
+        // chiede, anche se la seconda voce retta e' una nave (15/12/2026: col Charlie II la seconda e' la Slava, e la regola
+        // delle prime due dava POSSUB; la prova lo nascondeva leggendo un optional gia' distrutto)
+        if (unica && k.sottomarino && demon_sub) k.confidenza = Confidenza::probsub;
     }
     // le ipotesi: prima le voci rette nel loro ordine, poi le altre; le prime tre
     std::vector<ConfrontoRapporti> ordinate;

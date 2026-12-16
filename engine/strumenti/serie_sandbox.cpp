@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "nucleo/statistiche_sandbox.hpp"
+#include "nucleo/sistema.hpp"
 #include "nucleo/traccia_replay.hpp"
 #include "serie_dati.hpp"
 
@@ -33,12 +34,6 @@ using namespace m688;
 namespace fs = std::filesystem;
 
 namespace {
-
-std::string virgolette(const std::string& s) {   // un argomento per la shell, tra apici
-    std::string o = "'";
-    for (const char c : s) o += c == '\'' ? std::string("'\\''") : std::string(1, c);
-    return o + "'";
-}
 
 void uso() {
     std::fprintf(stderr, "uso: serie_sandbox --semi N [--da S] [--lavori J] [--uscita CARTELLA] [--secondi T] [--motore PERCORSO]\n"
@@ -48,6 +43,7 @@ void uso() {
 }  // namespace
 
 int main(int argc, char** argv) {
+    m688::prepara_console();   // Windows: a capo "\n" come su Linux (nucleo/sistema.hpp); Linux: niente
     int semi = 0, lavori = std::max(1u, std::thread::hardware_concurrency() > 1 ? std::thread::hardware_concurrency() - 1 : 1u);
     std::uint64_t da = 1;
     double secondi = 4.0 * 3600.0;
@@ -84,7 +80,7 @@ int main(int argc, char** argv) {
         uso();
         return 2;
     }
-    if (motore.empty()) motore = fs::path(argv[0]).parent_path() / "melchior688";   // accanto allo strumento, nella build
+    if (motore.empty()) motore = fs::path(argv[0]).parent_path() / (std::string("melchior688") + ESTENSIONE_ESEGUIBILE);   // accanto allo strumento, nella build
     fs::create_directories(uscita);
 
     // le partite, J alla volta: melchior688 --sandbox senza finestra, la traccia e l'uscita di ognuna nella cartella
@@ -94,14 +90,13 @@ int main(int argc, char** argv) {
         for (int k; (k = prossima++) < semi;) {
             const std::uint64_t seme = da + static_cast<std::uint64_t>(k);
             const fs::path traccia = uscita / ("partita_" + std::to_string(seme) + ".m688tr");
-            std::string cmd = virgolette(motore.string()) + " --sandbox";
-            if (!codice.empty()) cmd += " --codice " + virgolette(codice);
-            for (const auto& x : altri) cmd += " " + virgolette(x);
-            cmd += " --seme " + std::to_string(seme) + " --secondi " + std::to_string(secondi) + " --salva-traccia " + virgolette(traccia.string()) +
-                   " --istantanea " + virgolette((uscita / ("partita_" + std::to_string(seme) + ".bmp")).string()) + " > " +
-                   virgolette((uscita / ("partita_" + std::to_string(seme) + ".txt")).string()) + " 2>&1";
+            std::vector<std::string> cmd{motore.string(), "--sandbox"};   // nucleo/sistema.hpp: esegui
+            if (!codice.empty()) cmd.insert(cmd.end(), {"--codice", codice});
+            for (const auto& x : altri) cmd.push_back(x);
+            cmd.insert(cmd.end(), {"--seme", std::to_string(seme), "--secondi", std::to_string(secondi), "--salva-traccia", traccia.string(),
+                                   "--istantanea", (uscita / ("partita_" + std::to_string(seme) + ".bmp")).string()});
             const auto t0 = std::chrono::steady_clock::now();
-            const int r = std::system(cmd.c_str());
+            const int r = esegui(cmd, uscita / ("partita_" + std::to_string(seme) + ".txt"));
             const double s = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
             std::error_code ec;
             fs::remove(uscita / ("partita_" + std::to_string(seme) + ".bmp"), ec);   // l'istantanea serve solo a girare senza finestra
@@ -111,7 +106,7 @@ int main(int argc, char** argv) {
             std::fflush(stdout);
         }
     };
-    std::printf("serie: %d semi da %llu, %d alla volta, in %s\n", semi, static_cast<unsigned long long>(da), lavori, uscita.c_str());
+    std::printf("serie: %d semi da %llu, %d alla volta, in %s\n", semi, static_cast<unsigned long long>(da), lavori, uscita.string().c_str());
     std::vector<std::thread> fili;
     for (int j = 0; j < std::min(lavori, semi); ++j) fili.emplace_back(gioca);
     for (auto& f : fili) f.join();
@@ -167,7 +162,7 @@ int main(int argc, char** argv) {
         d.data = b;
     }
     scrivi_serie(uscita / "serie.toml", d);
-    std::printf("riassunto: %s (%d partite, %zu esiti diversi)\n", (uscita / "serie.toml").c_str(), d.semi, d.riassunto.esiti.size());
+    std::printf("riassunto: %s (%d partite, %zu esiti diversi)\n", (uscita / "serie.toml").string().c_str(), d.semi, d.riassunto.esiti.size());
     for (const auto& [codice_esito, e] : d.riassunto.esiti)
         std::printf("  esito %d %s: %d\n", codice_esito, e.testo.c_str(), e.volte);
     return mancanti ? 1 : 0;

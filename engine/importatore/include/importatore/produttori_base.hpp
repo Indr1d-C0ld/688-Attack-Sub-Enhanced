@@ -15,5 +15,6 @@ Prodotti produci_main(const CopiaOriginale& c, const Ricette& r);      // immagi
 Prodotti produci_font(const CopiaOriginale& c, const Ricette& r);      // font/originale.fnt
 Prodotti produci_campioni(const CopiaOriginale& c, const Ricette& r);  // suoni_classici/*.t
 Prodotti produci_messaggi(const CopiaOriginale& c, const Ricette& r);  // testi/messaggi_bordo.tsv
+Prodotti produci_classico_en(const CopiaOriginale& c, const Ricette& r);  // lingua/en/classico.tsv (dai .CLS)
 
 }  // namespace m688::importatore

@@ -137,6 +137,11 @@ byte = 768
 sha256 = "61fa299215d4d560dd25ce531896709badbebb219235fe3a0cc46f4ba022e01d"
 
 [[file]]
+percorso = "motore/lingua/en/classico.tsv"
+byte = 13322
+sha256 = "96b486cc0abab1ee281dbb279362d68424c399fe5fd2a491e3e71023976c7335"
+
+[[file]]
 percorso = "motore/missioni_rapide/kit_urss.lua"
 byte = 8847
 sha256 = "34697797a837f33476a27524ae77eb4bf7fe1bcb4db7e144d7dc9b1aad69886f"

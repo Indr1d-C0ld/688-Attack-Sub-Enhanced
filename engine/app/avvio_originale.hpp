@@ -82,7 +82,7 @@ inline int importa_da_riga_di_comando(const std::string& dati, const std::string
             if (v.esito != imp::Esito::installato && v.esito != imp::Esito::gia_presente)
                 std::printf("%s\t%s\t%s\n", imp::nome_esito(v.esito), v.percorso.c_str(), v.nota.c_str());
         std::printf("versione %s; pronti %d su %zu in %s\n", rap.versione.empty() ? "sconosciuta" : rap.versione.c_str(),
-                    rap.quanti(imp::Esito::installato) + rap.quanti(imp::Esito::gia_presente), rap.voci.size(), dest.c_str());
+                    rap.quanti(imp::Esito::installato) + rap.quanti(imp::Esito::gia_presente), rap.voci.size(), dest.string().c_str());
         return imp::stato_originale(fs::path(dati).parent_path(), dest).giocabile() ? 0 : 1;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "importazione fallita: %s\n", e.what());

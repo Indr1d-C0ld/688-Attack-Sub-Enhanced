@@ -576,26 +576,32 @@ void Effetti::esplosione_subacquea(Vec2 pos, double profondita, double W, double
         switch (f.regime) {
             case RegimeSubacqueo::sfiato: {   // colonna cava (Milligan e Young) con la corona di gas
                 const double Dc = 3.71 * std::cbrt(W) * std::pow(std::max(d / std::cbrt(W), 0.08), 0.166);
-                pennacchio(pos.x, pos.y, H, 0.5 * Dc, R, caso_.uniforme(0, radianti(6)), caso_.uniforme(0, 2 * PI), n, true, true);
+                const double az = caso_.uniforme(0, 2 * PI);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+                pennacchio(pos.x, pos.y, H, 0.5 * Dc, R, caso_.uniforme(0, radianti(6)), az, n, true, true);
                 break;
             }
-            case RegimeSubacqueo::getto:      // getto sottile e alto con la gonna di spruzzi
-                pennacchio(pos.x, pos.y, H, 0.1 * R, 0.35 * R, caso_.uniforme(0, radianti(5)), caso_.uniforme(0, 2 * PI), n * 2 / 3, false, false);
+            case RegimeSubacqueo::getto: {    // getto sottile e alto con la gonna di spruzzi
+                const double az = caso_.uniforme(0, 2 * PI);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+                pennacchio(pos.x, pos.y, H, 0.1 * R, 0.35 * R, caso_.uniforme(0, radianti(5)), az, n * 2 / 3, false, false);
                 pennacchio(pos.x, pos.y, 0.35 * H, 0.4 * R, R, 0, 0, n / 2, false, false);
                 break;
+            }
             case RegimeSubacqueo::pennacchi: {   // da 2 a 5 getti che bucano la cupola, inclinati fino a 15 gradi
                 const int k = 2 + static_cast<int>(caso_.uniforme() * 4);
                 for (int j = 0; j < k; ++j) {
                     const double a = caso_.uniforme(0, 2 * PI), off = 0.3 * R * caso_.uniforme();
                     const double hk = j == 0 ? H : H * caso_.uniforme(0.65, 1.0);
+                    const double inclinazione = caso_.uniforme(0, radianti(15));   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
                     pennacchio(pos.x + off * std::cos(a), pos.y + off * std::sin(a), hk, 0.15 * R, R * caso_.uniforme(0.35, 0.6),
-                               caso_.uniforme(0, radianti(15)), a, n / k + 20, false, false);
+                               inclinazione, a, n / k + 20, false, false);
                 }
                 break;
             }
-            default:   // cupola bassa o profonda: un solo pennacchio largo e basso
-                pennacchio(pos.x, pos.y, H, 0.4 * R, R, caso_.uniforme(0, radianti(5)), caso_.uniforme(0, 2 * PI), n / 2, false, false);
+            default: {   // cupola bassa o profonda: un solo pennacchio largo e basso
+                const double az = caso_.uniforme(0, 2 * PI);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+                pennacchio(pos.x, pos.y, H, 0.4 * R, R, caso_.uniforme(0, radianti(5)), az, n / 2, false, false);
                 break;
+            }
         }
         if (f.R_base > 0)   // base surge: anello basso di nebbia che si allarga
             for (int i = 0; i < 50; ++i) {

@@ -12,8 +12,11 @@ https://www.youtube.com/watch?v=CFubJLEGWzI
 > original only suggested: sonar and acoustics (waterfalls, LOFAR, DEMON, towed arrays), weather and sea state, real
 > bathymetry for seven theatres, real periscopes, a radio room, damage and flooding, and an AI that sees and does what
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
-> and an in-game museum and encyclopedia. Linux x86-64 for now. The latest preview package (`v0.4.0-anteprima`) is
-> self-contained: binaries, data, FM and MT-32 music, and a four-volume PDF manual.
+> and an in-game museum and encyclopedia. It runs on **Linux x86-64 and on Windows 10/11 (64-bit)**: the Windows build
+> plays exactly the same games as the Linux one, number for number, so seeds, mission codes and replays carry over.
+> The preview packages are self-contained: binaries, data, FM and MT-32 music and a four-volume PDF manual; unpack and
+> play, no installation. The distributable package carries no Electronic Arts files: on first start it imports fonts,
+> palettes, missions and music from your own copy of the 1989 DOS game.
 > **The game is fully playable in English or Italian**: press `L` in the menu (*Lingua / Language*) or start it with
 > `--lingua en`. Everything is translated: interface, stations, crew reports, missions, briefings, career, museum and
 > encyclopedia; the Classic mode in English uses the original 1989 texts. The four-volume manual comes in English too
@@ -80,7 +83,8 @@ Il modo si cambia quando si vuole dal menu delle missioni, col tasto `O`, e la s
 ## Schermate
 
 Le schermate sono state prese dal pacchetto di anteprima, sotto X, a 640×480: è la risoluzione del gioco, che in
-finestra si ingrandisce a multipli interi.
+finestra si ingrandisce a multipli interi. Le ultime due vengono da `melchior688.exe` del pacchetto Windows, girato
+sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è identico.
 
 | | |
 |---|---|
@@ -98,6 +102,28 @@ finestra si ingrandisce a multipli interi.
 | La centrale del 688 nell'Enhanced, disegnata con PixelLab; di notte prende la luce rossa. | L'albo dei comandanti: i ritratti PixelLab, con gradi e decorazioni disegnati dal gioco. |
 | ![The Enhanced sonar in English](docs/immagini_readme/13_sonar_inglese.png) | ![The briefing room in English](docs/immagini_readme/14_briefing_inglese.png) |
 | Il sonar Enhanced in inglese (`--lingua en`, o tasto `L` nel menu). | La sala briefing in inglese. |
+| ![Windows: la scelta della missione](docs/immagini_readme/15_windows_scelta_missione.png) | ![Windows: il sonar a Gibilterra col traffico civile](docs/immagini_readme/16_windows_sonar_gibilterra.png) |
+| La versione Windows: la scelta della missione, in inglese. | La versione Windows: il sonar a Gibilterra, coi mercantili nello stretto. |
+
+## Novità della v0.5.0
+
+- **Versione per Windows.** Windows 10 (1903 o successivo) e Windows 11, a 64 bit: uno zip da estrarre, senza
+  installazione, con `688.bat` per avviarlo. È compilata da Linux con llvm-mingw.
+- **Partite identiche fra Linux e Windows, numero per numero.** Stesso seme, stesso codice della missione rapida, stessi
+  replay. Per riuscirci il gioco porta con sé le funzioni matematiche di glibc 2.41 (`sin`, `cos`, `exp`, `log`...),
+  invece di usare quelle di Microsoft che differiscono nell'ultima cifra. Fissa anche l'ordine delle estrazioni
+  casuali, che in C++ dipende dal compilatore. I casi di regressione danno le stesse impronte sotto Wine e su Linux.
+- **Percorsi di Windows.** Il gioco scrive solo in `%APPDATA%\melchior688\` e `%LOCALAPPDATA%\melchior688\`. Accetta
+  cartelle con spazi e lettere accentate, e cerca la copia del 1989 anche in `C:\GOG Games`, `C:\Games` e sugli altri
+  dischi.
+- **Il Classico in inglese anche col pacchetto distribuibile.** L'importatore ricava ora dai `.CLS` del 1989 anche le
+  scritte inglesi dell'interfaccia del Classico (43 file in tutto): prima il pacchetto senza file EA mostrava quelle
+  della traduzione («BACK ... MAX» invece di «REV ... FLANK»).
+- **Sonarista: PROBSUB col DEMON.** Quando la classe riconosciuta è un sottomarino e il DEMON ne conta le pale, la
+  classificazione sale a PROBSUB anche se la seconda ipotesi è una nave. Una prova leggeva un dato già distrutto e
+  nascondeva il difetto; Windows l'ha fatto vedere.
+- **Correzioni nelle prove.** Due prove cancellavano una cartella con un file ancora aperto: su Windows non si può.
+- **Manuale:** il capitolo 13 ha la sezione «Linux e Windows» (§13.6), nelle due lingue.
 
 ## Novità della v0.4.0
 
@@ -128,14 +154,16 @@ finestra si ingrandisce a multipli interi.
 
 ## Scaricare l'anteprima
 
-La release [`v0.4.0-anteprima`](../../releases/tag/v0.4.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz` (260 MB) e il suo `.sha256`. Per giocare in inglese:
+### Linux
+
+La release [`v0.5.0-anteprima`](../../releases/tag/v0.5.0-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz` (261 MB) e il suo `.sha256`. Per giocare in inglese:
 tasto `L` nel menu, oppure `bin/melchior688 --lingua en`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-12-15-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -147,6 +175,27 @@ preferenze e i tasti in `~/.config/melchior688/`.
 Requisiti: glibc 2.38 o più recente e libstdc++ con `GLIBCXX_3.4.31` (GCC 13 o più recente). Vanno bene, per
 esempio, Debian 13, Ubuntu 24.04 e Fedora 39 o successive. Servono anche le librerie grafiche e audio del desktop:
 X11 o Wayland, PulseAudio o PipeWire, ALSA.
+
+### Windows
+
+- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-16-windows-x86_64-PRIVATO.zip` (288 MB),
+  controllarlo col suo `.sha256` (in PowerShell: `Get-FileHash` e confronto) ed estrarlo tutto, dove si vuole, anche in
+  una cartella con spazi o lettere accentate. Non c'è niente da installare.
+- Avviare `688.bat`, o `bin\melchior688.exe` con un doppio clic: si apre il menu. Gli eseguibili non sono firmati, quindi
+  la prima volta SmartScreen può fermarli: «Ulteriori informazioni», poi «Esegui comunque».
+- Il pacchetto privato contiene già i file ricavati dal gioco del 1989 e la musica MT-32. Il pacchetto distribuibile
+  (senza «-PRIVATO») non contiene file di Electronic Arts: al primo avvio il gioco cerca la copia DOS di
+  *688 Attack Sub* (cartella utente, `C:\GOG Games`, `C:\Games`, `C:\DOSBox`, gli altri dischi) o la fa scegliere. Ne
+  ricava font, palette, missioni e musica in `%APPDATA%\melchior688\originale\`. Da riga di comando:
+  `bin\melchior688.exe --importa "C:\Giochi\688 attack sub"`; va bene anche lo zip.
+- Lingua: tasto `L` nel menu, o `688.bat --lingua en`. Da `cmd` o PowerShell le opzioni vanno al gioco e i messaggi
+  escono nella stessa console.
+- Il gioco scrive solo in `%APPDATA%\melchior688\` (partite, carriera, replay, preferenze, tasti) e in
+  `%LOCALAPPDATA%\melchior688\` (cache), mai nella cartella del pacchetto, che può stare anche in `C:\Program Files`.
+
+Requisiti: Windows 10 versione 1903 o successiva, o Windows 11, a 64 bit, con i driver grafici aggiornati (Direct3D 11
+o OpenGL). SDL3 e il runtime C++ (`libc++.dll`, `libunwind.dll`) sono nel pacchetto. Il resto, cioè la UCRT, è già in
+Windows.
 
 ## Compilare
 
@@ -198,6 +247,29 @@ binari, librerie, dati, i quattro PDF del manuale e la musica MT-32, poi scrive 
 MT-32. `verifica_pacchetto.sh` lo estrae e lo fa girare in un namespace con la casa vuota, sotto un tracciatore dei
 file aperti, che deve restituire un elenco vuoto.
 
+### Per Windows (da Linux)
+
+La toolchain non sta nel repository (oltre 1 GB). Si scarica in `tools/windows/`:
+[llvm-mingw 20261117](https://github.com/mstorsjo/llvm-mingw/releases) (UCRT, per host Linux x86-64) e
+[SDL3 3.2.10 per MinGW](https://github.com/libsdl-org/SDL/releases) (`SDL3-devel-3.2.10-mingw.tar.gz`).
+
+```bash
+tar -xf llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz -C tools/windows
+mv tools/windows/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64 tools/windows/llvm-mingw
+mkdir -p tools/windows/sdl3 && tar -xzf SDL3-devel-3.2.10-mingw.tar.gz -C tools/windows/sdl3 --strip-components=1
+cmake -S engine -B engine/build_win_rel -G Ninja -DCMAKE_TOOLCHAIN_FILE=$PWD/tools/windows/toolchain-mingw.cmake \
+      -DCMAKE_BUILD_TYPE=Release -DM688_RILASCIO=ON
+ninja -C engine/build_win_rel melchior688 serie_sandbox serie_ab
+BASE=si tools/rilascio/pacchetto_windows.sh engine/build_win_rel/melchior688.exe
+```
+
+`pacchetto_windows.sh` è il gemello di quello Linux: stessi dati, stesso manuale, stesse licenze. In più controlla
+con `llvm-objdump` che ogni eseguibile e DLL importi solo dal pacchetto o da Windows. Le prove girano sotto Wine
+(`tools/windows/wine_688.sh`, `tools/windows/verifica_wine.sh`). I dettagli sono in
+[`docs/32_windows.md`](docs/32_windows.md): cosa cambia nel codice, perché le partite restano identiche, cosa resta da
+provare su un Windows vero. Le funzioni matematiche di glibc che la build compila sono già nel repository, in
+`engine/terzi/glibc_libm/`.
+
 ## Avviare dalla build di sviluppo
 
 ```bash
@@ -222,19 +294,20 @@ F1 apre la scheda del Museo e F11 l'elenco dei comandi. Il manuale (volume 1) li
 | `engine/strumenti/` | `serie_sandbox`, `serie_ab`, il rilievo delle missioni e altri strumenti a riga di comando. |
 | `engine/test/` | La suite doctest. |
 | `engine/importatore/` | L'importatore del gioco originale: formati MLB, LZW, EXEPACK e zip, SHA-1 e SHA-256, conversione degli scenari. Le ricette sono in `data/motore/importazione/`. |
-| `engine/terzi/` | Lua, toml++, doctest, ymfm, geodesic (PROJ). |
+| `engine/terzi/` | Lua, toml++, doctest, ymfm, geodesic (PROJ); in `glibc_libm/` le funzioni matematiche di glibc 2.41 per la build Windows (LGPL-2.1 o successiva). |
 | `data/motore/` | I dati del gioco esportati dalla pipeline: classi, sprite, modelli, teatri, carte, testi, musica, enciclopedia, crediti. |
 | `data/motore/lingua/en/` | Il catalogo dei testi inglesi: una riga «italiano, inglese, contesto» per ogni testo del gioco che non ha un campo inglese proprio. |
 | `data/missioni/` | Le 22 missioni originali in Lua, la libreria delle nuove, le prove, l'API (`API.md`). |
 | `data/teatri/`, `data/basi/`, `data/suoni/` | Batimetrie sorgenti, basi e fari, campioni sonori. |
-| `docs/` | Analisi dell'originale, progetto di ogni sottosistema (`00_ROADMAP.md` e i capitoli numerati), dossier di ricerca, sorgenti del manuale (`manuale_enhanced/`), regole della traduzione, crediti. |
+| `docs/` | Analisi dell'originale, progetto di ogni sottosistema (`00_ROADMAP.md` e i capitoli numerati, fino a `32_windows.md` per la versione Windows), dossier di ricerca, sorgenti del manuale (`manuale_enhanced/`), regole della traduzione, crediti. |
 | `tools/pipeline/` | Dai sorgenti ai dati del gioco: `esporta_motore.py`, carte d'epoca, toponimi, crediti e licenze. |
 | `tools/navi/` | Il kit delle navi: modelli 3D, sprite, compartimenti. |
 | `tools/manuale/`, `tools/pdf/` | Figure del manuale e impaginazione dei PDF (HTML con Node e markdown-it, poi `tools/pipeline/manuale_pdf.py`; caratteri Charis SIL in `tools/pdf/caratteri/`, licenza OFL). |
 | `tools/lingua/` | Il catalogo dei testi (`catalogo.py --aggiorna`, `--controlla`) e il Classico in inglese coi testi del 1989 (`classico_en.py`). |
 | `docs/traduzione_en/`, `docs/manuale_enhanced_en/` | Convenzioni e termini della traduzione inglese; il manuale inglese. |
 | `tools/regressione/` | Casi, rilievo del Classico, suite, partite sandbox, verifica completa. |
-| `tools/rilascio/` | Pacchetto, verifica nell'isola, questa copia del repository (`esporta_repo.sh`). |
+| `tools/rilascio/` | Pacchetti Linux e Windows, verifica nell'isola, questa copia del repository (`esporta_repo.sh`). |
+| `tools/windows/` | La build Windows: toolchain CMake per llvm-mingw, risorse e manifesto dell'eseguibile, prove sotto Wine. llvm-mingw, SDL3 e il prefisso di Wine non sono nel repository. |
 | `tools/mt32/` | Resa dei brani con l'MT-32 emulato (Munt, LGPL), con le ROM dell'utente. Le ROM non sono mai nel repository. |
 | `tools/re/` | Gli script dello studio dell'originale (archivi MLB, EXEPACK, VM delle missioni, testi, suoni). |
 | `tools/taratura/`, `tools/libreria/`, `tools/lua/`, `tools/ymfm/`, ... | Tarature, prove della libreria, Lua e ymfm per gli strumenti. |
@@ -260,22 +333,26 @@ che il gioco usa sono in `data/`.
 - **Verifica completa** (`tools/regressione/verifica_completa.sh`): build pulita e tutte le prove qui sopra.
 - **Verifica in inglese** (`tools/regressione/verifica_lingue.sh`, dopo la completa): casi con le stesse impronte
   dell'italiano, rilievo del Classico, scene della sandbox, prove della lingua e controllo del catalogo dei testi.
+- **Windows sotto Wine** (`tools/windows/verifica_wine.sh`): la suite e i casi con `melchior688.exe`; le impronte dei
+  casi devono essere le stesse di Linux.
 
 Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1386
 casi passati, 0 falliti e 20 saltati, 72 scene sandbox tutte con uscita 0. In inglese: stesse impronte dei casi,
 rilievo 0 su 110, 72 scene con uscita 0, catalogo di 3644 testi senza voci mancanti. Il pacchetto estratto è stato verificato
-nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto.
+nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto. Sotto Wine, con `melchior688.exe`: casi con le stesse
+impronte di Linux in italiano e in inglese, rilievo 0 su 110, le stesse missioni rapide allo stesso codice e tracce di
+replay identiche byte per byte a quelle Linux.
 
 ## Manuale
 
 Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 
-1. **Uso**: menu, stazioni, comandi, missioni, carriera (125 pagine).
+1. **Uso**: menu, stazioni, comandi, missioni, carriera, installazione su Linux e Windows (126 pagine).
 2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (432 pagine).
 3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
 4. **Tattiche** (53 pagine).
 
-In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (125 pagine), *Reference* (440), *History* (299),
+In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (126 pagine), *Reference* (440), *History* (299),
 *Tactics* (53).
 
 I sorgenti sono in `docs/manuale_enhanced/` e, in inglese, in `docs/manuale_enhanced_en/`; i PDF li impagina
@@ -287,13 +364,16 @@ I sorgenti sono in `docs/manuale_enhanced/` e, in inglese, in `docs/manuale_enha
   ogni opera di terzi ci sono autore, licenza, fonte e cosa è stato cambiato. I sorgenti sono
   `data/motore/crediti.toml` e [`docs/CREDITI.md`](docs/CREDITI.md).
 - [`LICENZE/`](LICENZE/): i testi delle licenze del codice di terzi (Lua, toml++, ymfm, SDL3, sndio) e dei caratteri
-  del manuale (Charis, Liberation, JetBrains Mono, DejaVu).
+  del manuale (Charis, Liberation, JetBrains Mono, DejaVu). Per la versione Windows ci sono in più: le funzioni
+  matematiche di glibc 2.41 (LGPL-2.1 o successiva, `engine/terzi/glibc_libm/COPYING.LIB`), LLVM libc++ e libunwind
+  (Apache-2.0 con le eccezioni LLVM) e il runtime di mingw-w64.
 - [`LICENZE/PROPRIETARI.txt`](LICENZE/PROPRIETARI.txt): i file ricavati dal gioco originale di Electronic Arts (1989).
   Sono per uso personale e non vanno ridistribuiti.
 - Suoni e immagini di terzi sono ammessi solo con licenze CC0, pubblico dominio, CC BY o CC BY-SA (questi ultimi come
   file separati), mai NC.
 - Le batimetrie vengono da EMODnet Bathymetry ed ETOPO, i toponimi da Natural Earth (pubblico dominio), il clima da ERA5 (Copernicus).
-- Il codice del progetto per ora non ha una licenza pubblica: il repository è privato.
+- Il codice del progetto è sotto licenza [GPL-3.0](LICENSE). La licenza non copre i file ricavati dal gioco originale
+  (`LICENZE/PROPRIETARI.txt`), né le opere di terzi, che restano sotto le loro licenze.
 
 *688 Attack Sub* è un marchio dei rispettivi proprietari. Questo è un progetto di appassionati, senza scopo di lucro,
 non affiliato a Electronic Arts.

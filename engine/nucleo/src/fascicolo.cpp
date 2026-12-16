@@ -1,4 +1,5 @@
 #include "nucleo/fascicolo.hpp"
+#include "nucleo/sistema.hpp"
 
 #include <algorithm>
 #include <cstdlib>
@@ -82,11 +83,7 @@ bool Fascicolo::ha_qualifica(const std::string& q) const {
     return std::any_of(qualifiche.begin(), qualifiche.end(), [&](const Qualifica& x) { return x.id == q; });
 }
 
-std::filesystem::path cartella_fascicoli() {
-    if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return std::filesystem::path(x) / "melchior688" / "fascicoli";
-    const char* casa = std::getenv("HOME");
-    return std::filesystem::path(casa ? casa : ".") / ".local" / "share" / "melchior688" / "fascicoli";
-}
+std::filesystem::path cartella_fascicoli() { return cartella_dati_utente() / "fascicoli"; }   // nucleo/sistema.hpp
 
 std::filesystem::path percorso_fascicolo(const std::string& id) { return cartella_fascicoli() / (id + ".toml"); }
 

@@ -188,6 +188,82 @@ Byte messaggi_bordo_en(const Byte& img, const std::filesystem::path& ricetta) {
     return da_testo(out);
 }
 
+// lingua/en/classico.tsv: l'interfaccia del Classico coi testi dei .CLS del 1989 (tools/lingua/classico_en.py). La
+// ricetta (tools/importatore/prepara_ricette.py, ricetta_classico_en) da' per ogni voce i pezzi dell'inglese nei .CLS;
+// qui si uniscono con uno spazio e si puliscono come fa classico_en.py (pulito): via il markup @TESTO:TASTO@, spazi
+// compressi. Aggiunto il 15/12/2026: prima il pacchetto base mostrava il Classico inglese con la traduzione.
+std::string senza_markup(const std::string& s) {   // re.sub(r'@([^@:]*)(?::[^@]*)?@', r'\1', s)
+    std::string out;
+    std::size_t i = 0;
+    while (i < s.size()) {
+        if (s[i] == '@') {
+            std::size_t k = i + 1;
+            while (k < s.size() && s[k] != '@' && s[k] != ':') ++k;
+            std::size_t fine = std::string::npos;
+            if (k < s.size() && s[k] == '@') fine = k;
+            else if (k < s.size()) fine = s.find('@', k + 1);
+            if (fine != std::string::npos) {
+                out += s.substr(i + 1, k - i - 1);
+                i = fine + 1;
+                continue;
+            }
+        }
+        out += s[i++];
+    }
+    return out;
+}
+
+std::string spazi_compressi(const std::string& s) {   // re.sub(r'\s+', ' ', s).strip()
+    std::string out;
+    bool spazio = false;
+    for (char ch : s) {
+        if (std::isspace(static_cast<unsigned char>(ch))) { spazio = true; continue; }
+        if (spazio && !out.empty()) out += ' ';
+        spazio = false;
+        out += ch;
+    }
+    return out;
+}
+
+Byte classico_en(const std::map<std::string, Byte>& cls, const std::filesystem::path& ricetta) {
+    std::ifstream f(ricetta);
+    if (!f) throw std::runtime_error("manca la ricetta " + ricetta.string());
+    std::string riga, out;
+    int voci = 0;
+    while (std::getline(f, riga)) {
+        if (riga.empty() || riga[0] == '#') continue;
+        const auto c = campi(riga);
+        if (c.size() != 4) throw std::runtime_error("ricetta del Classico inglese: riga di " + std::to_string(c.size()) + " campi");
+        if (c[0] == "riga") {
+            out += c[1] + "\n";
+            continue;
+        }
+        if (c[0] != "voce") throw std::runtime_error("ricetta del Classico inglese: tipo di riga sconosciuto " + c[0]);
+        std::string en;
+        std::size_t a = 0;
+        for (;;) {   // FILE.CLS:inizio:lunghezza, separati da virgole
+            const auto v = c[2].find(',', a);
+            const std::string pezzo = c[2].substr(a, v == std::string::npos ? std::string::npos : v - a);
+            const auto d1 = pezzo.find(':'), d2 = pezzo.rfind(':');
+            if (d1 == std::string::npos || d1 == d2) throw std::runtime_error("ricetta del Classico inglese: pezzo " + pezzo);
+            const auto it = cls.find(pezzo.substr(0, d1));
+            if (it == cls.end()) throw std::runtime_error("manca " + pezzo.substr(0, d1) + " in DISK1.MLB e DISK2.MLB");
+            const std::size_t ini = std::stoul(pezzo.substr(d1 + 1, d2 - d1 - 1)), n = std::stoul(pezzo.substr(d2 + 1));
+            if (ini + n > it->second.size()) throw std::runtime_error(pezzo + ": oltre la fine del file");
+            if (!en.empty()) en += ' ';
+            en.append(reinterpret_cast<const char*>(it->second.data()) + ini, n);
+            if (v == std::string::npos) break;
+            a = v + 1;
+        }
+        en = spazi_compressi(senza_markup(en));
+        if (impronta_testo(en) != c[3]) throw std::runtime_error("Classico inglese: \"" + c[1] + "\" non torna con i .CLS");
+        out += c[1] + "\t" + en + "\tclassico\n";
+        ++voci;
+    }
+    if (voci == 0) throw std::runtime_error("ricetta del Classico inglese senza voci");
+    return da_testo(out);
+}
+
 }  // namespace
 
 Byte immagine_game_exe(const CopiaOriginale& c) { return immagine_exe(c["GAME.EXE"]); }
@@ -239,6 +315,14 @@ Prodotti produci_messaggi(const CopiaOriginale& c, const Ricette& r) {
     if (std::filesystem::exists(r.cartella / "messaggi_bordo_en.ricetta.tsv"))   // la traduzione inglese (14/12/2026)
         p["motore/testi/messaggi_bordo_en.tsv"] = messaggi_bordo_en(img, r.cartella / "messaggi_bordo_en.ricetta.tsv");
     return p;
+}
+
+Prodotti produci_classico_en(const CopiaOriginale& c, const Ricette& r) {
+    std::map<std::string, Byte> cls;
+    for (const char* disco : {"DISK1.MLB", "DISK2.MLB"})
+        for (auto& [nome, byte] : leggi_mlb(c[disco]))
+            if (nome.size() > 4 && nome.compare(nome.size() - 4, 4, ".CLS") == 0) cls.emplace(nome, std::move(byte));
+    return {{"motore/lingua/en/classico.tsv", classico_en(cls, r.cartella / "classico_en.ricetta.tsv")}};
 }
 
 }  // namespace m688::importatore

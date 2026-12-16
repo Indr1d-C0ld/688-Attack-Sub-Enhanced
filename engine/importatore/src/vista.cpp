@@ -1,13 +1,13 @@
 #include "importatore/vista.hpp"
 
 #include "importatore/importatore.hpp"
+#include "nucleo/sistema.hpp"
 
 #include <algorithm>
 #include <fstream>
 #include <iterator>
 #include <random>
 #include <sstream>
-#include <unistd.h>
 #include <set>
 #include <system_error>
 
@@ -53,6 +53,24 @@ StatoOriginale stato_originale(const fs::path& dati_pacchetto, const fs::path& i
 
 namespace {
 
+// Un elemento della vista che rimanda a `origine`. Linux: un collegamento simbolico (file o cartella). Windows
+// (docs/32_windows.md): i collegamenti simbolici vogliono i diritti d'amministratore o la modalita' sviluppatore, quindi
+// le cartelle si rifanno vere e i file sono collegamenti fisici (hard link), o copie se l'origine e' su un altro disco
+void collega(const fs::path& origine, const fs::path& destinazione) {
+#ifdef _WIN32
+    if (fs::is_directory(origine)) {
+        fs::create_directories(destinazione);
+        for (const auto& e : fs::directory_iterator(origine)) collega(e.path(), destinazione / e.path().filename());
+        return;
+    }
+    std::error_code ec;
+    fs::create_hard_link(origine, destinazione, ec);
+    if (ec) fs::copy_file(origine, destinazione, fs::copy_options::overwrite_existing);
+#else
+    fs::create_symlink(origine, destinazione);
+#endif
+}
+
 // Specchia `sorgente` in `destinazione`: le cartelle che contengono un file importato si rifanno vere, il resto e'
 // un collegamento. `importati` sono i percorsi relativi a `base` dei file da prendere da `cartella_importati`
 void specchia(const fs::path& sorgente, const fs::path& destinazione, const fs::path& rel, const std::set<std::string>& importati,
@@ -70,7 +88,7 @@ void specchia(const fs::path& sorgente, const fs::path& destinazione, const fs::
             for (const auto& i : importati)
                 if (i.size() > rs.size() && i.compare(0, rs.size(), rs) == 0 && i[rs.size()] == '/') { contiene = true; break; }
             if (contiene && e.is_directory()) specchia(e.path(), destinazione / nome, r, importati, cartella_importati);
-            else fs::create_symlink(fs::absolute(e.path()), destinazione / nome);
+            else collega(fs::absolute(e.path()), destinazione / nome);
         }
     // i file e le cartelle importati di questo livello che il pacchetto non ha
     for (const auto& i : importati) {
@@ -82,7 +100,7 @@ void specchia(const fs::path& sorgente, const fs::path& destinazione, const fs::
         const std::string nome = resto.substr(0, barra);
         if (fatti.count(nome)) continue;
         fatti.insert(nome);
-        if (barra == std::string::npos) fs::create_symlink(fs::absolute(cartella_importati / i), destinazione / nome);
+        if (barra == std::string::npos) collega(fs::absolute(cartella_importati / i), destinazione / nome);
         else specchia(sorgente / nome, destinazione / nome, rel / nome, importati, cartella_importati);
     }
 }
@@ -100,7 +118,7 @@ std::optional<fs::path> prepara_vista(const fs::path& dati_pacchetto, const fs::
         std::ostringstream f;
         f << fs::absolute(dati_pacchetto).lexically_normal().string() << "\n";
         const auto t = fs::last_write_time(importati / "importazione.toml", ec);
-        f << (ec ? 0 : t.time_since_epoch().count()) << "\n";
+        f << (ec ? 0LL : static_cast<long long>(t.time_since_epoch().count())) << "\n";
         for (const auto& i : s.importati) f << i << "\n";
         const std::string firma = f.str();
         {
@@ -108,7 +126,7 @@ std::optional<fs::path> prepara_vista(const fs::path& dati_pacchetto, const fs::
             const std::string vecchia((std::istreambuf_iterator<char>(in)), {});
             if (in && vecchia == firma) return vista;
         }
-        const std::string pid = std::to_string(::getpid()) + "." + std::to_string(std::random_device{}());
+        const std::string pid = std::to_string(id_processo()) + "." + std::to_string(std::random_device{}());
         const fs::path nuova = importati / ("vista.nuova." + pid), vecchia = importati / ("vista.vecchia." + pid);
         fs::remove_all(nuova, ec);   // i collegamenti si tolgono senza toccare cio' a cui puntano
         const std::set<std::string> imp(s.importati.begin(), s.importati.end());

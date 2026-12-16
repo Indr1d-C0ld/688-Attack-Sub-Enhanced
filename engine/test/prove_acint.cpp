@@ -131,7 +131,9 @@ TEST_CASE("acint: una nave e' NONSUB, un contatto senza righe POSSUB; rapporto d
 // La scala del 19/11/2026 (voci_rette): le pale del DEMON confermano la classe nominata dalle righe
 TEST_CASE("acint: il DEMON con le pale della classe porta a PROBSUB, le righe da sole no") {
     std::vector<RigaOsservata> righe;
-    for (const auto& r : voce_libreria(catalogo(), "charlie2")->righe) righe.push_back({r.hz, 10.0 + r.db_relativo});
+    const auto charlie = voce_libreria(catalogo(), "charlie2");   // in una variabile: l'optional temporaneo moriva prima del
+    REQUIRE(charlie);                                             // ciclo (15/12/2026, trovato sotto Windows)
+    for (const auto& r : charlie->righe) righe.push_back({r.hz, 10.0 + r.db_relativo});
     CHECK(classifica_righe(righe, std::nullopt, catalogo()).confidenza == Confidenza::possub);
     const Classificazione k = classifica_righe(righe, 5, catalogo());   // le 5 pale del Charlie II
     CHECK(k.classe == "charlie2");

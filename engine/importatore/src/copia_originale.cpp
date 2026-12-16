@@ -1,4 +1,15 @@
 #include "importatore/copia_originale.hpp"
+#include "nucleo/sistema.hpp"
+
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -146,13 +157,27 @@ std::vector<fs::path> cerca_copie(const std::vector<fs::path>& radici, int profo
 
 std::vector<fs::path> radici_di_ricerca() {
     std::vector<fs::path> r;
-    if (const char* h = std::getenv("HOME"); h && *h) {
-        const fs::path casa(h);
+    if (const fs::path casa = cartella_casa(); !casa.empty()) {   // nucleo/sistema.hpp: $HOME, su Windows %USERPROFILE%
         for (const char* s : {"Games", "games", "dosbox", ".dosbox", "Scaricati", "Downloads", "Documenti", "Documents"}) r.push_back(casa / s);
+#ifdef _WIN32
+        r.push_back(casa / "Desktop");
+#endif
         r.push_back(casa);
     }
+#ifdef _WIN32
+    // come /media su Linux: i dischi diversi da C: interi; su C: solo le cartelle dei giochi (C:\Windows e' troppo grande)
+    for (const char* s : {"C:\\GOG Games", "C:\\Games", "C:\\DOSBox", "C:\\DOSGAMES", "C:\\688"}) r.emplace_back(s);
+    const unsigned long dischi = GetLogicalDrives();
+    for (char d = 'D'; d <= 'Z'; ++d)
+        if (dischi & (1ul << (d - 'A'))) {
+            const std::string radice = std::string(1, d) + ":\\";
+            const UINT tipo = GetDriveTypeA(radice.c_str());
+            if (tipo == DRIVE_FIXED || tipo == DRIVE_REMOVABLE) r.emplace_back(radice);
+        }
+#else
     r.emplace_back("/media");
     r.emplace_back("/run/media");
+#endif
     return r;
 }
 

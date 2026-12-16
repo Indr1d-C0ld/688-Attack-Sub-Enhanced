@@ -1,6 +1,7 @@
 #include "importatore/importatore.hpp"
 
 #include "importatore/impronte.hpp"
+#include "nucleo/sistema.hpp"
 
 #include <toml.hpp>
 
@@ -211,8 +212,7 @@ Rapporto importa(const CopiaOriginale& copia, const Ricette& ricette, const fs::
 }
 
 fs::path cartella_importazione_predefinita() {
-    if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return fs::path(x) / "melchior688" / "originale";
-    if (const char* h = std::getenv("HOME"); h && *h) return fs::path(h) / ".local" / "share" / "melchior688" / "originale";
+    if (const fs::path d = cartella_dati_utente_o_vuota(); !d.empty()) return d / "originale";   // nucleo/sistema.hpp
     return fs::path("melchior688") / "originale";
 }
 

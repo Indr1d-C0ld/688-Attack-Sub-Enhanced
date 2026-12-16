@@ -85,6 +85,7 @@ P /docs/immagini_readme/
 - /tools/toponimi/grezzi/naturalearth/
 - /tools/rilascio/crediti_scatti/
 - /tools/rilascio/repo/
+- /tools/rilascio/diario/
 - /tools/regressione/gruppo5/
 - /tools/regressione/libretto_prova/
 - /tools/**.log
@@ -119,6 +120,19 @@ P /docs/immagini_readme/
 + /tools/dosbox/
 + /tools/dosbox/*.py
 - /tools/dosbox/**
+# tools/windows (docs/32_windows.md): solo i nostri file, non llvm-mingw, SDL3, i download, il prefisso di Wine e i
+# sorgenti di glibc estratti (quelli che servono stanno in engine/terzi/glibc_libm)
++ /tools/windows/
++ /tools/windows/*.cmake
++ /tools/windows/*.sh
++ /tools/windows/*.rc
++ /tools/windows/*.manifest
++ /tools/windows/ordine/
++ /tools/windows/ordine/*.py
++ /tools/windows/ordine/*.cpp
++ /tools/windows/prove_libm/
++ /tools/windows/prove_libm/*.cpp
+- /tools/windows/**
 # tools/re: solo gli script, niente risultati delle prove
 + /tools/re/
 + /tools/re/*.py

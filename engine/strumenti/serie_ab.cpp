@@ -28,6 +28,7 @@
 #include "grafica/font.hpp"
 #include "grafica/palette.hpp"
 #include "grafica/tela.hpp"
+#include "nucleo/sistema.hpp"
 #include "nucleo/traccia_replay.hpp"
 #include "percorsi_pacchetto.hpp"
 #include "schermata_confronto.hpp"
@@ -37,12 +38,6 @@ namespace fs = std::filesystem;
 
 namespace {
 
-std::string virgolette(const std::string& s) {   // un argomento per la shell, tra apici
-    std::string o = "'";
-    for (const char c : s) o += c == '\'' ? std::string("'\\''") : std::string(1, c);
-    return o + "'";
-}
-
 void uso() {
     std::fprintf(stderr, "uso: serie_ab --esperimento FILE.m688v [--semi N] [--da S] [--lavori J] [--uscita CARTELLA]\n"
                          "                [--motore PERCORSO] [--serie PERCORSO] [--dati CARTELLA] [--solo-confronto]\n");
@@ -51,6 +46,7 @@ void uso() {
 }  // namespace
 
 int main(int argc, char** argv) {
+    m688::prepara_console();   // Windows: a capo "\n" come su Linux (nucleo/sistema.hpp); Linux: niente
     fs::path esperimento, uscita = "esperimento", motore, serie;
     std::string dati = cartella_dati(eseguibile_in_corso(), "data/motore", M688_DATI);   // il pacchetto, poi la build
     int semi = 0, lavori = std::max(1u, std::thread::hardware_concurrency() > 1 ? std::thread::hardware_concurrency() - 1 : 1u);
@@ -105,14 +101,14 @@ int main(int argc, char** argv) {
         if (semi <= 0) semi = static_cast<int>(t["esperimento"]["semi"].value_or(20));
         if (da == 0) da = static_cast<std::uint64_t>(t["esperimento"]["da"].value_or(std::int64_t{1}));
     } catch (const std::exception& e) {
-        std::fprintf(stderr, "serie_ab: %s: %s\n", esperimento.c_str(), e.what());
+        std::fprintf(stderr, "serie_ab: %s: %s\n", esperimento.string().c_str(), e.what());
         return 2;
     }
     if (semi <= 0) semi = 20;
     if (da == 0) da = 1;
     const fs::path qui = fs::path(argv[0]).parent_path();
-    if (motore.empty()) motore = qui / "melchior688";   // accanto allo strumento, nella build
-    if (serie.empty()) serie = qui / "serie_sandbox";
+    if (motore.empty()) motore = qui / (std::string("melchior688") + ESTENSIONE_ESEGUIBILE);   // accanto allo strumento, nella build
+    if (serie.empty()) serie = qui / (std::string("serie_sandbox") + ESTENSIONE_ESEGUIBILE);
     fs::create_directories(uscita);
     const fs::path assoluto = fs::absolute(esperimento);
 
@@ -120,13 +116,13 @@ int main(int argc, char** argv) {
     if (!solo_confronto)
         for (const bool con : {false, true}) {
             const fs::path cartella = uscita / (con ? "B" : "A");
-            std::string cmd = virgolette(serie.string()) + " --semi " + std::to_string(semi) + " --da " + std::to_string(da) + " --lavori " +
-                              std::to_string(lavori) + " --secondi 90000 --motore " + virgolette(motore.string()) + " --uscita " +
-                              virgolette(cartella.string()) + " -- --esperimento " + virgolette(assoluto.string());
-            if (!con) cmd += " --senza-interventi";
-            std::printf("serie %s: %s\n", con ? "B (con gli interventi)" : "A (senza)", cartella.c_str());
+            std::vector<std::string> cmd{serie.string(), "--semi", std::to_string(semi), "--da", std::to_string(da), "--lavori",
+                                         std::to_string(lavori), "--secondi", "90000", "--motore", motore.string(), "--uscita",
+                                         cartella.string(), "--", "--esperimento", assoluto.string()};   // nucleo/sistema.hpp: esegui
+            if (!con) cmd.push_back("--senza-interventi");
+            std::printf("serie %s: %s\n", con ? "B (con gli interventi)" : "A (senza)", cartella.string().c_str());
             std::fflush(stdout);
-            if (std::system(cmd.c_str()) != 0) std::fprintf(stderr, "serie_ab: la serie %s ha partite mancanti\n", con ? "B" : "A");
+            if (esegui(cmd) != 0) std::fprintf(stderr, "serie_ab: la serie %s ha partite mancanti\n", con ? "B" : "A");
         }
 
     // le coppie per seme: entrambe le tracce, o la coppia resta fuori (il confronto vuole i semi contigui: ci si ferma al buco)
@@ -182,7 +178,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "serie_ab: le pagine non si disegnano (%s): il rapporto senza immagini\n", e.what());
         std::ofstream(uscita / "rapporto.md") << rapporto_confronto(d);
     }
-    std::printf("confronto: %s (%zu coppie)\nrapporto: %s\n", (uscita / "confronto.toml").c_str(), d.coppie.size(), (uscita / "rapporto.md").c_str());
+    std::printf("confronto: %s (%zu coppie)\nrapporto: %s\n", (uscita / "confronto.toml").string().c_str(), d.coppie.size(), (uscita / "rapporto.md").string().c_str());
     const auto pct = [](double p) { return std::fabs(p) < 0.005 ? 0.0 : p * 100.0; };   // niente «-0»
     for (const auto& [codice, e] : d.confronto.esiti)
         std::printf("  esito %d: A %d/%d, B %d/%d, B-A %+.0f%% (%+.0f%%; %+.0f%%)%s\n", codice, e.a.k, e.a.n, e.b.k, e.b.n, pct(e.differenza),

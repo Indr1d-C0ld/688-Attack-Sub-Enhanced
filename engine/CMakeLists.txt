@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
 project(melchior688 VERSION 0.1.0 LANGUAGES C CXX)
+if(WIN32)
+  enable_language(RC)   # il manifesto degli eseguibili (tools/windows/melchior688.rc, docs/32_windows.md)
+endif()
 
 # Motore del remake di 688 Attack Sub (docs/00_ROADMAP.md, Fase 1).
 #   nucleo      simulazione deterministica a passo fisso, senza grafica ne' SDL
@@ -22,6 +25,9 @@ option(M688_FINESTRA "Compila la piattaforma SDL3 e l'eseguibile" ON)
 option(M688_RILASCIO "Binari per il pacchetto di rilascio" OFF)
 set(M688_DATI "${CMAKE_CURRENT_SOURCE_DIR}/../data/motore" CACHE PATH "Cartella dei dati esportati dalla pipeline")
 
+if(WIN32)
+  add_compile_definitions(_USE_MATH_DEFINES)   # M_PI con -std=c++20 anche negli header di mingw-w64
+endif()
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wall> $<$<COMPILE_LANGUAGE:CXX>:-Wextra> $<$<COMPILE_LANGUAGE:CXX>:-Wpedantic>
                       $<$<COMPILE_LANGUAGE:CXX>:-Wshadow> $<$<COMPILE_LANGUAGE:CXX>:-Wconversion> $<$<COMPILE_LANGUAGE:CXX>:-Wno-sign-conversion>)
@@ -100,7 +106,8 @@ add_library(nucleo STATIC
   nucleo/src/acustica_artiglieria.cpp
   nucleo/src/acustica_urto.cpp
   nucleo/src/enciclopedia.cpp nucleo/src/albo.cpp nucleo/src/achievement.cpp nucleo/src/albo_onore.cpp nucleo/src/traccia_replay.cpp nucleo/src/statistiche.cpp nucleo/src/tma_ia.cpp nucleo/src/navigazione.cpp nucleo/src/missili.cpp nucleo/src/difese_navi.cpp nucleo/src/manovre_tma.cpp nucleo/src/armi_ia.cpp nucleo/src/suoni_classici.cpp nucleo/src/statistiche_sandbox.cpp
-  nucleo/src/musica_fm.cpp nucleo/src/confronto_serie.cpp)
+  nucleo/src/musica_fm.cpp nucleo/src/confronto_serie.cpp
+  nucleo/src/sistema.cpp)   # cartelle dell'utente, eseguibile, lancio delle serie: Linux e Windows (docs/32)
 target_include_directories(nucleo PUBLIC nucleo/include)
 target_include_directories(nucleo SYSTEM PRIVATE terzi/tomlplusplus)
 target_compile_definitions(nucleo PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
@@ -111,12 +118,27 @@ target_include_directories(ymfm SYSTEM PUBLIC terzi/ymfm)
 target_compile_options(ymfm PRIVATE -w)
 target_link_libraries(nucleo PUBLIC ymfm)
 
+# Windows (docs/32_windows.md §5): sin, cos, atan2, log10, hypot... di glibc 2.41 (terzi/glibc_libm, LGPL-2.1+) al posto
+# di quelli della UCRT, che danno altri numeri nell'ultima cifra: le partite restano identiche a Linux. Su Linux no
+if(WIN32)
+  file(GLOB M688_GLIBC_LIBM terzi/glibc_libm/dbl-64/*.c)
+  add_library(glibc_libm STATIC terzi/glibc_libm/glibc_libm.c ${M688_GLIBC_LIBM})
+  set_target_properties(glibc_libm PROPERTIES LINKER_LANGUAGE C C_STANDARD 11 C_EXTENSIONS ON)
+  target_include_directories(glibc_libm PRIVATE terzi/glibc_libm/shim terzi/glibc_libm/dbl-64)
+  # come glibc: -O2 (anche nella build Release), arrotondamento non presunto; i propri header al posto di quelli interni
+  target_compile_options(glibc_libm PRIVATE -O2 -fno-builtin -frounding-math -w
+                         "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/terzi/glibc_libm/shim/glibc_compat.h")
+  target_link_libraries(nucleo PUBLIC glibc_libm)
+endif()
+
 # Lua 5.4.7 (sorgenti in terzi/lua, licenza MIT) per le missioni
 file(GLOB LUA_SORGENTI terzi/lua/*.c)
 add_library(lua54 STATIC ${LUA_SORGENTI})
 set_target_properties(lua54 PROPERTIES LINKER_LANGUAGE C C_STANDARD 99)
 target_include_directories(lua54 SYSTEM PUBLIC terzi/lua)
-target_compile_definitions(lua54 PRIVATE LUA_USE_POSIX)
+if(NOT WIN32)   # su Windows (docs/32) il Lua ANSI: niente popen, mkstemp, _longjmp
+  target_compile_definitions(lua54 PRIVATE LUA_USE_POSIX)
+endif()
 target_compile_options(lua54 PRIVATE -w)
 target_link_libraries(lua54 PUBLIC m)
 
@@ -181,12 +203,20 @@ if(M688_FINESTRA)
   target_compile_definitions(melchior688 PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
   if(M688_RILASCIO)
     target_compile_definitions(melchior688 PRIVATE M688_DATI_PREDEFINITI="" M688_MISSIONI_PREDEFINITE="")
-    set_target_properties(melchior688 PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/../lib")
-    # -rpath-link: sndio, che serve a SDL3, si cerca accanto a SDL3 solo al collegamento; nel binario resta $ORIGIN/../lib
-    target_link_options(melchior688 PRIVATE "LINKER:--disable-new-dtags" "LINKER:-rpath-link,$<TARGET_FILE_DIR:SDL3::SDL3-shared>")
+    if(NOT WIN32)   # su Windows le DLL stanno accanto all'eseguibile, in bin\ (tools/rilascio/pacchetto_windows.sh)
+      set_target_properties(melchior688 PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/../lib")
+      # -rpath-link: sndio, che serve a SDL3, si cerca accanto a SDL3 solo al collegamento; nel binario resta $ORIGIN/../lib
+      target_link_options(melchior688 PRIVATE "LINKER:--disable-new-dtags" "LINKER:-rpath-link,$<TARGET_FILE_DIR:SDL3::SDL3-shared>")
+    endif()
   else()
     target_compile_definitions(melchior688 PRIVATE M688_DATI_PREDEFINITI="${M688_DATI}"
                                M688_MISSIONI_PREDEFINITE="${CMAKE_CURRENT_SOURCE_DIR}/../data/missioni")
+  endif()
+
+  if(WIN32)
+    # Windows (docs/32): sottosistema grafico, senza la console dietro la finestra (main.cpp si aggancia a quella di chi
+    # lancia, se c'e'); il manifesto mette la code page del processo a UTF-8 (percorsi e argv) e dichiara Windows 10
+    set_target_properties(melchior688 PROPERTIES WIN32_EXECUTABLE ON)
   endif()
 
   # la navigazione del Museo con eventi veri: a parte da «prove», che non si lega a SDL
@@ -378,4 +408,21 @@ if(TARGET piattaforma)
   add_executable(anteprima_importazione strumenti/anteprima_importazione.cpp app/schermata_importazione.cpp)
   target_include_directories(anteprima_importazione PRIVATE app)
   target_link_libraries(anteprima_importazione PRIVATE piattaforma importatore)
+endif()
+
+# Windows (docs/32_windows.md): ogni eseguibile prende il manifesto (code page UTF-8, Windows 10, percorsi lunghi)
+if(WIN32)
+  get_property(M688_BERSAGLI DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+  foreach(b IN LISTS M688_BERSAGLI)
+    get_target_property(tipo ${b} TYPE)
+    if(tipo STREQUAL "EXECUTABLE")
+      target_sources(${b} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tools/windows/melchior688.rc)
+    endif()
+  endforeach()
+  # setenv/unsetenv per le prove che cambiano XDG_DATA_HOME e XDG_CACHE_HOME
+  foreach(b prove prove_frecce prove_menu prove_museo)
+    if(TARGET ${b})
+      target_compile_options(${b} PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/test/posix_windows.hpp")
+    endif()
+  endforeach()
 endif()

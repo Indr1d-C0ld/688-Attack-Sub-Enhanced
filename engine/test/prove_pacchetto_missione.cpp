@@ -82,6 +82,7 @@ TEST_CASE("pacchetto: esportato e importato, la missione e' quella rigenerata" *
     CHECK(m.errori().empty());
     // lo stesso pacchetto si puo' esportare di nuovo uguale
     CHECK(esporta_pacchetto(s, dati(), DATI, "2026-10-25") == p);
+    in.close();   // su Windows un file aperto non si cancella (docs/32_windows.md)
     fs::remove_all(dest);
 }
 

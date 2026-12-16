@@ -1,0 +1,3 @@
+// Risorse degli eseguibili del 688 per Windows (docs/32_windows.md): il manifesto (1 = l'eseguibile, 24 = RT_MANIFEST)
+#include <winuser.h>
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "melchior688.manifest"

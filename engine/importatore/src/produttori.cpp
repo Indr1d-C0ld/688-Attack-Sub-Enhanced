@@ -20,6 +20,7 @@ std::vector<Produttore> produttori() {
         {"font", {"motore/font/originale.fnt"}, produci_font},
         {"campioni del classico", campioni, produci_campioni},
         {"messaggi di bordo", {"motore/testi/messaggi_bordo.tsv", "motore/testi/messaggi_bordo_en.tsv"}, produci_messaggi},
+        {"interfaccia del Classico in inglese", {"motore/lingua/en/classico.tsv"}, produci_classico_en},
     };
     for (auto& x : produttori_scene()) p.push_back(std::move(x));
     for (auto& x : produttori_musica()) p.push_back(std::move(x));

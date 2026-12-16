@@ -7,14 +7,9 @@
 #include <string>
 #include <system_error>
 
-namespace m688 {
+#include "nucleo/sistema.hpp"   // eseguibile_in_corso(): /proc/self/exe, su Windows GetModuleFileNameW
 
-// L'eseguibile in corso (/proc/self/exe); vuoto se non si legge
-inline std::filesystem::path eseguibile_in_corso() {
-    std::error_code ec;
-    const auto p = std::filesystem::read_symlink("/proc/self/exe", ec);
-    return ec ? std::filesystem::path{} : p;
-}
+namespace m688 {
 
 // La cartella `relativa` del pacchetto (per esempio "data/motore") accanto alla cartella dell'eseguibile:
 // <pacchetto>/bin/melchior688 -> <pacchetto>/data/motore. Vuota se l'eseguibile non e' in un pacchetto

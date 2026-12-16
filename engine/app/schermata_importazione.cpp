@@ -8,6 +8,7 @@
 #include "importatore/vista.hpp"
 #include "grafica/tema_stazioni.hpp"
 #include "nucleo/lingua.hpp"
+#include "nucleo/sistema.hpp"
 
 namespace m688 {
 
@@ -73,8 +74,8 @@ void SDLCALL risposta_cartella(void* dati, const char* const* elenco, int) {
 void SchermataImportazione::scegli_cartella() {
     if (lavoro_->finestra_aperta.exchange(true)) return;
     auto* r = new Richiesta{lavoro_, &lavoro_->m, &lavoro_->dalla_finestra, &lavoro_->finestra_aperta};
-    const char* casa = std::getenv("HOME");
-    SDL_ShowOpenFolderDialog(risposta_cartella, r, nullptr, casa, false);
+    const std::string casa = cartella_casa().string();   // nucleo/sistema.hpp
+    SDL_ShowOpenFolderDialog(risposta_cartella, r, nullptr, casa.empty() ? nullptr : casa.c_str(), false);
 }
 
 void SchermataImportazione::importa_da(const fs::path& origine) {
@@ -138,8 +139,8 @@ SchermataImportazione::Fine SchermataImportazione::comandi(const Comandi& c) {
                 if (l == 'C') scegli_cartella();
                 if (l == 'P') {   // si parte dalla casa
                     stato_ = Stato::percorso;
-                    const char* h = std::getenv("HOME");
-                    percorso_ = h ? std::string(h) + "/" : std::string();
+                    const std::string h = cartella_casa().string();
+                    percorso_ = h.empty() ? std::string() : h + static_cast<char>(std::filesystem::path::preferred_separator);
                 }
                 if (l == 'R') { cercate_ = false; cerca(); scelta_ = 0; }
             }
@@ -154,7 +155,7 @@ SchermataImportazione::Fine SchermataImportazione::comandi(const Comandi& c) {
                 std::string p = percorso_;
                 percorso_.clear();
                 if (p[0] == '~')
-                    if (const char* h = std::getenv("HOME")) p = std::string(h) + p.substr(1);
+                    if (const std::string h = cartella_casa().string(); !h.empty()) p = h + p.substr(1);
                 importa_da(p);
             }
             break;

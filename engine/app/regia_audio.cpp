@@ -9,6 +9,7 @@
 #include <filesystem>
 
 #include "nucleo/campioni.hpp"
+#include "nucleo/sistema.hpp"
 
 namespace m688 {
 
@@ -95,9 +96,8 @@ bool RegiaAudio::musica_in_corso() const {
 }
 
 std::string RegiaAudio::cartella_mt32_predefinita() {   // la cache dell'utente, mai il progetto
-    if (const char* x = std::getenv("XDG_CACHE_HOME"); x && *x) return std::string(x) + "/melchior688/mt32";
-    if (const char* h = std::getenv("HOME"); h && *h) return std::string(h) + "/.cache/melchior688/mt32";
-    return {};
+    const auto cache = cartella_cache_utente();   // nucleo/sistema.hpp (Windows: %LOCALAPPDATA%\melchior688)
+    return cache.empty() ? std::string() : (cache / "mt32").string();
 }
 
 std::string RegiaAudio::cartella_mt32_per(const std::string& dati) {   // i WAV resi del pacchetto, accanto ai dati

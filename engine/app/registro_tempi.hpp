@@ -12,6 +12,8 @@
 #include <ctime>
 #include <string>
 
+#include "nucleo/sistema.hpp"
+
 namespace m688 {
 
 struct RigaTempi {
@@ -38,9 +40,13 @@ public:
         return r;
     }
     static double cpu_s() {
+#ifdef _WIN32
+        return tempo_cpu_filo_s();   // nucleo/sistema.hpp: GetThreadTimes (clock_gettime vorrebbe libwinpthread)
+#else
         timespec t{};
         clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t);
         return static_cast<double>(t.tv_sec) + static_cast<double>(t.tv_nsec) * 1e-9;
+#endif
     }
     static double ora_s() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 

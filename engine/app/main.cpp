@@ -127,6 +127,7 @@
 #include "nucleo/fondale.hpp"
 #include "nucleo/mappa_tasti.hpp"
 #include "nucleo/mondo.hpp"
+#include "nucleo/sistema.hpp"
 #include "nucleo/ordini.hpp"
 #include "nucleo/orologio.hpp"
 #include "nucleo/sole.hpp"
@@ -465,8 +466,8 @@ MappaTasti carica_tasti(const std::string& file) {
     MappaTasti m = MappaTasti::predefinita();
     std::string percorso = file;
     if (percorso.empty())
-        if (const char* casa = std::getenv("HOME")) {
-            const std::string utente = std::string(casa) + "/.config/melchior688/tasti.toml";
+        if (const auto cartella = cartella_config_utente(); !cartella.empty()) {   // nucleo/sistema.hpp (Windows: %APPDATA%)
+            const std::string utente = (cartella / "tasti.toml").string();
             if (std::ifstream(utente)) percorso = utente;
         }
     if (!percorso.empty()) m.carica(percorso);
@@ -477,8 +478,8 @@ MappaTasti carica_tasti(const std::string& file) {
 // della persistenza del fosforo del sonar del 1989 (roadmap 33, scelta dell'utente del 28/10/2026). 1 (normale) se
 // il file non c'e'
 std::filesystem::path percorso_preferenze() {
-    const char* casa = std::getenv("HOME");
-    return casa ? std::filesystem::path(casa) / ".config" / "melchior688" / "preferenze.toml" : std::filesystem::path{};
+    const auto cartella = cartella_config_utente();   // nucleo/sistema.hpp (Windows: %APPDATA%\melchior688)
+    return cartella.empty() ? std::filesystem::path{} : cartella / "preferenze.toml";
 }
 
 int leggi_persistenza_sonar() {
@@ -1156,25 +1157,20 @@ bool mostra_serie(Finestra& w, Tela& tela, const Risorse& r, const std::string& 
 std::optional<std::filesystem::path> gioca_serie(Finestra& w, Tela& tela, const Risorse& r, const std::string& codice, int semi,
                                                  const std::string& missione, bool& chiusa) {
     std::error_code ec;
-    const auto se = std::filesystem::read_symlink("/proc/self/exe", ec);
-    const std::filesystem::path motore = ec ? std::filesystem::path("melchior688") : se, strumento = motore.parent_path() / "serie_sandbox";
+    const auto se = eseguibile_in_corso();   // nucleo/sistema.hpp
+    const std::filesystem::path motore = se.empty() ? std::filesystem::path(std::string("melchior688") + ESTENSIONE_ESEGUIBILE) : se,
+                                strumento = motore.parent_path() / (std::string("serie_sandbox") + ESTENSIONE_ESEGUIBILE);
     char quando[32];
     const std::time_t ora = std::time(nullptr);
     std::strftime(quando, sizeof quando, "%Y%m%d_%H%M%S", std::localtime(&ora));
     const auto uscita = cartella_replay(std::string()).parent_path().parent_path() / "serie" / (missione + "_" + quando);
     std::filesystem::create_directories(uscita, ec);
-    const auto tra_apici = [](const std::string& s) {
-        std::string x = "'";
-        for (const char ch : s) x += ch == '\'' ? std::string("'\\''") : std::string(1, ch);
-        return x + "'";
-    };
     const int lavori = std::clamp(static_cast<int>(std::thread::hardware_concurrency()) - 1, 1, 4);
-    const std::string cmd = tra_apici(strumento.string()) + " --codice " + tra_apici(codice) + " --semi " + std::to_string(semi) +
-                            " --lavori " + std::to_string(lavori) + " --secondi 90000 --motore " + tra_apici(motore.string()) +
-                            " --uscita " + tra_apici(uscita.string()) + " > " + tra_apici((uscita / "serie.txt").string()) + " 2>&1";
+    const std::vector<std::string> cmd{strumento.string(), "--codice", codice, "--semi", std::to_string(semi), "--lavori", std::to_string(lavori),
+                                       "--secondi", "90000", "--motore", motore.string(), "--uscita", uscita.string()};
     std::atomic<bool> fatto{false};
     std::thread filo([&] {
-        if (std::system(cmd.c_str()) != 0) std::fprintf(stderr, "serie: lo strumento non e' riuscito (%s)\n", (uscita / "serie.txt").c_str());
+        if (esegui(cmd, uscita / "serie.txt") != 0) std::fprintf(stderr, "serie: lo strumento non e' riuscito (%s)\n", (uscita / "serie.txt").string().c_str());
         fatto = true;
     });
     while (!fatto) {   // la finestra resta viva; la serie non si interrompe
@@ -1231,6 +1227,7 @@ std::optional<bool> chiedi_modo(Finestra& w, Tela& tela, const Risorse& r) {
 }  // namespace
 
 int main(int argc, char** argv) {
+    prepara_console();   // Windows: la console di chi lancia, in UTF-8 (nucleo/sistema.hpp); Linux: niente
     try {
         Opzioni o = leggi_opzioni(argc, argv);
         if (!o.menu_prova.empty()) leggi_passi_prova(o.menu_prova);
@@ -1736,8 +1733,8 @@ int main(int argc, char** argv) {
                             if (u == SchermataRegolazioni::Uscita::esperimento) {   // A: il confronto A/B (serie_ab di trailer-1)
                                 finestra_menu->modo_testo(false);
                                 std::error_code ec;
-                                const auto se = std::filesystem::read_symlink("/proc/self/exe", ec);
-                                const std::filesystem::path motore = ec ? std::filesystem::path("melchior688") : se;
+                                const auto se = eseguibile_in_corso();   // nucleo/sistema.hpp
+                                const std::filesystem::path motore = se.empty() ? std::filesystem::path(std::string("melchior688") + ESTENSIONE_ESEGUIBILE) : se;
                                 char quando[32];
                                 const std::time_t adesso = std::time(nullptr);
                                 std::strftime(quando, sizeof quando, "%Y%m%d_%H%M%S", std::localtime(&adesso));

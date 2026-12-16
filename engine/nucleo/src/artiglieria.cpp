@@ -425,13 +425,15 @@ std::vector<ImpattoArtiglieria> spara(const DatiPezzo& p, Vec2 nave, Vec2 stimat
         out.push_back(centro);
         for (int k2 = 0; k2 < nc; ++k2) {
             const double t = base.tempo_impatto_s + (nc > 1 ? p.raffica_s * k2 / (nc - 1) : 0.0);
-            const Vec2 punto = piu(centro.punto, piu(per(u, normale(caso) * sr * 0.5), per(n, normale(caso) * sd * 0.5)));
+            const double gn = normale(caso), gu = normale(caso);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+            const Vec2 punto = piu(centro.punto, piu(per(u, gu * sr * 0.5), per(n, gn * sd * 0.5)));
             for (auto& x : colpo(punto, t))
                 if (x.parte != ParteEsposta::nessuna) out.push_back(x);
         }
         return out;
     }
-    const Vec2 punto = piu(mira, piu(per(u, normale(caso) * sr), per(n, normale(caso) * sd)));
+    const double gn = normale(caso), gu = normale(caso);   // GCC (Linux) valuta gli argomenti da destra: lo stesso ordine qui, esplicito, per clang (Windows, docs/32 §5b)
+    const Vec2 punto = piu(mira, piu(per(u, gu * sr), per(n, gn * sd)));
     return colpo(punto, base.tempo_impatto_s);
 }
 
