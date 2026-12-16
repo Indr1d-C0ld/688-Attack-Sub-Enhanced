@@ -1,4 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
+# macOS (docs/33_macos.md): almeno 13.3, perche' std::to_chars dei double (importatore/numeri_python) arriva nella libc++
+# di Apple solo con macOS 13.3. Va prima di project()
+set(CMAKE_OSX_DEPLOYMENT_TARGET "13.3" CACHE STRING "La versione minima di macOS")
 project(melchior688 VERSION 0.1.0 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)   # il manifesto degli eseguibili (tools/windows/melchior688.rc, docs/32_windows.md)

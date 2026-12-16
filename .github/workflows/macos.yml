@@ -10,7 +10,7 @@ on:
 
 env:
   SDL3_VERSIONE: 3.2.10          # la stessa dei pacchetti Linux e Windows
-  MACOSX_DEPLOYMENT_TARGET: "11.0"
+  MACOSX_DEPLOYMENT_TARGET: "13.3"   # std::to_chars dei double nella libc++ di Apple (docs/33_macos.md)
 
 jobs:
   macos:
@@ -59,7 +59,7 @@ jobs:
           cmake -S engine -B engine/build_mac -G Ninja -DCMAKE_BUILD_TYPE=Release -DM688_RILASCIO=ON \
                 -DCMAKE_OSX_ARCHITECTURES="${{ matrix.archi }}" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/sdl3" \
                 -DCMAKE_BUILD_RPATH="$RUNNER_TEMP/sdl3/lib"
-          cmake --build engine/build_mac
+          cmake --build engine/build_mac -- -k 0   # tutti gli errori in una volta
           for x in melchior688 serie_sandbox serie_ab; do echo "$x: $(lipo -archs engine/build_mac/$x)"; done
 
       - name: Prove

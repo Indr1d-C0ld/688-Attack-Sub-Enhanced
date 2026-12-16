@@ -151,7 +151,7 @@ cat > "$C/Info.plist" <<FINE
   <key>CFBundleShortVersionString</key><string>$DATA</string>
   <key>CFBundleVersion</key><string>${DATA//-/.}</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.simulation-games</string>
-  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSMinimumSystemVersion</key><string>13.3</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
@@ -167,14 +167,14 @@ cat <<FINE
 E' un'anteprima: non e' la versione finale, puo' avere errori e cambiera'.
 
 REQUISITI
-macOS 11 (Big Sur) o successivo, su Apple Silicon o Intel: l'app e' universale. SDL3 e' dentro l'app.
+macOS 13.3 (Ventura) o successivo, su Apple Silicon o Intel: l'app e' universale. SDL3 e' dentro l'app.
 
 AVVIO
 Trascinare Melchior688.app dove si vuole (anche in Applicazioni) e aprirla. L'app non e' firmata da uno sviluppatore
 Apple, quindi la prima volta macOS la ferma:
 - macOS 15 e successivi: aprirla, chiudere l'avviso, poi Impostazioni di Sistema > Privacy e sicurezza > «Apri
   comunque»;
-- macOS 11-14: clic destro (o Ctrl-clic) sull'app > Apri > Apri.
+- macOS 13 e 14: clic destro (o Ctrl-clic) sull'app > Apri > Apri.
 Da Terminale lo stesso, in una volta: xattr -dr com.apple.quarantine Melchior688.app
 Le opzioni del gioco si danno da Terminale: Melchior688.app/Contents/MacOS/melchior688 --lingua en
 
@@ -215,13 +215,13 @@ cat <<FINE
 This is a preview: it is not the final version, it may have bugs and it will change.
 
 REQUIREMENTS
-macOS 11 (Big Sur) or later, on Apple Silicon or Intel: the app is universal. SDL3 is inside the app.
+macOS 13.3 (Ventura) or later, on Apple Silicon or Intel: the app is universal. SDL3 is inside the app.
 
 STARTING
 Drag Melchior688.app wherever you like (Applications too) and open it. The app is not signed by an Apple developer,
 so the first time macOS stops it:
 - macOS 15 and later: open it, dismiss the warning, then System Settings > Privacy & Security > "Open Anyway";
-- macOS 11-14: right-click (or Control-click) the app > Open > Open.
+- macOS 13 and 14: right-click (or Control-click) the app > Open > Open.
 The same from Terminal, in one step: xattr -dr com.apple.quarantine Melchior688.app
 Game options are given from Terminal: Melchior688.app/Contents/MacOS/melchior688 --lingua en
 
