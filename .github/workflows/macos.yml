@@ -28,7 +28,7 @@ jobs:
             pacchetto: false
     runs-on: ${{ matrix.runner }}
     name: ${{ matrix.runner }} (${{ matrix.archi }})
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -62,11 +62,10 @@ jobs:
           cmake --build engine/build_mac -- -k 0   # tutti gli errori in una volta
           for x in melchior688 serie_sandbox serie_ab; do echo "$x: $(lipo -archs engine/build_mac/$x)"; done
 
+      # le prove con la finestra scelgono da se' il driver video «dummy» di SDL (una variabile SDL_VIDEO_DRIVER lo
+      # scavalcherebbe: «offscreen» su macOS non ha EGL). «prove» dura circa 25 minuti su Linux, di piu' su Intel
       - name: Prove
-        env:
-          SDL_VIDEO_DRIVER: offscreen
-          SDL_AUDIO_DRIVER: dummy
-        run: ctest --test-dir engine/build_mac --output-on-failure --timeout 3600
+        run: ctest --test-dir engine/build_mac --output-on-failure --timeout 7200
 
       # i casi della principale con l'eseguibile della build di rilascio, in una cartella come quella del pacchetto
       # (bin/, Frameworks/, data/): il gioco trova i dati da se'. Le impronte devono essere quelle di riferimento.txt

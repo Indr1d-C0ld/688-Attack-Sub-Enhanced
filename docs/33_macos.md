@@ -111,8 +111,13 @@ Il workflow, a ogni push:
 | pacchetto base | zip caricato come artefatto | |
 
 I casi girano con l'eseguibile della build di rilascio in una cartella fatta come il pacchetto (`bin/`,
-`Frameworks/`, `data/` collegata al progetto): il gioco trova i dati da se'. Le prove con la finestra usano i driver
-`offscreen` e `dummy` di SDL.
+`Frameworks/`, `data/` collegata al progetto): il gioco trova i dati da se'. Le prove con la finestra scelgono da se' il
+driver `dummy` di SDL.
+
+Una prova corretta: `test/prove_cerimonia.cpp`, «cartolina dell'affondamento», teneva un puntatore dentro un `Mondo`
+temporaneo (`nave_in_foto(mondo_scena(...), 7)`), distrutto a fine istruzione. Su Linux la memoria liberata restava
+intatta e la prova passava; su macOS leggeva zeri. Ora il mondo sta in una variabile. E' lo stesso genere di errore della
+prova `acint` del 32 §7.
 
 ## 6. Da provare su un Mac vero, a mano
 
