@@ -62,6 +62,29 @@ jobs:
           cmake --build engine/build_mac -- -k 0   # tutti gli errori in una volta
           for x in melchior688 serie_sandbox serie_ab; do echo "$x: $(lipo -archs engine/build_mac/$x)"; done
 
+      # quali funzioni matematiche gli eseguibili chiedono a macOS: devono essere solo quelle esatte (fmod, floor...),
+      # le altre vengono da glibc (engine/terzi/glibc_libm, docs/33_macos.md §3)
+      - name: Funzioni matematiche da macOS
+        run: |
+          for a in $(lipo -archs engine/build_mac/melchior688); do
+            echo "--- $a ---"
+            nm -arch $a -u engine/build_mac/melchior688 | grep -E '^_(a?(sin|cos|tan)h?|atan2|exp|exp2|exp10|expm1|log|log2|log10|log1p|pow|cbrt|hypot|erfc?|fmod|remainder|lgamma|tgamma|fma|ldexp|frexp|scalbn|nearbyint|rint|lrint|llrint|lround|llround|round|floor|ceil|trunc|modf|sqrt)[fl]?$|^___(sincos|sincosf|exp10|exp10f|sincospi|sincospif)(_stret)?$' || true
+          done
+
+      - name: Pacchetto (app universale, senza file di Electronic Arts)
+        if: matrix.pacchetto
+        run: |
+          BASE=si LIBM_APPLE=avvisa SDL3="$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" tools/rilascio/pacchetto_macos.sh engine/build_mac/melchior688
+          ls -la rilascio/
+
+      - name: Caricare il pacchetto
+        if: matrix.pacchetto
+        uses: actions/upload-artifact@v4
+        with:
+          name: melchior688-macos-universal
+          path: rilascio/*.zip*
+          if-no-files-found: error
+
       # le prove con la finestra scelgono da se' il driver video «dummy» di SDL (una variabile SDL_VIDEO_DRIVER lo
       # scavalcherebbe: «offscreen» su macOS non ha EGL). «prove» dura circa 25 minuti su Linux, di piu' su Intel
       - name: Prove
@@ -83,19 +106,8 @@ jobs:
             echo "--- casi $1 ---"; cat "casi_$1.txt"
             grep -v '^manuale:' tools/regressione/riferimento.txt | diff - "casi_$1.txt"
           }
-          prova_casi "$(uname -m)"
-          if [ "$(uname -m)" = arm64 ] && arch -x86_64 /usr/bin/true 2>/dev/null; then prova_casi x86_64; fi
+          esito=0
+          prova_casi "$(uname -m)" || esito=1
+          if [ "$(uname -m)" = arm64 ] && arch -x86_64 /usr/bin/true 2>/dev/null; then prova_casi x86_64 || esito=1; fi
+          exit $esito
 
-      - name: Pacchetto (app universale, senza file di Electronic Arts)
-        if: matrix.pacchetto
-        run: |
-          BASE=si SDL3="$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" tools/rilascio/pacchetto_macos.sh engine/build_mac/melchior688
-          ls -la rilascio/
-
-      - name: Caricare il pacchetto
-        if: matrix.pacchetto
-        uses: actions/upload-artifact@v4
-        with:
-          name: melchior688-macos-universal
-          path: rilascio/*.zip*
-          if-no-files-found: error

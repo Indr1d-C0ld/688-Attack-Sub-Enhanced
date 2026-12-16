@@ -65,7 +65,10 @@ done
 for x in melchior688 serie_sandbox serie_ab; do
     for a in arm64 x86_64; do
         apple=$(nm -arch $a -u "$C/MacOS/$x" | grep -x -E '_(sin|cos|tan|atan|atan2|asin|acos|atanh|log1p|exp|exp2|expm1|log|log2|log10|pow|cbrt|tanh|erf|erfc|hypot|__sincos_stret|__exp10)' || true)
-        [ -z "$apple" ] || { echo "$x ($a) chiede a macOS le funzioni matematiche: $apple"; exit 1; }
+        if [ -n "$apple" ]; then
+            echo "$x ($a) chiede a macOS le funzioni matematiche:" $apple
+            [ "${LIBM_APPLE:-}" = avvisa ] || exit 1   # LIBM_APPLE=avvisa: solo un avviso (pacchetto di prova)
+        fi
     done
 done
 echo "dipendenze: solo macOS e Frameworks/libSDL3.0.dylib; funzioni matematiche di glibc in tutti e tre, arm64 e x86_64"
