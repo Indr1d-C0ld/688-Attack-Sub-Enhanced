@@ -56,7 +56,8 @@ TEST_CASE("righe automatiche: una riga vera confermata presto, con l'id stabile 
     }
     CHECK(confermata_a >= 0.0);
     CHECK(confermata_a <= 25.0);   // M = 3 su N = 5: alla terza riga
-    const RigaAutomatica* r = vicina(ril.confermate(), 101.0);
+    const auto confermate = ril.confermate();   // vicina() rende un puntatore dentro il vettore: non un temporaneo
+    const RigaAutomatica* r = vicina(confermate, 101.0);
     REQUIRE(r != nullptr);
     CHECK(r->deriva_hz_min == doctest::Approx(0.1).epsilon(0.4));
     CHECK(r->eta_s(595.0) > 500.0);
@@ -128,7 +129,8 @@ TEST_CASE("righe automatiche: una riga debole trovata dall'integratore; una che 
         ril.aggiungi(riga_lofar(caso, {{70.0, 5.0}, {180.0 - 1.0 * t / 60.0, 10.0}}), t);   // 1 Hz al minuto: un CPA vicino
     }
     CHECK(vicina(ril.confermate(), 70.0) != nullptr);
-    const RigaAutomatica* r = vicina(ril.confermate(), 175.0, 0.5);
+    const auto confermate = ril.confermate();   // vicina() rende un puntatore dentro il vettore: non un temporaneo
+    const RigaAutomatica* r = vicina(confermate, 175.0, 0.5);
     REQUIRE(r != nullptr);
     MESSAGE("deriva misurata " << r->deriva_hz_min << " Hz/min, eta' " << r->eta_s(295.0) << " s");
     CHECK(r->deriva_hz_min == doctest::Approx(-1.0).epsilon(0.3));

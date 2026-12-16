@@ -114,10 +114,16 @@ I casi girano con l'eseguibile della build di rilascio in una cartella fatta com
 `Frameworks/`, `data/` collegata al progetto): il gioco trova i dati da se'. Le prove con la finestra scelgono da se' il
 driver `dummy` di SDL.
 
-Una prova corretta: `test/prove_cerimonia.cpp`, «cartolina dell'affondamento», teneva un puntatore dentro un `Mondo`
-temporaneo (`nave_in_foto(mondo_scena(...), 7)`), distrutto a fine istruzione. Su Linux la memoria liberata restava
-intatta e la prova passava; su macOS leggeva zeri. Ora il mondo sta in una variabile. E' lo stesso genere di errore della
-prova `acint` del 32 §7.
+Tre prove corrette, tutte per lo stesso errore: tenevano un puntatore dentro un valore temporaneo, distrutto a fine
+istruzione, e lo usavano nell'istruzione dopo. Su Linux la memoria liberata restava intatta e le prove passavano; su
+macOS (libc++ e l'allocatore di Apple) leggevano zeri. Ora il valore sta in una variabile:
+
+- `test/prove_cerimonia.cpp`, «cartolina dell'affondamento»: `nave_in_foto(mondo_scena(...), 7)`;
+- `test/prove_libreria_missioni.cpp`, S01 «Vestfjord»: `obiettivo(m.esito_dettagliato(), "classificato")`;
+- `test/prove_rilevatore_righe.cpp`, due prove: `vicina(ril.confermate(), ...)`.
+
+Gli altri usi di quelle funzioni coi temporanei finiscono nella stessa istruzione, e vanno bene. E' lo stesso genere di
+errore della prova `acint` del 32 §7.
 
 ## 6. Da provare su un Mac vero, a mano
 
