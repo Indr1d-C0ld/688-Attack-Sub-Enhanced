@@ -40,9 +40,11 @@ Su Linux e Windows ogni funzione fa quello che faceva prima.
 | `cartella_cache_utente()` | `~/Library/Caches/melchior688`; `$XDG_CACHE_HOME` vale ancora |
 | `app/percorsi_pacchetto.hpp`, `radice_pacchetto()` | se l'eseguibile sta in `Contents/MacOS`, i dati in `Contents/Resources`; altrimenti come prima (`bin/..`) |
 | `importatore/src/copia_originale.cpp` | la copia del 1989 si cerca anche in `/Volumes` (dischi e immagini) e `/Applications`, al posto di `/media` |
-| `engine/CMakeLists.txt` | `glibc_libm` anche con `APPLE`; `-ffp-contract=off`; RPATH `@executable_path/../Frameworks` senza le opzioni di GNU ld |
+| `engine/CMakeLists.txt` | `glibc_libm` anche con `APPLE`, con `-force_load`; `-ffp-contract=off`; RPATH `@executable_path/../Frameworks` senza le opzioni di GNU ld |
+| `terzi/glibc_libm/shim/glibc_compat.h` | `#undef __FP_FAST_FMA` (§3) |
 | `terzi/glibc_libm/shim/math-barriers.h` | le barriere di glibc per arm64 (registri `w`), oltre a quelle x86-64 (`x`) |
 | `terzi/glibc_libm/glibc_libm.c` | `__sincos_stret` e `__exp10` (§3) |
+| `tools/pipeline/licenze.py` | `--testi CARTELLA`: i testi delle licenze da `LICENZE/` quando manca `tools/deps` (§4) |
 
 **macOS 13.3 o successivo.** `importatore/src/numeri_python.cpp` usa `std::to_chars` dei `double` (le cifre piu' corte
 come `repr` di Python, che le impronte dell'importazione devono riprodurre), e la libc++ di Apple lo ha solo da macOS
@@ -56,12 +58,18 @@ Lua resta con `LUA_USE_POSIX`, come su Linux. `serie_sandbox` e `serie_ab` stann
 ## 3. Partite identiche a Linux
 
 Come su Windows (docs/32_windows.md §5) la libm del sistema, qui quella di Apple, da' altri numeri nell'ultima cifra.
-Le stesse funzioni di glibc 2.41 (`engine/terzi/glibc_libm`) entrano negli eseguibili. Su macOS ci sono tre trappole in
+Le stesse funzioni di glibc 2.41 (`engine/terzi/glibc_libm`) entrano negli eseguibili. Su macOS ci sono cinque trappole in
 piu':
 
 - **FMA.** clang fonde `a*b+c` in una sola istruzione FMA dove il processore la ha (`-ffp-contract=on` di
   predefinito), e la FMA arrotonda una volta sola. Tutti gli Apple Silicon hanno la FMA; GCC su x86-64 e llvm-mingw
   non la usano senza `-march`. `-ffp-contract=off` su tutto il progetto, solo con `APPLE`.
+- **FMA dentro glibc.** Su arm64 clang definisce `__FP_FAST_FMA`, e `log`, `log2`, `pow`, `hypot` e le funzioni di
+  `dla.h` (`sin`, `cos`, `tan`, `atan`, `atan2`, `asin`) prendono la via scritta con `__builtin_fma`, che
+  `-ffp-contract=off` non tocca. `shim/glibc_compat.h` toglie la macro: ogni architettura fa i conti di glibc per
+  x86-64. Senza, il caso e5 dava un'altra impronta solo su arm64.
+- **ld64 e l'archivio.** ld64 trova `sin`, `cos`, `pow`... in libSystem (che arriva anche col `-lm` di Lua) e non
+  prende gli oggetti di `libglibc_libm.a`. `-force_load` li mette in ogni eseguibile.
 - **`__sincos_stret`.** clang su Darwin unisce `sin(x)` e `cos(x)` dello stesso `x` in una chiamata a
   `__sincos_stret`, della libm di Apple. `glibc_libm.c` la definisce con `__sin` e `__cos` di glibc.
 - **`__exp10`.** clang su Darwin riscrive `pow(10, x)` in `__exp10(x)`. `glibc_libm.c` la definisce come
@@ -93,6 +101,10 @@ Controlli: ogni binario ha arm64 e x86_64 (`lipo`); le dipendenze sono solo di m
 (`otool -L`); le funzioni matematiche vengono da glibc (§3). Con `BASE=si` (il pacchetto del workflow) niente file
 dell'originale ne' MT-32; senza, come per Linux, servono i WAV MT-32 (`MT32=`, predefinita
 `~/Library/Caches/melchior688/mt32`) e lo zip prende «-PRIVATO».
+
+Un clone pubblico non ha `tools/deps` (i sorgenti e il sysroot da cui `licenze.py` copia i testi delle licenze): lo
+script passa allora `--testi LICENZE`, e `licenze.py` prende i testi dalla cartella `LICENZE/` del progetto, gli
+stessi file.
 
 L'app e' firmata «ad hoc» (`codesign -s -`), che basta perche' giri su Apple Silicon, ma non e' firmata da uno
 sviluppatore Apple ne' autenticata («notarized»): Gatekeeper la ferma al primo avvio. Il LEGGIMI spiega come aprirla
