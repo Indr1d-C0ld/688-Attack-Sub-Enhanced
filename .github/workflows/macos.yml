@@ -66,15 +66,20 @@ jobs:
       # le altre vengono da glibc (engine/terzi/glibc_libm, docs/33_macos.md §3)
       - name: Funzioni matematiche da macOS
         run: |
-          for a in $(lipo -archs engine/build_mac/melchior688); do
-            echo "--- $a ---"
-            nm -arch $a -u engine/build_mac/melchior688 | grep -E '^_(a?(sin|cos|tan)h?|atan2|exp|exp2|exp10|expm1|log|log2|log10|log1p|pow|cbrt|hypot|erfc?|fmod|remainder|lgamma|tgamma|fma|ldexp|frexp|scalbn|nearbyint|rint|lrint|llrint|lround|llround|round|floor|ceil|trunc|modf|sqrt)[fl]?$|^___(sincos|sincosf|exp10|exp10f|sincospi|sincospif)(_stret)?$' || true
+          esito=0
+          for x in melchior688 serie_sandbox serie_ab prove; do
+            for a in $(lipo -archs engine/build_mac/$x); do
+              chieste=$(nm -arch $a -u engine/build_mac/$x | grep -E '^_(a?(sin|cos|tan)h?|atan2|exp|exp2|expm1|log|log2|log10|log1p|pow|cbrt|hypot|erfc?)[fl]?$|^___(sincos|sincosf|exp10|exp10f|sincospi|sincospif)(_stret)?$' | tr '\n' ' ' || true)
+              echo "$x ($a): ${chieste:-nessuna}"
+              [ -z "$chieste" ] || esito=1
+            done
           done
+          exit $esito
 
       - name: Pacchetto (app universale, senza file di Electronic Arts)
         if: matrix.pacchetto
         run: |
-          BASE=si LIBM_APPLE=avvisa SDL3="$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" tools/rilascio/pacchetto_macos.sh engine/build_mac/melchior688
+          BASE=si SDL3="$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" tools/rilascio/pacchetto_macos.sh engine/build_mac/melchior688
           ls -la rilascio/
 
       - name: Caricare il pacchetto

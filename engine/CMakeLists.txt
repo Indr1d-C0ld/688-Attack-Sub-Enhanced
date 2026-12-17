@@ -139,6 +139,11 @@ if(WIN32 OR APPLE)
   target_compile_options(glibc_libm PRIVATE -O2 -fno-builtin -frounding-math -w
                          "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/terzi/glibc_libm/shim/glibc_compat.h")
   target_link_libraries(nucleo PUBLIC glibc_libm)
+  if(APPLE)
+    # ld64 trova sin, cos, pow... in libSystem (che arriva anche col -lm di Lua) prima di cercarli nell'archivio, e
+    # l'archivio non entra: -force_load mette tutti gli oggetti di glibc_libm in ogni eseguibile (docs/33_macos.md §3)
+    target_link_options(nucleo INTERFACE "LINKER:-force_load,$<TARGET_FILE:glibc_libm>")
+  endif()
 endif()
 
 # Lua 5.4.7 (sorgenti in terzi/lua, licenza MIT) per le missioni

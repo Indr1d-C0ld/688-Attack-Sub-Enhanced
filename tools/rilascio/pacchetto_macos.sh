@@ -68,10 +68,12 @@ for x in melchior688 serie_sandbox serie_ab; do
         if [ -n "$apple" ]; then
             echo "$x ($a) chiede a macOS le funzioni matematiche:" $apple
             [ "${LIBM_APPLE:-}" = avvisa ] || exit 1   # LIBM_APPLE=avvisa: solo un avviso (pacchetto di prova)
+            libm_apple=si
         fi
     done
 done
-echo "dipendenze: solo macOS e Frameworks/libSDL3.0.dylib; funzioni matematiche di glibc in tutti e tre, arm64 e x86_64"
+[ -n "${libm_apple:-}" ] || echo "funzioni matematiche: di glibc in tutti e tre, arm64 e x86_64"
+echo "dipendenze: solo macOS e Frameworks/libSDL3.0.dylib"
 
 # --- i dati: le stesse esclusioni di pacchetto_linux.sh (i file dell'originale con BASE=si, le prove non usate) ---
 "$PYTHON" -I - "$R" "$C/Resources/data" "$BASE" <<'FINE'
@@ -120,13 +122,18 @@ if [ "$BASE" != si ]; then
 fi
 
 # --- licenze e crediti: licenze.py come per Linux, poi la LGPL di glibc ---
+# un clone pubblico non ha tools/deps (i testi delle licenze di SDL3 e dei caratteri): li prende dalla LICENZE/ del repo
+TESTI=()
+[ -d "$R/tools/deps" ] || TESTI=(--testi "$R/LICENZE")
 if [ "$BASE" = si ]; then
-    "$PYTHON" -I "$R/tools/pipeline/licenze.py" "$C/Resources/LICENZE" --base
+    "$PYTHON" -I "$R/tools/pipeline/licenze.py" "$C/Resources/LICENZE" --base ${TESTI[@]+"${TESTI[@]}"}
 else
-    "$PYTHON" -I "$R/tools/pipeline/licenze.py" "$C/Resources/LICENZE" --mt32 "$C/Resources/data/mt32"
+    "$PYTHON" -I "$R/tools/pipeline/licenze.py" "$C/Resources/LICENZE" --mt32 "$C/Resources/data/mt32" ${TESTI[@]+"${TESTI[@]}"}
 fi
 [ -s "$C/Resources/LICENZE/CREDITI.txt" ] || { echo "manca LICENZE/CREDITI.txt, a cui rimanda il colophon del manuale"; exit 1; }
 rm -f "$C/Resources/LICENZE/sndio.txt"   # sndio serve solo al pacchetto Linux
+# la cartella dei file importati su macOS (nucleo/sistema.cpp), al posto di quella Linux che licenze.py nomina
+perl -pi -e 's|~/\.local/share/melchior688/|~/Library/Application Support/melchior688/|g' "$C/Resources/LICENZE/PROPRIETARI.txt" "$C/Resources/LICENZE/OWNERS.txt"
 cp "$R/engine/terzi/glibc_libm/COPYING.LIB" "$C/Resources/LICENZE/glibc-libm-LGPL-2.1.txt"
 cat >> "$C/Resources/LICENZE/LEGGIMI.txt" <<'FINE'
 
