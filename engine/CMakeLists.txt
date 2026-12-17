@@ -1,4 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
+# macOS (docs/33_macos.md): almeno 13.3, perche' std::to_chars dei double (importatore/numeri_python) arriva nella libc++
+# di Apple solo con macOS 13.3. Va prima di project()
+set(CMAKE_OSX_DEPLOYMENT_TARGET "13.3" CACHE STRING "La versione minima di macOS")
 project(melchior688 VERSION 0.1.0 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)   # il manifesto degli eseguibili (tools/windows/melchior688.rc, docs/32_windows.md)
@@ -27,6 +30,12 @@ set(M688_DATI "${CMAKE_CURRENT_SOURCE_DIR}/../data/motore" CACHE PATH "Cartella 
 
 if(WIN32)
   add_compile_definitions(_USE_MATH_DEFINES)   # M_PI con -std=c++20 anche negli header di mingw-w64
+endif()
+# macOS (docs/33_macos.md): clang fonde a*b+c in una FMA dove il processore la ha (tutti gli Apple Silicon), e la FMA
+# arrotonda una volta sola: altri numeri nell'ultima cifra. GCC su x86-64 (Linux) e llvm-mingw (Windows) non hanno FMA
+# senza -march, quindi non fondono: spenta la fusione, le partite restano identiche a Linux anche su arm64
+if(APPLE)
+  add_compile_options(-ffp-contract=off)
 endif()
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wall> $<$<COMPILE_LANGUAGE:CXX>:-Wextra> $<$<COMPILE_LANGUAGE:CXX>:-Wpedantic>
@@ -118,9 +127,10 @@ target_include_directories(ymfm SYSTEM PUBLIC terzi/ymfm)
 target_compile_options(ymfm PRIVATE -w)
 target_link_libraries(nucleo PUBLIC ymfm)
 
-# Windows (docs/32_windows.md §5): sin, cos, atan2, log10, hypot... di glibc 2.41 (terzi/glibc_libm, LGPL-2.1+) al posto
-# di quelli della UCRT, che danno altri numeri nell'ultima cifra: le partite restano identiche a Linux. Su Linux no
-if(WIN32)
+# Windows (docs/32_windows.md §5) e macOS (docs/33_macos.md): sin, cos, atan2, log10, hypot... di glibc 2.41
+# (terzi/glibc_libm, LGPL-2.1+) al posto di quelli della UCRT e della libm di Apple, che danno altri numeri nell'ultima
+# cifra: le partite restano identiche a Linux. Su Linux no
+if(WIN32 OR APPLE)
   file(GLOB M688_GLIBC_LIBM terzi/glibc_libm/dbl-64/*.c)
   add_library(glibc_libm STATIC terzi/glibc_libm/glibc_libm.c ${M688_GLIBC_LIBM})
   set_target_properties(glibc_libm PROPERTIES LINKER_LANGUAGE C C_STANDARD 11 C_EXTENSIONS ON)
@@ -129,6 +139,11 @@ if(WIN32)
   target_compile_options(glibc_libm PRIVATE -O2 -fno-builtin -frounding-math -w
                          "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/terzi/glibc_libm/shim/glibc_compat.h")
   target_link_libraries(nucleo PUBLIC glibc_libm)
+  if(APPLE)
+    # ld64 trova sin, cos, pow... in libSystem (che arriva anche col -lm di Lua) prima di cercarli nell'archivio, e
+    # l'archivio non entra: -force_load mette tutti gli oggetti di glibc_libm in ogni eseguibile (docs/33_macos.md §3)
+    target_link_options(nucleo INTERFACE "LINKER:-force_load,$<TARGET_FILE:glibc_libm>")
+  endif()
 endif()
 
 # Lua 5.4.7 (sorgenti in terzi/lua, licenza MIT) per le missioni
@@ -203,7 +218,9 @@ if(M688_FINESTRA)
   target_compile_definitions(melchior688 PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato: parse_error anche in Debug
   if(M688_RILASCIO)
     target_compile_definitions(melchior688 PRIVATE M688_DATI_PREDEFINITI="" M688_MISSIONI_PREDEFINITE="")
-    if(NOT WIN32)   # su Windows le DLL stanno accanto all'eseguibile, in bin\ (tools/rilascio/pacchetto_windows.sh)
+    if(APPLE)   # l'app per macOS: libSDL3 in Contents/Frameworks (tools/rilascio/pacchetto_macos.sh, docs/33_macos.md)
+      set_target_properties(melchior688 PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "@executable_path/../Frameworks")
+    elseif(NOT WIN32)   # su Windows le DLL stanno accanto all'eseguibile, in bin\ (tools/rilascio/pacchetto_windows.sh)
       set_target_properties(melchior688 PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/../lib")
       # -rpath-link: sndio, che serve a SDL3, si cerca accanto a SDL3 solo al collegamento; nel binario resta $ORIGIN/../lib
       target_link_options(melchior688 PRIVATE "LINKER:--disable-new-dtags" "LINKER:-rpath-link,$<TARGET_FILE_DIR:SDL3::SDL3-shared>")

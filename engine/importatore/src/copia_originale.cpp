@@ -174,6 +174,10 @@ std::vector<fs::path> radici_di_ricerca() {
             const UINT tipo = GetDriveTypeA(radice.c_str());
             if (tipo == DRIVE_FIXED || tipo == DRIVE_REMOVABLE) r.emplace_back(radice);
         }
+#elif defined(__APPLE__)
+    // macOS: i dischi esterni e le immagini montate stanno in /Volumes; le app (Boxer, DOSBox) in /Applications
+    r.emplace_back("/Volumes");
+    r.emplace_back("/Applications");
 #else
     r.emplace_back("/media");
     r.emplace_back("/run/media");
