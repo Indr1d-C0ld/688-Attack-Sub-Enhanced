@@ -7,6 +7,7 @@
 #include <cstring>
 #include <fstream>
 #include <limits>
+#include <mutex>
 #include <stdexcept>
 
 #include "grafica/tela.hpp"
@@ -111,7 +112,15 @@ V3 ruota_parte(const ParteMossa& m, V3 p) {
 
 }  // namespace
 
-Modello Modello::carica(const std::string& percorso) {
+struct Modello::Pigra {
+    std::string percorso;
+    std::streamoff inizio = 0;   // il primo blocco compresso
+    std::size_t triangoli = 0;
+    std::once_flag una_volta;
+    Geometria geometria;
+};
+
+Modello Modello::carica_pigro(const std::string& percorso) {
     std::ifstream f(percorso, std::ios::binary);
     if (!f) throw std::runtime_error("impossibile aprire " + percorso);
     char firma[4];
@@ -136,55 +145,83 @@ Modello Modello::carica(const std::string& percorso) {
     }
     if (!f || m.tw_ < 2 || m.th_ < 2) throw std::runtime_error(percorso + ": modello troncato");
 
-    // record dei triangoli per piani di byte (il byte j del record i sta in j * n + i)
-    constexpr std::size_t RECORD = 91;
-    const auto piani = leggi_blocco(f, RECORD * n, percorso);
-    m.tri_.resize(n);
-    std::array<std::uint8_t, RECORD> r{};
-    for (std::size_t i = 0; i < n; ++i) {
-        for (std::size_t j = 0; j < RECORD; ++j) r[j] = piani[j * n + i];
-        const std::uint8_t* p = r.data();
-        auto f32 = [&p] { float v; std::memcpy(&v, p, 4); p += 4; return v; };
-        auto& t = m.tri_[i];
-        for (auto& v : t.v)
-            for (auto& c : v) c = f32();
-        for (auto& faccia : t.uv)
-            for (auto& uv : faccia)
-                for (auto& c : uv) c = f32();
-        t.albedo = f32();
-        t.retinato = (p[0] & 1) != 0;
-        t.parte = static_cast<std::uint16_t>(p[1] | (p[2] << 8));
-    }
+    m.pigra_ = std::make_shared<Pigra>();
+    m.pigra_->percorso = percorso;
+    m.pigra_->inizio = f.tellg();
+    m.pigra_->triangoli = n;
+    return m;
+}
 
-    // quota delle foto; poi il valore dei texel con quota > 0, come scarto dalla predizione MED
-    // (esporta_modello.predizione)
-    const auto W = static_cast<std::size_t>(m.tw_), texel = W * static_cast<std::size_t>(m.th_);
-    m.quota_foto_ = leggi_blocco(f, texel, percorso);
-    const auto& q = m.quota_foto_;
-    const auto viste = static_cast<std::size_t>(std::count_if(q.begin(), q.end(), [](std::uint8_t c) { return c != 0; }));
-    const auto scarti = leggi_blocco(f, viste, percorso);
-    m.valore_.assign(texel, 0);
-    auto& v = m.valore_;
-    std::size_t k = 0;
-    for (std::size_t i = 0; i < texel; ++i) {
-        if (!q[i]) continue;
-        const std::size_t x = i % W;
-        const bool va = x > 0 && q[i - 1], vb = i >= W && q[i - W], vc = x > 0 && i >= W && q[i - W - 1];
-        int pred = 128;
-        if (va && vb && vc) {
-            const int a = v[i - 1], b = v[i - W], c = v[i - W - 1];
-            pred = c >= std::max(a, b) ? std::min(a, b) : c <= std::min(a, b) ? std::max(a, b) : a + b - c;
-        } else if (va) {
-            pred = v[i - 1];
-        } else if (vb) {
-            pred = v[i - W];
-        }
-        v[i] = static_cast<std::uint8_t>(pred + scarti[k++]);
+const Modello::Geometria& Modello::geometria() const {
+    if (!pigra_) {   // un Modello senza file
+        static const Geometria VUOTA;
+        return VUOTA;
     }
+    std::call_once(pigra_->una_volta, [&] {
+        const std::string& percorso = pigra_->percorso;
+        const std::size_t n = pigra_->triangoli;
+        std::ifstream f(percorso, std::ios::binary);
+        if (!f || !f.seekg(pigra_->inizio)) throw std::runtime_error("impossibile aprire " + percorso);
+        Geometria geo;
+
+        // record dei triangoli per piani di byte (il byte j del record i sta in j * n + i)
+        constexpr std::size_t RECORD = 91;
+        const auto piani = leggi_blocco(f, RECORD * n, percorso);
+        geo.tri.resize(n);
+        std::array<std::uint8_t, RECORD> r{};
+        for (std::size_t i = 0; i < n; ++i) {
+            for (std::size_t j = 0; j < RECORD; ++j) r[j] = piani[j * n + i];
+            const std::uint8_t* p = r.data();
+            auto f32 = [&p] { float v; std::memcpy(&v, p, 4); p += 4; return v; };
+            auto& t = geo.tri[i];
+            for (auto& v : t.v)
+                for (auto& c : v) c = f32();
+            for (auto& faccia : t.uv)
+                for (auto& uv : faccia)
+                    for (auto& c : uv) c = f32();
+            t.albedo = f32();
+            t.retinato = (p[0] & 1) != 0;
+            t.parte = static_cast<std::uint16_t>(p[1] | (p[2] << 8));
+        }
+
+        // quota delle foto; poi il valore dei texel con quota > 0, come scarto dalla predizione MED
+        // (esporta_modello.predizione)
+        const auto W = static_cast<std::size_t>(tw_), texel = W * static_cast<std::size_t>(th_);
+        geo.quota_foto = leggi_blocco(f, texel, percorso);
+        const auto& q = geo.quota_foto;
+        const auto viste = static_cast<std::size_t>(std::count_if(q.begin(), q.end(), [](std::uint8_t c) { return c != 0; }));
+        const auto scarti = leggi_blocco(f, viste, percorso);
+        geo.valore.assign(texel, 0);
+        auto& v = geo.valore;
+        std::size_t k = 0;
+        for (std::size_t i = 0; i < texel; ++i) {
+            if (!q[i]) continue;
+            const std::size_t x = i % W;
+            const bool va = x > 0 && q[i - 1], vb = i >= W && q[i - W], vc = x > 0 && i >= W && q[i - W - 1];
+            int pred = 128;
+            if (va && vb && vc) {
+                const int a = v[i - 1], b = v[i - W], c = v[i - W - 1];
+                pred = c >= std::max(a, b) ? std::min(a, b) : c <= std::min(a, b) ? std::max(a, b) : a + b - c;
+            } else if (va) {
+                pred = v[i - 1];
+            } else if (vb) {
+                pred = v[i - W];
+            }
+            v[i] = static_cast<std::uint8_t>(pred + scarti[k++]);
+        }
+        pigra_->geometria = std::move(geo);
+    });
+    return pigra_->geometria;
+}
+
+Modello Modello::carica(const std::string& percorso) {
+    Modello m = carica_pigro(percorso);
+    m.prepara();   // un file rotto si scopre qui
     return m;
 }
 
 void Modello::campiona(float u, float v, float& valore, float& quota_foto) const {
+    const Geometria& g = geometria();
     // bilineare fra i centri dei texel (come esporta_modello.rendi_cotto)
     u -= 0.5f;
     v -= 0.5f;
@@ -195,8 +232,8 @@ void Modello::campiona(float u, float v, float& valore, float& quota_foto) const
         const std::size_t j = i + static_cast<std::size_t>(tw_);
         return ((t[i] * (1 - fu) + t[i + 1] * fu) * (1 - fv) + (t[j] * (1 - fu) + t[j + 1] * fu) * fv) / 255.0f;
     };
-    valore = bil(valore_);
-    quota_foto = bil(quota_foto_);
+    valore = bil(g.valore);
+    quota_foto = bil(g.quota_foto);
 }
 
 std::array<double, 15> rampa_grigi(const Palette& giorno) {

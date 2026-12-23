@@ -675,6 +675,29 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
     Messi da parte dall'utente il 31/10/2026: selettore di lingua italiano/inglese, preparazione al rilascio
     (Windows, pacchetto Linux), repository (quando sarà il momento: privato, non pubblico). Armi nucleari: escluse.
 
+40. **Direttiva del reparto grafico** (utente, 22/12/2026). Vale per tutto il lavoro grafico da qui in avanti e supera la
+    tela 640×480 delle decisioni del 22/10/2026:
+    - sviluppo: C++20 + SDL3;
+    - risoluzione: 960 × 540 pixel;
+    - formato: 16:9;
+    - palette: 256 colori;
+    - stile: pixel art estremamente dettagliata e curata.
+
+    Stato: il gioco è ancora a 640×480, anche nella v0.5.1. Il passaggio comincia da una schermata di prova da far
+    approvare all'utente. Proposta, da confermare con quella: il Classico resta 640×480, identico, centrato nella nuova tela.
+
+41. **Tablet Android come monitor di postazione** (idea dell'utente, 22/12/2026; da studiare con cura insieme a lui, dopo
+    la v0.5.1). Un'app fatta apposta riporta sul tablet il monitor di una postazione a scelta (sonar, carta, armi, stato,
+    radio...), mentre il gioco gira sul PC. Grafica dell'app secondo la direttiva del punto 40: 960 × 540 pixel, 16:9,
+    256 colori, pixel art estremamente dettagliata e curata.
+
+    Scelte dell'utente (22/12/2026): dispositivi un tablet da 10" e/o uno smartphone; fanno da monitor
+    interagibile, con quello che si può toccare diverso secondo la postazione.
+
+    Da decidere nello studio: che cosa si tocca in ogni postazione; se tablet e telefono si usano insieme; se il PC manda l'immagine
+    della stazione o i dati da disegnare; collegamento e abbinamento in rete locale; ritardo accettabile; che cosa succede
+    se il tablet si stacca. Vincoli: la simulazione resta deterministica e il Classico identico.
+
 ## Decisioni tecniche (22/10/2026)
 
 - **Motore**: C++20 + SDL3, CMake, test con doctest. Linux come piattaforma principale, Windows come seconda.
@@ -688,7 +711,7 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
 - **Audio**: emulazione OPL2/OPL3 con *ymfm* (BSD) per l'AdLib; PCM a 8 bit stile Sound Blaster.
 - **Dati**: database unità in TOML con fonte e affidabilità; missioni e trigger in Lua 5.4;
   carriera, statistiche e achievement in SQLite.
-- **Grafica**: un'unica tela **640×480 a 256 colori indicizzati** (stile SVGA VESA 101h, pixel quadrati)
+- **Grafica** (dal 22/12/2026 vale la direttiva del punto 40, 960×540): un'unica tela **640×480 a 256 colori indicizzati** (stile SVGA VESA 101h, pixel quadrati)
   per tutte le schermate. Una palette per scena; gli effetti di palette dell'originale restano
   (luce d'emergenza, giorno e notte). Output a schermo ingrandito a multipli interi, con opzione
   "sharp bilinear" ed effetto CRT facoltativo.

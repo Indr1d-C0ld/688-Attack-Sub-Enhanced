@@ -10,6 +10,7 @@
 #include "grafica/etichetta_tasti.hpp"
 #include "grafica/palette.hpp"
 #include "grafica/tela.hpp"
+#include "nucleo/lingua.hpp"
 
 namespace m688 {
 
@@ -79,6 +80,7 @@ std::string nome_tasto(SDL_Keycode k, SDL_Keymod mod) {
     const bool lettera_o_cifra = n.size() == 1;
     if ((mod & SDL_KMOD_SHIFT) && !lettera_o_cifra) n = "Maiusc+" + n;   // Maiuscolo+lettera resta la lettera
     if (mod & SDL_KMOD_CTRL) n = "Ctrl+" + n;
+    else if ((mod & SDL_KMOD_LALT) && k == SDLK_RETURN) n = "Alt+" + n;   // Alt conta solo qui: lo schermo intero
     return n;
 }
 }  // namespace
@@ -251,6 +253,12 @@ Comandi Finestra::eventi() {
     c.ruota = (tasti[SDL_SCANCODE_RIGHT] ? 1 : 0) - (tasti[SDL_SCANCODE_LEFT] ? 1 : 0);
     c.su_giu = (tasti[SDL_SCANCODE_UP] ? 1 : 0) - (tasti[SDL_SCANCODE_DOWN] ? 1 : 0);
     c.veloce = tasti[SDL_SCANCODE_LSHIFT] || tasti[SDL_SCANCODE_RSHIFT];
+    comandi_schermo(c);
+    return c;
+}
+
+// I tasti dello schermo, che valgono in ogni schermata: li toglie dai comandi
+void Finestra::comandi_schermo(Comandi& c) {
     // F10: il giro delle uscite a schermo, qui per tutte le schermate; la scelta va salvata e mostrata
     if (const auto it = std::find(c.nominati.begin(), c.nominati.end(), "uscita_schermo"); it != c.nominati.end()) {
         c.nominati.erase(it);
@@ -263,8 +271,24 @@ Comandi Finestra::eventi() {
         avviso_ = u == Uscita::nitida ? "USCITA: NITIDA" : crt ? "USCITA: SHARP BILINEAR + CRT" : "USCITA: SHARP BILINEAR";
         avviso_fino_ = secondi() + 2.0;
     }
-    return c;
+    if (const auto it = std::find(c.nominati.begin(), c.nominati.end(), "schermo_intero"); it != c.nominati.end()) {
+        c.nominati.erase(it);
+        const bool si = !schermo_intero();
+        imposta_schermo_intero(si);
+        const bool fatto = schermo_intero() == si;
+        if (fatto && salva_schermo_) salva_schermo_(si);
+        const std::string tasto = tasti_.tasti("schermo_intero").empty() ? "" : tasti_.tasti("schermo_intero").front();
+        avviso_ = !fatto ? std::string(tr("SCHERMO INTERO NON DISPONIBILE")) : si ? trf("SCHERMO INTERO: {} PER LA FINESTRA", tasto) : std::string(tr("FINESTRA"));
+        avviso_fino_ = secondi() + 2.0;
+    }
 }
+
+void Finestra::imposta_schermo_intero(bool si) {
+    SDL_SetWindowFullscreen(finestra_, si);   // senza un modo scelto: quello del desktop, senza cambiare risoluzione
+    SDL_SyncWindow(finestra_);                // il cambio e' asincrono: si aspetta che il gestore delle finestre risponda
+}
+
+bool Finestra::schermo_intero() const { return (SDL_GetWindowFlags(finestra_) & SDL_WINDOW_FULLSCREEN) != 0; }
 
 void Finestra::imposta_uscita(Uscita u, bool crt) {
     uscita_ = u;

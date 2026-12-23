@@ -225,7 +225,7 @@ titolo = "In mare"
 funzioni = ["interfaccia.cpp:InterfacciaMissione::comandi", "interfaccia.cpp:InterfacciaMissione::comandi_stazioni",
             "interfaccia.cpp:InterfacciaMissione::periscopi_vista", "interfaccia.cpp:InterfacciaMissione::comando_alfa",
             "interfaccia.cpp:InterfacciaMissione::comandi_libretto",
-            "interfaccia.cpp:InterfacciaMissione::comandi_schermata"]
+            "interfaccia.cpp:InterfacciaMissione::comandi_schermata", "../piattaforma/src/finestra.cpp:Finestra::comandi_schermo"]
 nota = """
 I tasti che valgono da ogni stazione, uno per comando, sono nella tabella A.1; qui ci sono quelli che cambiano secondo
 la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano ogni comando.
@@ -245,6 +245,8 @@ tasto = [
     { gruppo = "Da ogni stazione", uso = ["campo:enciclopedia"], cosa = "Enhanced: la scheda dell'enciclopedia di ciò che si guarda" },
     { gruppo = "Da ogni stazione", uso = ["campo:verita"], cosa = "la diagnosi dei contatti: classe, distanza e AOB veri" },
     { gruppo = "Da ogni stazione", uso = ["campo:istantanea"], cosa = "salva la schermata" },
+    { gruppo = "Da ogni stazione", uso = ["comando:schermo_intero"], cosa = "lo schermo intero o la finestra, da ogni schermata" },
+    { gruppo = "Da ogni stazione", uso = ["comando:uscita_schermo"], cosa = "l'uscita a schermo: nitida, morbida, morbida con le righe del CRT" },
     { gruppo = "Da ogni stazione", uso = ["comando:registro_messaggi"], cosa = "Enhanced: il registro dei messaggi di bordo" },
     { gruppo = "Da ogni stazione", uso = ["comando:radar_giocatore"], cosa = "Enhanced: il radar del battello, emerso o con l'albero su" },
     { gruppo = "Da ogni stazione", uso = ["comando:bqs15"], cosa = "Enhanced, 688: il BQS-15, il sonar per le mine" },

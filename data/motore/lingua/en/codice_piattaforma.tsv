@@ -1,0 +1,5 @@
+# codice_piattaforma: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+SCHERMO INTERO NON DISPONIBILE	FULL SCREEN NOT AVAILABLE
+SCHERMO INTERO: {} PER LA FINESTRA	FULL SCREEN: {} FOR THE WINDOW
+FINESTRA	WINDOW

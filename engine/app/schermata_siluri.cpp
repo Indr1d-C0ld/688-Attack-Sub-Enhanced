@@ -322,7 +322,7 @@ void SchermataSiluri::disegna(Tela& t, const Font& f) const {
         f.scrivi(t, x0 + 10, y0 + 8, tr("PRONTI A PARTIRE?"), colori::GIALLO, 1);
         int y = y0 + 22;
         for (const auto& a : avvisi) {
-            f.scrivi(t, x0 + 10, y, taglia(f, maiuscolo(tr(a)), w - 20), colori::BIANCO, 1);
+            f.scrivi_adatto(t, x0 + 10, y, maiuscolo(tr(a)), colori::BIANCO, w - 20);
             y += 11;
         }
         f.scrivi(t, x0 + 10, y0 + h - 14, tr("INVIO IN MARE   ESC TORNA AL CARICO"), colori::GRIGIO, 1);
@@ -345,7 +345,7 @@ void SchermataSiluri::disegna_deposito(Tela& t, const Font& f) const {
         t.rettangolo_pieno(DEP_X + 4, y + 1, 4, 5, col);
         const std::string q = a.negata ? "-" : std::to_string(a.rimaste());
         const int wq = f.larghezza(q, 1);
-        f.scrivi(t, DEP_X + 12, y, taglia(f, maiuscolo(s.nome), DEP_W - 26 - wq), a.negata ? colori::GRIGIO : colori::BIANCO, 1);
+        f.scrivi_adatto(t, DEP_X + 10, y, maiuscolo(s.nome), a.negata ? colori::GRIGIO : colori::BIANCO, DEP_W - 19 - wq);
         f.scrivi(t, DEP_X + DEP_W - 6 - wq, y, q, a.negata ? colori::GRIGIO_SCURO : colori::GIALLO, 1);
     }
     t.linea_verticale(DEP_X + DEP_W - 1, DEP_Y, DEP_Y + DEP_H - 1, colori::GRIGIO_SCURO);
@@ -368,8 +368,8 @@ void SchermataSiluri::disegna_pianta(Tela& t, const Font& f) const {
         SagomaInTubo st;
         if (a) st.arma = sagoma_da_scheda(*a), st.stato = FaseTubo::carico;
         disegna_tubo(t, {x, y, w, 18}, st, tav());
-        const std::string nome = a ? taglia(f, maiuscolo(a->nome), 118) : std::string(tr("VUOTO"));
-        f.scrivi(t, x - 20 - f.larghezza(nome, 1), y + 6, nome, a ? colore_arma(*a) : colori::GRIGIO_SCURO, 1);
+        const std::string nome = a ? f.taglia(maiuscolo(a->nome), 140) : std::string(tr("VUOTO"));
+        f.scrivi_adatto(t, x - 20 - f.adatto(nome, 140).larghezza(nome, 1), y + 6, nome, a ? colore_arma(*a) : colori::GRIGIO_SCURO, 140);
         f.scrivi(t, x - 12, y + 6, std::to_string(k), colori::GIALLO, 1);
         ultimo_y = y + 20;
     }
@@ -488,18 +488,18 @@ void SchermataSiluri::disegna_elenco(Tela& t, const Font& f) const {
         if (v.adattato) etichetta(tr("ADATTATO"), colori::ROSSO);
         // il nome nello spazio che resta; grigio se qui sale uguale a una riga sopra: con questo deposito non e' una scelta in piu'
         const std::string nome = maiuscolo(c && !c->nome.empty() ? tr(c->nome) : v.tipo);
-        f.scrivi(t, ELE_X + 8, y + 1, taglia(f, nome, x - ELE_X - 8), suggerito ? colori::GIALLO : v.doppione ? colori::GRIGIO : colori::BIANCO, 1);
-        f.scrivi(t, ELE_X + 8, y + 11, taglia(f, contenuto(v.carico), ELE_W - 16), colori::GRIGIO, 1);
+        f.scrivi_adatto(t, ELE_X + 8, y + 1, nome, suggerito ? colori::GIALLO : v.doppione ? colori::GRIGIO : colori::BIANCO, x - ELE_X - 8);
+        f.scrivi_adatto(t, ELE_X + 8, y + 11, contenuto(v.carico), colori::GRIGIO, ELE_W - 16);
     }
     // il compito scelto: che cosa vuole dire, che cosa qui non sale, da dove viene; in fondo alla cornice
     const int yp = ELE_Y + ELE_H - 46;
     if (!voci_.empty()) {
         const VoceElenco& v = voci_[static_cast<std::size_t>(tipo_)];
         if (const CompitoCarico* c = compito(v.tipo)) {
-            f.scrivi(t, ELE_X + 8, yp, taglia(f, maiuscolo(tr(c->nota)), ELE_W - 16), colori::BIANCO, 1);
-            f.scrivi(t, ELE_X + 8, yp + 22, taglia(f, maiuscolo(trf("FONTE: {} ({})", c->fonte, tr(c->confidenza))), ELE_W - 16), colori::GRIGIO, 1);
+            f.scrivi_adatto(t, ELE_X + 8, yp, maiuscolo(tr(c->nota)), colori::BIANCO, ELE_W - 16);
+            f.scrivi_adatto(t, ELE_X + 8, yp + 22, maiuscolo(trf("FONTE: {} ({})", c->fonte, tr(c->confidenza))), colori::GRIGIO, ELE_W - 16);
         }
-        if (!v.mancano.empty()) f.scrivi(t, ELE_X + 8, yp + 11, taglia(f, trf("NON AL DEPOSITO: {}", v.mancano), ELE_W - 16), colori::ROSSO, 1);
+        if (!v.mancano.empty()) f.scrivi_adatto(t, ELE_X + 8, yp + 11, trf("NON AL DEPOSITO: {}", v.mancano), colori::ROSSO, ELE_W - 16);
     }
     f.scrivi(t, ELE_X + 8, yp + 33, tr("FRECCE SCEGLI   INVIO APPLICA   ESC CHIUDE"), colori::GRIGIO, 1);
 }
@@ -520,7 +520,7 @@ void SchermataSiluri::disegna_scheda(Tela& t, const Font& f) const {
     // sotto la sagoma: quante e il divieto
     std::string stato = d.negata ? trf("NON DISPONIBILE: {}", maiuscolo(tr(d.motivo)))
                                  : trf("AL DEPOSITO {}, A BORDO {}", d.deposito, d.caricate);
-    f.scrivi(t, 4, SCH_Y + 76, taglia(f, stato, 192), d.negata ? colori::ROSSO : colori::BIANCO, 1);
+    f.scrivi_adatto(t, 4, SCH_Y + 76, stato, d.negata ? colori::ROSSO : colori::BIANCO, 192);
     // la MOSS e' esistita, ma non sui 688 del 1989: what-if del modo moderno; la Sea Lance non e' mai entrata in servizio
     if (a.what_if) f.scrivi(t, 4, SCH_Y + 88, a.moderno ? tr("WHAT-IF: MAI SUI 688 (MODERNO)") : tr("WHAT-IF (MAI IN SERVIZIO)"), colori::GIALLO, 1);
 
@@ -529,24 +529,33 @@ void SchermataSiluri::disegna_scheda(Tela& t, const Font& f) const {
     f.scrivi(t, x1, SCH_Y + 6, maiuscolo(a.nome), colore_arma(a), 1);
     const auto valore = [&](int x, int y, const char* nome, const std::string& v) {
         f.scrivi(t, x, y, tr(nome), colori::GRIGIO, 1);
-        f.scrivi(t, x + 70, y, v.empty() ? "-" : v, colori::BIANCO, 1);
+        f.scrivi_adatto(t, x + 70, y, v.empty() ? "-" : v, colori::BIANCO, x == x1 ? x2 - x1 - 76 : LARGHEZZA_TELA - x2 - 74);
     };
     const auto o = [](double v, const std::string& u, int dec = 0) { return v > 0.0 ? virgola(v, dec) + " " + u : std::string(); };
-    int y = SCH_Y + 20;
-    valore(x1, y, N_("GUIDA"), taglia(f, maiuscolo(tr(a.guida)), x2 - x1 - 80));
+    int y = SCH_Y + 6;
     valore(x2, y, N_("IN SERVIZIO"), a.in_servizio_dal ? std::to_string(a.in_servizio_dal) +
                                                         (a.ritirata_nel ? "-" + std::to_string(a.ritirata_nel) : "")
                                                   : tr("MAI"));
-    y += 11;
+    // la guida prende tutta la larghezza, e se non basta due righe strette
+    y += 12;
+    const std::string guida = maiuscolo(tr(a.guida));
+    const int gx = x1 + 70, gw = LARGHEZZA_TELA - gx - 4;
+    const Font& fg = f.adatto(guida, gw);
+    f.scrivi(t, x1, y, tr("GUIDA"), colori::GRIGIO, 1);
+    const auto righe_guida = StazioneRadio::a_capo(fg, guida.empty() ? "-" : guida, gw);
+    for (std::size_t k = 0; k < righe_guida.size(); ++k)
+        fg.scrivi(t, gx, y + 8 * static_cast<int>(k) + (&fg == &f ? 0 : f.scarto_stretto()), righe_guida[k], colori::BIANCO, 1);
+    y += 8 * (static_cast<int>(righe_guida.size()) - 1);
+    y += 10;
     valore(x1, y, N_("VELOCITA'"), o(a.velocita_kn, tr("NODI")));
     valore(x2, y, N_("POSTI"), virgola(a.posti, a.posti == std::floor(a.posti) ? 0 : 2) + (a.pozzo_verticale ? " " + std::string(tr("O POZZO")) : ""));
-    y += 11;
+    y += 10;
     valore(x1, y, N_("PORTATA"), o(a.portata_km, "KM"));
     valore(x2, y, N_("PESO"), o(a.peso_kg, "KG"));
-    y += 11;
+    y += 10;
     valore(x1, y, N_("TESTATA"), a.nucleare ? tr("NUCLEARE") : o(a.testata_kg, "KG"));
     valore(x2, y, N_("DIAMETRO"), std::to_string(a.diametro_mm) + " MM");
-    y += 13;
+    y += 11;
     // l'efficacia per bersaglio (da F-117A): da 0 a 3 stelle, STIMA del gioco con la sua nota
     {
         static constexpr std::pair<const char*, const char*> BERSAGLI[] = {
@@ -565,20 +574,25 @@ void SchermataSiluri::disegna_scheda(Tela& t, const Font& f) const {
             }
             x += 8;
         }
-        y += 13;
+        y += 10;
     }
-    std::string fonte = trf("FONTE: {}", a.fonte) + (a.confidenza.empty() ? "" : " (" + tr(a.confidenza) + ")");
-    for (const auto& l : StazioneRadio::a_capo(f, maiuscolo(fonte), LARGHEZZA_TELA - x1 - 8)) {
-        if (y > SCH_Y + SCH_H - 12) break;
-        f.scrivi(t, x1, y, l, colori::GRIGIO_SCURO, 1);
-        y += 11;
-    }
-    if (!a.nota.empty())
-        for (const auto& l : StazioneRadio::a_capo(f, maiuscolo(tr(a.nota)), LARGHEZZA_TELA - x1 - 8)) {
-            if (y > SCH_Y + SCH_H - 12) break;
-            f.scrivi(t, x1, y, l, colori::GRIGIO, 1);
-            y += 11;
+    // la fonte e le note per intero: col font normale se ci stanno, altrimenti strette e fitte
+    const std::string fonte = maiuscolo(trf("FONTE: {}", a.fonte) + (a.confidenza.empty() ? "" : " (" + tr(a.confidenza) + ")"));
+    const std::string nota = a.nota.empty() ? std::string() : maiuscolo(tr(a.nota));
+    const int lw = LARGHEZZA_TELA - x1 - 4, fine = SCH_Y + SCH_H;
+    for (const Font* fn : {&f, &f.stretto()}) {
+        const int passo = fn == &f ? 10 : 8;
+        const auto rf = StazioneRadio::a_capo(*fn, fonte, lw), rn = nota.empty() ? std::vector<std::string>{} : StazioneRadio::a_capo(*fn, nota, lw);
+        const int posto = (fine - y) / passo, servono = static_cast<int>(rf.size() + rn.size());
+        if (servono > posto && fn == &f && &f.stretto() != &f) continue;
+        testi_fuori_ = std::max(0, servono - posto);
+        for (int k = 0; k < std::min(servono, posto); ++k) {
+            const bool della_fonte = k < static_cast<int>(rf.size());
+            fn->scrivi(t, x1, y + passo * k, della_fonte ? rf[static_cast<std::size_t>(k)] : rn[static_cast<std::size_t>(k) - rf.size()],
+                       della_fonte ? colori::GRIGIO_SCURO : colori::GRIGIO, 1);
         }
+        break;
+    }
 }
 
 }  // namespace m688

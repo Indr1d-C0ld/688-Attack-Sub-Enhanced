@@ -31,6 +31,7 @@ you how.
 | `verita` | `V` | diagnostics: true class, range and AOB |
 | `istantanea` | `F12` | saves the screen as BMP |
 | `uscita_schermo` | `F10` | screen output: crisp, sharp bilinear, sharp bilinear with CRT (E9 §2.1) |
+| `schermo_intero` | `Alt+Enter` | full screen or window, from any screen |
 | `stazione_radio` | `F2` | Radio station (message archive; in the Enhanced the radio room) |
 | `stazione_stato` | `F3` | Status station (damage control board) |
 | `stazione_manovra` | `F4` | Ship Control station |
@@ -366,6 +367,8 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `F1` | Enhanced: the encyclopedia card for what you are looking at |
 | `V` | contact diagnostics: true class, range and AOB |
 | `F12` | saves a screenshot |
+| `Alt+Enter` | full screen or window, from any screen |
+| `F10` | screen output: crisp, soft, soft with the CRT scan lines |
 | `Ctrl+L` | Enhanced: the ship's message log |
 | `Ctrl+R` | Enhanced: own-ship radar, surfaced or with the mast up |
 | `Ctrl+M` | Enhanced, 688: the BQS-15 mine-detection sonar |

@@ -277,7 +277,7 @@ station, is in Appendix A.
 | Chart | Ctrl+O fixes (realistic navigation), Ctrl+H bottom display, Ctrl+I DIRECT, Ctrl+X clears the overlay |
 | Time | P pause, Page Up and Page Down compression |
 | Classic sounds | Ctrl+Q mute, Ctrl+N no samples (as in 1989) |
-| Miscellaneous | Ctrl+L message log, Ctrl+W intercept (torpedo warning), F1 encyclopedia, F10 screen output (crisp, sharp, sharp with CRT), F12 screenshot, Esc exits |
+| Miscellaneous | Ctrl+L message log, Ctrl+W intercept (torpedo warning), F1 encyclopedia, F10 screen output (crisp, sharp, sharp with CRT), Alt+Enter full screen or window, F12 screenshot, Esc exits |
 
 **Custom keys.** Every command can be moved to other keys:
 
@@ -285,7 +285,7 @@ station, is in Appendix A.
    explanation for each;
 2. edit the file: one key or a list of keys per command, `""` to remove it; the names are letters and digits,
    F1-F12, `Tastierino 0`-`9` (keypad), Su, Giu, Pag Su, Invio, Esc, Tab, Spazio (Up, Down, Page Up, Enter, Esc, Tab,
-   Space), with `Ctrl+` in front; `Maiusc+` (Shift) works for keys that are not letters (Shifted letters arrive as
+   Space), with `Ctrl+` in front; `Alt+` works only with Invio; `Maiusc+` (Shift) works for keys that are not letters (Shifted letters arrive as
    plain letters);
 3. copy it to `~/.config/melchior688/tasti.toml`, or pass it with `--tasti tasti.toml`.
 
@@ -299,6 +299,7 @@ persistenza = 1   # 0 breve, 1 normale, 2 lunga
 [schermo]
 uscita = "nitida"     # nitida o sharp_bilinear (F10)
 crt = false
+intero = false        # schermo intero (Alt+Invio)
 grafica = "pixellab"  # Enhanced: centrali e ritratti pixellab, o procedurale (disegnati dal codice)
 ```
 

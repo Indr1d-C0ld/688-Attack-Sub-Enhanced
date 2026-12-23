@@ -54,6 +54,7 @@
 //   melchior688 --missione X --regola simulazione --carta epoca|vera   carta d'epoca della propria parte (predefinita) o fondale vero
 //   melchior688 --menu                                  le schermate: scelta della missione, briefing, missione (Enhanced)
 //   melchior688 --menu --uscita nitida|sharp [--crt|--senza-crt]   l'uscita a schermo (se no da preferenze.toml [schermo])
+//   melchior688 --menu --schermo-intero|--finestra      a schermo intero o in finestra (Alt+Invio lo cambia e lo ricorda)
 //   melchior688 --missione X --regola simulazione --briefing   la sala briefing prima della missione (Fase 4a, docs/12)
 //   melchior688 --missione X --regola simulazione --schermata briefing --istantanea FILE   la schermata senza finestra
 //   melchior688 --missione X --regola simulazione --secondi N --schermata debriefing [--evento K] --istantanea FILE (K 0 l'esito, -1 e -2 le pagine dopo)
@@ -195,6 +196,7 @@ struct Opzioni {
     std::string urto_unita;         // ID,KG,DIST,GRADI: su un sottomarino qualsiasi
     std::string tasti, scrivi_tasti;   // file dei tasti rimappati; modello da scrivere
     std::string uscita;                // --uscita nitida|sharp: l'uscita a schermo (vuota: dalle preferenze)
+    int intero = -1;                   // --schermo-intero / --finestra (-1: dalle preferenze)
     int crt = -1;                      // --crt / --senza-crt (-1: dalle preferenze)
     int periscopio_su = -1;         // unita' su cui tenere puntato il periscopio (-1: nessuna)
     std::string sonar = "moderno";  // stazione Sonar dell'Enhanced: 1989 o moderno
@@ -346,6 +348,8 @@ Opzioni leggi_opzioni(int argc, char** argv) {
             Lingua l;
             if (!lingua_da_nome(o.lingua, l)) throw std::runtime_error("--lingua: it o en, non " + o.lingua);
         }
+        else if (a == "--schermo-intero") o.intero = 1;
+        else if (a == "--finestra") o.intero = 0;
         else if (a == "--crt") o.crt = 1;
         else if (a == "--senza-crt") o.crt = 0;
         else if (a == "--periscopio-su") o.periscopio_su = std::atoi(valore().c_str());
@@ -499,6 +503,7 @@ struct UscitaSchermo {
     Finestra::Uscita uscita = Finestra::Uscita::nitida;
     bool crt = false;
     bool grafica_pixellab = true;
+    bool intero = false;   // lo schermo intero (Alt+Invio)
 };
 
 UscitaSchermo leggi_uscita_schermo() {
@@ -510,6 +515,7 @@ UscitaSchermo leggi_uscita_schermo() {
         if (t["schermo"]["uscita"].value_or(std::string{}) == "sharp_bilinear") u.uscita = Finestra::Uscita::sharp_bilinear;
         u.crt = t["schermo"]["crt"].value_or(false);
         u.grafica_pixellab = t["schermo"]["grafica"].value_or(std::string("pixellab")) != "procedurale";
+        u.intero = t["schermo"]["intero"].value_or(false);
     } catch (const std::exception&) {
     }
     return u;
@@ -606,7 +612,8 @@ void scrivi_preferenze(int grado, const UscitaSchermo& u, const std::optional<Pr
     f << "# preferenze di melchior688\n[sonar]\npersistenza = " << grado << "   # 0 breve, 1 normale, 2 lunga\n";
     f << "[schermo]\nuscita = \"" << (u.uscita == Finestra::Uscita::sharp_bilinear ? "sharp_bilinear" : "nitida")
       << "\"   # nitida o sharp_bilinear\ncrt = " << (u.crt ? "true" : "false") << "\ngrafica = \""
-      << (u.grafica_pixellab ? "pixellab" : "procedurale") << "\"   # Enhanced: centrali e ritratti pixellab o procedurale (disegnati dal codice)\n";
+      << (u.grafica_pixellab ? "pixellab" : "procedurale") << "\"   # Enhanced: centrali e ritratti pixellab o procedurale (disegnati dal codice)\nintero = "
+      << (u.intero ? "true" : "false") << "   # schermo intero: Alt+Invio lo cambia\n";
     const PreferenzeAudio a = audio ? *audio : leggi_preferenze_audio();
     f << "[audio]\nmusica = " << a.musica << "   # il volume della musica, da 0 a 1\nmusica_uscita = \"" << a.uscita
       << "\"   # fm, mt32 (i WAV resi con l'MT-32 nella cache dell'utente), adlib, tandy, covox (1989) o spenta\n";
@@ -636,7 +643,20 @@ void applica_uscita(Finestra& f, const Opzioni& o) {
     if (o.crt >= 0) u.crt = o.crt == 1;
     if (u.uscita != Finestra::Uscita::nitida || u.crt) f.imposta_uscita(u.uscita, u.crt);
     // F10 cambia l'uscita in ogni schermata: la scelta resta nelle preferenze
-    f.al_cambio_uscita([](Finestra::Uscita nuova, bool crt) { scrivi_preferenze(leggi_persistenza_sonar(), {nuova, crt}); });
+    // (il resto della sezione [schermo] resta com'e': prima F10 rimetteva a pixellab la grafica procedurale)
+    f.al_cambio_uscita([](Finestra::Uscita nuova, bool crt) {
+        UscitaSchermo s = leggi_uscita_schermo();
+        s.uscita = nuova;
+        s.crt = crt;
+        scrivi_preferenze(leggi_persistenza_sonar(), s);
+    });
+    if (o.intero >= 0) u.intero = o.intero == 1;
+    if (u.intero != f.schermo_intero()) f.imposta_schermo_intero(u.intero);
+    f.al_cambio_schermo([](bool intero) {
+        UscitaSchermo s = leggi_uscita_schermo();
+        s.intero = intero;
+        scrivi_preferenze(leggi_persistenza_sonar(), s);
+    });
 }
 
 // «Riprendi da qui» (roadmap 16, debriefing): la stessa partita (missione, seme, opzioni) rigiocata con lo storico

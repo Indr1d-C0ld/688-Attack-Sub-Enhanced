@@ -384,3 +384,44 @@ TEST_CASE("Museo, piede: Tab, Pag ed Esc col clic; Pag non conta oltre l'ultima 
     clicca(ESC_X, PIEDE_TASTI_Y);
     CHECK(giro(b, m));
 }
+
+// Alt+Invio dovunque (22/12/2026): cambia lo schermo una volta per pressione, si salva, e la schermata non vede un Invio
+TEST_CASE("schermo intero: Alt+Invio lo accende e lo spegne, e non passa come Invio" * doctest::skip(!CON_DATI)) {
+    Banco& b = banco();
+    int salvati = 0;
+    bool ultimo = false;
+    b.w.al_cambio_schermo([&](bool si) { ++salvati; ultimo = si; });
+    const auto alt_invio = [](bool ripetuto) {
+        SDL_Event e{};
+        e.type = SDL_EVENT_KEY_DOWN;
+        e.key.scancode = SDL_SCANCODE_RETURN;
+        e.key.key = SDLK_RETURN;
+        e.key.mod = SDL_KMOD_LALT;
+        e.key.down = true;
+        e.key.repeat = ripetuto;
+        SDL_PushEvent(&e);
+        if (ripetuto) return;
+        e.type = SDL_EVENT_KEY_UP;
+        e.key.down = false;
+        SDL_PushEvent(&e);
+    };
+    const bool prima = b.w.schermo_intero();
+    alt_invio(false);
+    CHECK_FALSE(b.w.eventi().invio);
+    if (b.w.schermo_intero() == prima) {   // il video finto puo' non averlo: allora non si salva niente
+        CHECK(salvati == 0);
+    } else {
+        CHECK(salvati == 1);
+        CHECK(ultimo == !prima);
+        alt_invio(true);   // tenuto premuto: niente sfarfallio
+        b.w.eventi();
+        CHECK(b.w.schermo_intero() == !prima);
+        alt_invio(false);
+        CHECK_FALSE(b.w.eventi().invio);
+        CHECK(b.w.schermo_intero() == prima);
+        CHECK(salvati == 2);
+    }
+    b.w.al_cambio_schermo(nullptr);
+    invio();   // l'Invio da solo resta un Invio
+    CHECK(b.w.eventi().invio);
+}

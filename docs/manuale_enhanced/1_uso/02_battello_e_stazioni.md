@@ -275,14 +275,14 @@ schermata e stazione per stazione, è nell'appendice A.
 | Carta | Ctrl+O punti nave (navigazione realistica), Ctrl+H quadro del fondale, Ctrl+I DIRECT, Ctrl+X pulisce il lucido |
 | Tempo | P pausa, Pag Su e Pag Giù compressione |
 | Suoni del classico | Ctrl+Q muto, Ctrl+N senza campioni (come nel 1989) |
-| Varie | Ctrl+L registro dei messaggi, Ctrl+W intercettazione (allarme siluro), F1 enciclopedia, F10 uscita a schermo (nitida, sharp, sharp col CRT), F12 istantanea, Esc esce |
+| Varie | Ctrl+L registro dei messaggi, Ctrl+W intercettazione (allarme siluro), F1 enciclopedia, F10 uscita a schermo (nitida, sharp, sharp col CRT), Alt+Invio schermo intero o finestra, F12 istantanea, Esc esce |
 
 **Tasti personalizzati.** Tutti i comandi si possono spostare su altri tasti:
 
 1. `melchior688 --scrivi-tasti tasti.toml` scrive il file con tutti i comandi, i tasti predefiniti e una riga di
    spiegazione per ciascuno;
 2. si modifica il file: un tasto o un elenco di tasti per comando, `""` per toglierlo; i nomi sono lettere e cifre,
-   F1-F12, `Tastierino 0`-`9`, Su, Giu, Pag Su, Invio, Esc, Tab, Spazio, con `Ctrl+` davanti; `Maiusc+` vale per i
+   F1-F12, `Tastierino 0`-`9`, Su, Giu, Pag Su, Invio, Esc, Tab, Spazio, con `Ctrl+` davanti; `Alt+` vale solo con Invio; `Maiusc+` vale per i
    tasti che non sono lettere (le lettere con Maiusc arrivano come lettere semplici);
 3. lo si copia in `~/.config/melchior688/tasti.toml`, oppure lo si passa con `--tasti tasti.toml`.
 
@@ -296,6 +296,7 @@ persistenza = 1   # 0 breve, 1 normale, 2 lunga
 [schermo]
 uscita = "nitida"     # nitida o sharp_bilinear (F10)
 crt = false
+intero = false        # schermo intero (Alt+Invio)
 grafica = "pixellab"  # Enhanced: centrali e ritratti pixellab, o procedurale (disegnati dal codice)
 ```
 

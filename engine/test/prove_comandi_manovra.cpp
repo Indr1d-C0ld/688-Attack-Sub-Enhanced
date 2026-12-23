@@ -118,6 +118,25 @@ struct Banco {
 
 }  // namespace
 
+TEST_CASE("quota: Manovra e Centrale dicono la stessa, e nel Classico resta quella della missione" * doctest::skip(!fs::exists(std::string(M688_DATI) + "/classi.toml"))) {
+    for (const std::string classe : {"los_angeles", "alfa"})
+        for (const double q : {0.0, 3.0, 6.096, 7.0, 15.0, 40.0, 100.0})
+            for (const bool enhanced : {true, false}) {
+                CAPTURE(classe);
+                CAPTURE(q);
+                CAPTURE(enhanced);
+                Banco k(classe, enhanced, q);
+                Comandi c;
+                c.stazione = 9;
+                k.ui.comandi(c, k.v, 1.0 / 9.0);
+                StatoPannello s;
+                k.ui.pannello(s);
+                REQUIRE(s.centrale);
+                if (enhanced) CHECK(s.centrale->quota_m == doctest::Approx(k.quota_a_schermo()));
+                else CHECK(s.centrale->quota_m == k.m.giocatore()->quota);
+            }
+}
+
 TEST_CASE("manovra, dal vero: nell'Enhanced si clicca su timone, piani e telegrafo" * doctest::skip(!fs::exists(std::string(M688_DATI) + "/classi.toml"))) {
     Banco k("los_angeles", true);
     const auto c = k.comandi_a_schermo();

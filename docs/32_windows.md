@@ -99,6 +99,11 @@ CARTELLA=$PWD/engine/build_win/rilievo bash tools/regressione/rilievo_classico.s
 WINE_SENZA_X=1 tools/windows/wine_688.sh engine/build_win/prove.exe
 ```
 
+Tutto insieme, diviso in parti che girano in parallelo (dal 23/12/2026): `tools/windows/verifica_wine_parallela.sh
+[--riprendi] [6]`. Ogni quota della suite ha la sua cartella temporanea: Wine ignora `TMP` dell'ambiente Linux, quindi lo
+script lo imposta con `cmd /c "set TMP=..."`. I pacchetti estratti si provano con
+`tools/rilascio/verifica_pacchetto_windows.sh ZIP CARTELLA`; le tre build si rifanno con `tools/rilascio/compila_rilascio.sh`.
+
 `m688_wine` e `rilievo_wine` sono due righe che chiamano `tools/windows/wine_688.sh` con l'eseguibile della build.
 `WINE_SENZA_X=1` toglie `DISPLAY`: niente finestre sul desktop. Attenzione: `wineserver -k` chiude **tutti** i
 programmi del prefisso, anche una suite che gira (successo il 15/12/2026); per fermare una partita in finestra basta
@@ -132,6 +137,10 @@ Pacchetti estratti sotto Wine (solo le DLL del pacchetto, `WINEPATH` vuota):
 | partita in finestra (driver video `offscreen`) | 40 s di Enhanced, audio presente |
 | serie S (`serie_sandbox`) e A (`serie_ab`) | tracce, riassunti e pagine scritti, nessuna console aperta |
 | nomi accentati (cartella `Niccolò è qui`, casa `casa àèìòù`) | giusti su disco |
+
+Verifica del 23/12/2026 (v0.5.1, build rifatte da zero): casi identici a Linux in italiano e in inglese, rilievo 0 su
+110 nelle due lingue, suite 1394 su 1394 con gli stessi 3.200.332 controlli di Linux, `prove_importatore` 10 su 10. I due
+pacchetti estratti: casi, schermate, musica, serie S (tracce identiche byte per byte a Linux) e A, importazione 43 su 43.
 
 ## 5. Partite identiche a Linux: la libreria matematica e l'ordine degli argomenti
 

@@ -31,6 +31,7 @@ che seguono.
 | `verita` | `V` | diagnosi: classe, distanza e AOB veri |
 | `istantanea` | `F12` | salva la schermata in BMP |
 | `uscita_schermo` | `F10` | uscita a schermo: nitida, sharp bilinear, sharp bilinear col CRT (E9 §2.1) |
+| `schermo_intero` | `Alt+Invio` | schermo intero o finestra, da ogni schermata |
 | `stazione_radio` | `F2` | stazione Radio (archivio dei messaggi; nell'Enhanced la sala radio) |
 | `stazione_stato` | `F3` | stazione Stato (quadro danni) |
 | `stazione_manovra` | `F4` | stazione Manovra |
@@ -366,6 +367,8 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `F1` | Enhanced: la scheda dell'enciclopedia di ciò che si guarda |
 | `V` | la diagnosi dei contatti: classe, distanza e AOB veri |
 | `F12` | salva la schermata |
+| `Alt+Invio` | lo schermo intero o la finestra, da ogni schermata |
+| `F10` | l'uscita a schermo: nitida, morbida, morbida con le righe del CRT |
 | `Ctrl+L` | Enhanced: il registro dei messaggi di bordo |
 | `Ctrl+R` | Enhanced: il radar del battello, emerso o con l'albero su |
 | `Ctrl+M` | Enhanced, 688: il BQS-15, il sonar per le mine |

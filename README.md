@@ -83,7 +83,7 @@ Il modo si cambia quando si vuole dal menu delle missioni, col tasto `O`, e la s
 ## Schermate
 
 Le schermate sono state prese dal pacchetto di anteprima, sotto X, a 640×480: è la risoluzione del gioco, che in
-finestra si ingrandisce a multipli interi. Le ultime due vengono da `melchior688.exe` del pacchetto Windows, girato
+finestra si ingrandisce a multipli interi. Le due segnate «Windows» vengono da `melchior688.exe` del pacchetto Windows, girato
 sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è identico.
 
 | | |
@@ -104,6 +104,23 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 | Il sonar Enhanced in inglese (`--lingua en`, o tasto `L` nel menu). | La sala briefing in inglese. |
 | ![Windows: la scelta della missione](docs/immagini_readme/15_windows_scelta_missione.png) | ![Windows: il sonar a Gibilterra col traffico civile](docs/immagini_readme/16_windows_sonar_gibilterra.png) |
 | La versione Windows: la scelta della missione, in inglese. | La versione Windows: il sonar a Gibilterra, coi mercantili nello stretto. |
+| ![Sala siluri: il deposito, la rastrelliera e la scheda del Mk 48](docs/immagini_readme/17_sala_siluri.png) | ![Bacheca dei riconoscimenti](docs/immagini_readme/18_bacheca.png) |
+| La sala siluri: deposito, tubi, rastrelliera e scheda dell'arma. | La bacheca dei riconoscimenti, divisi in sette schede. |
+
+## Novità della v0.5.1
+
+- **Avvio più rapido.** Il gioco apriva all'avvio tutti i 68 modelli 3D; ora ognuno si legge la prima volta che serve, e
+  la decompressione è più veloce. Il tempo di processore per arrivare in mare scende da 5,8 a 0,9 secondi.
+- **Schermo intero.** `Alt+Invio` da ogni schermata, oppure `--schermo-intero` e `--finestra`; la scelta resta.
+- **Briefing.** La scheda della missione mostra sempre tutti i campi: il meteo mancava in italiano, il codice della
+  partita in inglese.
+- **Quota.** Centrale, quadro danni e Manovra dicono la stessa quota: a quota periscopica le prime due segnavano 6 m
+  invece di 18.
+- **Testi per intero.** I nomi della bacheca, le schede tecniche del Museo e le note della Sala siluri si leggono fino in
+  fondo.
+- **F10.** Cambiare l'uscita a schermo non riporta più la grafica «procedurale» a «pixellab».
+- **Sala siluri in inglese.** Guida e note delle armi e carichi per compito erano rimasti in italiano: ora sono
+  tradotti, e il controllo del catalogo guarda anche quel file.
 
 ## Novità della v0.5.0
 
@@ -156,14 +173,14 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 
 ### Linux
 
-La release [`v0.5.0-anteprima`](../../releases/tag/v0.5.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz` (261 MB) e il suo `.sha256`. Per giocare in inglese:
+La release [`v0.5.1-anteprima`](../../releases/tag/v0.5.1-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz` (261 MB) e il suo `.sha256`. Per giocare in inglese:
 tasto `L` nel menu, oppure `bin/melchior688 --lingua en`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-12-16-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -178,7 +195,7 @@ X11 o Wayland, PulseAudio o PipeWire, ALSA.
 
 ### Windows
 
-- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-16-windows-x86_64-PRIVATO.zip` (288 MB),
+- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-23-windows-x86_64-PRIVATO.zip` (288 MB),
   controllarlo col suo `.sha256` (in PowerShell: `Get-FileHash` e confronto) ed estrarlo tutto, dove si vuole, anche in
   una cartella con spazi o lettere accentate. Non c'è niente da installare.
 - Avviare `688.bat`, o `bin\melchior688.exe` con un doppio clic: si apre il menu. Gli eseguibili non sono firmati, quindi
@@ -280,7 +297,7 @@ engine/build/melchior688 --sandbox --esperimento data/motore/esperimenti/burrasc
 ```
 
 I tasti sono in `data/motore/tasti_predefiniti.toml` e si cambiano in `~/.config/melchior688/tasti.toml`. In partita,
-F1 apre la scheda del Museo e F11 l'elenco dei comandi. Il manuale (volume 1) li spiega tutti.
+F1 apre la scheda del Museo e F11 l'elenco dei comandi; Alt+Invio passa allo schermo intero. Il manuale (volume 1) li spiega tutti.
 
 ## Struttura del repository
 
@@ -331,17 +348,27 @@ che il gioco usa sono in `data/`.
   all'originale.
 - **Scene della sandbox** (`tools/regressione/sandbox_scene.sh`): ogni scena di prova giocata fino in fondo.
 - **Verifica completa** (`tools/regressione/verifica_completa.sh`): build pulita e tutte le prove qui sopra.
+- **Verifica in parallelo** (`tools/regressione/verifica_parallela.sh`): le stesse prove nelle due lingue, divise in parti
+  indipendenti; con `--riprendi` riparte da dove si era fermata.
 - **Verifica in inglese** (`tools/regressione/verifica_lingue.sh`, dopo la completa): casi con le stesse impronte
   dell'italiano, rilievo del Classico, scene della sandbox, prove della lingua e controllo del catalogo dei testi.
-- **Windows sotto Wine** (`tools/windows/verifica_wine.sh`): la suite e i casi con `melchior688.exe`; le impronte dei
-  casi devono essere le stesse di Linux.
+- **Windows sotto Wine** (`tools/windows/verifica_wine_parallela.sh`, o `verifica_wine.sh` in fila): la suite, i casi e
+  il rilievo con gli eseguibili Windows; le impronte dei casi devono essere le stesse di Linux.
+- **Pacchetti** (`tools/rilascio/verifica_pacchetto.sh` per Linux, `verifica_pacchetto_windows.sh` per Windows sotto
+  Wine): il pacchetto estratto, isolato, con la casa vuota; importazione, casi, schermate e serie.
 
-Esito della verifica completa sul codice dell'anteprima: casi 0 righe di differenza, rilievo 0 su 110, suite 1386
-casi passati, 0 falliti e 20 saltati, 72 scene sandbox tutte con uscita 0. In inglese: stesse impronte dei casi,
-rilievo 0 su 110, 72 scene con uscita 0, catalogo di 3644 testi senza voci mancanti. Il pacchetto estratto è stato verificato
-nell'isola, con la casa vuota: 0 file aperti fuori dal pacchetto. Sotto Wine, con `melchior688.exe`: casi con le stesse
-impronte di Linux in italiano e in inglese, rilievo 0 su 110, le stesse missioni rapide allo stesso codice e tracce di
-replay identiche byte per byte a quelle Linux.
+Esito della verifica completa sul codice della v0.5.1 (23/12/2026): casi 0 righe di differenza, rilievo 0 su 110, suite
+1394 casi passati, 0 falliti e 20 saltati (3.200.332 controlli), 72 scene sandbox tutte con uscita 0. In inglese: stesse
+impronte dei casi, rilievo 0 su 110, 72 scene con uscita 0, catalogo di 3715 testi senza voci mancanti. Le 144 scene hanno
+le stesse impronte della v0.5.0: la simulazione non è cambiata. Nel riferimento dei casi è cambiata una sola istantanea,
+quella del quadro danni, dove ora la quota è giusta (21 m invece di 10); la partita è la stessa.
+
+I quattro pacchetti della v0.5.1 (privato e distribuibile, Linux e Windows) sono stati estratti e provati con la casa
+vuota. Su Linux, nell'isola: 0 file aperti fuori dal pacchetto, casi identici, 19 schermate, serie S e A. Su Windows,
+sotto Wine e con le sole DLL del pacchetto: casi identici a Linux in italiano e in inglese, tracce di replay identiche
+byte per byte, nessun file del pacchetto modificato. I due distribuibili non contengono file del 1989 e ricavano 43 file su
+43 dalla copia del giocatore. Sempre sotto Wine, la suite dà gli stessi 3.200.332 controlli di Linux, tutti passati, e il
+rilievo 0 su 110 nelle due lingue.
 
 ## Manuale
 

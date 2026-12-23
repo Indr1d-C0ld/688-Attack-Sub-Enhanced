@@ -102,11 +102,18 @@ public:
     // F10 (comando uscita_schermo): il giro nitida -> sharp bilinear -> sharp bilinear col CRT -> nitida, in ogni
     // schermata, con un avviso breve in alto; `salva` registra la scelta (le preferenze, in app/main.cpp)
     void al_cambio_uscita(std::function<void(Uscita, bool)> salva) { salva_uscita_ = std::move(salva); }
+    // Alt+Invio (comando schermo_intero): lo schermo intero del desktop o la finestra, in ogni schermata; `salva` registra
+    // la scelta, come per l'uscita
+    void imposta_schermo_intero(bool si);
+    bool schermo_intero() const;
+    void al_cambio_schermo(std::function<void(bool)> salva) { salva_schermo_ = std::move(salva); }
     static double secondi();   // orologio monotono ad alta risoluzione
     double ultimo_present_s() const { return ultimo_present_s_; }   // la durata dell'ultimo SDL_RenderPresent (l'attesa del vsync e' li')
     std::string descrizione() const;   // driver, renderer, vsync e grandezza: per il registro dei tempi
 
 private:
+    void comandi_schermo(Comandi& c);
+
     SDL_Window* finestra_ = nullptr;
     SDL_Renderer* renderer_ = nullptr;
     double ultimo_present_s_ = 0.0;
@@ -117,6 +124,7 @@ private:
     Uscita uscita_ = Uscita::nitida;
     bool con_crt_ = false;
     std::function<void(Uscita, bool)> salva_uscita_;
+    std::function<void(bool)> salva_schermo_;
     std::string avviso_;          // l'avviso dell'uscita, fino a avviso_fino_ (secondi dell'orologio)
     double avviso_fino_ = 0.0;
     std::vector<std::uint32_t> argb_;

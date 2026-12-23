@@ -180,6 +180,10 @@ LINGUA
 Italiano (predefinito) o inglese: tasto L nel menu (Lingua / Language), o 688.bat --lingua en. La scelta resta in
 %APPDATA%\\melchior688\\preferenze.toml. In inglese il Classico usa i testi originali del 1989.
 
+SCHERMO INTERO
+Alt+Invio, da ogni schermata, passa dalla finestra allo schermo intero e torna indietro; oppure 688.bat --schermo-intero
+e 688.bat --finestra. La scelta resta; la risoluzione del desktop non cambia.
+
 MUSICA
 FM dal vivo (predefinita), MT-32 (i brani di data\\mt32) o i titoli del 1989: si sceglie col tasto M nel menu.
 FINE
@@ -236,6 +240,10 @@ Options given on the command line (cmd or PowerShell) go to the game, and messag
 LANGUAGE
 Italian (default) or English: key L in the menu (Lingua / Language), or 688.bat --lingua en. The choice is kept in
 %APPDATA%\\melchior688\\preferenze.toml. In English the Classic uses the original 1989 texts.
+
+FULL SCREEN
+Alt+Enter, from any screen, switches between the window and full screen; or 688.bat --schermo-intero (full screen)
+and 688.bat --finestra (window). The choice is remembered; the desktop resolution does not change.
 
 MUSIC
 Live FM (default), MT-32 (the tracks in data\\mt32) or the 1989 title themes: choose with the M key in the menu.

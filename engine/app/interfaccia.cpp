@@ -1646,6 +1646,9 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
             s.quota_m = d->quota_m();
             s.rotta = d->rotta();
             s.velocita_kn = d->velocita_kn();
+            UnitaClassica u = *g;   // la stessa quota della Manovra: a quota periscopica qui si leggeva 6 M e li' 18
+            u.quota = s.quota_m;
+            s.quota_m = quota_a_schermo(m_, u);
         }
         const auto lista = segni();
         s.contatti = static_cast<int>(lista.size());
@@ -2585,7 +2588,7 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
         t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);
         char riga[96];
         f.scrivi(t, 8, 4, alfa() ? "PULT ZHIVUCHESTI" : tr("QUADRO DANNI"), colori::CIANO_CHIARO, 1);   // l'Alfa: kit, 31/10/2026
-        std::snprintf(riga, sizeof riga, tr("QUOTA %.0f M  ASSETTO %+.0f"), g->quota, din ? din->assetto_deg() : 0.0);
+        std::snprintf(riga, sizeof riga, tr("QUOTA %.0f M  ASSETTO %+.0f"), din ? quota_a_schermo(m_, *g) : g->quota, din ? din->assetto_deg() : 0.0);
         f.scrivi(t, LARGHEZZA_TELA / 2 - f.larghezza(riga, 1) / 2, 4, riga, colori::GRIGIO, 1);
         std::string classe = nome_classe(g->classe);
         f.scrivi(t, LARGHEZZA_TELA - 8 - f.larghezza(classe, 1), 4, classe, colori::CIANO_CHIARO, 1);

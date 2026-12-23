@@ -19,7 +19,7 @@ constexpr Predefinito PREDEFINITI[] = {
     {"zona_avanti", "Tab"}, {"zona_indietro", "Maiusc+Tab"},
     {"cambia_ingrandimento", "Su"}, {"cambia_ingrandimento", "Giu"}, {"ingrandisci", "I"}, {"riduci", "O"},
     {"compressione_piu", "Pag Su"}, {"compressione_meno", "Pag Giu"},
-    {"verita", "V"}, {"istantanea", "F12"}, {"uscita_schermo", "F10"},
+    {"verita", "V"}, {"istantanea", "F12"}, {"uscita_schermo", "F10"}, {"schermo_intero", "Alt+Invio"},
     {"stazione_radio", "F2"}, {"stazione_stato", "F3"}, {"stazione_manovra", "F4"}, {"stazione_periscopio", "F5"}, {"stazione_navigazione", "F6"}, {"stazione_armi", "F7"},
     {"stazione_sonar", "F8"}, {"stazione_centrale", "F9"}, {"pausa", "P"},
     {"tubo_1", "R"}, {"tubo_5", "A"}, {"tubo_7", "M"},
@@ -61,6 +61,7 @@ const std::vector<VoceComando>& comandi_rimappabili() {
         {"verita", N_("diagnosi: classe, distanza e AOB veri")},
         {"istantanea", N_("salva la schermata in BMP")},
         {"uscita_schermo", N_("uscita a schermo: nitida, sharp bilinear, sharp bilinear col CRT (E9 §2.1)")},
+        {"schermo_intero", N_("schermo intero o finestra, da ogni schermata")},
         {"stazione_radio", N_("stazione Radio (archivio dei messaggi; nell'Enhanced la sala radio)")},
         {"stazione_stato", N_("stazione Stato (quadro danni)")},
         {"stazione_manovra", N_("stazione Manovra")},
@@ -204,7 +205,7 @@ std::string MappaTasti::come_toml() const {
     // i commenti nella lingua del gioco (il formato, le chiavi e i nomi dei tasti restano)
     std::string r = std::string("# ") + tr("Tasti di 688 Attack Sub - Enhanced (melchior688 --tasti FILE). Per ogni comando un tasto o un elenco;") +
                     "\n# " + tr("\"\" toglie il comando. Nomi: lettere e cifre come sono, F1-F12, Tastierino 0-9 + - . Invio,") +
-                    "\n# " + tr("Su Giu Sinistra Destra, Pag Su, Pag Giu, Invio, Esc, Tab, Spazio, con Ctrl+ e Maiusc+ davanti.") +
+                    "\n# " + tr("Su Giu Sinistra Destra, Pag Su, Pag Giu, Invio, Esc, Tab, Spazio, con Ctrl+ e Maiusc+ davanti; Alt+ solo con Invio.") +
                     "\n\n[tasti]\n";
     for (const auto& v : comandi_rimappabili()) {
         const auto t = tasti(v.id);

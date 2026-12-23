@@ -1,7 +1,7 @@
 #pragma once
 // Decompressore DEFLATE (RFC 1951, blocchi senza intestazione zlib) per i formati compressi di data/motore
-// (modelli MDL2, sprite SPR2, fondali FDL2): codici di Huffman canonici decodificati bit per bit, come puff.c di Mark
-// Adler.
+// (modelli MDL2, sprite SPR2, fondali FDL2): codici di Huffman canonici. I codici fino a VELOCI bit si leggono da una
+// tabella (dal 22/12/2026: l'avvio passava quasi tutto il tempo qui); i piu' lunghi bit per bit, come puff.c di Mark Adler.
 
 #include <array>
 #include <cstddef>
@@ -43,18 +43,27 @@ public:
     }
 
 private:
+    static constexpr std::size_t VELOCI = 10;
+
     struct Huffman {
         std::array<std::uint16_t, 16> conta{};      // codici per lunghezza
         std::array<std::uint16_t, 288> simbolo{};   // simboli in ordine di codice
+        std::array<std::uint16_t, 1u << VELOCI> rapida{};   // dai prossimi VELOCI bit: simbolo * 16 + lunghezza; 0: codice lungo
     };
 
-    std::uint32_t bit(int k) {
-        while (nb_ < k) {
-            if (pos_ >= n_) throw std::runtime_error("deflate: dati troncati");
-            buf_ |= static_cast<std::uint32_t>(d_[pos_++]) << nb_;
+    void riempi() {   // i byte che ci stanno, finche' ce ne sono; i bit oltre nb_ restano a zero
+        while (nb_ <= 56 && pos_ < n_) {
+            buf_ |= static_cast<std::uint64_t>(d_[pos_++]) << nb_;
             nb_ += 8;
         }
-        const std::uint32_t v = buf_ & ((1u << k) - 1u);
+    }
+
+    std::uint32_t bit(int k) {
+        if (nb_ < k) {
+            riempi();
+            if (nb_ < k) throw std::runtime_error("deflate: dati troncati");
+        }
+        const auto v = static_cast<std::uint32_t>(buf_ & ((std::uint64_t{1} << k) - 1u));
         buf_ >>= k;
         nb_ -= k;
         return v;
@@ -68,9 +77,29 @@ private:
         for (std::size_t l = 1; l < 15; ++l) inizio[l + 1] = static_cast<std::uint16_t>(inizio[l] + h.conta[l]);
         for (int s = 0; s < n; ++s)
             if (lun[s] != 0) h.simbolo[inizio[lun[s]]++] = static_cast<std::uint16_t>(s);
+        // la tabella: il codice canonico di ogni simbolo, coi bit rovesciati (arrivano dal piu' alto), in tutte le code
+        h.rapida.fill(0);
+        std::array<unsigned, 16> prossimo{};
+        for (std::size_t l = 1; l < 16; ++l) prossimo[l] = (prossimo[l - 1] + h.conta[l - 1]) << 1;
+        for (int s = 0; s < n; ++s) {
+            const std::size_t l = lun[s];
+            if (l == 0) continue;
+            const unsigned codice = prossimo[l]++;
+            if (l > VELOCI) continue;
+            std::size_t rovescio = 0;
+            for (std::size_t b = 0; b < l; ++b) rovescio |= static_cast<std::size_t>((codice >> b) & 1u) << (l - 1 - b);
+            for (std::size_t j = rovescio; j < h.rapida.size(); j += std::size_t{1} << l)
+                h.rapida[j] = static_cast<std::uint16_t>(static_cast<std::size_t>(s) * 16 + l);
+        }
     }
 
     int decodifica(const Huffman& h) {
+        if (nb_ < 15) riempi();
+        if (const unsigned e = h.rapida[static_cast<std::size_t>(buf_ & (h.rapida.size() - 1))]; e != 0 && static_cast<int>(e & 15u) <= nb_) {
+            buf_ >>= e & 15u;
+            nb_ -= static_cast<int>(e & 15u);
+            return static_cast<int>(e >> 4);
+        }
         int codice = 0, primo = 0, indice = 0;
         for (std::size_t l = 1; l < 16; ++l) {
             codice |= static_cast<int>(bit(1));
@@ -84,6 +113,7 @@ private:
     }
 
     void memorizzato() {
+        pos_ -= static_cast<std::size_t>(nb_ / 8);   // i byte interi gia' presi tornano; si scarta solo il resto di quello in corso
         buf_ = 0;
         nb_ = 0;   // al byte successivo
         if (pos_ + 4 > n_) throw std::runtime_error("deflate: dati troncati");
@@ -140,13 +170,16 @@ private:
             if (sd >= 30) throw std::runtime_error("deflate: distanza non valida");
             const std::size_t d = BASE_D[sd] + bit(EXTRA_D[sd]);
             if (d > out_.size()) throw std::runtime_error("deflate: distanza oltre l'inizio");
-            for (std::size_t i = 0; i < n; ++i) out_.push_back(out_[out_.size() - d]);
+            const std::size_t da = out_.size();   // la copia puo' sovrapporsi a se stessa: byte per byte
+            out_.resize(da + n);
+            std::uint8_t* p = out_.data() + da;
+            for (std::size_t i = 0; i < n; ++i) p[i] = p[static_cast<std::ptrdiff_t>(i) - static_cast<std::ptrdiff_t>(d)];
         }
     }
 
     const std::uint8_t* d_;
     std::size_t n_, pos_ = 0;
-    std::uint32_t buf_ = 0;
+    std::uint64_t buf_ = 0;
     int nb_ = 0;
     std::vector<std::uint8_t> out_;
 };

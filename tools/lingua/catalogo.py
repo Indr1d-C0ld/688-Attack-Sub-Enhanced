@@ -308,6 +308,10 @@ DATI = {
     'scafi': _da_tomls('scafi/*.toml', 'cella.*.uso'),
     # i nomi delle classi (registro_missione.cpp nome_en, testi inglesi del registro e del debriefing)
     'classi': _da_toml('classi.toml', '*.nome'),
+    # la Sala siluri (app/schermata_siluri.cpp): guida, note e confidenza delle armi, i locali, i carichi per compito. Fino
+    # al 23/12/2026 mancavano: il gioco inglese li mostrava in italiano e il controllo non se ne accorgeva
+    'carico': _da_toml('carico.toml', 'armi.*.guida', 'armi.*.nota', 'armi.*.confidenza', 'locali.*.nome',
+                       'compiti.*.nome', 'compiti.*.nota', 'compiti.*.confidenza'),
     # la libreria acustica del sonar (nucleo/analisi_acustica.cpp): indizi, confusioni, ascolto e confidenza delle sorgenti
     'acustica': _da_toml('acustica.toml', 'sorgenti.*.indizi', 'sorgenti.*.confonde_con', 'sorgenti.*.aurale',
                          'sorgenti.*.confidenza'),

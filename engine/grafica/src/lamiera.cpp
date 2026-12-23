@@ -244,9 +244,9 @@ void elenco_vetro(Tela& t, Rettangolo r, const Font& f, const std::vector<std::s
         const int y = r.y + 4 + (i - primo) * passo;
         if (i == scelta) {
             t.rettangolo_pieno(r.x + 3, y - 2, r.w - 12, passo, lampada(ColoreLampada::ambra, true));
-            scrivi(t, f, r.x + 6, y, voci[static_cast<std::size_t>(i)], NERO);
+            f.scrivi_adatto(t, r.x + 6, y, voci[static_cast<std::size_t>(i)], NERO, r.w - 18);
         } else {
-            scrivi(t, f, r.x + 6, y, voci[static_cast<std::size_t>(i)], 15);
+            f.scrivi_adatto(t, r.x + 6, y, voci[static_cast<std::size_t>(i)], 15, r.w - 18);
         }
     }
     // la guida e la tacca: lunga quanto la parte visibile, dove sta la parte visibile

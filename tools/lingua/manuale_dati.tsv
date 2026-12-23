@@ -436,7 +436,6 @@ aereo	aircraft
 agguato	ambush
 alta per i toni	high for the tones
 alta per la cadenza	high for the cadence
-ancorata: libera un siluro Mk 46 al passaggio di un sottomarino	moored: releases a Mk 46 torpedo when a submarine passes
 annulla	cancels
 annulla l'eliminazione, o torna al menu	cancels the deletion, or returns to the menu
 annulla l'ultimo intervento dato dal pannello: la partita si rigioca dall'inizio senza	undoes the last intervention given from the panel: the game is replayed from the start without it
@@ -582,10 +581,6 @@ elimina la carriera del comandante scelto: una prima volta chiede conferma, la s
 emettitori.toml (dossier 11 §1 e §6.4)	emettitori.toml (dossier 11 §1 and §6.4)
 esami guardia	watch-standing exams
 esca	decoy
-esca acustica a quota fissa, elica intubata	fixed-depth acoustic decoy, ducted propeller
-esca che disturba o imita la firma del battello	decoy that jams or mimics the boat's signature
-esca semovente da tubo: imita rumore ed eco del battello e si allontana	tube-launched self-propelled decoy: mimics the boat's noise and echo and moves away
-esca semovente da tubo: imita rumore ed eco del sottomarino fino a 250 m	tube-launched self-propelled decoy: mimics the submarine's noise and echo down to 250 m
 esca_mobile	mobile decoy
 esce dal gioco	exits the game
 esce; mentre si scrive il percorso, torna all'elenco; dopo il rapporto, riprova	exits; while typing the path, back to the list; after the report, retries
@@ -594,9 +589,6 @@ esplosiva	explosive charge
 esplosivo	explosive
 esporta il pacchetto da scambiare	exports the package for sharing
 ferma o riprende	pauses or resumes
-filoguidato, poi testa attiva o passiva	wire-guided, then active or passive homing
-filoguidato, testa attiva o passiva	wire-guided, active or passive homing
-filoguidato, testa attiva o passiva a scansione elettronica	wire-guided, electronically steered active or passive seeker
 fine: esito della missione (codice >= 100 dell'originale)	end: the mission outcome (`codice` >= 100 in the original)
 foto del Type 18: valore = rilevamento vero, livello = indice dell'ingrandimento	Type 18 photo: `valore` = true bearing, `livello` = magnification index
 fruscio con molte righe strette: risonanze dello scafo che si riempie	rushing noise with many narrow lines: resonances of the flooding hull
@@ -669,10 +661,6 @@ incorporato nei PDF del manuale	embedded in the manual PDFs
 incorporato nei PDF del manuale (Serif solo per le lettere greche)	embedded in the manual PDFs (Serif only for Greek letters)
 incorporato nei PDF del manuale: la licenza va con i PDF	embedded in the manual PDFs: the license goes with the PDFs
 incorporato nel PDF del volume 2 (riferimento)	embedded in the PDF of volume 2 (reference)
-inerziale, TERCOM e DSMAC	inertial, TERCOM and DSMAC
-inerziale, radar attivo in banda J; capsula dal tubo	inertial, J-band active radar; capsule launched from the tube
-inerziale, radar attivo, volo radente	inertial, active radar, sea-skimming
-inerziale; capsula, poi siluro leggero Mk 50 a paracadute	inertial; capsule, then Mk 50 lightweight torpedo by parachute
 ingrandisce o riduce la carta	zooms the chart in or out
 italiano o inglese	Italian or English
 l'albo d'onore	the honor roll
@@ -755,10 +743,6 @@ meteo del teatro e della stagione, o mare 3 e sereno	weather for the theater and
 mette in carica il comandante scelto; sul cartellino vuoto, una carriera nuova. Nel modulo: il campo seguente; sull'ultimo apre il fascicolo	puts the selected captain in command; on the empty card, a new career. In the form: the next field; on the last one, opens the service record
 militare	warship
 mina	mine
-mina da fondo acustico-induttiva, fino a 50 m di fondale	acoustic-induction bottom mine, in water up to 50 m deep
-mina mobile: corre fino a 13 km, poi si posa sul fondo	mobile mine: runs up to 13 km, then settles on the bottom
-mina-razzo antisom ormeggiata a 200-400 m: razzo a 80-100 m/s, attacco in 7 s al piu'	ASW rocket mine moored at 200-400 m: rocket at 80-100 m/s, attack in 7 s at most
-mina-razzo antisom ormeggiata: lancia un razzo subacqueo contro un sottomarino sopra di lei	moored ASW rocket mine: fires an underwater rocket at a submarine passing above it
 missioni e contenuti dell'Enhanced	missions and content of the Enhanced
 misticeto	baleen whale
 mk48	Mk 48
@@ -825,7 +809,6 @@ raddoppia o dimezza la velocità	doubles or halves the speed
 radio/ e asw/ aggiungono alle missioni originali contenuti scritti dal progetto; non contengono testi del 1989	radio/ and asw/ add content written by the project to the original missions; they contain no 1989 texts
 rapporti di DanniSottomarini sul giocatore	DanniSottomarini reports on the player
 raro: un contatto o un sospetto	rare: a contact or a suspicion
-razzo antisom dal tubo, carica di profondita'	tube-launched ASW rocket, depth charge
 reattore del giocatore fermo	the player's reactor shut down
 regolare	regular
 rifiuta la missione e torna alla scelta della missione	declines the mission and returns to mission selection
@@ -863,7 +846,6 @@ scritti dal progetto: riassumono briefing e condizioni di vittoria e citano le e
 scrive a mano il percorso della cartella o dello zip	types the folder or zip path by hand
 sea_lance	Sea Lance
 segnale	signal
-segui-scia, immune alle esche	wake-homing, immune to decoys
 sensori	sensors
 sfera	sphere
 sibilo, poi un colpo secco	hiss, then a sharp bang
@@ -896,7 +878,6 @@ sulla linea del tempo, quell'istante; SEGUI torna a seguire il battello; trascin
 sulla riga «da una originale»: quale missione convertire	on the “from an original” row: which mission to convert
 sulle linguette, la pagina; nel piede, la pagina seguente o indietro; negli istogrammi, su una barra di partita, il suo replay	on the tab labels, the page; in the footer, the next page or back; in the histograms, on a game's bar, its replay
 sulle linguette, la scheda; su una riga con l'ora, il replay da quell'istante	on the tab labels, the tab; on a row with a time, the replay from that moment
-supercavitante a razzo, non guidato	rocket-propelled supercavitating, unguided
 svezia	Sweden
 svuota	empties everything
 tattico	tactical
@@ -906,8 +887,6 @@ tenente di vascello	Lieutenant
 tenuto con G: l'intervento precedente	held with G: the previous intervention
 tenuto mentre si clicca una riga del registro: anche il tempo va a quell'evento	held while clicking a log row: time also jumps to that event
 tessitura della libreria di campioni (R4/R5), sbiancata e ricolorata dal modello	texture of the sample library (R4/R5), bleached and recolored from the model
-testa attiva o passiva	active or passive homing
-testa passiva	passive homing
 testo completo della licenza e delle note in tools/deps/soundfont/MuseScore_General_License.md	full text of the license and notes in tools/deps/soundfont/MuseScore_General_License.md
 tomahawk	Tomahawk
 toml++ 3.4.0	toml++ 3.4.0

@@ -7,6 +7,7 @@
 
 #include <array>
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -27,8 +28,12 @@ public:
     };
 
     static Modello carica(const std::string& percorso);   // lancia std::runtime_error
+    // Solo la testata (misure e parti); i triangoli e la tessitura si leggono al primo uso, una volta sola anche da piu'
+    // fili, e le copie li condividono. L'avvio non decomprime cosi' le classi che la partita non mostra
+    static Modello carica_pigro(const std::string& percorso);
+    void prepara() const { geometria(); }   // li legge ora (in un filo di lavoro, prima che servano)
 
-    const std::vector<Triangolo>& triangoli() const { return tri_; }
+    const std::vector<Triangolo>& triangoli() const { return geometria().tri; }
     const std::vector<std::string>& parti() const { return parti_; }
     float lunghezza_m() const { return lunghezza_; }      // fuori tutto, senza opera viva (come gli sprite)
     float quota_max_m() const { return quota_max_; }      // sopra il galleggiamento
@@ -40,11 +45,17 @@ public:
     void campiona(float u, float v, float& valore, float& quota_foto) const;
 
 private:
-    std::vector<Triangolo> tri_;
+    struct Geometria {
+        std::vector<Triangolo> tri;
+        std::vector<std::uint8_t> valore, quota_foto;
+    };
+    struct Pigra;   // il file, il punto da cui leggere e la geometria letta (modello.cpp)
+    const Geometria& geometria() const;
+
+    std::shared_ptr<Pigra> pigra_;
     std::vector<std::string> parti_;
     float lunghezza_ = 0.0f, quota_max_ = 0.0f, tono_ = 0.45f, ambiente_ = 0.55f;
     int tw_ = 0, th_ = 0;
-    std::vector<std::uint8_t> valore_, quota_foto_;
 };
 
 // Rampa dei 16 grigi degli sprite (canale rosso degli indici 144-158 della palette del giorno).

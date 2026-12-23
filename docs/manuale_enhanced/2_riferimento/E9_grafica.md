@@ -32,6 +32,12 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
   `--senza-crt` valgono per quella partita. Nella stessa sezione `grafica = "pixellab"` (predefinita) o
   `"procedurale"` sceglie le centrali e i ritratti dell'Enhanced (§2.7 bis); `--grafica-procedurale` vale per quella
   partita, `--grafica-pixellab` è accettata e non cambia niente.
+
+  **Alt+Invio** (comando `schermo_intero`, dal 22/12/2026) passa dalla finestra allo schermo intero e ritorno, da ogni
+  schermata. La risoluzione del desktop non cambia: la tela si ingrandisce dentro lo schermo secondo l'uscita scelta con
+  F10. La scelta si salva nella stessa sezione, `intero = true`; `--schermo-intero` e `--finestra` valgono per quella
+  partita. I due tasti li gestisce la finestra (`Finestra::comandi_schermo`), che li toglie dai comandi: nessuna
+  schermata riceve un Invio.
 - **Palette per scena**, con gli effetti di palette dell'originale (luce del giorno e della notte, luce d'emergenza).
   La luce della vista agisce solo sulle fasce della vista (`INDICI_VISTA` in `grafica/periscopio.hpp`: 16-79, 96-143,
   144-158, 196-198, 199-247); il resto è interfaccia e non cambia (capitolo E8). Il tema delle stazioni si applica dopo

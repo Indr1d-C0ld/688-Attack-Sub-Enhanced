@@ -23,9 +23,10 @@ struct Risorse {
 inline Risorse carica_risorse(const std::string& dati) {
     Risorse r{Palette::carica(dati + "/palette/giorno.pal"), Font::carica(dati + "/font/originale.fnt"),
               carica_classi(dati + "/classi.toml"), {}, {}};
+    r.font.imposta_stretto(Font::carica(dati + "/font/incisione688_7.fnt"));   // per i testi che non ci stanno
     for (const auto& [id, c] : r.classi) {
         r.sprite.emplace(id, InsiemeSprite::carica(dati + "/" + c.sprite));
-        if (!c.modello.empty()) r.modelli.emplace(id, Modello::carica(dati + "/" + c.modello));
+        if (!c.modello.empty()) r.modelli.emplace(id, Modello::carica_pigro(dati + "/" + c.modello));
     }
     return r;
 }

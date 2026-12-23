@@ -99,42 +99,54 @@ for b in melchior688 serie_sandbox serie_ab; do
     echo "  $b: $(isola ldd "$P/bin/$b" | grep -c 'not found') mancanti; dal pacchetto: $(isola ldd "$P/bin/$b" | grep -oE "$P/bin/\.\./lib/[^ ]+|$P/lib/[^ ]+" | xargs -r -n1 basename | tr '\n' ' ')"
 done
 
-echo "=== 2. casi.sh col binario del pacchetto"
-t=$SECONDS
-isola sh -c "CARTELLA='$V/casi' bash '$V/casi.sh' '$P/bin/melchior688'" > "$V/casi.txt" 2>&1
-diff "$V/riferimento.txt" "$V/casi.txt"; echo "  $(diff "$V/riferimento.txt" "$V/casi.txt" | grep -c '^>') righe diverse, $(( SECONDS - t )) s"
-
-echo "=== 3. schermate e serie sotto la traccia"
 U=$V/uscite
 schermata() { local n=$1; shift; TRACCIA=1 isola "$P/bin/melchior688" "$@" --istantanea "$U/$n.bmp" > "$U/$n.txt" 2>&1; echo "  $n: rc $?$( [ -s "$U/$n.bmp" ] || echo ', NESSUNA ISTANTANEA')"; }
-schermata apertura --schermata apertura --secondi 20 --audio-wav "$U/apertura.wav"
-schermata menu --menu
-schermata rapide --menu --schermata scelta-rapida
-schermata editor_scelta --menu --schermata scelta-editor
-schermata museo --schermata museo
-schermata enciclopedia --schermata museo --voce sottomarino.los_angeles --evento 1
-schermata albo --schermata albo
-schermata fascicolo --schermata fascicolo
-schermata statistiche_cumulate --schermata statistiche-cumulate
-schermata classico --missione SCENE1A --secondi 120 --stazione 8
-schermata classico_alfa --missione SCENE3B --secondi 60 --stazione 4
-schermata briefing --missione SCENE5A --regola simulazione --schermata briefing
-schermata enhanced --missione SCENE5A --regola simulazione --secondi 600 --stazione 8 --traffico si
-schermata siluri --missione SCENE1A --regola simulazione --schermata siluri
-schermata debriefing --missione SCENE1A --regola simulazione --secondi 300 --schermata debriefing
-schermata esito --missione SCENE1A --regola simulazione --secondi 300 --schermata esito
-schermata sandbox --sandbox --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --seme 1 --secondi 600
-schermata sandbox_vivo --sandbox --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --seme 1 --secondi 300 --schermata vivo
-schermata scena_audio --audio-wav "$U/scena.wav" --colpo siluro_chiglia --secondi 10
-t=$SECONDS
-TRACCIA=1 isola "$P/bin/serie_sandbox" --codice 8FZD3Q-4G0000-04K000-0000HZ-G002QH --semi 2 --lavori 2 --secondi 1800 \
-    --motore "$P/bin/melchior688" --uscita "$U/serieS" > "$U/serieS.txt" 2>&1
-echo "  S (serie_sandbox, 2 semi): rc $?, $(( SECONDS - t )) s, $(ls "$U"/serieS/*.m688tr 2>/dev/null | wc -l) tracce, serie.toml $([ -s "$U/serieS/serie.toml" ] && echo si || echo NO)"
-schermata serie_schermata --serie "$U/serieS/serie.toml" --schermata serie
-t=$SECONDS
-TRACCIA=1 isola "$P/bin/serie_ab" --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --semi 1 --lavori 2 \
-    --motore "$P/bin/melchior688" --serie "$P/bin/serie_sandbox" --uscita "$U/serieA" > "$U/serieA.txt" 2>&1
-echo "  A (serie_ab, 1 seme): rc $?, $(( SECONDS - t )) s, $(find "$U/serieA" -name '*.m688tr' | wc -l) tracce, $(find "$U/serieA" -name '*.bmp' -o -name '*.png' | wc -l) pagine"
+# dal 23/12/2026 le quattro parti (casi, schermate, serie S, serie A) girano insieme: sono indipendenti, ognuna scrive il
+# suo resoconto in CARTELLA/parte_*.txt e alla fine si stampano in ordine
+parte_casi() {
+    echo "=== 2. casi.sh col binario del pacchetto"
+    t=$SECONDS
+    isola sh -c "CARTELLA='$V/casi' bash '$V/casi.sh' '$P/bin/melchior688'" > "$V/casi.txt" 2>&1
+    diff "$V/riferimento.txt" "$V/casi.txt"; echo "  $(diff "$V/riferimento.txt" "$V/casi.txt" | grep -c '^>') righe diverse, $(( SECONDS - t )) s"
+
+}
+parte_schermate() {
+    schermata apertura --schermata apertura --secondi 20 --audio-wav "$U/apertura.wav"
+    schermata menu --menu
+    schermata rapide --menu --schermata scelta-rapida
+    schermata editor_scelta --menu --schermata scelta-editor
+    schermata museo --schermata museo
+    schermata enciclopedia --schermata museo --voce sottomarino.los_angeles --evento 1
+    schermata albo --schermata albo
+    schermata fascicolo --schermata fascicolo
+    schermata statistiche_cumulate --schermata statistiche-cumulate
+    schermata classico --missione SCENE1A --secondi 120 --stazione 8
+    schermata classico_alfa --missione SCENE3B --secondi 60 --stazione 4
+    schermata briefing --missione SCENE5A --regola simulazione --schermata briefing
+    schermata enhanced --missione SCENE5A --regola simulazione --secondi 600 --stazione 8 --traffico si
+    schermata siluri --missione SCENE1A --regola simulazione --schermata siluri
+    schermata debriefing --missione SCENE1A --regola simulazione --secondi 300 --schermata debriefing
+    schermata esito --missione SCENE1A --regola simulazione --secondi 300 --schermata esito
+    schermata sandbox --sandbox --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --seme 1 --secondi 600
+    schermata sandbox_vivo --sandbox --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --seme 1 --secondi 300 --schermata vivo
+    schermata scena_audio --audio-wav "$U/scena.wav" --colpo siluro_chiglia --secondi 10
+}
+parte_serie_s() {
+    t=$SECONDS
+    TRACCIA=1 isola "$P/bin/serie_sandbox" --codice 8FZD3Q-4G0000-04K000-0000HZ-G002QH --semi 2 --lavori 2 --secondi 1800 \
+        --motore "$P/bin/melchior688" --uscita "$U/serieS" > "$U/serieS.txt" 2>&1
+    echo "  S (serie_sandbox, 2 semi): rc $?, $(( SECONDS - t )) s, $(ls "$U"/serieS/*.m688tr 2>/dev/null | wc -l) tracce, serie.toml $([ -s "$U/serieS/serie.toml" ] && echo si || echo NO)"
+    schermata serie_schermata --serie "$U/serieS/serie.toml" --schermata serie
+}
+parte_serie_a() {
+    t=$SECONDS
+    TRACCIA=1 isola "$P/bin/serie_ab" --esperimento "$P/data/motore/esperimenti/burrasca.m688v" --semi 1 --lavori 2 \
+        --motore "$P/bin/melchior688" --serie "$P/bin/serie_sandbox" --uscita "$U/serieA" > "$U/serieA.txt" 2>&1
+    echo "  A (serie_ab, 1 seme): rc $?, $(( SECONDS - t )) s, $(find "$U/serieA" -name '*.m688tr' | wc -l) tracce, $(find "$U/serieA" -name '*.bmp' -o -name '*.png' | wc -l) pagine"
+}
+for x in casi schermate serie_s serie_a; do parte_$x > "$V/parte_$x.txt" 2>&1 & done; wait
+cat "$V/parte_casi.txt"; echo "=== 3. schermate e serie sotto la traccia"
+cat "$V"/parte_{schermate,serie_s,serie_a}.txt
 rmdir "$A" 2>/dev/null
 echo "=== 4."
 elenco

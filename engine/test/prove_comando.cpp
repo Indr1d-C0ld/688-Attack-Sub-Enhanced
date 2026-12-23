@@ -75,6 +75,8 @@ TEST_CASE("tasti: predefiniti, file che li cambia e modello") {
     CHECK(m.comando("Ctrl+P") == "quota_periscopica");
     CHECK(m.comando("F7") == "stazione_armi");
     CHECK(m.comando("F10") == "uscita_schermo");   // il giro delle uscite a schermo (E9 §2.1)
+    CHECK(m.comando("Alt+Invio") == "schermo_intero");
+    CHECK(m.comando("Invio") == "conferma");
     CHECK(m.comando("Ctrl+Y").empty());
     m.applica_testo("[tasti]\nlancia = [\"Ctrl+Y\", \"Ctrl+L\"]\nantenna = \"\"\ntimone_sinistra = \"A\"\n");
     CHECK(m.comando("Ctrl+Y") == "lancia");

@@ -194,49 +194,82 @@ void SchermataBriefing::disegna(Tela& t, const Font& f, const Missione& m) const
         else if (ok) lamiera::secondaria(t, f, x0 + 26, yy, s);
         else f.scrivi(t, x0 + 26, yy, s, smalto(5), 1);
     }
-    // la scheda della missione: etichette incise, valori nei vetri
-    int ys = livelli_r_.y + livelli_r_.h + 4;
-    const Rettangolo ps{x0, ys, w0, PIEDE_Y - 4 - ys};
+    // la scheda della missione: etichette incise, valori nei vetri. I campi si preparano tutti prima di disegnarli: se in
+    // tutto non ci stanno, il meteo passa al font stretto (fino al 22/12/2026 il campo che non ci stava spariva: in
+    // italiano il meteo, in inglese il codice)
+    const int ys0 = livelli_r_.y + livelli_r_.h + 4;
+    const Rettangolo ps{x0, ys0, w0, PIEDE_Y - 4 - ys0};
     lamiera::pannello(t, ps, 8);
-    ys += 8;
     const int wv = ps.w - 16;
-    const auto campo = [&](const char* etichetta, const std::vector<std::pair<std::string, std::uint8_t>>& testi) {
-        std::vector<std::pair<std::string, std::uint8_t>> righe;
-        for (const auto& [s, c] : testi)
-            for (auto& r : lamiera::a_capo(f, s, wv - 8)) righe.emplace_back(std::move(r), c);
-        const int h = f.righe() + 2 + static_cast<int>(righe.size()) * (f.righe() + 1) + 4;
-        if (ys + h > ps.y + ps.h - 4) return;   // non c'e' piu' posto: il campo si tace
-        ys += lamiera::campo_vetro(t, f, ps.x + 8, ys, wv, etichetta, righe) + 4;
+    struct RigaCampo {
+        std::string testo, a_destra;
+        std::uint8_t colore;
     };
+    struct Campo {
+        std::string etichetta;
+        std::vector<RigaCampo> righe;
+        const Font* font;
+    };
+    constexpr int PASSO = 11, ETICHETTA = 12, ARIA = 4;
+    const auto alto = [](const Campo& c) { return ETICHETTA + static_cast<int>(c.righe.size()) * PASSO + 4; };
+    std::vector<Campo> campi;
     {
-        std::string teatro = maiuscolo(m.teatro());
-        while (!teatro.empty() && static_cast<unsigned char>(teatro.back()) <= ' ') teatro.pop_back();
-        std::vector<std::pair<std::string, std::uint8_t>> righe;
+        Campo c{tr("BATTELLO, TEATRO, RADIO"), {}, &f};
+        std::string id = m.teatro();
+        while (!id.empty() && static_cast<unsigned char>(id.back()) <= ' ') id.pop_back();
         if (const auto* g = m.giocatore()) {
             std::string classe = maiuscolo(g->classe);
             std::replace(classe.begin(), classe.end(), '_', ' ');
-            righe.emplace_back(classe + "  " + teatro, colori::BIANCO);
+            c.righe.push_back({classe, maiuscolo(trc("teatro", id)), colori::BIANCO});
         }
         if (const SalaRadio* r = m.radio())
-            righe.emplace_back("RADIO " + ora_dtg(r->dtg(r->prossima_finestra(m.tempo()))) + " +- " +
+            c.righe.push_back({"RADIO " + ora_dtg(r->dtg(r->prossima_finestra(m.tempo()))) + " +- " +
                                    std::to_string(static_cast<int>(r->tolleranza_finestra_s() / 60.0)) + " MIN",
-                               colori::BIANCO);
-        campo(tr("BATTELLO, TEATRO, RADIO"), righe);
+                               "", colori::BIANCO});
+        campi.push_back(std::move(c));
     }
-    if (const SalaRadio* r = m.radio()) {
+    if (const SalaRadio* r = m.radio()) {   // una categoria per riga, lo stato a destra: a capo in mezzo si leggeva al contrario
+        Campo c{tr("REGOLE D'INGAGGIO"), {}, &f};
         const Roe roe = r->roe_ricevute();
-        std::string s;
         static constexpr const char* BREVI[] = {N_("SOTT."), N_("NAVI"), N_("MERC."), N_("NEUTR."), N_("AEREI")};
-        for (int c = 0; c < static_cast<int>(CategoriaRoe::numero); ++c)
-            s += std::string(c ? "  " : "") + tr(BREVI[c]) + " " + maiuscolo(tr(nome_stato_roe(roe.stato[static_cast<std::size_t>(c)])));
-        campo(tr("REGOLE D'INGAGGIO"), {{s, oro}});
+        for (int k = 0; k < static_cast<int>(CategoriaRoe::numero); ++k)
+            c.righe.push_back({tr(BREVI[k]), maiuscolo(tr(nome_stato_roe(roe.stato[static_cast<std::size_t>(k)]))), oro});
+        campi.push_back(std::move(c));
     }
-    {
-        std::vector<std::pair<std::string, std::uint8_t>> righe;
-        scrivi_meteo(m, [&](const std::string& s, std::uint8_t c) { righe.emplace_back(s, c); });
-        if (!righe.empty()) campo(tr("METEO E PREVISIONE 12 H"), righe);
+    const auto meteo = [&](const Font& ft) {
+        Campo c{tr("METEO E PREVISIONE 12 H"), {}, &ft};
+        scrivi_meteo(m, [&](const std::string& s, std::uint8_t col) {
+            for (auto& l : lamiera::a_capo(ft, s, wv - 8)) c.righe.push_back({std::move(l), "", col});
+        });
+        return c;
+    };
+    std::optional<Campo> codice;   // per rigiocarla, o darla a un amico
+    if (!codice_.empty()) codice = Campo{tr("CODICE DELLA PARTITA"), {{codice_, "", colori::CIANO_CHIARO}}, &f};
+    if (Campo c = meteo(f); !c.righe.empty()) {
+        int tutto = alto(c) + ARIA + (codice ? alto(*codice) + ARIA : 0);
+        for (const Campo& x : campi) tutto += alto(x) + ARIA;
+        if (tutto > ps.h - 12 + ARIA) c = meteo(f.stretto());
+        campi.push_back(std::move(c));
     }
-    if (!codice_.empty()) campo(tr("CODICE DELLA PARTITA"), {{codice_, colori::CIANO_CHIARO}});   // per rigiocarla, o darla a un amico
+    if (codice) campi.push_back(std::move(*codice));
+    campi_fuori_ = 0;
+    int ys = ps.y + 8;
+    for (const Campo& c : campi) {
+        if (ys + alto(c) > ps.y + ps.h - 4) {   // le prove pretendono che non succeda mai
+            ++campi_fuori_;
+            continue;
+        }
+        lamiera::secondaria(t, f, ps.x + 10, ys, c.etichetta);
+        const Rettangolo rv{ps.x + 8, ys + ETICHETTA, wv, alto(c) - ETICHETTA};
+        lamiera::vetro(t, rv);
+        int y = rv.y + 3 + (c.font == &f ? 0 : f.scarto_stretto());
+        for (const RigaCampo& r : c.righe) {
+            c.font->scrivi(t, rv.x + 4, y, r.testo, r.colore, 1);
+            if (!r.a_destra.empty()) c.font->scrivi(t, rv.x + rv.w - 4 - c.font->larghezza(r.a_destra, 1), y, r.a_destra, r.colore, 1);
+            y += PASSO;
+        }
+        ys += alto(c) + ARIA;
+    }
     // il piede comune
     lamiera::piede(t, f, PIEDE_Y,
                    ordini_ ? tr("1-8 LIVELLI   9 TUTTI   TAB CHIUDE GLI ORDINI   FRECCE PAGINA   MAIUSC ACCELERA")

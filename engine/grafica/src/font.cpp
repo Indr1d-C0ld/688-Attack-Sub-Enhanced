@@ -143,6 +143,46 @@ int Font::larghezza(std::string_view testo, int scala, int spazio, bool grandi) 
     return n ? (w - spazio) * scala : 0;
 }
 
+int Font::cima(char32_t cp) const {
+    const Glifo& g = glifo(cp, true);
+    for (int r = 0; r < righe_; ++r)
+        for (int c = 0; c < 16; ++c)
+            if (g.livello(r, c) >= 2) return r + (allinea_base_ ? g.discesa : 0);
+    return 0;
+}
+
+void Font::imposta_stretto(Font f) {
+    scarto_stretto_ = cima(U'H') - f.cima(U'H');
+    // virgola, apostrofo, virgolette e punto e virgola dell'incisione sono quasi tutti di livello 1 (il tono di raccordo),
+    // che scrivi() salta: «18,3» si leggeva «18 3». Nella copia per i testi stretti diventano pieni
+    for (auto& [cp, g] : f.glifi_) {
+        int deboli = 0, pieni = 0;
+        for (int r = 0; r < f.righe_; ++r)
+            for (int c = 0; c < 16; ++c) deboli += g.livello(r, c) == 1, pieni += g.livello(r, c) > 1;
+        if (deboli > pieni)
+            for (auto& riga : g.righe) riga |= (riga & 0x55555555u) << 1;   // 1 -> 3
+    }
+    stretto_ = std::make_shared<const Font>(std::move(f));
+}
+
+std::string Font::taglia(std::string_view testo, int w) const {
+    std::string s(testo);
+    if (adatto(s, w).larghezza(s, 1) <= w) return s;
+    const Font& f = stretto();
+    while (!s.empty() && f.larghezza(s + "..", 1) > w) {   // una lettera intera, anche accentata
+        while (s.size() > 1 && (static_cast<unsigned char>(s.back()) & 0xC0) == 0x80) s.pop_back();
+        s.pop_back();
+    }
+    while (!s.empty() && s.back() == ' ') s.pop_back();
+    return s + "..";
+}
+
+int Font::scrivi_adatto(Tela& t, int x, int y, std::string_view testo, std::uint8_t colore, int w) const {
+    const std::string s = taglia(testo, w);
+    const Font& f = adatto(s, w);
+    return f.scrivi(t, x, &f == this ? y : y + scarto_stretto_, s, colore, 1);
+}
+
 int Font::scrivi(Tela& t, int x, int y, std::string_view testo, std::uint8_t colore, int scala, int spazio,
                  bool grandi) const {
     return disegna(t, x, y, testo, {-1, colore, colore}, scala, spazio, grandi);

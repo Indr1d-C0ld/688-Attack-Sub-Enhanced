@@ -20,7 +20,7 @@ namespace {
 constexpr auto INCHIOSTRO = static_cast<std::uint8_t>(NERO + 1), TENUE = static_cast<std::uint8_t>(NERO + 3),
                CHIARO = static_cast<std::uint8_t>(BIANCO + 4);
 constexpr int PIEDE_Y = 428;   // il piede di cerimonia (grafica/cornici), come l'albo
-constexpr int COLONNE = 8, LATO = 48, PASSO_X = 72, PASSO_Y = 76, GRIGLIA_X = 34, GRIGLIA_Y = 78;
+constexpr int COLONNE = 8, LATO = 48, PASSO_X = 78, PASSO_Y = 76, GRIGLIA_X = 13, NOME_W = PASSO_X - 2, GRIGLIA_Y = 78;
 
 struct Scheda {
     const char* categoria;
@@ -32,12 +32,23 @@ constexpr int N_SCHEDE = static_cast<int>(std::size(SCHEDE));
 
 std::string maiuscolo(std::string s) { return testo_per_font(std::move(s)); }
 
-std::string taglia(const Font& f, std::string s, int w) {
-    while (!s.empty() && f.larghezza(s, 1) > w) {
-        while (s.size() > 1 && (static_cast<unsigned char>(s.back()) & 0xC0) == 0x80) s.pop_back();
-        s.pop_back();
+// Le schede in alto: lo stesso posto per il disegno e per i clic
+constexpr int SCHEDE_X = 9, SCHEDE_Y = 44, SCHEDE_PASSO = 89, SCHEDE_W = 87, SCHEDE_H = 20;
+
+// Il nome sotto il medaglione, a capo sulle parole
+std::vector<std::string> righe_nome(const Font& f, const std::string& nome, int w) {
+    std::vector<std::string> righe(1);
+    for (std::size_t a = 0; a <= nome.size();) {
+        const std::size_t b = std::min(nome.find(' ', a), nome.size());
+        const std::string parola = nome.substr(a, b - a), prova = righe.back().empty() ? parola : righe.back() + " " + parola;
+        if (f.larghezza(prova, 1) > w && !righe.back().empty()) righe.push_back(parola);
+        else righe.back() = prova;
+        a = b + 1;
     }
-    return s;
+    return righe;
+}
+bool ci_sta(const Font& f, const std::vector<std::string>& righe, int w, std::size_t quante) {
+    return righe.size() <= quante && std::all_of(righe.begin(), righe.end(), [&](const std::string& r) { return f.larghezza(r, 1) <= w; });
 }
 
 void scrivania(Tela& t) {   // il piano di legno dell'albo
@@ -92,7 +103,7 @@ bool SchermataBacheca::comandi(const Comandi& c) {
         if (k >= 1 && k <= N_SCHEDE) scheda_ = k - 1;
     bool alterna = false;
     for (const auto& [x, y] : c.clic) {
-        if (y >= 44 && y < 64) scheda_ = std::clamp((x - 16) / 87, 0, N_SCHEDE - 1);
+        if (y >= SCHEDE_Y && y < SCHEDE_Y + SCHEDE_H) scheda_ = std::clamp((x - SCHEDE_X) / SCHEDE_PASSO, 0, N_SCHEDE - 1);
         switch (tasto_cerimonia(x, y, PIEDE_Y, 3)) {   // i tasti del piede: indietro, comandante o giocatore, scheda
             case 0: return true;
             case 1: alterna = comandante_.has_value(); break;
@@ -137,6 +148,7 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
                                      : trf("I RICONOSCIMENTI DI {}", maiuscolo(comandante_->nome));
     intestazione(t, f, {0, 0, LARGHEZZA_TELA, 38}, tr("BACHECA DEI RICONOSCIMENTI"), chi, m, false);
     const StatoAchievement& s = stato();
+    nomi_tagliati_ = 0;
     for (int k = 0; k < N_SCHEDE; ++k) {   // le schede, coi presi su quanti
         int presi = 0, tutti = 0;
         for (const auto& d : cat_.achievement)
@@ -145,7 +157,7 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
                 presi += s.livello(d.id) > 0;
             }
         const std::string testo = std::to_string(k + 1) + " " + tr(SCHEDE[k].titolo) + " " + std::to_string(presi) + "/" + std::to_string(tutti);
-        pulsante(t, f, {16 + k * 87, 44, 84, 20}, testo, k == scheda_);
+        pulsante(t, f.stretto(), {SCHEDE_X + k * SCHEDE_PASSO, SCHEDE_Y, SCHEDE_W, SCHEDE_H}, testo, k == scheda_);
     }
     const auto v = voci();
     for (int i = 0; i < static_cast<int>(v.size()); ++i) {
@@ -155,21 +167,17 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
         if (i == voce_) cornice(t, {r.x - 3, r.y - 3, r.w + 6, r.h + 6}, StileCornice::oro, 3);
         disegna_medaglione(t, {r.x + 10, r.y, LATO, LATO}, d.icona, livello_medaglione(liv), liv > 0, d.nascosto,
                            TavolozzaMedaglione::cerimonia, d.categoria);
-        // il nome sotto, su due righe al piu' (a capo sulle parole)
+        // il nome sotto, su due righe al piu': nel font stretto se nell'altro non ci sta, cosi' le parole restano intere
         const std::string nome = d.nascosto && !liv ? "?" : maiuscolo(bil(d.nome_it, d.nome_en));
-        std::string righe[2];
-        std::size_t k = 0;
-        for (std::size_t a = 0; a <= nome.size() && k < 2;) {
-            const std::size_t b = std::min(nome.find(' ', a), nome.size());
-            const std::string parola = nome.substr(a, b - a);
-            const std::string prova = righe[k].empty() ? parola : righe[k] + " " + parola;
-            if (f.larghezza(prova, 1) > r.w && !righe[k].empty() && k == 0) righe[++k] = parola;
-            else righe[k] = prova;
-            a = b + 1;
-        }
-        for (int j = 0; j < 2; ++j) {
-            const std::string x = taglia(f, righe[j], r.w);
-            f.scrivi(t, r.x + r.w / 2 - f.larghezza(x, 1) / 2, r.y + LATO + 4 + j * 10, x, liv ? CHIARO : static_cast<std::uint8_t>(BIANCO + 1), 1);
+        const Font* fn = &f;
+        std::vector<std::string> righe = righe_nome(f, nome, NOME_W);
+        if (!ci_sta(f, righe, NOME_W, 2)) fn = &f.stretto(), righe = righe_nome(*fn, nome, NOME_W);
+        nomi_tagliati_ += !ci_sta(*fn, righe, NOME_W, 3);
+        const int passo = righe.size() > 2 ? 8 : 10;   // tre righe strette e fitte («Guerra fredda, guerra calda»)
+        for (int j = 0; j < std::min(3, static_cast<int>(righe.size())); ++j) {
+            const std::string& x = righe[static_cast<std::size_t>(j)];
+            fn->scrivi(t, r.x + r.w / 2 - fn->larghezza(x, 1) / 2, r.y + LATO + 4 + j * passo + (fn == &f ? 0 : f.scarto_stretto()), x,
+                       liv ? CHIARO : static_cast<std::uint8_t>(BIANCO + 1), 1);
         }
     }
     // il riquadro del medaglione scelto
@@ -185,7 +193,7 @@ void SchermataBacheca::componi(Tela& t, const Font& f) const {
         f.scrivi(t, x, foglio.y + 12, coperto ? std::string(tr("RICONOSCIMENTO NASCOSTO")) : maiuscolo(bil(d.nome_it, d.nome_en)), INCHIOSTRO, 2);
         int y = foglio.y + 34;
         const std::string descr = coperto ? std::string(tr("SI SCOPRE QUANDO LO SI GUADAGNA.")) : maiuscolo(bil(d.descrizione_it, d.descrizione_en));
-        f.scrivi(t, x, y, taglia(f, descr, w), TENUE, 1);
+        f.scrivi_adatto(t, x, y, descr, TENUE, w);
         y += 14;
         static constexpr const char* LIVELLI[] = {N_("NON ANCORA PRESO"), N_("BRONZO"), N_("ARGENTO"), N_("ORO")};
         std::string stato_testo = tr(LIVELLI[std::clamp(liv, 0, 3)]);

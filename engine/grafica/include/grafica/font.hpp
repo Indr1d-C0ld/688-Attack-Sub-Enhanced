@@ -18,6 +18,7 @@
 #include <array>
 #include <cstdint>
 #include <map>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -47,6 +48,18 @@ public:
     bool ha(char32_t cp) const { return glifi_.count(cp) != 0; }
     void allinea_base(bool si) { allinea_base_ = si; }
 
+    // I testi sempre leggibili per intero (roadmap 21): dove un testo non ci sta, lo stesso testo nel font stretto di
+    // riserva (incisione688_7, lo mette app/risorse.hpp) invece di perdere le ultime lettere. Tutto alla scala 1.
+    void imposta_stretto(Font f);
+    const Font& stretto() const { return stretto_ ? *stretto_ : *this; }
+    // il font con cui il testo sta in w: questo, se no lo stretto
+    const Font& adatto(std::string_view testo, int w) const { return larghezza(testo, 1) <= w ? *this : stretto(); }
+    // il testo che sta in w col suo font adatto(); se non ci sta nemmeno cosi', tagliato e chiuso da «..»
+    std::string taglia(std::string_view testo, int w) const;
+    // taglia() scritto col font adatto, sulla linea di base di questo font; restituisce la x dopo l'ultimo carattere
+    int scrivi_adatto(Tela& t, int x, int y, std::string_view testo, std::uint8_t colore, int w) const;
+    int scarto_stretto() const { return stretto_ ? scarto_stretto_ : 0; }   // di quanto scende la y dello stretto
+
     static std::vector<char32_t> decodifica_utf8(std::string_view s);
     // I caratteri del testo come li scrive il font: una lettera che il font non ha si scrive con la sua traslitterazione
     // latina di riserva (Æ AE, Ø O, Å Ä À A, Ö O, Ü U, ß ss, Ñ N, Š S, Ł L...), le minuscole allo stesso modo; senza
@@ -61,14 +74,16 @@ private:
         int livello(int r, int c) const { return static_cast<int>((righe[static_cast<std::size_t>(r)] >> (30 - 2 * c)) & 3u); }
     };
     const Glifo& glifo(char32_t cp, bool grandi = false) const;
+    int cima(char32_t cp) const;   // la prima riga disegnata della lettera, con la sua discesa
     const Glifo* trova(char32_t cp, bool grandi) const;   // nullptr se il font non ha la lettera
     int disegna(Tela& t, int x, int y, std::string_view testo, const std::array<int, 3>& toni, int scala, int spazio,
                 bool grandi) const;
 
     int formato_ = 1, spazio_ = 1;
-    int righe_ = 15;
+    int righe_ = 15, scarto_stretto_ = 0;
     bool allinea_base_ = true;
     std::map<char32_t, Glifo> glifi_;
+    std::shared_ptr<const Font> stretto_;
 };
 
 }  // namespace m688

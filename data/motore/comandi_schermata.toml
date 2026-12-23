@@ -720,6 +720,16 @@ solo = ""
 cosa = "salva la schermata"
 
 [[scheda.gruppo.riga]]
+tasti = ["comando:schermo_intero"]
+solo = ""
+cosa = "lo schermo intero o la finestra, da ogni schermata"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:uscita_schermo"]
+solo = ""
+cosa = "l'uscita a schermo: nitida, morbida, morbida con le righe del CRT"
+
+[[scheda.gruppo.riga]]
 tasti = ["comando:registro_messaggi"]
 solo = "enhanced"
 cosa = "il registro dei messaggi di bordo"

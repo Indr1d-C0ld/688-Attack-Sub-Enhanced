@@ -284,19 +284,14 @@ void SchermataMuseo::disegna_elenco(Tela& t, const Font& f) const {
     lamiera::tasto(t, SEZIONE_PREC, "<", ColoreLampada::ambra, lamiera::Stato::normale, false, f);
     lamiera::tasto(t, SEZIONE_SUCC, ">", ColoreLampada::ambra, lamiera::Stato::normale, false, f);
     std::string nome_sez = nome_sezione(sezione_);
-    while (!nome_sez.empty() && f.larghezza(nome_sez, 1) > pl.w - 76) nome_sez.pop_back();
-    lamiera::incisa(t, f, pl.x + pl.w / 2 - f.larghezza(nome_sez, 1) / 2, pl.y + 13, nome_sez, colori::BIANCO);
+    nome_sez = f.taglia(nome_sez, pl.w - 76);
+    const Font& fz = f.adatto(nome_sez, pl.w - 76);
+    lamiera::incisa(t, fz, pl.x + pl.w / 2 - fz.larghezza(nome_sez, 1) / 2, pl.y + 13 + (&fz == &f ? 0 : f.scarto_stretto()), nome_sez, colori::BIANCO);
     const std::string riga = indice_ ? trf("INDICE DELLE {} SEZIONI", sezioni_.size())
                                      : trf("SEZIONE {} DI {}, {} VOCI", sezione_ + 1, sezioni_.size(), static_cast<int>(v.size()));
     lamiera::secondaria(t, f, pl.x + 10, pl.y + 32, riga);
     std::vector<std::string> nomi;
-    const auto aggiungi = [&](std::string nome) {
-        while (!nome.empty() && f.larghezza(nome, 1) > ev.w - 18) {   // una lettera intera, anche accentata
-            while (nome.size() > 1 && (static_cast<unsigned char>(nome.back()) & 0xC0) == 0x80) nome.pop_back();
-            nome.pop_back();
-        }
-        nomi.push_back(std::move(nome));
-    };
+    const auto aggiungi = [&](const std::string& nome) { nomi.push_back(f.taglia(nome, ev.w - 18)); };   // il nome intero sta nella testata
     if (indice_) {
         for (int s = 0; s < quante_sezioni(); ++s) aggiungi(nome_sezione(s));
     } else {
@@ -322,27 +317,48 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
         std::string did = maiuscolo(bil(im.didascalia_it, im.didascalia_en));
         if (did.empty() && im.tipo == "foto")
             did = maiuscolo(tr("FOTO: ") + im.testo("autore") + " (" + im.testo("licenza") + ")");
-        while (!did.empty() && f.larghezza(did, 1) > iv.w - 62) did.pop_back();
-        lamiera::secondaria(t, f, iv.x, iv.y + iv.h + 5, did);
+        did = f.taglia(did, iv.w - 62);
+        const Font& fd = f.adatto(did, iv.w - 62);
+        lamiera::secondaria(t, fd, iv.x, iv.y + iv.h + 5 + (&fd == &f ? 0 : f.scarto_stretto()), did);
         lamiera::tasto_tastiera(t, {iv.x + iv.w - 54, iv.y + iv.h + 3, 26, 12}, "TAB", f);
         lamiera::incisa(t, f, iv.x + iv.w - 24, iv.y + iv.h + 5, std::to_string(k + 1) + "/" + std::to_string(v.immagini.size()), colori::BIANCO);
     }
     // la scheda tecnica battuta a macchina su un cartellino, i valori a penna (le STIME con l'asterisco)
     const Rettangolo fs = lamiera::foglio(t, {iv.x + iv.w + 6, iv.y, pr.x + pr.w - 8 - (iv.x + iv.w + 6), iv.h + 16});
+    // ogni voce per intero: su una riga se ci sta (se serve nel font stretto), se no il valore a capo sotto l'etichetta. Quelle
+    // lunghe e quelle senza posto vanno nel testo, dopo IN GIOCO: niente si perde
     int y = fs.y;
     f.scrivi(t, fs.x, y, tr("SCHEDA TECNICA"), colori::NERO, 1);
     y += 14;
-    int voci_scheda = 0;
+    const Font& st = f.stretto();
+    const int fondo = fs.y + fs.h - 10;   // l'ultima riga e' per il rimando al testo
+    std::vector<std::string> nel_testo;
     for (const auto& r : v.scheda) {
-        if (voci_scheda >= 8 || y + 10 > fs.y + fs.h) break;
-        std::string etichetta = maiuscolo(bil(r.nome_it, r.nome_en));
-        std::string valore = maiuscolo(inglese() && !r.testo_en.empty() ? r.testo_en : !r.testo_lat.empty() ? r.testo_lat : bil(r.testo_it, r.testo_en)) + (r.conf == "STIMA" ? " *" : "");
-        while (!etichetta.empty() && f.larghezza(etichetta, 1) > fs.w / 2) etichetta.pop_back();
-        while (!valore.empty() && f.larghezza(valore, 1) > fs.w - f.larghezza(etichetta, 1) - 8) valore.pop_back();
-        lamiera::voce_modulo(t, f, fs.x, y, fs.w, etichetta, valore, colori::BLU);
-        y += 12;
-        ++voci_scheda;
+        const std::string etichetta = maiuscolo(bil(r.nome_it, r.nome_en));
+        const std::string valore = maiuscolo(inglese() && !r.testo_en.empty() ? r.testo_en : !r.testo_lat.empty() ? r.testo_lat : bil(r.testo_it, r.testo_en)) + (r.conf == "STIMA" ? " *" : "");
+        const auto insieme = [&](const Font& x) { return x.larghezza(etichetta, 1) + x.larghezza(valore, 1) + 9 <= fs.w; };
+        if (insieme(f) || insieme(st)) {
+            const bool stretta = !insieme(f);
+            if (y + 9 <= fondo) {
+                lamiera::voce_modulo(t, stretta ? st : f, fs.x, y + (stretta ? f.scarto_stretto() : 0), fs.w, etichetta, valore, colori::BLU);
+                y += 12;
+                continue;
+            }
+        } else {
+            const auto righe = lamiera::a_capo(st, valore, fs.w - 6);
+            const int n = static_cast<int>(righe.size());
+            if (n <= 2 && y + 10 * (n + 1) <= fondo && st.larghezza(etichetta, 1) <= fs.w &&
+                std::all_of(righe.begin(), righe.end(), [&](const std::string& x) { return st.larghezza(x, 1) <= fs.w - 6; })) {
+                f.scrivi_adatto(t, fs.x, y, etichetta, colori::NERO, fs.w);
+                for (int k = 0; k < n; ++k)
+                    st.scrivi(t, fs.x + 6, y + 10 * (k + 1) + f.scarto_stretto(), righe[static_cast<std::size_t>(k)], colori::BLU, 1);
+                y += 10 * (n + 1) + 2;
+                continue;
+            }
+        }
+        nel_testo.push_back(etichetta + ": " + valore);
     }
+    if (!nel_testo.empty()) f.scrivi_adatto(t, fs.x, fondo, trf("ALTRE VOCI NEL TESTO: {}", static_cast<int>(nel_testo.size())), colori::GRIGIO_SCURO, fs.w);
     // il testo su carta: la storia a macchina, IN GIOCO a penna blu col segno a margine, i rimandi in rosso, le fonti
     const Rettangolo ft = lamiera::foglio(t, {pr.x + 8, iv.y + iv.h + 20, pr.w - 16, pr.y + pr.h - 8 - (iv.y + iv.h + 20)});
     struct Riga { std::string testo; std::uint8_t col; int rientro; bool margine; };
@@ -354,6 +370,12 @@ void SchermataMuseo::disegna_voce(Tela& t, const Font& f, const VoceEnciclopedia
     aggiungi(bil(v.testo_it, v.testo_en), colori::NERO);
     if (const std::string uso = bil(v.uso_it, v.uso_en); !uso.empty())
         aggiungi(std::string(tr("IN GIOCO: ")) + uso, colori::BLU, 6, true);
+    if (!nel_testo.empty()) {   // il resto della scheda tecnica
+        righe.push_back({tr("SCHEDA TECNICA"), colori::NERO, 0, false});
+        for (const std::string& x : nel_testo)
+            for (auto& r : StazioneRadio::a_capo(f, x, ft.w - 6)) righe.push_back({std::move(r), colori::NERO, 6, false});
+        righe.push_back({"", colori::NERO, 0, false});
+    }
     if (!v.riferimenti.empty()) {
         std::string rif = tr("VEDI:");
         for (std::size_t i = 0; i < v.riferimenti.size() && i < 9; ++i) {

@@ -47,6 +47,7 @@ public:
     void palette(Palette& p) const;
 
     int scelta() const { return riga_; }
+    int testi_fuori() const { return testi_fuori_; }   // le righe di fonte e note senza posto (sempre 0; dal disegno)
     void scegli(const std::string& arma);   // per le istantanee
     const std::vector<std::string>& tipi() const { return tipi_; }
     const std::vector<VoceElenco>& voci() const { return voci_; }
@@ -79,6 +80,7 @@ private:
     std::vector<VoceElenco> voci_;           // parallele a tipi_
     bool elenco_ = false;                    // l'elenco dei carichi, sopra la pianta
     int riga_ = 0, tipo_ = 0;
+    mutable int testi_fuori_ = 0;
     int prec_su_giu_ = 0, prec_ruota_ = 0;
     std::string avviso_;                     // l'ultimo rifiuto, per qualche secondo
     double avviso_s_ = 0.0;

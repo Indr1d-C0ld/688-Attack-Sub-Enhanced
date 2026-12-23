@@ -27,6 +27,7 @@ public:
     // `comandante`: il fascicolo di cui mostrare i riconoscimenti; senza, solo i globali
     SchermataBacheca(const CatalogoAchievement& cat, const TavolaDecorazioni& tav, std::optional<Fascicolo> comandante);
     bool comandi(const Comandi& c);   // vero: si esce
+    int nomi_tagliati() const { return nomi_tagliati_; }
     int voce_scelta() const { return voce_; }
     void disegna(Tela& t, const Font& f) const;
     void palette(Palette& p) const;
@@ -46,6 +47,7 @@ private:
     StatoAchievement vuoto_;
     int scheda_ = 0, voce_ = 0, prec_su_giu_ = 0, prec_ruota_ = 0;
     bool globali_ = false;
+    mutable int nomi_tagliati_ = 0;   // i nomi che non stanno per intero (sempre 0; dal disegno)
     mutable std::unique_ptr<Tela> cache_;
     mutable bool sporca_ = true;
 };

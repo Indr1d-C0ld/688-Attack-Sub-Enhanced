@@ -32,6 +32,12 @@ waterfalls. There is only one rule: the look of 1989, with what you see coming f
   that game. In the same section `grafica = "pixellab"` (the default) or `"procedurale"` chooses the Enhanced control
   rooms and portraits (§2.7 bis); `--grafica-procedurale` applies to that game, `--grafica-pixellab` is accepted and
   changes nothing.
+
+  **Alt+Enter** (command `schermo_intero`, since 22/12/2026) switches between window and full screen, from any screen.
+  The desktop resolution does not change: the canvas is scaled inside the screen with the output chosen with F10. The
+  choice is saved in the same section, `intero = true`; `--schermo-intero` and `--finestra` (window) apply to that game.
+  The window handles both keys (`Finestra::comandi_schermo`) and removes them from the commands: no screen receives an
+  Enter.
 - **Palette per scene**, with the palette effects of the original (daylight and night light, emergency lighting). The
   light of the view acts only on the bands of the view (`INDICI_VISTA` in `grafica/periscopio.hpp`: 16-79, 96-143,
   144-158, 196-198, 199-247); the rest is interface and does not change (chapter E8). The station theme is applied after

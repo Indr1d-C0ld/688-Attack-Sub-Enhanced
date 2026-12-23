@@ -1,0 +1,73 @@
+# dati_carico: generato da tools/lingua/catalogo.py --aggiorna; si scrive solo la seconda colonna (inglese).
+# italiano<TAB>inglese[<TAB>contesto]; chiavi in ordine di file e di riga del sorgente
+filoguidato, poi testa attiva o passiva	wire-guided, then active or passive homing
+filoguidato, testa attiva o passiva a scansione elettronica	wire-guided, electronically steered active or passive seeker
+inerziale, radar attivo in banda J; capsula dal tubo	inertial, J-band active radar; capsule launched from the tube
+inerziale, radar attivo, volo radente	inertial, active radar, sea-skimming
+inerziale, TERCOM e DSMAC	inertial, TERCOM and DSMAC
+inerziale; capsula, poi siluro leggero Mk 50 a paracadute	inertial; capsule, then Mk 50 lightweight torpedo by parachute
+mina mobile: corre fino a 13 km, poi si posa sul fondo	mobile mine: runs up to 13 km, then settles on the bottom
+ancorata: libera un siluro Mk 46 al passaggio di un sottomarino	moored: releases a Mk 46 torpedo when a submarine passes
+esca semovente da tubo: imita rumore ed eco del battello e si allontana	tube-launched self-propelled decoy: mimics the boat's noise and echo and moves away
+esca acustica a quota fissa, elica intubata	fixed-depth acoustic decoy, ducted propeller
+filoguidato, testa attiva o passiva	wire-guided, active or passive homing
+testa attiva o passiva	active or passive homing
+segui-scia, immune alle esche	wake-homing, immune to decoys
+testa passiva	passive homing
+supercavitante a razzo, non guidato	rocket-propelled supercavitating, unguided
+razzo antisom dal tubo, carica di profondita'	tube-launched ASW rocket, depth charge
+mina-razzo antisom ormeggiata: lancia un razzo subacqueo contro un sottomarino sopra di lei	moored ASW rocket mine: fires an underwater rocket at a submarine passing above it
+mina-razzo antisom ormeggiata a 200-400 m: razzo a 80-100 m/s, attacco in 7 s al piu'	ASW rocket mine moored at 200-400 m: rocket at 80-100 m/s, attack in 7 s at most
+mina da fondo acustico-induttiva, fino a 50 m di fondale	acoustic-induction bottom mine, in water up to 50 m deep
+esca semovente da tubo: imita rumore ed eco del sottomarino fino a 250 m	tube-launched self-propelled decoy: mimics the submarine's noise and echo down to 250 m
+esca che disturba o imita la firma del battello	decoy that jams or mimics the boat's signature
+in servizio dal 1988; al piu' 6 per carico nei primi due anni (PROPOSTA)	in service from 1988; at most 6 per loadout in the first two years (PROPOSAL)
+Mach 0,85; peso di capsula e missile STIMA (690 kg il missile)	Mach 0.85; weight of capsule and missile ESTIMATE (missile 690 kg)
+antinave: il «tomahawk» delle missioni originali; ritirato all'inizio degli anni '90	anti-ship: the "tomahawk" of the original missions; withdrawn in the early 1990s
+attacco a terra: solo se la missione lo dichiara	land attack: only if the mission allows it
+cancellato nel 1990: arma «what-if» dell'originale; prestazioni e peso STIMA	cancelled in 1990: a "what-if" weapon from the original game; performance and weight ESTIMATE
+1 per posto STIMA; 754-800 kg nelle fonti	1 per slot ESTIMATE; 754-800 kg in the sources
+1 per posto STIMA; testata quella del Mk 46	1 per slot ESTIMATE; warhead is that of the Mk 46
+Mobile Submarine Simulator, 10 pollici in un manicotto per il tubo da 533; negli anni '80 solo sugli SSBN: sul 688 what-if, consentita nel modo moderno; lunghezza e peso STIMA	Mobile Submarine Simulator, 10 inches, in a sleeve to fit the 533 mm tube; in the 1980s only on SSBNs: what-if on the 688, allowed in modern mode; length and weight ESTIMATE
+lanciatori propri, scorta a parte; 3 pollici (fonti USN); lunghezza STIMA: classificata	own launchers, separate stock; 3 inches (USN sources); length ESTIMATE: classified
+il siluro dei Trafalgar nel 1989 (lo Spearfish entra nel 1994)	the Trafalgar class torpedo in 1989 (Spearfish enters service in 1994)
+antisom dell'Alfa nel 1989; peso e lunghezza STIMA	the Alfa's ASW torpedo in 1989; weight and length ESTIMATE
+antinave; peso STIMA	anti-ship; weight ESTIMATE
+peso e lunghezza STIMA	weight and length ESTIMATE
+sull'Alfa non trovato: solo se la missione lo dichiara; peso e lunghezza STIMA	not found on the Alfa: only if the mission allows it; weight and length ESTIMATE
+sull'Alfa non confermato: solo se la missione lo dichiara; peso e lunghezza STIMA	unconfirmed on the Alfa: only if the mission allows it; weight and length ESTIMATE
+arma segreta nel 1989: solo per l'IA	secret weapon in 1989: AI only
+sull'Alfa incerto: arma dell'IA; peso e lunghezza STIMA	uncertain on the Alfa: AI weapon; weight and length ESTIMATE
+lunga come un siluro: 1 posto; solo sottomarini in immersione (Naval Encyclopedia la dava per mina-siluro da 400 mm anche antinave: corretto)	as long as a torpedo: 1 slot; submerged submarines only (Naval Encyclopedia listed it as a 400 mm torpedo mine, also anti-ship: corrected)
+raggio doppio della PMR-1; 1972 o 1973 nelle fonti; carica 175 kg (export 300-350)	twice the radius of the PMR-1; 1972 or 1973 in the sources; 175 kg charge (export 300-350)
+due per tubo, unite da un aggancio: 0,5 posti (36 sull'Alfa al posto di 18 armi, come una fonte)	two per tube, joined by a coupling: 0.5 slots (36 on the Alfa instead of 18 weapons, as one source says)
+al posto di un siluro; sull'Alfa STIMA del dossier; peso STIMA	takes the place of a torpedo; on the Alfa a dossier ESTIMATE; weight ESTIMATE
+nel sesto tubo come nell'originale; lunghezza STIMA (nessuna fonte aperta)	in the sixth tube as in the original; length ESTIMATE (no open source)
+alta	high
+media	medium
+Los Angeles (Flight I)	Los Angeles (Flight I)
+Los Angeles (Flight II)	Los Angeles (Flight II)
+Los Angeles (688I)	Los Angeles (688I)
+Alfa (progetto 705)	Alfa (Project 705)
+Caccia antisom	ASW hunt
+Caccia pura	Pure hunt
+Agguato passivo	Passive ambush
+Barriera antisom	ASW barrier
+Antinave	Antiship
+Antinave a distanza	Standoff antiship
+Scorta e sorveglianza	Escort and surveillance
+Attacco costiero	Coastal strike
+Minamento	Minelaying
+Attacco a terra	Land attack
+Il carico di partenza piu' comune: quasi tutto contro i sottomarini.	The most common starting loadout: almost everything against submarines.
+Solo siluri: tutti i posti contro i sottomarini.	Torpedoes only: every slot against submarines.
+Teste solo passive contro i sottomarini, segui-scia contro le navi.	Passive-only homing against submarines, wake-homing against ships.
+Mine contro i sottomarini in acque profonde: da 200 m di fondale in su.	Mines against submarines in deep water: 200 m of water or more.
+Contro le navi, tenendo qualche arma per i sottomarini.	Against ships, keeping a few weapons for submarines.
+Piu' missili possibile, a scapito dei siluri.	As many missiles as possible, at the expense of torpedoes.
+Come l'originale: siluri e qualche missile.	Like the original: torpedoes and a few missiles.
+Acque basse: mine da fondo fino a 50-100 m, siluri, missili se ci sono.	Shallow water: bottom mines down to 50-100 m, torpedoes, missiles if available.
+Molte mine, pochi siluri.	Many mines, few torpedoes.
+TLAM-C: solo se la missione li dichiara.	TLAM-C: only if the mission allows them.
+PROPOSTA	PROPOSAL
+STIMA, fonte bassa	ESTIMATE, weak source
