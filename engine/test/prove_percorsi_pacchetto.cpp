@@ -71,6 +71,22 @@ TEST_CASE("rilascio: i dati e le missioni accanto all'eseguibile, se no il prede
     fs::remove_all(radice);
 }
 
+TEST_CASE("rilascio: l'app per macOS, i dati in Contents/Resources accanto a Contents/MacOS") {
+    const fs::path radice = fs::temp_directory_path() / "m688_prova_pacchetto_app";
+    fs::remove_all(radice);
+    const fs::path contents = radice / "Melchior688.app" / "Contents", eseguibile = contents / "MacOS" / "melchior688";
+    fs::create_directories(contents / "MacOS");
+    CHECK(radice_pacchetto(eseguibile) == contents / "Resources");
+    CHECK(cartella_accanto(eseguibile, "data/motore").empty());
+    CHECK(cartella_dati(eseguibile, "data/motore", "") == (contents / "Resources" / "data" / "motore").string());
+    fs::create_directories(contents / "Resources" / "data" / "motore");
+    CHECK(cartella_accanto(eseguibile, "data/motore") == contents / "Resources" / "data" / "motore");
+    CHECK(cartella_dati(eseguibile, "data/motore", "/progetto/data/motore") == (contents / "Resources" / "data" / "motore").string());
+    // il pacchetto Linux e Windows non cambia: bin/ accanto a data/
+    CHECK(radice_pacchetto(radice / "pacchetto" / "bin" / "melchior688") == radice / "pacchetto");
+    fs::remove_all(radice);
+}
+
 TEST_CASE("rilascio: la musica MT-32 da data/mt32 accanto ai dati, prima della cache dell'utente") {
     const fs::path radice = fs::temp_directory_path() / "m688_prova_pacchetto_mt32";
     fs::remove_all(radice);

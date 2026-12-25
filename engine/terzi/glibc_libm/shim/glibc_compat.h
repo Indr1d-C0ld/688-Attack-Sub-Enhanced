@@ -1,8 +1,11 @@
-/* Strato minimo per compilare fuori da glibc, solo nella build Windows del 688, le funzioni matematiche di glibc 2.41
-   (sysdeps/ieee754/dbl-64): docs/32_windows.md. Incluso a forza in ogni file di ../dbl-64. Sostituisce le macro interne
-   di glibc con le stesse definizioni (x86-64, FLT_EVAL_METHOD 0, niente FMA), senza toccare i calcoli. */
+/* Strato minimo per compilare fuori da glibc, nelle build Windows e macOS del 688, le funzioni matematiche di glibc 2.41
+   (sysdeps/ieee754/dbl-64): docs/32_windows.md, docs/33_macos.md. Incluso a forza in ogni file di ../dbl-64. Sostituisce
+   le macro interne di glibc con le stesse definizioni (x86-64, FLT_EVAL_METHOD 0, niente FMA), senza toccare i calcoli. */
 #ifndef M688_GLIBC_COMPAT_H
 #define M688_GLIBC_COMPAT_H
+/* niente FMA anche su arm64: clang vi definisce __FP_FAST_FMA, e log, log2, pow, hypot e dla.h (sin, cos, tan, atan,
+   atan2, asin) prenderebbero la via con __builtin_fma, che dà altri numeri nell'ultima cifra rispetto a x86-64 */
+#undef __FP_FAST_FMA
 #include <errno.h>
 #include <stdint.h>
 #define attribute_hidden
