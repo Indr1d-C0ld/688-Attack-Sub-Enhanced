@@ -161,7 +161,7 @@ veri, anche se li hai cambiati (§2.9).
 
 *La schermata dei comandi sulla scheda del periscopio: in rosso che cosa fare prima di alzarlo.*
 
-**Per alzare il periscopio** servono velocità e quota, in quest'ordine: telegrafo avanti, Ctrl+P, si aspetta la spia PERI
+**Per alzare il periscopio** servono velocità e quota, in quest'ordine: telegrafo avanti, Ctrl+P, si aspetta la spia PERISC.
 alla F4, poi U. Da fermo non si sale. I passi e i tempi sono al §4.1.
 
 ## 1.6 La musica e i suoni

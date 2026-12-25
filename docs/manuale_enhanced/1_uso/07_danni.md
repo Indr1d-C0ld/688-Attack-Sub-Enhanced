@@ -66,8 +66,8 @@ danni. Quando cede, i compartimenti implodono uno dopo l'altro.
 
 ![Quadro danni del 688](../figure/stato_688.png)
 
-*Il quadro danni del 688 dopo un'esplosione vicina: lo spaccato intero e ingrandito sul compartimento più colpito,
-le squadre al lavoro, i rapporti dell'equipaggio e i sistemi con la loro efficienza.*
+*Il quadro danni del 688, a 960×540, dopo un'esplosione vicina: in alto lo spaccato intero, sotto la lente sul locale più
+colpito, i sistemi nell'ordine di riparazione, i compartimenti coi loro livelli e i rapporti dell'equipaggio.*
 
 La stazione Stato (F3) mostra lo spaccato del battello, con il profilo vero dello scafo e dentro i ponti, le
 paratie, i macchinari, le rastrelliere col carico vero. Sopra lo spaccato si vede lo stato:
@@ -83,10 +83,36 @@ paratie, i macchinari, le rastrelliere col carico vero. Sopra lo spaccato si ved
 - **le squadre di controllo danni**: figurine blu sulle falle e alle riparazioni, ambra con maschera e lancia agli
   incendi, la manichetta gialla delle pompe.
 
-Sotto: lo spaccato ingrandito di un compartimento (Tab passa al successivo, poi torna al più colpito; Maiusc+Tab va
-all'indietro), la riga dei pulsanti (§7.3), i rapporti dell'equipaggio con l'ora, l'efficienza dei sistemi.
+**La consolle dello Stato** (688, Enhanced) è disegnata a **960×540** e si usa anche col mouse. Ogni strumento segna lo stato vero:
+- **le tre spie** in alto: ALLAGAMENTO, oltre mezza tonnellata d'acqua a bordo; INCENDIO; SCRAM, il reattore fermo;
+- **lo spaccato** per tutta la larghezza. Nella fascia sotto la chiglia, che cosa c'è in ogni compartimento; la parentesi gialla è
+  quello della lente. Un compartimento chiuso ha le paratie rosse, uno in sgombero gialle, con la targa che conta i secondi;
+- **la lente**: un compartimento ingrandito (Tab passa al successivo, poi torna al più colpito; Maiusc+Tab va all'indietro);
+- **i quattro quadranti**: la quota in centinaia di metri (verde fino al collaudo, 290 m; il giallo e il rosso sono oltre),
+  l'assetto, l'aria ad alta pressione, la batteria di riserva;
+- **i tredici sistemi** nell'ordine di riparazione. La barra piena è quanto rendono, il tratteggio quanto le squadre possono ancora
+  recuperare, dopo la tacca rossa quello che è perso per sempre. Una figurina per ogni squadra al lavoro;
+- **i tre compartimenti**: i tubi di livello di acqua, fuoco, fumo e ossigeno (il tubo pieno è l'aria normale, 21%; giallo sotto il
+  17%, rosso sotto il 12%, quando il fuoco si spegne), una lampada per squadra (ciano ripara, ambra tampona o spegne, verde
+  pompa) e la luce delle porte;
+- **lo schermo**, con cinque fogli (tasto 5): RAPPORTI, quello che dice l'equipaggio, dall'ultimo; SQUADRE, chi fa che cosa e dove;
+  SCAFO, l'acqua di ogni compartimento e quanta ne entra o ne esce al minuto, le falle, le paratie, le casse; IMPIANTI, che cosa
+  funziona ancora; STORICO, il grafico di acqua, fuoco e aria dell'ultima mezz'ora.
 
-Sull'Alfa la stazione è il **PULT ZHIVUCHESTI**, il quadro della sopravvivenza: lo stesso spaccato, coi sei
+| Dove | Clic | Rotella |
+|---|---|---|
+| spaccato, tubi di un compartimento | la lente va lì; di nuovo, torna al più colpito | il compartimento successivo |
+| lente | la ferma dov'è, o la rimette sul più colpito | il compartimento successivo |
+| luce di una porta | isola; durante lo sgombero chiude subito; a porte chiuse riapre | |
+| riga di un sistema | lo sceglie; di nuovo, in cima alle riparazioni | la riga prima o dopo |
+| spie ALLAGAMENTO e INCENDIO | la lente sul compartimento più allagato, o su quello che brucia di più | |
+| schermo | le linguette | scorre il foglio |
+| tasto EMERSIONE | due colpi: il primo chiede conferma (Ctrl+E da tastiera è immediato) | |
+
+La quota a cui lo scafo cede davvero non c'è: a bordo si conosce quella di collaudo, e il foglio SCAFO dice se la struttura è
+deformata.
+
+Sull'Alfa la stazione resta a 640×480 ed è il **PULT ZHIVUCHESTI**, il quadro della sopravvivenza: lo stesso spaccato, coi sei
 compartimenti in numeri romani (I siluri, II accumulatori, III posto centrale, IV reattore, V turbine, VI ausiliari) e
 le casse zavorra (TSGB).
 
@@ -121,15 +147,22 @@ pulsanti della stazione Stato.
 | **1 ISOLA** | sul compartimento mostrato. Le squadre escono subito; sul 688 le porte si chiudono dopo un minuto |
 | **1 CHIUDI SUBITO** | durante quel minuto: le porte si chiudono ora, e chi non è ancora uscito resta dentro |
 | **1 RIAPRI** | a porte chiuse: le squadre possono rientrare, chi era dentro torna fuori |
-| **5 SQUADRE** | apre, al posto dello spaccato ingrandito, la pagina con le riparazioni e i compartimenti; **5 SPACCATO** torna indietro |
-| **2 SU, 3 GIÙ** | nella pagina: scelgono un sistema |
-| **4 IN CIMA** | nella pagina: porta il sistema scelto in cima alle riparazioni. Falle e incendi restano sempre davanti ai sistemi |
+| **2 SU, 3 GIÙ** | scelgono un sistema |
+| **4 IN CIMA** | porta il sistema scelto in cima alle riparazioni. Falle e incendi restano sempre davanti ai sistemi |
+| **5** | sul 688, il foglio successivo dello schermo. Sull'Alfa apre, al posto dello spaccato ingrandito, la pagina delle squadre, dove valgono 2, 3 e 4; di nuovo 5 torna allo spaccato |
 
-![La pagina delle squadre sul 688](../figure/squadre_688.png)
+![Lo sgombero delle macchine sul 688](../figure/squadre_688.png)
 
-*La pagina delle squadre sul 688, durante lo sgombero delle macchine: a sinistra i tredici sistemi nell'ordine di
-riparazione, con l'efficienza e la squadra al lavoro; a destra i compartimenti. Il pulsante 1 ora è CHIUDI SUBITO, e sullo
-spaccato la targa conta i secondi.*
+*Lo sgombero delle macchine sul 688: la targa sullo spaccato e la luce della porta contano i secondi, il tasto 1 ora è CHIUDI
+ORA. Lo schermo è sul foglio SQUADRE.*
+
+![Lo storico dei danni](../figure/stato_688_storico.png)
+
+*Il foglio STORICO: l'acqua a bordo, il fuoco e l'aria delle bombole minuto per minuto.*
+
+![Il quadro danni di notte](../figure/stato_688_notte.png)
+
+*Di notte la consolle è in luce rossa.*
 
 Se non hai scelto un compartimento con Tab, il pulsante 1 agisce sul più colpito e da lì in poi resta su quello, anche se
 un altro diventa più grave. Il posto di comando non si isola: C1 sul 688, III sull'Alfa.
@@ -151,7 +184,7 @@ volume 2, capitolo B3 §2.13.
 
 ![La pagina delle squadre sull'Alfa](../figure/squadre_alfa.png)
 
-*La stessa pagina sul PULT ZHIVUCHESTI dell'Alfa, con le turbine (V) chiuse: nessuno sgombero e nessuno dentro.*
+*La pagina delle squadre sul PULT ZHIVUCHESTI dell'Alfa, con le turbine (V) chiuse: nessuno sgombero e nessuno dentro.*
 
 **Le scritte dell'Alfa.** Sul PULT ZHIVUCHESTI la pagina e i pulsanti sono in russo traslitterato. La scelta delle parole è
 nostra, senza una fonte (**STIMA**):

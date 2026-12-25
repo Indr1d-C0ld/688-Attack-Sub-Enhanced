@@ -326,6 +326,17 @@ public:
     LatoRadio lato() const { return lato_; }
     double prossima_finestra(double t) const;        // s di missione della prossima (o di quella in corso, +-tolleranza)
     double tolleranza_finestra_s() const;
+    // per la stazione: per dove passa una trasmissione del battello a quella latitudine (il satellite dove copre, se no
+    // l'HF; i sovietici in burst) e quanto dura l'emissione; quanto filo e' fuori (0-1) e per quanti secondi una virata lo
+    // tiene cieco; a che punto e' lo scarico chiesto al satellite (0-1, -1 nessuno)
+    struct Via {
+        Banda banda = Banda::hf;
+        double durata_s = 0.0;
+    };
+    Via via(TipoTrasmissione tipo, double latitudine) const;
+    double filo_fuori(double t) const;
+    double filo_cieco(double t) const { return filo_ == Filo::filato && filo_cieco_fino_ > t ? filo_cieco_fino_ - t : 0.0; }
+    double scarico_satellite(double t) const;
     std::optional<MessaInOnda> prossimo_broadcast() const;   // la prossima messa in onda decisa (per la compressione)
     double prossimo_inizio_ciclo(double t) const;            // s di missione del prossimo broadcast deciso dopo t, -1: nessuno
     const ParametriRadio& parametri() const { return p_; }

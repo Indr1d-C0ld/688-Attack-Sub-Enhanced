@@ -5,6 +5,11 @@ F5 PERISCOPIO	F5 PERISCOPE
 F6 CARTA	F6 CHART
 F8 SONAR	F8 SONAR
 OVUNQUE	ANYWHERE
+PER CAMBIARE QUOTA SERVE VELOCITÀ: SOTTO I 3 NODI I PIANI NON PORTANO SU. IL BATTELLO ACCELERA PIANO: CON {comando:telegrafo_avanti} DUE VOLTE SI ARRIVA PRIMA.	TO CHANGE DEPTH YOU NEED SPEED: BELOW 3 KNOTS THE PLANES GIVE NO LIFT. THE BOAT PICKS UP SPEED SLOWLY: PRESSING {comando:telegrafo_avanti} TWICE GETS YOU THERE SOONER.
+PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}, CON ALMENO 3 NODI: DA FERMO NON SALE). SULLA F4 SI ACCENDE LA SPIA PERISC. POI AL MASSIMO 6 NODI: OLTRE TREMA, A 10 NON SI VEDE, A 15 SI ROMPE.	BEFORE RAISING IT: PERISCOPE DEPTH ({comando:quota_periscopica}, WITH AT LEAST 3 KNOTS: SHE WILL NOT COME UP FROM A STOP). THE PERI LIGHT COMES ON AT F4. THEN 6 KNOTS AT MOST: ABOVE THAT IT SHAKES, AT 10 YOU SEE NOTHING, AT 15 IT BREAKS.
+UN SOLO COMANDO: {comando:periscopio} O IL PULSANTE 2 ALZANO O ABBASSANO. PREMERLI TUTTI E DUE LO RIABBASSA. SALE IN POCHI SECONDI.	ONE COMMAND ONLY: {comando:periscopio} OR BUTTON 2 RAISES OR LOWERS IT. PRESSING BOTH LOWERS IT AGAIN. IT GOES UP IN A FEW SECONDS.
+PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}).	BEFORE RAISING IT: PERISCOPE DEPTH ({comando:quota_periscopica}).
+[ E ] SULLA TASTIERA ITALIANA: ALTGR+È E ALTGR++. QUI CI SONO I COMANDI DI OGNI STAZIONE: F2-F8 O TAB CAMBIANO SCHEDA.	[ AND ] ON AN ITALIAN KEYBOARD: ALTGR+È AND ALTGR++. HERE ARE THE COMMANDS OF EVERY STATION: F2-F8 OR TAB CHANGE SHEET.
 Radio (F2)	Radio (F2)
 Stato (F3)	Status (F3)
 Manovra (F4)	Ship Control (F4)
@@ -27,8 +32,12 @@ periscopio, antenna, messaggio precedente e successivo	periscope, antenna, previ
 antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT	antenna, floating wire, previous and next message, orders only, transmission type, transmit, satellite download (688), SLOT buoy
 il ritardo della boa SLOT	SLOT buoy delay
 verifica l'autenticazione del messaggio scelto	checks the authentication of the selected message
+il foglio del terminale (traffico, in onda, antenne, intelligence, inviati)	the terminal's sheet (traffic, on the air, antennas, intel, sent)
+su un picco, un rilevamento o una riga dell'ESM sceglie quel radar, sulle bande filtra il registro; sulla carta o sul terminale sceglie il messaggio, sulle regole d'ingaggio quello che le ha date; il selettore dice che cosa trasmettere; la guardia rossa si apre al primo clic e trasmette al secondo; PUNTA gira il periscopio sul radar scelto	on an ESM peak, bearing or line chooses that radar, on the bands filters the register; on the paper or the terminal chooses the message, on the rules of engagement the one that gave them; the selector says what to transmit; the red guard opens at the first click and transmits at the second; POINT turns the periscope to the chosen radar
+scorre la carta della telescrivente (Maiusc più veloce), i radar, i messaggi, i secondi della traccia dell'ESM; gira il selettore e la manopola del ritardo	scrolls the teletype paper (Shift faster), the radars, the messages, the seconds of the ESM trace; turns the selector and the delay knob
 il compartimento ingrandito, uno dopo l'altro, poi la scelta automatica	the enlarged compartment, one after another, then automatic selection
-1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni	1 isolates the compartment shown, then shuts it at once; with doors shut, reopens; 5 the DC parties page or back to the cutaway; on that page 2 and 3 select a system, 4 moves it to the top of the repairs
+1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni; 5 il foglio successivo dello schermo (sull'Alfa la pagina delle squadre, dove valgono 2, 3 e 4)	1 seals the compartment shown, then shuts it at once; with doors shut, reopens; 2 and 3 select a system, 4 moves it to the top of the repairs; 5 the screen's next sheet (on the Alfa the DC parties page, where 2, 3 and 4 work)
+su un compartimento lo porta nella lente, di nuovo torna al più colpito; la luce di una porta isola, chiude subito o riapre; su un sistema lo sceglie, di nuovo lo porta in cima alle riparazioni; ALLAGAMENTO e INCENDIO mostrano il compartimento messo peggio; EMERSIONE vuole due clic; la rotella scorre	on a compartment, puts it in the lens, again goes back to the hardest hit; a door light seals, shuts at once or reopens; on a system, selects it, again moves it to the top of the repairs; FLOODING and FIRE show the worst compartment; SURFACE takes two clicks; the wheel scrolls
 il telegrafo, avanti o indietro di una posizione: è la velocità	engine order telegraph, one step ahead or back: this sets speed
 il timone: a sinistra, a dritta, al centro	rudder: left, right, amidships
 la quota: più su, più giù, tiene questa (Enhanced: a passi di 15 m)	depth: shallower, deeper, hold this one (Enhanced: in 15 m steps)
@@ -36,17 +45,25 @@ la quota periscopica	periscope depth
 la quota di 150 piedi	150 feet
 il pilota automatico sui punti di rotta della carta	autopilot along the chart waypoints
 l'emersione d'emergenza	emergency surface
-l'immersione d'emergenza, avanti tutta alla quota di sicurezza	emergency deep, all ahead flank to safe depth
+l'immersione d'emergenza, avanti tutta alla quota di sicurezza	emergency dive, all ahead flank to safe depth
 posarsi sul fondo	bottom the boat
+le campane del telegrafo, da indietro tutta (1) allo stop (4) alla massima (9)	the engine order telegraph bells, from back full (1) to stop (4) to flank (9)
+l'angolo massimo d'immersione, 5° alla volta	the maximum diving angle, 5° at a time
+il foglio dello schermo (profilo, ordini, casse, elica, diario)	the sheet on the screen (profile, orders, tanks, screw, log)
+su un quadrante ordina quel valore, sul telegrafo quella campana, sull'indicatore del timone quei gradi di barra; la cloche destra si trascina in tondo per la barra, la sinistra in su e in giù per l'angolo dei piani; le leve rosse si tirano in giù per soffiare tutte le casse; sulla scala dell'assetto ordina quelle tonnellate	on a dial it orders that value, on the telegraph that bell, on the rudder indicator that much rudder; drag the right yoke around for the rudder, the left one up and down for the diving angle; pull the red levers down to blow all the tanks; on the trim scale it orders that many tons
+gira la manopola o il quadrante sotto il puntatore: rotta, quota, velocità, angolo massimo, telegrafo, cloche; l'ordine parte quando la mano si ferma (Maiusc: passi più lunghi)	turns the knob or the dial under the pointer: course, depth, speed, maximum angle, telegraph, yokes; the order goes out when the hand stops (Shift: longer steps)
 alza o abbassa il periscopio, da ogni stazione	raises or lowers the periscope, from any station
 ruota il periscopio (Maiusc più veloce; ad alto ingrandimento più lento)	trains the periscope (Shift faster; slower at high magnification)
-l'elevazione, per cercare gli aerei; si ferma ai fermi a molla	elevation, to search for aircraft; stops at the spring detents
+alzano e abbassano la linea di mira, per cercare gli aerei; si ferma ai fermi a molla	raise and lower the line of sight, to search for aircraft; it stops at the spring detents
 1,5× o 6×	1.5× or 6×
 dalle altre stazioni: l'ingrandimento successivo	from other stations: next magnification
 l'ingrandimento (Enhanced: il successivo, come il pulsante 3)	magnification (Enhanced: the next one, like button 3)
 l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro; sull'Alfa la telecamera verticale	the other periscope, raise or lower, magnification, view mode, photo, filter; on the Alfa, the vertical camera
+sulla vista, trascinando, la porta con la mano; sul nastro e sul cerchio porta la mira lì, sulla lettera di un contatto lo designa bersaglio (nastro) o lo mette al centro (cerchio); tasti, maniglie, manopole, quadrante, volantino, spie e righe dello schermo danno il loro comando	dragging the view moves it by hand; on the tape and the circle it brings the line of sight there, on a contact's letter it designates the target (tape) or centers it (circle); keys, handles, knobs, quadrant, handwheel, lamps and the screen's rows give their command
+sulla vista ingrandisce; sul nastro e sul cerchio ruota, sul quadrante e sulla maniglia sinistra alza la mira, sullo stadimetro sposta l'immagine fantasma o l'altezza, sulle manopole cambia filtro o vista	on the view it magnifies; on the tape and the circle it trains, on the quadrant and the left handle it raises the line of sight, on the stadimeter it moves the ghost image or the height, on the knobs it changes filter or sight mode
+il foglio dello schermo (alberi, contatti, ESM, guardate)	the screen's page (masts, contacts, ESM, looks)
 lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza	stadimeter; with split-image rangefinders, opens the ghost image, then reads the range
-stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%)	split-image stadimeter: moves the ghost image 2% (Shift 10%)
+stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%); 688, a stadimetro chiuso: l'altezza sul quadrante di 1 m (Maiusc 5 m)	split-image stadimeter: moves the ghost image 2% (Shift 10%); 688, with the stadimeter closed: the height on the dial by 1 m (Shift 5 m)
 rotazione e stadimetro più veloci; negli strumenti della carta, passi più lunghi	faster training and stadimeter; longer steps in the chart tools
 apre o chiude il libretto accanto alla vista; da un'altra stazione porta al Periscopio	opens or closes the book beside the view; from another station, goes to Periscope
 la tavola seguente o precedente	next or previous plate
@@ -76,6 +93,9 @@ il MATE della TMA: frecce rotta e distanza, Maiusc con su e giù la velocità	TM
 pulisce il lucido (tratti, linee, eventi, datum)	clears the overlay (legs, lines, events, datum)
 navigazione realistica: il menu dei punti nave; la cifra sceglie il punto nave	realistic navigation: fix menu; the digit selects the fix
 DIRECT: il siluro filoguidato scelto verso un punto (frecce o clic, Invio)	DIRECT: the selected wire-guided torpedo to a point (arrows or click, Enter)
+su un contatto lo designa bersaglio, altrove, trascinando, sposta il foglio; tasti, attrezzi del vassoio, spie, linguette e righe dello schermo danno il loro comando	on a contact it designates the target, elsewhere, dragging, it moves the sheet; keys, tools in the tray, lamps, tabs and rows on the screen give their command
+sul foglio ingrandisce o riduce attorno al punto sotto il puntatore; sulle manopole cambia la scala o i minuti	on the sheet it zooms in or out around the point under the pointer; on the knobs it changes the scale or the minutes
+la pagina dello schermo del plottaggio (contatti, rotta, nave, meteo, lo strumento aperto)	the page of the plotting screen (contacts, route, ship, weather, the open tool)
 un ping dell'ecoscandaglio, il periodo successivo, la potenza piena o bassa, le misure sulla carta	one fathometer ping, next interval, full or low power, soundings on the chart
 chiude la pagina, non il gioco	closes the page, not the game
 muovono l'estremo attivo (Maiusc più veloce); anche il clic	move the active end (Shift faster); click works too
@@ -125,6 +145,9 @@ un'annotazione sulla cascata al cursore; toglie l'ultima	an annotation on the wa
 salva lo spettro in uno slot; lo slot successivo; il confronto	saves the spectrum to a slot; next slot; comparison
 apre o chiude la libreria di riferimento	opens or closes the reference library
 toglie lo spettro della libreria sovrapposto al LOFAR	removes the library spectrum overlaid on the LOFAR
+sulla cascata dei rilevamenti punta il fascio, sul LOFAR porta il cursore, sul DEMON l'asse, sull'elenco dei contatti sceglie il tracker da seguire; i tasti, le spie dei sensori e i campi si premono; le manopole girano a sinistra o a destra	on the bearing waterfall points the beam, on the LOFAR moves the cursor, on the DEMON the shaft line, on the contact list picks the tracker to follow; keys, sensor lamps and fields can be pressed; knobs turn left or right
+ingrandisce il LOFAR, sposta il fascio sui rilevamenti, gira la manopola sotto il puntatore, scorre la libreria	zooms the LOFAR, moves the beam on the bearings, turns the knob under the pointer, scrolls the library
+muove il cursore; un colpo solo ne cambia il modo	moves the cursor; a single tap changes its mode
 la scheda	tab
 la voce	entry
 sovrappone la voce al LOFAR	overlays the entry on the LOFAR
@@ -146,6 +169,8 @@ lo schermo intero o la finestra, da ogni schermata	full screen or window, from a
 l'uscita a schermo: nitida, morbida, morbida con le righe del CRT	screen output: crisp, soft, soft with the CRT scan lines
 il registro dei messaggi di bordo	the ship's message log
 il radar del battello, emerso o con l'albero su	own-ship radar, surfaced or with the mast up
+apre gli sfoghi delle casse principali, per tornare sotto dopo un'emersione d'emergenza	opens the main ballast tank vents, to go back under after an emergency blow
+imbarca o espelle mezzo metro cubo nelle casse d'assetto	floods or pumps out half a cubic meter in the trim tanks
 il BQS-15, il sonar per le mine	the BQS-15 mine-detection sonar
 la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar	intercept and torpedo warning page, at the Sonar station
 la pagina del quadro del fondale, sulla stazione Navigazione; di nuovo, o Esc, la chiude	bottom display page, at the Navigation station; again, or Esc, closes it
@@ -158,7 +183,13 @@ il segno più vicino al clic, e la scelta si chiude	the mark nearest the click, 
 conferma; Esc senza bersaglio	confirms; Esc with no target
 Boksit: il modo della rotta o della quota (manuale, automatico, programma)	Boksit: course or depth mode (manual, automatic, program)
 Boksit: il programma dai punti di rotta della carta	Boksit: program from the chart waypoints
-ПОКС: apre gli sfoghi delle casse principali	ПОКС: opens the main ballast tank vents
-ПОКС: imbarca o espelle mezzo metro cubo nelle casse d'assetto	ПОКС: floods or pumps out half a cubic meter in the trim tanks
 Akkord: designa il bersaglio in uno slot libero	Akkord: designates the target in a free slot
 Akkord: sceglie il bersaglio 1, 2 o 3	Akkord: selects target 1, 2 or 3
+Maiusc tenuto	Shift held
+clic	click
+i tasti di manovra	the ship control keys
+la sfera, trascinata	the trackball, dragged
+la tastiera (si scrive)	the keyboard (typing)
+le frecce	the arrow keys
+le lettere	the letters
+rotella	mouse wheel

@@ -23,7 +23,22 @@ enum class Reticolo { americano, sovietico, britannico };
 enum class ModoOculare { giorno, bassa_luminosita, intensificatore, tv, termico };
 enum class Filtro { nessuno, polaroid, rosso, verde, giallo, affumicato };
 
+// Dove sta la vista sulla tela e quanto e' grande. Di serie quella di sempre, 640x360 sopra il pannello; le postazioni a
+// 960x540 (roadmap 40) ci mettono il loro oculare, che ha una cornice sua
+struct PostoOculare {
+    int cx = 320, cy = 180;                  // il centro della vista
+    int raggio = 150;                        // il cerchio dell'oculare: righe 30-330, sotto la scala in alto
+    int tv_mezza_l = 200, tv_mezza_a = 150;  // lo schermo TV 4:3, 400 x 300
+    Rettangolo tela{0, 0, 640, 360};         // le colonne e le righe della tela che la vista riempie
+    int tacca_lunga = 6, tacca_corta = 3;    // le divisioni del reticolo (quello sovietico ha 2 e 1 pixel in piu')
+    bool scala = true;                       // la scala dei rilevamenti nelle prime 30 righe
+    bool vignetta = true;                    // il bordo del campo che sfuma nel nero a retino; no: il taglio netto
+    int fondo() const { return tela.y + tela.h; }
+    int destra() const { return tela.x + tela.w; }
+};
+
 struct ParametriOculare {
+    PostoOculare posto;
     bool attivo = false;               // falso: vista del classico (rettangolare, due ingrandimenti fissi)
     double guadagno_luci = 1.0;        // i punti luminosi di notte all'ingrandimento scelto (luci::guadagno_ottico)
     double campo_gradi = 32.0;         // campo vero: il diametro del cerchio (la larghezza dello schermo in TV)
@@ -72,9 +87,8 @@ Filtro filtro_da_nome(const std::string& nome);
 
 namespace oculare {
 
-inline constexpr int CENTRO_X = 320, CENTRO_Y = 180;   // centro della vista (ALTEZZA_VISTA / 2)
-inline constexpr int RAGGIO = 150;                     // cerchio dell'oculare: righe 30-330, sotto la scala in alto
-inline constexpr int TV_MEZZA_L = 200;                 // schermo TV 4:3, 400 x 300
+// le misure della vista di sempre (PostoOculare di serie)
+inline constexpr int CENTRO_X = 320, CENTRO_Y = 180, RAGGIO = 150, TV_MEZZA_L = 200;
 // rampa monocroma dei modi notte e TV (indici liberi della palette del giorno, non toccati dalla luce ambiente)
 inline constexpr int RAMPA = 160, N_RAMPA = 15;
 inline constexpr double TREMOLIO_GRADI = 0.5;          // ampiezza angolare del tremolio pieno (STIMA)
@@ -172,6 +186,8 @@ struct CostaVista {
     bool attiva = false;
     double cella_m = 200.0;     // il passo della griglia del fondale: la vista lo liscia
     std::function<double(Vec2)> quota;
+    double massima_m = 1e9;     // piu' in alto la terra non arriva: dove neanche questa spunta il raggio si ferma
+    bool fine = false;          // il pendio colorato riga per riga, colle pieghe e la scogliera (la vista a 960x540)
 };
 // La terra sopra il mare gia' disegnato: colonna per colonna dal vicino al lontano, con la curvatura e la rifrazione,
 // le creste a strati nella foschia, la roccia e il bosco di giorno, le sagome scure di notte (`luce`), la risacca

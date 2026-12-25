@@ -248,6 +248,7 @@ public:
     ForzeIdrostatiche forze(double quota_m) const;
     double acqua_imbarcata_m3() const;
     double aria_bombole_Nm3() const { return aria_bombole_; }
+    double aria_piena_Nm3() const;            // le bombole piene, alla partenza
     double quota_collasso_m() const { return quota_collasso_ * (1.0 - 0.5 * danno_scafo_); }
     const std::vector<StatoSistema>& sistemi() const { return sistemi_; }
     const StatoSistema& sistema(Sistema s) const { return sistemi_[static_cast<std::size_t>(s)]; }

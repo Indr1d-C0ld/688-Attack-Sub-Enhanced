@@ -292,3 +292,54 @@ TEST_CASE("bacheca: una pressione sposta di un medaglione solo, per quanto duri"
     b.comandi(w.eventi());
     CHECK(b.voce_scelta() == 1);
 }
+
+// Le stazioni a 960x540 (roadmap 40): la finestra segue la tela presentata, e i clic arrivano nelle sue misure
+TEST_CASE("finestra: la tela cambia grandezza fra un fotogramma e l'altro, i clic la seguono") {
+    Finestra& w = finestra();
+    Palette p;
+    for (int i = 0; i < 256; ++i) p.imposta(i, static_cast<std::uint8_t>(i), 0, 0);
+    int fw = 0, fh = 0;
+    int quante = 0;
+    SDL_Window** finestre = SDL_GetWindows(&quante);
+    REQUIRE(finestre != nullptr);
+    if (quante > 0) SDL_GetWindowSize(finestre[0], &fw, &fh);
+    SDL_free(finestre);
+    REQUIRE(fw > 0);
+    const auto clic = [&](float x, float y) {
+        w.eventi();
+        SDL_Event e{};
+        e.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
+        e.button.button = SDL_BUTTON_LEFT;
+        e.button.down = true;
+        e.button.x = x;
+        e.button.y = y;
+        SDL_PushEvent(&e);
+        const Comandi c = w.eventi();
+        REQUIRE(c.clic.size() == 1);
+        return c.clic.front();
+    };
+    const Tela stretta, larga(960, 540);
+    for (int giro = 0; giro < 3; ++giro) {
+        CAPTURE(giro);
+        w.presenta(stretta, p);
+        CHECK(w.grandezza_tela() == std::pair{640, 480});
+        CHECK(clic(static_cast<float>(fw) / 2, static_cast<float>(fh) / 2) == std::pair{320, 240});
+        w.presenta(larga, p);
+        CHECK(w.grandezza_tela() == std::pair{960, 540});
+        const auto [x, y] = clic(static_cast<float>(fw) / 2, static_cast<float>(fh) / 2);
+        CHECK(std::abs(x - 480) <= 1);
+        CHECK(std::abs(y - 270) <= 1);
+        const auto [x0, y0] = clic(1.0f, static_cast<float>(fh) / 2);   // 960 punti per tutta la larghezza della finestra
+        CHECK(x0 >= 0);
+        CHECK(x0 <= 1);
+    }
+    w.presenta(stretta, p);
+}
+
+TEST_CASE("finestra: multipli interi per la tela di sempre, e per la larga quando ci stanno") {
+    CHECK(Finestra::a_multipli_interi(640, 480, 1000, 700));
+    CHECK(Finestra::a_multipli_interi(960, 540, 1920, 1080));
+    CHECK(Finestra::a_multipli_interi(960, 540, 960, 540));
+    CHECK(Finestra::a_multipli_interi(960, 540, 2560, 1440));
+    CHECK_FALSE(Finestra::a_multipli_interi(960, 540, 1280, 960));   // 1,33 volte: nitida al multiplo, poi lineare
+}

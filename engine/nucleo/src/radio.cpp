@@ -337,23 +337,31 @@ RegolaDF regola_df(Banda banda, const ContestoDF& df) {
     return r;
 }
 
+SalaRadio::Via SalaRadio::via(TipoTrasmissione tipo, double latitudine) const {
+    static constexpr std::array<int, 6> CARATTERI = {300, 400, 1000, 100, 50, 150};
+    const int c = CARATTERI[static_cast<std::size_t>(tipo)];
+    if (lato_ == LatoRadio::urss) return {Banda::hf, 0.72};   // burst «Akula»: 0,72 s, ma Bullseye lo localizzava (dossier §6.4)
+    if (std::fabs(latitudine) <= p_.latitudine_satellite) return {Banda::uhf, 1.0 + c / p_.caratteri_s_uhf};
+    return {Banda::hf, 60.0 + c / p_.caratteri_s_hf};
+}
+
+double SalaRadio::filo_fuori(double t) const {
+    if (filo_ == Filo::in_filata) return p_.filo_filata_s > 0.0 ? std::clamp(1.0 - (filo_pronto_ - t) / p_.filo_filata_s, 0.0, 1.0) : 1.0;
+    return filo_ == Filo::filato ? 1.0 : 0.0;
+}
+
+double SalaRadio::scarico_satellite(double t) const {
+    return ssixs_fino_ < 0.0 ? -1.0 : p_.acquisizione_uhf_s > 0.0 ? std::clamp(1.0 - (ssixs_fino_ - t) / p_.acquisizione_uhf_s, 0.0, 1.0) : 1.0;
+}
+
 EsitoTrasmissione SalaRadio::trasmetti(TipoTrasmissione tipo, double t, const StatoAntenne& s, const ContestoDF& df) {
     EsitoTrasmissione e;
     if (!s.albero || s.quota_m > p_.quota_albero_m) return e;
-    static constexpr std::array<int, 6> CARATTERI = {300, 400, 1000, 100, 50, 150};
-    const int c = CARATTERI[static_cast<std::size_t>(tipo)];
     const bool satellite = lato_ == LatoRadio::usa && std::fabs(s.latitudine) <= p_.latitudine_satellite;
+    const Via v = via(tipo, s.latitudine);
     e.fatta = true;
-    if (lato_ == LatoRadio::urss) {   // burst «Akula»: 0,72 s, ma Bullseye lo localizzava (dossier §6.4)
-        e.banda = Banda::hf;
-        e.durata_s = 0.72;
-    } else if (satellite) {
-        e.banda = Banda::uhf;
-        e.durata_s = 1.0 + c / p_.caratteri_s_uhf;
-    } else {
-        e.banda = Banda::hf;
-        e.durata_s = 60.0 + c / p_.caratteri_s_hf;
-    }
+    e.banda = v.banda;
+    e.durata_s = v.durata_s;
     const RegolaDF df_regola = regola_df(e.banda, df);
     e.errore_m = df_regola.errore_m;
     e.ritardo_s = df_regola.ritardo_min_s + (df_regola.ritardo_extra_s > 0.0 ? df_regola.ritardo_extra_s * caso_.uniforme() : 0.0);

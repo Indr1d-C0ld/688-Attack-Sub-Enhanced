@@ -96,7 +96,8 @@ dN/dt = − V_cassa · p(z) / p_atm / 15 s        per ogni cassa (SFOGO_S)
 ```
 
 Una cassa piena d'aria si svuota in 15 s, a qualunque quota. Quando l'aria è uscita da tutte le casse, gli sfoghi si
-richiudono da soli. Il comando c'è solo sull'Alfa del giocatore (§2.7).
+richiudono da soli. Il comando (Ctrl+G) c'è su ogni battello del giocatore nell'Enhanced. Fino alla versione 0.5.1 era solo
+dell'Alfa, e un 688 che aveva soffiato in emergenza restava in superficie: l'aria nelle casse non aveva modo di uscire.
 
 ### 2.4 Casse d'assetto e di compensazione
 
@@ -155,8 +156,9 @@ squarciata (`BattelloDanni::guasto_casse`).
 
 ### 2.7 Il pannello ПОКС dell'Alfa
 
-Gli ordini delle casse dell'Alfa (`sfoga`, `compensa`, `tan`) li prende `DanniSottomarini::consegna`. Valgono solo
-nell'Enhanced e solo per il giocatore su un'Alfa.
+Gli ordini delle casse (`sfoga`, `compensa`, `tan`) li prende `DanniSottomarini::consegna`, solo nell'Enhanced e solo per il
+giocatore. `sfoga` e `compensa` valgono su ogni battello: sul 688 sono i tasti SFOGHI, IMBARCA ed ESPELLI della Manovra e la scala
+dell'assetto (volume 1, §2.4). `tan` è solo dell'Alfa.
 - **PRODUV** (soffia): l'esaurimento d'emergenza di §2.2, come Ctrl+E.
 - **VENTIL** (sfoga, Ctrl+G): §2.3.
 - **URAV+ e URAV−** (Ctrl+K e Ctrl+J): mezzo metro cubo in più o in meno sull'obiettivo delle casse d'assetto.
@@ -278,13 +280,14 @@ Nell'Enhanced, con la regola di simulazione:
 
 ## 5. Come si vede in gioco
 
-- **Manovra (F4)** del 688 (volume 1, §2.4-2.5): il pannello BALLAST CONTROL con le aperture dello scafo, le casse,
-  il pilota automatico e l'esaurimento d'emergenza (EMER BLOW).
+- **Manovra (F4)** del 688 (volume 1, §2.4-2.5): il quadro delle casse. Le due leve del soffiaggio col manometro dell'aria, il
+  sinottico con l'acqua nelle casse (`aria_piena_Nm3` dà il volume pieno) e nei compartimenti, gli sfoghi, le pompe, la scala
+  dell'assetto da −15 a +15 t, le diciotto spie delle aperture dello scafo; il foglio CASSE dello schermo dà gli stessi numeri.
 - **Manovra (F4)** dell'Alfa (volume 1, §2.6): il pulto Boksit con KURS e GLUB e i tre modi, il pulsante del programma
   con la tappa corrente («P 3/7»), il pannello ПОКС con PRODUV, VENTIL, URAV+, URAV−, TAN e la finestrella AVAR.
 - **Quadro danni (F3)** (volume 1, cap. 7): l'acqua nei compartimenti, i sistemi aria e pompe.
-- **Tasti**: Ctrl+E emersione d'emergenza, Ctrl+D immersione d'emergenza, Ctrl+F posarsi; sull'Alfa Ctrl+B e Ctrl+U i
-  modi di Boksit, Ctrl+T il programma, Ctrl+N il Tan, Ctrl+G gli sfoghi, Ctrl+K e Ctrl+J la compensazione.
+- **Tasti**: Ctrl+E emersione d'emergenza, Ctrl+D immersione d'emergenza, Ctrl+F posarsi, Ctrl+G gli sfoghi, Ctrl+K e
+  Ctrl+J la compensazione; sull'Alfa Ctrl+B e Ctrl+U i modi di Boksit, Ctrl+T il programma, Ctrl+N il Tan.
 - **Messaggi**:
   - 216 ci posiamo; 217, 218 e 219 i rifiuti; 282 posati e pesanti;
   - 277 esaurimento d'emergenza; 278 aria delle bombole esaurita;

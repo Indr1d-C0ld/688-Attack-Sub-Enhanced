@@ -1,6 +1,7 @@
 #include "schermata_comandi.hpp"
 #include "nucleo/lingua.hpp"
 
+#include <cctype>
 #include <stdexcept>
 
 #include <toml.hpp>
@@ -9,6 +10,25 @@ namespace m688 {
 
 namespace {
 std::string testo_di(const toml::table& t, const char* k) { return t[k].value_or(std::string{}); }
+
+// Il nome di un tasto nella lingua del gioco: «Maiusc+Tab» e' Shift+Tab, «Pag Su» Page Up; il resto resta com'e'
+std::string tasto_in_lingua(std::string k) {
+    static constexpr const char* PAROLE[] = {N_("Tastierino"), N_("Maiusc"), N_("Invio"), N_("Spazio"), N_("Pag Su"),
+                                             N_("Pag Giu"),    N_("Sinistra"), N_("Destra"), N_("Su"),    N_("Giu")};
+    if (!inglese()) return k;
+    for (const std::string p : PAROLE)
+        for (std::size_t a = 0; (a = k.find(p, a)) != std::string::npos;) {
+            const auto lettera = [&](std::size_t i) { return i < k.size() && std::isalpha(static_cast<unsigned char>(k[i])); };
+            if ((a > 0 && lettera(a - 1)) || lettera(a + p.size())) {
+                a += p.size();
+                continue;
+            }
+            const std::string t = tr(p);
+            k.replace(a, p.size(), t);
+            a += t.size();
+        }
+    return k;
+}
 
 // I tasti di un comando, come cappucci separati da ", "
 std::string tasti_di(const std::string& comando, const MappaTasti& tasti) {
@@ -19,7 +39,8 @@ std::string tasti_di(const std::string& comando, const MappaTasti& tasti) {
         // i doppioni si lasciano al manuale: = per il +, il tastierino quando c'e' lo stesso tasto fuori
         if (k == "=" || (k.rfind("Tastierino", 0) == 0 && k != v.front())) continue;
         if (!out.empty()) out += ", ";
-        out += k;
+        out += tasto_in_lingua(k);
+        if (inglese()) continue;
         // le quadre non hanno un tasto loro sulla tastiera italiana: finestra.cpp le riconosce anche con AltGr
         if (k == "[") out += ", AltGr+è";
         if (k == "]") out += ", AltGr++";
@@ -90,7 +111,7 @@ std::string scrivi_tasti_voci(const std::vector<std::string>& voci, const MappaT
         else if (tipo == "pulsanti") {
             const std::size_t t = nome.find('-');
             pezzo = tasti_di("pulsante_" + nome.substr(0, t), tasti) + "-" + tasti_di("pulsante_" + nome.substr(t + 1), tasti);
-        } else pezzo = nome;
+        } else pezzo = tasto_in_lingua(tr(nome));
         if (!out.empty()) out += ", ";
         out += pezzo;
     }

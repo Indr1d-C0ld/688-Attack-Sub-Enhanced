@@ -219,8 +219,9 @@ silenzio.
 - **Nel gioco, diverso dal §4:** niente risolutore in ogni punto di caricamento. L'importatore prepara una *vista*
   (`<importati>/vista`): uno specchio di `data/` del pacchetto fatto di collegamenti, con dentro i file importati. Il
   gioco la usa come `data/motore` e `data/missioni`. Così obiettivi, libreria, prove e `../suoni` restano dove il
-  codice li cerca, e in `main.cpp` bastano poche righe (`app/avvio_originale.hpp`). La vista si rifà a ogni avvio:
-  segue un pacchetto spostato.
+  codice li cerca, e in `main.cpp` bastano poche righe (`app/avvio_originale.hpp`). A ogni avvio il gioco confronta
+  la firma della vista (cartella, contenuto dei dati del pacchetto, data dell'importazione) e, se è cambiata, la rifà:
+  segue un pacchetto spostato e, dalla v0.6.0, una versione nuova estratta sopra la vecchia.
 - **Indispensabili** (senza, solo la schermata d'importazione): palette, font, messaggi di bordo e, diverso dal §5, i
   kit delle rapide (il menu e l'editor li caricano sempre).
 - **Interfaccia:** `--importa CARTELLA|ZIP`, `--schermata importazione`, la schermata al primo avvio

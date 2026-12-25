@@ -398,8 +398,8 @@ Nell'Enhanced, con l'acustica:
   RECUPERA). Nell'Enhanced il pulsante 5 sceglie il sensore, e la cascata della schiera mostra la traccia doppia e
   i settori ciechi. Col modello della schiera (§2.9) il riquadro dice fra parentesi la quota del centro («RECUPERA
   (230 M)»), oppure «SUL FONDO» o «DANNEGGIATA», e «PERSA» quando il modello la perde (`app/interfaccia.cpp`).
-- **Manovra (F4)**, solo sul 688 dell'Enhanced: la spia ARRAY accanto al tamburo della quota, spenta con la schiera a
-  posto o dentro, ambra sul fondo o danneggiata, rossa persa (capitolo B1 §5).
+- **Manovra (F4)**, solo sul 688 dell'Enhanced: l'avviso SCHIERA, spento con la schiera a posto o dentro, acceso quando è sul
+  fondo, danneggiata o persa (capitolo B1 §5).
 - **Carta (F6)** e plottaggio: la seconda X dello specchio sul rilevamento, finché la traccia non è solida; nel
   replay lo specchio è una linea tratteggiata.
 - **Barra del bersaglio**: il sensore dell'ultima scoperta, che può essere la schiera, e l'eccesso di segnale.

@@ -29,6 +29,21 @@ tasti = ["comando:conferma"]
 solo = "enhanced"
 cosa = "verifica l'autenticazione del messaggio scelto"
 
+[[scheda.gruppo.riga]]
+tasti = ["comando:zona_avanti", "comando:zona_indietro"]
+solo = "688"
+cosa = "il foglio del terminale (traffico, in onda, antenne, intelligence, inviati)"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "su un picco, un rilevamento o una riga dell'ESM sceglie quel radar, sulle bande filtra il registro; sulla carta o sul terminale sceglie il messaggio, sulle regole d'ingaggio quello che le ha date; il selettore dice che cosa trasmettere; la guardia rossa si apre al primo clic e trasmette al secondo; PUNTA gira il periscopio sul radar scelto"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:rotella"]
+solo = "688"
+cosa = "scorre la carta della telescrivente (Maiusc più veloce), i radar, i messaggi, i secondi della traccia dell'ESM; gira il selettore e la manopola del ritardo"
+
 [[scheda]]
 id = "F3"
 etichetta = "F3 STATO"
@@ -46,7 +61,12 @@ cosa = "il compartimento ingrandito, uno dopo l'altro, poi la scelta automatica"
 [[scheda.gruppo.riga]]
 tasti = ["pulsanti:1-5"]
 solo = "enhanced"
-cosa = "1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni"
+cosa = "1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni; 5 il foglio successivo dello schermo (sull'Alfa la pagina delle squadre, dove valgono 2, 3 e 4)"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "su un compartimento lo porta nella lente, di nuovo torna al più colpito; la luce di una porta isola, chiude subito o riapre; su un sistema lo sceglie, di nuovo lo porta in cima alle riparazioni; ALLAGAMENTO e INCENDIO mostrano il compartimento messo peggio; EMERSIONE vuole due clic; la rotella scorre"
 
 [[scheda]]
 id = "F4"
@@ -106,6 +126,31 @@ tasti = ["comando:posati"]
 solo = "enhanced"
 cosa = "posarsi sul fondo"
 
+[[scheda.gruppo.riga]]
+tasti = ["pulsanti:1-9"]
+solo = "688"
+cosa = "le campane del telegrafo, da indietro tutta (1) allo stop (4) alla massima (9)"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:valore_meno", "comando:valore_piu"]
+solo = "688"
+cosa = "l'angolo massimo d'immersione, 5° alla volta"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:zona_avanti", "comando:zona_indietro"]
+solo = "688"
+cosa = "il foglio dello schermo (profilo, ordini, casse, elica, diario)"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "su un quadrante ordina quel valore, sul telegrafo quella campana, sull'indicatore del timone quei gradi di barra; la cloche destra si trascina in tondo per la barra, la sinistra in su e in giù per l'angolo dei piani; le leve rosse si tirano in giù per soffiare tutte le casse; sulla scala dell'assetto ordina quelle tonnellate"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:rotella"]
+solo = "688"
+cosa = "gira la manopola o il quadrante sotto il puntatore: rotta, quota, velocità, angolo massimo, telegrafo, cloche; l'ordine parte quando la mano si ferma (Maiusc: passi più lunghi)"
+
 [[scheda]]
 id = "F5"
 etichetta = "F5 PERISCOPIO"
@@ -113,7 +158,7 @@ stazione = 5
 
 [[scheda.consiglio]]
 solo = "enhanced"
-testo = "PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}, CON ALMENO 3 NODI: DA FERMO NON SALE). SULLA F4 SI ACCENDE LA SPIA PERI. POI AL MASSIMO 6 NODI: OLTRE TREMA, A 10 NON SI VEDE, A 15 SI ROMPE."
+testo = "PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}, CON ALMENO 3 NODI: DA FERMO NON SALE). SULLA F4 SI ACCENDE LA SPIA PERISC. POI AL MASSIMO 6 NODI: OLTRE TREMA, A 10 NON SI VEDE, A 15 SI ROMPE."
 
 [[scheda.consiglio]]
 solo = "enhanced"
@@ -140,7 +185,7 @@ cosa = "ruota il periscopio (Maiusc più veloce; ad alto ingrandimento più lent
 [[scheda.gruppo.riga]]
 tasti = ["fisso:Su, Giu"]
 solo = "enhanced"
-cosa = "l'elevazione, per cercare gli aerei; si ferma ai fermi a molla"
+cosa = "alzano e abbassano la linea di mira, per cercare gli aerei; si ferma ai fermi a molla"
 
 [[scheda.gruppo.riga]]
 tasti = ["comando:cambia_ingrandimento"]
@@ -163,6 +208,21 @@ solo = "enhanced"
 cosa = "l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro; sull'Alfa la telecamera verticale"
 
 [[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "sulla vista, trascinando, la porta con la mano; sul nastro e sul cerchio porta la mira lì, sulla lettera di un contatto lo designa bersaglio (nastro) o lo mette al centro (cerchio); tasti, maniglie, manopole, quadrante, volantino, spie e righe dello schermo danno il loro comando"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:rotella"]
+solo = "688"
+cosa = "sulla vista ingrandisce; sul nastro e sul cerchio ruota, sul quadrante e sulla maniglia sinistra alza la mira, sullo stadimetro sposta l'immagine fantasma o l'altezza, sulle manopole cambia filtro o vista"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:zona_avanti", "comando:zona_indietro"]
+solo = "688"
+cosa = "il foglio dello schermo (alberi, contatti, ESM, guardate)"
+
+[[scheda.gruppo.riga]]
 tasti = ["comando:stadimetro"]
 solo = ""
 cosa = "lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza"
@@ -170,7 +230,7 @@ cosa = "lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi le
 [[scheda.gruppo.riga]]
 tasti = ["comando:valore_meno", "comando:valore_piu"]
 solo = ""
-cosa = "stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%)"
+cosa = "stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%); 688, a stadimetro chiuso: l'altezza sul quadrante di 1 m (Maiusc 5 m)"
 
 [[scheda.gruppo.riga]]
 tasti = ["fisso:Maiusc tenuto"]
@@ -333,6 +393,21 @@ cosa = "navigazione realistica: il menu dei punti nave; la cifra sceglie il punt
 tasti = ["comando:guida_punto"]
 solo = ""
 cosa = "DIRECT: il siluro filoguidato scelto verso un punto (frecce o clic, Invio)"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "su un contatto lo designa bersaglio, altrove, trascinando, sposta il foglio; tasti, attrezzi del vassoio, spie, linguette e righe dello schermo danno il loro comando"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:rotella"]
+solo = "688"
+cosa = "sul foglio ingrandisce o riduce attorno al punto sotto il puntatore; sulle manopole cambia la scala o i minuti"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:zona_avanti", "comando:zona_indietro"]
+solo = "688"
+cosa = "la pagina dello schermo del plottaggio (contatti, rotta, nave, meteo, lo strumento aperto)"
 
 [[scheda.gruppo]]
 titolo = "Navigazione: il quadro del fondale (Ctrl+H)"
@@ -617,6 +692,21 @@ tasti = ["comando:conferma"]
 solo = "enhanced"
 cosa = "toglie lo spettro della libreria sovrapposto al LOFAR"
 
+[[scheda.gruppo.riga]]
+tasti = ["fisso:clic"]
+solo = "688"
+cosa = "sulla cascata dei rilevamenti punta il fascio, sul LOFAR porta il cursore, sul DEMON l'asse, sull'elenco dei contatti sceglie il tracker da seguire; i tasti, le spie dei sensori e i campi si premono; le manopole girano a sinistra o a destra"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:rotella"]
+solo = "688"
+cosa = "ingrandisce il LOFAR, sposta il fascio sui rilevamenti, gira la manopola sotto il puntatore, scorre la libreria"
+
+[[scheda.gruppo.riga]]
+tasti = ["fisso:la sfera, trascinata"]
+solo = "688"
+cosa = "muove il cursore; un colpo solo ne cambia il modo"
+
 [[scheda.gruppo]]
 titolo = "Sonar: libreria di riferimento (B)"
 solo = ""
@@ -740,6 +830,16 @@ solo = "enhanced"
 cosa = "il radar del battello, emerso o con l'albero su"
 
 [[scheda.gruppo.riga]]
+tasti = ["comando:sfoga"]
+solo = "enhanced"
+cosa = "apre gli sfoghi delle casse principali, per tornare sotto dopo un'emersione d'emergenza"
+
+[[scheda.gruppo.riga]]
+tasti = ["comando:compensa_piu", "comando:compensa_meno"]
+solo = "enhanced"
+cosa = "imbarca o espelle mezzo metro cubo nelle casse d'assetto"
+
+[[scheda.gruppo.riga]]
 tasti = ["comando:bqs15"]
 solo = "688"
 cosa = "il BQS-15, il sonar per le mine"
@@ -806,16 +906,6 @@ cosa = "Boksit: il modo della rotta o della quota (manuale, automatico, programm
 tasti = ["comando:boksit_tappa"]
 solo = ""
 cosa = "Boksit: il programma dai punti di rotta della carta"
-
-[[scheda.gruppo.riga]]
-tasti = ["comando:sfoga"]
-solo = ""
-cosa = "ПОКС: apre gli sfoghi delle casse principali"
-
-[[scheda.gruppo.riga]]
-tasti = ["comando:compensa_piu", "comando:compensa_meno"]
-solo = ""
-cosa = "ПОКС: imbarca o espelle mezzo metro cubo nelle casse d'assetto"
 
 [[scheda.gruppo.riga]]
 tasti = ["comando:akkord_designa"]

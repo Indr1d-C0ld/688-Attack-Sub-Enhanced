@@ -101,6 +101,7 @@ private:
 // --- mobilia della carta (sopra il fondale, fuori dalla cache): ogni pezzo si accende da solo ---
 struct MobiliaCarta {
     bool cornice = false, rosa = false, scala = false, cartiglio = false;
+    int rientro = 0;               // quanto rosa, scala e cartiglio stanno piu' dentro: sul foglio largo lasciano i gradi in vista
     int riserva_alto = 0, riserva_basso = 0;   // righe dell'area lasciate libere (intestazione, scritte della stazione)
     double declinazione_gradi = 0.0;           // positiva a est (declinazione_stima); l'anello magnetico della rosa
     int anno_declinazione = 1990;

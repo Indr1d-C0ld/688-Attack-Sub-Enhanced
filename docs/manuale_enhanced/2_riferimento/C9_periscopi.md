@@ -300,8 +300,9 @@ luce sotto 0,2 (`NAVE_VISTA_GIORNO_M`, `NAVE_VISTA_NOTTE_M`, STIMA).
 
 ### 2.11 Elevazione e fermi
 
-L'elevazione è la linea di mira sopra l'orizzontale, entro i limiti del modello. Alla stazione Periscopio le frecce
-su e giù la muovono di 20° al secondo (`periscopi_vista`). I fermi a molla del Type 2, a 14° e 44°, fermano la
+L'elevazione è la linea di mira sopra l'orizzontale, entro i limiti del modello. Alla stazione Periscopio la freccia su
+la alza e la freccia giù l'abbassa, 20° al secondo (`periscopi_vista`); fino alla v0.5.1 il verso era rovesciato. Sul 688
+la muovono anche la maniglia sinistra, il quadrante e la vista trascinata (§5). I fermi a molla del Type 2, a 14° e 44°, fermano la
 linea di mira; una nuova pressione la fa ripartire. La stazione manda l'ordine `elevazione_periscopio` quando la
 differenza supera 0,5°, al più ogni 0,2 s: l'elevazione è nel replay. La ricerca aerea della lista NWP conta come
 fatta quando la linea di mira arriva al primo fermo (14°; meno mezzo grado).
@@ -807,6 +808,8 @@ costa.
   ogni stazione), 3 ingrandimento (anche I), 4 modo di visione, 5 foto, 6 filtro; frecce sinistra e destra ruotano,
   su e giù muovono l'elevazione; H stadimetro, `[` `]` lo sdoppiamento; F1 la scheda del periscopio
   nell'enciclopedia. Ctrl+Z il libretto di riconoscimento (§2.16).
+- **La testa del periscopio del 688** a 960×540, col mouse (volume 1, §4.1; com'è disegnata: capitolo E9, §2.1.1). Le voci qui
+  sotto sono della cornice a 640×480, che resta all'Alfa e a `--consolle no`; sulla testa gli stessi dati stanno negli strumenti.
 - **Cornice**: la corsa (GIÙ, IN SALITA, SU, IN DISCESA, AVARIA), il rilevamento, l'elevazione, gli avvisi
   «ONDA SULLA FINESTRA», «TREMA» e «TREMA: TROPPO VELOCI» (tremolio oltre 0,05 e oltre 0,5).
 - **Contatore ESPOSTI**: verde, giallo oltre 8 s (un giro d'orizzonte), rosso da 30 s.

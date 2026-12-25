@@ -14,7 +14,10 @@ waterfalls. There is only one rule: the look of 1989, with what you see coming f
 
 ### 2.1 The canvas and the palette
 
-- **Canvas**: 640×480 in 256 indexed colors, square pixels (the style of VESA mode 101h), for every screen. On the
+- **Canvas**: 640×480 in 256 indexed colors, square pixels (the style of VESA mode 101h). Since 24/12/2026 the Enhanced
+  stations are moving one at a time to **960×540** (16:9, still 256 colors): so far the 688's Sonar, Chart, Periscope, Ship Control, Radio and Status (§2.1.1). The
+  window follows the canvas of each frame (`Finestra::grandezza_tela`), so the two sizes live side by side in the same
+  game. On the
   display it is scaled up by integer multiples, nearest-neighbor (`piattaforma/src/finestra.cpp`): this is the default
   output, and the Classic stays that way. Since 31/10/2026 (decision of 22/10/2026) there are also
   (`Finestra::imposta_uscita`):
@@ -57,6 +60,125 @@ waterfalls. There is only one rule: the look of 1989, with what you see coming f
 | 248-253 | free; 254 dark green of the silhouettes; 255 white |
 
 Whoever adds a ramp takes a free one and registers it in `grafica/palette.hpp`.
+
+#### 2.1.1 The 960×540 stations
+
+The 688's Sonar (`app/sonar_largo`) is the first wide station, the Chart (`app/carta_larga`) the second, the Periscope
+(`app/periscopio_largo`) the third, Ship Control (`app/manovra_larga`) the fourth, the Radio (`app/radio_larga`) the fifth, the Status station (`app/stato_largo`) the sixth; the others will
+follow with the same method. The first points are the Sonar's; those of the other stations are at the end.
+
+- **When**: Enhanced rules, Los Angeles class boat, station F8, F6, F5, F4, F3 or F2 open. The intercept page, the F11 screen and the Museum stay
+  at 640×480, and so do every other station, the Alfa and the whole classic mode.
+- **The console** is a ready-drawn background (`data/motore/consolle/sonar_688_{moderno,1989}.con`), made by
+  `engine/strumenti/consolle_sonar_688.cpp`: a height relief lit by the room's neon and by the glow of the screens, with
+  wear, screws and stenciling, reduced to 138 colors. The file also carries the pieces that change: the twelve keys lit,
+  amber and pressed, the four lamps, the trackball in eight turns, the three knobs in 29 clicks, the alarm gem. The
+  lettering is not in the file: it is engraved on the fly, in the game's language.
+- **The colors**: 0-15 interface, 16-79 waterfalls (64 levels), 80-91 phosphor, 92-101 the contacts' amber, 102-109 and
+  110-117 the green and red of messages and digits, 118-255 console.
+- **The bearing waterfall** has one pixel per degree: 180 interpolated 2° beams and 210 lines, against the 72 beams of the
+  small view. It is computed for the drawing only, on the same acoustic field and with a grain of its own: trackers,
+  LOFAR, DEMON, analyzer and the game's fingerprint do not change, whether the wide view is there or not (test «sonar
+  largo: la cascata fine»). It costs about 3 ms every two seconds of game time.
+- **The screen**: at 1920×1080 the canvas fits exactly twice. With the sharp output, where the integer multiple would leave
+  the picture small (a 1280×960 window holds 960×540 only 1.33 times), that canvas uses sharp bilinear instead.
+- **The mouse**: `SonarLargo::tocco` tells what lies under the pointer, the active areas carry the commands of the keys.
+  The test with the real window is `tools/re/prove/sonar_largo/prova_finestra.py`.
+
+**The Chart** (24/12/2026) is a chart table:
+- **The sheet** is the usual chart (`disegna_carta`, §2.8), drawn in a 688×392 frame with `VistaCarta::postazione`: same
+  layers, same position errors, but without the overlaid text (ruler readings, CPA, weather legend, position error), which
+  goes to the plotting screen. Added: the legs between the waypoints, with course and miles.
+- **The colors**: the chart uses almost the whole palette (land 48-79, water 96-143, coasts, contours and pencils 199-231),
+  so the console has 107 indices scattered in the free spaces (36-47, 80-95, 144-198, 232-255; `carta_larga_posti.hpp`),
+  the phosphor 16-27 and the red of the displays 28-35. The console file has its colors in a row: `ConsolleLarga::carica`
+  maps them to the scattered indices. On the bottom page its 32 colors take the place of the land.
+- **Day and night**: two consoles (`carta_688_{giorno,notte}.con`, from `strumenti/consolle_carta_688.cpp`), chosen by the
+  light outside as in the other stations (below nautical twilight, the red lamp). At night the chart's own colors darken too
+  and lose their blue.
+- **Tools in use** leave the tray, the stopwatch shows the time since the last event, the fathometer's thermal paper burns
+  with the real soundings of the last few minutes.
+- **Labels find their own place** (`PostiScritte` in `app/carta.cpp`): first the chart's notes, own ship, the contacts and
+  the waypoints, then the labels. A route leg's label slides along the leg, a bearing's along its line, newest first; a
+  label that finds no free place is not written. The halo is white under the dark pencils and black under yellow and white.
+- **The plotting sheet** is ivory paper, with dark pencils, cursor and highlight as on the nautical chart
+  (`applica_palette_carta`): this holds for the 640×480 stations too.
+- **Tests**: `test/prove_carta_larga.cpp`; with the real window `tools/re/prove/carta_larga/prova_finestra.py`. Snapshots
+  of every page: `tools/anteprime/carta_960.sh`; the manual's figures: `tools/anteprime/figure_carta_manuale.sh`.
+
+**The Periscope** (24/12/2026) is the periscope head with its controls around it (`app/periscopio_largo`, the pages and the mouse
+in `app/interfaccia_periscopio_largo.cpp`):
+- **The view below, the head above**: the outside scene is drawn on the 960×540 canvas with the eyepiece where the head has it
+  (`ParametriOculare::posto`, measures in `periscopio_largo_posti.hpp`), then the head is laid over it, with its transparent
+  hole. `rifinisci_vista` turns the picture with the roll and darkens the rim inside the eyepiece: every color goes down its own
+  ramp with a Bayer pattern, instead of looking for the nearest color, which leaves blotches in the dark blues.
+- **The colors**: the view keeps its own (sea 96-143, grays 144-158, night modes 160-174, fire 175-198, sky 199-247); the head is
+  left with 69 indices, 33-95 and 248-253, the phosphor 16-25 and the red of the displays 26-32. Two heads, day and night
+  (`periscopio_688_{giorno,notte}.con`, from `strumenti/consolle_periscopio_688.cpp`): at night the head turns red, the view does not.
+- **The land** (`app/rilievo_vista`): the bottom has 200 m cells, and at 6× the coast was a staircase. For the view only, the same
+  land is interpolated with a cubic B-spline, with ridges shifted by half a cell and folds smaller than the grid, in tiles of 32×32
+  nodes computed when needed. Where there is land and where there is sea is always the bottom's word. In `oculare::costa` with `fine`
+  every row of the slope has its own color: grass and woods, rock, snow above 450 m, layered cliffs at the foot, with gullies running
+  down the slope. The tones follow two ramps of neighboring colors (`RAMPA_PRATO`, `RAMPA_ROCCIA`), not a dither between light and
+  dark; the ray stops where not even the highest peak would show any more.
+
+  ![The coast through the periscope](../figure/periscopio_688_costa.png)
+
+  *The Faroes from the Type 2 at 1.5 power.*
+
+- **The bearing tape** has the scale of the view (tangent of the angle times the pixels per radian), so a contact sits above its
+  own silhouette. On the relative bearing circle the letters that would overlap take three rings.
+- **What is an order**: raising, choosing the periscope, elevation and photo are still orders, in the replay; bearing, magnification,
+  filter and pages belong to the view. The game's fingerprint does not change (test «periscopio largo: la simulazione»).
+- **Tests**: `test/prove_periscopio_largo.cpp`; with the real window `tools/re/prove/periscopio_larga/prova_finestra.py`. Snapshots:
+  `tools/anteprime/periscopio_960.sh`; the manuals' figures: `tools/anteprime/figure_periscopio_manuale.sh`.
+
+**Ship Control** (24/12/2026) is the planesmen's station (`app/manovra_larga`, the sheets and the mouse in
+`app/interfaccia_manovra_larga.cpp`):
+- **All console**: there is no outside view here, so the relief gets 220 colors (36-255); the phosphor keeps 16-27 and the red of the
+  displays 28-35. Two files, day and night (`manovra_688_{giorno,notte}.con`, from `strumenti/consolle_manovra_688.cpp`).
+- **The moving parts** are ready-made pieces with their own shadow: the rudder yoke in 29 turns, the planes yoke in 9 pushes, the blow
+  levers, the telegraph lever, the knobs, the lights. The needles, the compass card and the water in the tanks are drawn by the game, with
+  soft edges, in the console's colors.
+- **One place for the measures**: `manovra_larga_posti.hpp` is read by the background generator, the drawing and the mouse. Each scale has
+  a single function (`angolo_velocita`, `angolo_quota`) and the click is its inverse: the needle goes where you touched.
+- **The depth on screen** is keel depth, not the model's: `quota_da_schermo` inverts the same reading formula by bisection, so what you
+  read is what you order.
+- **The direct orders** (`campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`, `angolo` in `nucleo/comando.hpp`) are orders
+  like the others and go into the replay. With the knobs and the wheel the order leaves half a second after the last click, only one.
+- **The SCREW sheet** uses the turns, not the boat's speed: the dot is where the screw is turning now, the mark below is the real speed.
+- **Tests**: `test/prove_manovra_larga.cpp`; with the real window `tools/re/prove/manovra_larga/prova_finestra.py`. Snapshots:
+  `tools/anteprime/manovra_960.sh`; the manuals' figures: `tools/anteprime/figure_manovra_manuale.sh`.
+
+**The Radio** (24/12/2026) is the radio room (`app/radio_larga`, the sheets, the paper and the mouse in `app/interfaccia_radio_larga.cpp`):
+- **The colors**: 212 for the console (44-255), the teletype paper included; the phosphor 16-27 for the screens, the red 28-35 for the
+  displays, the green 36-43 for the radio path and the antenna map. Two files, day and night (`radio_688_{giorno,notte}.con`, from
+  `strumenti/consolle_radio_688.cpp`, with the shared parts in `strumenti/pezzi_consolle.hpp`). At night the paper is dimmed to half, as
+  under red light.
+- **The paper** is a single roll: each message received is set once, wrapped to the width of the paper, and kept. The one coming in types as
+  many letters as the boat has received (`testo_in_arrivo`), and the head sits on the last one.
+- **The panorama** places each radar at the frequency of its own set inside the band; the time trace has its lobes at the catalog period.
+  The scan written below is what the operator measures, with the error, and shows up after a few passes.
+- **The ANTENNAS sheet** uses the real limits of the radio room (`ParametriRadio`) and the depth at which the masts come in, as keel depth.
+- **What is an order**: mast, wire, transmission, satellite, buoy and verification, as before. Message, radar, band, sheet, guard and time
+  scale belong to the view: the game's fingerprint does not change.
+- **What is not shown**: whether the enemy has fixed a transmission, because on board nobody knows.
+- **Tests**: `test/prove_radio_larga.cpp`; with the real window `tools/re/prove/radio_larga/prova_finestra.py`. Snapshots:
+  `tools/anteprime/radio_960.sh`; the manuals' figures: `tools/anteprime/figure_radio_manuale.sh`.
+
+**The Status station** (25/12/2026) is the damage control panel (`app/stato_largo`, the sheets and the mouse in `app/interfaccia_stato_largo.cpp`):
+- **The cutaway** is the usual one (`grafica/spaccato`), which draws itself at whatever size it finds: here 928×180 pixels, about 8 per
+  meter. It uses the ramps 96-143 and 199-247 and the six flame colors (175-178, 190, 192).
+- **The colors** of the console are therefore 115, scattered over the places that are left (`COLORI_CONSOLLE` in
+  `app/stato_largo_posti.hpp`), as for the Chart; 16-25 the phosphor, 26-31 the red of the displays, 32-37 the green. Two files, day and
+  night (`stato_688_{giorno,notte}.con`, from `strumenti/consolle_stato_688.cpp`). At night the cutaway's ramps are dimmed too.
+- **The history** takes a sample every 5 seconds of game time (water, strongest fire, air, the water in each compartment) and keeps the
+  last half hour; the flow per minute comes from the last half minute. It belongs to the view: on resuming a game it starts over.
+- **What is an order**: sealing, shutting, reopening, a system's priority, surfacing, vents, trim, as before. Space, selected row and
+  sheets belong to the view: the game's fingerprint does not change.
+- **What is not shown**: the depth at which the hull really fails.
+- **Tests**: `test/prove_stato_largo.cpp`; with the real window `tools/re/prove/stato_largo/prova_finestra.py`. Snapshots:
+  `tools/anteprime/stato_960.sh`; the manuals' figures: `tools/anteprime/figure_stato_manuale.sh`.
 
 ### 2.2 The assets of the original
 

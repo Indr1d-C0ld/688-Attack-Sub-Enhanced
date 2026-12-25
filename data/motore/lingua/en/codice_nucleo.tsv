@@ -155,12 +155,8 @@ di ricerca aerea	air search
 antisommergibile d'aereo	airborne ASW
 di tiro	fire control
 di testa di missile	missile seeker
-SICURO	SAFE
-ATTENZIONE	CAUTION
 CONTRO-SCOPERTA PROBABILE	PROBABLE COUNTER-DETECTION
-SCOPERTO	DETECTED
 radar {} in banda {}	{} radar, {} band
-radar in banda {}	radar, {} band
 sonar di piattaforma	platform sonar
 sonar a immersione	dipping sonar
 boa attiva	active sonobuoy
@@ -223,8 +219,8 @@ siluro via filo: rotta +10 gradi	wire-guided torpedo: course +10 degrees
 siluro: taglia il filo	torpedo: cuts the wire
 Armi dell'Enhanced: arma successiva della rastrelliera nel tubo scelto	Enhanced weapons: next weapon from the rack into the selected tube
 il Museo dal menu; in missione la scheda dell'enciclopedia (Enhanced)	the Museum from the menu; in a mission the encyclopedia entry (Enhanced)
-carta: minuti -1; Armi dell'Enhanced: valore precedente	chart: minutes -1; Enhanced weapons: previous value
-carta: minuti +1; Armi dell'Enhanced: valore successivo	chart: minutes +1; Enhanced weapons: next value
+carta: minuti -1; Armi dell'Enhanced: valore precedente; Manovra del 688: angolo massimo -5°	chart: minutes -1; Enhanced weapons: previous value; the 688's Ship Control: maximum angle -5°
+carta: minuti +1; Armi dell'Enhanced: valore successivo; Manovra del 688: angolo massimo +5°	chart: minutes +1; Enhanced weapons: next value; the 688's Ship Control: maximum angle +5°
 telegrafo avanti di una posizione	engine order telegraph one step ahead
 telegrafo indietro di una posizione	engine order telegraph one step astern
 timone uno scatto a sinistra	rudder one step left
@@ -241,14 +237,14 @@ quota periscopica	periscope depth
 150 piedi	150 feet
 emersione d'emergenza	emergency surface
 Enhanced: posarsi sul fondo	Enhanced: bottom the boat
-Enhanced: immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency deep, ahead full to safe depth
+Enhanced: immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency dive, ahead full to safe depth
 Alfa: Boksit, modo della rotta (manuale, automatico, programma)	Alfa: Boksit, course mode (manual, automatic, program)
 Alfa: Boksit, modo della quota (manuale, automatico, programma)	Alfa: Boksit, depth mode (manual, automatic, program)
 Alfa: Boksit, il programma dai punti di rotta della carta	Alfa: Boksit, the program from the chart waypoints
 Alfa: Tan, assetto automatico inserito o disinserito	Alfa: Tan, automatic trim on or off
-Alfa: ПОКС, apre gli sfoghi delle casse principali	Alfa: ПОКС, opens the main ballast tank vents
-Alfa: ПОКС, imbarca mezzo metro cubo nelle casse d'assetto	Alfa: ПОКС, floods half a cubic meter into the trim tanks
-Alfa: ПОКС, espelle mezzo metro cubo dalle casse d'assetto	Alfa: ПОКС, pumps half a cubic meter out of the trim tanks
+Enhanced: apre gli sfoghi delle casse principali (sull'Alfa, ПОКС)	Enhanced: opens the main ballast tank vents (on the Alfa, ПОКС)
+Enhanced: imbarca mezzo metro cubo nelle casse d'assetto (sull'Alfa, ПОКС)	Enhanced: floods half a cubic meter into the trim tanks (on the Alfa, ПОКС)
+Enhanced: espelle mezzo metro cubo dalle casse d'assetto (sull'Alfa, ПОКС)	Enhanced: pumps half a cubic meter out of the trim tanks (on the Alfa, ПОКС)
 Alfa: Akkord, designa il bersaglio corrente in uno slot libero	Alfa: Akkord, designates the current target in a free slot
 Alfa: Akkord, sceglie il bersaglio 1	Alfa: Akkord, selects target 1
 Alfa: Akkord, sceglie il bersaglio 2	Alfa: Akkord, selects target 2
@@ -339,4 +335,3 @@ AMICO	FRIEND
 SUBACQUEO	SUBSURFACE
 SUPERFICIE	SURFACE
 AEREO	AIR	dominio
-CROCE	CROSS

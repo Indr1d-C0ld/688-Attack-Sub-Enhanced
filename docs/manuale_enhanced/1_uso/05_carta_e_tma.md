@@ -8,8 +8,39 @@ analisi del moto del bersaglio.
 
 ![Carta del 688 col MATE](../figure/carta_688_mate.png)
 
-*La carta NATO delle Fær Øer (edizione 1988), con le isobate, gli scandagli, le zone non rilevate tratteggiate, la
-rosa con la declinazione e il cartiglio. In basso lo strumento MATE aperto su un contatto.*
+*Il tavolo da carteggio del 688, a 960×540: la carta NATO delle Fær Øer (edizione 1988), con le isobate, gli scandagli,
+le zone non rilevate tratteggiate, la rosa con la declinazione e il cartiglio. Sotto, gli attrezzi nel vassoio; a destra
+lo schermo del plottaggio, i tasti, l'ecoscandaglio e le manopole. In rosso i rilevamenti del bersaglio; il MATE è
+aperto, e la prova a 2 miglia, rotta 107 e 5 nodi lascia uno scarto di 0,88° su 79 rilevamenti: i punti stanno sulla
+linea.*
+
+**Il tavolo da carteggio** (688, Enhanced) è disegnato a **960×540**. Il foglio è fissato col nastro sul tavolo, e
+attorno ci sono i comandi:
+- **il vassoio** sotto il foglio: il righello, le matite dei segni, il compasso degli anelli, il cronometro dell'ultimo
+  evento, il regolo di Ekelund, la gomma. Un clic prende l'attrezzo, che sparisce dal vassoio finché è in uso;
+- **lo schermo del plottaggio**, con quattro pagine: CONTATTI (rilevamento, distanza, sensore, e i dati del bersaglio),
+  ROTTA (i punti con rilevamento, miglia e ora d'arrivo), NAVE (posizione, errore, punto nave, fondo), METEO (qui e nel
+  bollettino). Quando si apre uno strumento compare la sua pagina: quello che le altre viste scrivono sopra la carta qui
+  sta sullo schermo, e il foglio resta pulito. Tab, senza strumenti aperti, cambia pagina;
+- **i dodici tasti** fanno quello che fa la tastiera: la lettera è incisa sul tasto, e si accendono quando la funzione è
+  attiva;
+- **l'ecoscandaglio** BQN-17 con la sua carta termica (un clic apre il quadro del fondale) e **le due manopole**, la
+  scala e i minuti della proiezione.
+
+In alto si leggono prua, nodi, quota, latitudine e longitudine, ora e compressione del tempo; le tre spie dicono se il
+pilota automatico è inserito, se un punto nave è in corso, se l'ecoscandaglio batte, e un clic le comanda. Di notte, come
+nella centrale, il tavolo è illuminato di rosso.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| foglio | su un contatto: diventa il bersaglio; altrove, trascinando, sposta il foglio | ingrandisce o riduce, attorno al punto sotto il puntatore |
+| foglio, con righello, segni o W | sposta l'estremo, la matita, mette il punto | |
+| riga di un contatto, o un'altra riga dello schermo | designa il bersaglio, o dà il comando che la riga dice | |
+| manopole | a destra più mare o più minuti, a sinistra meno | gira la manopola |
+| CENTRA | riporta il foglio sul battello; ambra quando è spostato | |
+
+Col puntatore sul foglio, la striscia in basso dice latitudine, longitudine, rilevamento e distanza dal battello; sopra un
+contatto compare il suo nome. I punti di rotta sono uniti a matita, con la rotta e le miglia di ogni tratto.
 
 ![Carta dell'Alfa](../figure/carta_alfa.png)
 
@@ -48,10 +79,10 @@ nel briefing e nel debriefing.
   d'innesco, inerte, scoppiata) e quelle scoperte dal BQS-15;
 - le **zone** e i **contatti d'intelligence** ricevuti dalla radio (cap. 4), con le ellissi che crescono col tempo;
 - il **meteo**: una barba del vento grigia ogni tanto (vero vicino al battello, l'ultimo bollettino più lontano), il
-  vento e il mare del battello nella legenda in alto a destra, le celle temporalesche e la nebbia quando la testa è
+  vento e il mare del battello nella legenda in alto a destra (sul 688, nella pagina METEO), le celle temporalesche e la nebbia quando la testa è
   fuori, il ghiaccio, i fulmini sentiti al sonar.
 
-La carta occupa tutta la parte di sopra. L'ingrandimento e la proiezione stanno nel pannello di sotto. L'edizione
+Sull'Alfa la carta occupa tutta la parte di sopra, e l'ingrandimento e la proiezione stanno nel pannello di sotto. L'edizione
 della carta d'epoca e il tratteggio delle zone non rilevate stanno nel cartiglio, in basso a sinistra.
 
 ## 5.2 Dove sono?
@@ -70,8 +101,8 @@ poche ore.
 
 **La carta mostra dove credi di essere.** Battello, contatti, scie, linee di rilevamento e mine si disegnano dove li
 mette la posizione stimata; il fondale, i punti di rotta, le zone e i segni del lucido restano dove sono. Attorno al
-battello c'è l'ellisse tratteggiata dove la posizione vera sta al 95%. Sul margine bianco in basso a destra c'è scritto
-«POSIZIONE +-x NM» e il punto nave in corso. Così il battello stimato può trovarsi su un banco che il battello vero non ha ancora raggiunto, o
+battello c'è l'ellisse tratteggiata dove la posizione vera sta al 95%. Sul margine bianco in basso a destra (sul 688,
+nella pagina NAVE) c'è scritto «POSIZIONE +-x NM» e il punto nave in corso. Così il battello stimato può trovarsi su un banco che il battello vero non ha ancora raggiunto, o
 viceversa: la carta mente quanto mente la posizione.
 
 **I punti nave** (Ctrl+O alla carta) riportano la stima vicino al vero. Il menu mostra quelli della propria marina,

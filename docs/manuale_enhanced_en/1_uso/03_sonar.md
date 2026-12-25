@@ -63,36 +63,61 @@ Every unit also has a small individual variation: no two Victor IIIs sound exact
 
 ![The 688 sonar](../figure/sonar_688.png)
 
-*Modern mode, laid out like the panel of an SDR radio. On the left, the bearing waterfall, with the baffles hatched and
-the steered beam marked in red on the scale; on the right, the spectrum, the strip of expected lines and the LOFAR of the
-steered beam, with the zoom bar; below, the DEMON, then trackers, settings and analyzer.*
+*Modern mode, on the 688's console at 960×540. On the left, the bearing waterfall, one pixel per degree, with the baffles
+hatched and the steered beam between two rows of yellow dots; on the right, the spectrum, the LOFAR of the steered beam
+and the DEMON. Below: the keys, the orange contact display, the cursor trackball, the three knobs and the sonarman's
+notepad with the bearings.*
 
 ![The 688 sonar in 1989 mode](../figure/sonar_688_1989.png)
 
-*1989 mode, on the BQQ-5 console: the same pieces on two green-phosphor screens set into the sheet metal, and on the
-right the column of lighted keys.*
+*1989 mode: the same console, with the two tubes in green phosphor and without the aids (automatic trackers, automatic
+lines, color by bearing).*
 
-The station has two main screens and a status line. The parts are the same in both modes; only the look changes:
-- **modern:** a full panel, like an SDR radio, in viridis colors;
-- **1989:** the BQQ-5 console, with two green CRTs and a column of lighted keys (BTR, LOF, DEM, INT, CURS, TRK, ANLZ,
-  MASC). You don't press the keys: they light up when the function is active, and the commands are still on the
-  keyboard.
+On the 688 the station is drawn at **960×540**: two main screens and, below them, the console with the controls. The
+parts are the same in both modes; only the look changes:
+- **modern:** screens in viridis colors, like an SDR radio, with the aids;
+- **1989:** two green-phosphor CRTs, with adjustable persistence and no aids.
+
+The 688's Status station (§7.2), Radio (§4.7), Ship Control (§2.4), Periscope (§4.1) and Chart (§5.1) are at 960×540 as well. The other stations, the Alfa (§3.11) and the whole classic mode stay at 640×480: the window adapts by itself when
+you go from one to the other.
+
+**The console also works with the mouse.** The keys do what the keyboard does and light up when the function is active;
+the label tells you the state (for example BEAM S1, INTEGR. 4).
+
+| Where | Click | Wheel |
+|---|---|---|
+| bearing waterfall | points the beam there | moves the beam by 5° |
+| LOFAR | moves the cursor there | zooms in or out in frequency |
+| DEMON | moves the shaft line there | |
+| a contact's row, or its label on the waterfall | the beam follows that tracker | |
+| sensor lamps, at the top | selects sphere or towed array | |
+| values below the waterfall (FLR, CEIL...) | selects the field to change | |
+| knobs | left or right: gain, beam, headphone mode | turns the knob |
+| trackball | a single tap changes the cursor mode; dragged, it moves the cursor | |
+| clock | Zulu time or mission time | |
+| LINES mode: the list or the marks on the LOFAR | selects the line | |
+
+At the top you read heading, knots, depth, time and time compression. The ACTIVE lamp lights up for the ping; the red
+WLR-9 lamp flashes when the intercept receiver hears a torpedo (faster if it has acquired you).
 
 The parts of the station:
 - **The bearing waterfall** (BTR, on the left): one line every 2 seconds, the most recent at the top. Horizontally, true
   bearing from 0° to 360°; vertically, time. A contact is a vertical trace; if it drifts sideways, its bearing is
-  changing. The baffles are hatched: there, your own boat's noise drowns out everything. Above the scale are the steered
-  beam (a bar with dotted edges) and the trackers, like bookmarks with their numbers; the tracker the LOFAR is following
-  has a frame. The waterfall and the contact do not always go together: a merchant can leave a streak with no lines on
+  changing. The baffles are hatched: there, your own boat's noise drowns out everything. The steered beam
+  lies between two rows of dots; above the scale are the trackers, like bookmarks with their numbers, and the one the
+  LOFAR is following is brighter. The waterfall and the contact do not always go together: a merchant can leave a streak with no lines on
   the LOFAR, and a solid contact can sit barely above the background (Volume 2, C5 §2.2).
 - **The LOFAR** (on the right): the spectrum of a single beam, the steered one, from 10 Hz up. On top is the spectrum of
   the latest line, with small circles on the lines found by the automatic lines (modern). Below the spectrum is the strip
   of expected lines: in modern mode, those of the library entry being overlaid, colored by type; in 1989 mode, fixed
   ticks at 50, 60 and 400 Hz. Then the waterfall over time: tonals are thin vertical lines. Below the frequency scale,
   the zoom bar shows which part of the band you are looking at.
-- **The status line**: floor and ceiling of the color scale, palette, time scale, BRG in modern mode, MASK when it is
-  on, cursor, DEMON and analyzer. In HISTORY mode and, in the sonar room, LINES mode, the cursor line wraps: as long as
-  it stays wrapped, the FAMILIES line is not written, and the first family stays on the analyzer page.
+- **The display values**, below the waterfall: the steered beam, floor and ceiling of the color scale, palette, time
+  scale, BRG in modern mode or PERS in 1989 mode, MASK. The field selected with Tab is in inverted colors. The cursor
+  readout is above the LOFAR spectrum.
+- **The contacts**, on the orange display: for each tracker, bearing, level, degrees per minute, classification stage and
+  class; at the bottom, the analyzer's latest result. The notepad beside it keeps the latest bearings, with L or R for
+  the way they are drifting.
 
 **Color by bearing** (BRG, modern mode only, on by default) is an aid: on the LOFAR waterfall, at ×1 scale, a line that
 comes in stronger from a neighboring beam (10° or 20° away) is tinted blue if the neighboring beam is to the left,
@@ -145,12 +170,12 @@ hence the number of blades and, with the class's revolutions per knot, the speed
 
 ![The DEMON waterfall](../figure/sonar_demon.png)
 
-*The DEMON on a Perry at 15 knots and 3 km (cursor in DEMON mode): below the LOFAR, the 0-100 Hz waterfall with the
-shaft and blade arrows, and in the text line “SHAFT 1.5 HZ BLADE 7.4 HZ 5 BLADES”.*
+*The DEMON on a Perry at 15 knots and 3 km (cursor in DEMON mode): below the LOFAR, the 0-40 Hz waterfall with the
+shaft and blade arrows, and above it the readout “SHAFT 1.5 HZ 87 RPM 5 BLADES BLADE 7.4 HZ”.*
 
 **The DEMON waterfall** always sits in the lower third of the LOFAR column:
-- **how it is laid out:** at the top, the spectrum of the latest line; below it, the waterfall over time; at the
-  bottom, the readout (“SHAFT 2.40 HZ 144 RPM BLADES 7 BLADE 16.8 HZ”);
+- **how it is laid out:** the waterfall over time, from 0 to 40 Hz on the 688, with the readout at the top (“SHAFT 2.4 HZ
+  144 RPM 7 BLADES BLADE 16.8 HZ”) or “NO READABLE CAVITATION”;
 - **what it is for:** when the target changes revolutions the lines move up or down, and you see the maneuver;
 - **the commands**, with the cursor in DEMON mode (9): left and right move the shaft in fine steps (with Shift in coarse
   steps), up and down change the blade count. The shaft harmonics are yellow, the blade line and its harmonics cyan;
@@ -161,14 +186,14 @@ The blade count you read goes to the analyzer (ANALYZE).
 
 ![The automatic lines](../figure/sonar_righe.png)
 
-*The automatic lines (cursor in LINES mode, modern mode): the window above the LOFAR waterfall, with frequency, drift,
-level and age of each line found.*
+*The automatic lines (cursor in LINES mode, modern mode): the numbered marks on the LOFAR and, below the bearing
+waterfall, the list with frequency, drift, level and age of each line found.*
 
 **The automatic lines** (modern mode only) are an aid, as on the real A-RCI:
 - **the marks:** the detector searches the LOFAR for stable lines on its own and marks them in green along the top edge
   of the waterfall;
-- **the list:** with the cursor in LINES mode it appears at the top left of the LOFAR. Up and down select, F locks the
-  vernier onto the selected line;
+- **the list:** with the cursor in LINES mode it appears below the bearing waterfall (on the Alfa, over the LOFAR). Up
+  and down select, and on the 688 a click does too; F locks the vernier onto the selected line;
 - **the errors:** the detector makes mistakes like an operator. A few false lines are born from the grain, a line that
   fades is lost and comes back under another number, two close lines merge into one, and an unmasked own-ship line is
   marked like the others. When the beam jumps, it starts over.
@@ -247,8 +272,7 @@ times, always POSSUB, and 3 times it was a submarine. Silence from the analyzer 
 
 ![The analyzer page](../figure/sonar_analizzatore.png)
 
-*The analyzer page: the beam's LOFAR at full width, the DEMON at bottom left, on the right the readout and the eight
-spectrum slots. The beam is on the Perry from the DEMON figure, at 15 knots and 3 km: 4 low lines show, below 20 Hz, and
+*The analyzer page: on the left the result and the eight spectrum slots, on the right the beam's LOFAR and the DEMON. The beam is on the Perry from the DEMON figure, at 15 knots and 3 km: 4 low lines show, below 20 Hz, and
 the analyzer gives no name (“NO NAME: 4 LINES ARE NOT ENOUGH”).*
 
 ![The analyzer with a name](../figure/sonar_analizzatore_nome.png)
@@ -257,12 +281,11 @@ the analyzer gives no name (“NO NAME: 4 LINES ARE NOT ENOUGH”).*
 readout is “MERCHANT SHIP 3/4 LINES”. Here the name really is the target's; often, though, it belongs to another source in
 the same beam (Volume 2, C5 §7).*
 
-**The analyzer page** opens with ANALYZE (4) and closes when you press 4 again. It shows:
-- the beam's LOFAR at full width, with the spectrum, the strip of expected lines and the zoom bar: close lines separate
-  better;
-- the DEMON, at bottom left;
-- on the right, the result: the readout with the entries the lines support and the clearest family of lines (hint,
-  frequency, blades);
+**The analyzer page** opens with ANALYZE (4) and closes when you press 4 again. On the 688 it takes the place of the bearing
+waterfall, with the LOFAR still beside it; on the Alfa the LOFAR goes to full width and the result is on the right. It
+shows:
+- the result: the readout with the entries the lines support, the entries tried with how many lines match, and the
+  clearest family of lines (hint, frequency, blades);
 - the eight spectrum slots in miniature (S saves, Y changes slot, C the comparison, §3.9); the Alfa has no recorder.
 
 All the station commands stay active on the page too.
@@ -316,8 +339,8 @@ shipboard messages it is called, for short, “the array.”
 - **nets:** keep clear of fishing boats trawling slowly; their net is hundreds of meters behind them, on the bottom.
 
 With the array deployed, the key 3 box shows its depth in parentheses, for example “RETRIEVE (230 M)”, or “ON BOTTOM” or
-“DAMAGED”; if the model loses it, the label becomes “LOST”. On the ship control panel the ARRAY indicator light says the
-same (ch. 2).
+“DAMAGED”; if the model loses it, the label becomes “LOST”. At Ship Control (F4) the ARRAY warning
+lights up when it touches the bottom, is damaged or is lost (§2.4).
 
 The details are in Volume 2, chapter C6 §2.9.
 
@@ -399,8 +422,9 @@ coming, and they run. The details are in Volume 2, chapter C7 §2.10.
 ## 3.9 The reference library and the slots
 
 **The library** (B) holds the reference signatures, in tabs: naval, biological, geophysical, weather, man-made. Tab
-changes tab, the arrows change entry, Enter overlays that entry's lines on the LOFAR (Enter again removes them). The
-Doppler factor of the overlay is set with Tab and `[` `]`. It is for comparing by eye: do the contact's lines fall on
+changes tab, the arrows change entry, Enter overlays that entry's lines on the LOFAR (Enter again removes them). On
+the 688 the list is on the left and the entry on the right: a click selects the entry, a second click overlays it, the
+wheel scrolls. The Doppler factor of the overlay is set with Tab and `[` `]`. It is for comparing by eye: do the contact's lines fall on
 the entry's?
 
 **The slots** are eight spectrum memories. S saves the current spectrum to the first empty slot starting from the
@@ -427,7 +451,7 @@ The “1989 or modern stations” option in mission selection (Tab) changes the 
 | Alfa slots | no, because there was no recorder aboard | yes |
 
 **Waterfall colors.** At the full station, and in the sonar room, the waterfalls have 128 color levels from floor to
-ceiling, with a fine pattern (ordered dithering) between one level and the next: gradients stay smooth, without stepped
+ceiling (64 on the 688 at 960×540, where the console needs the other colors), with a fine pattern (ordered dithering) between one level and the next: gradients stay smooth, without stepped
 bands. The pattern is still; it does not flicker.
 
 **PERS** (1989 mode only, with green phosphor): how long the A-scan trace stays lit, as on the phosphor of a CRT. Short,

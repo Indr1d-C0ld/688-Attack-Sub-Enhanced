@@ -56,6 +56,17 @@ PAROLE_TASTI = {'Tastierino': T('Tastierino', contesto='tasto'), 'Invio': T('Inv
 _PAROLA_TASTO = re.compile(r'(?<![\w])(' + '|'.join(sorted(PAROLE_TASTI, key=len, reverse=True)) + r')(?![\w])')
 
 
+def cosa_tradotta(cosa):
+    """La spiegazione nella lingua del manuale. La schermata F11 mette a catalogo il testo senza «Enhanced, 688: » in testa:
+    se la frase intera non c'e', si traduce quella (fino al 24/12/2026 restava in italiano nel manuale inglese)"""
+    t = T(cosa)
+    if t == cosa and inglese():
+        for testa in ('Enhanced, 688: ', 'Enhanced: '):
+            if cosa.startswith(testa):
+                return testa + T(cosa[len(testa):])
+    return t
+
+
 def nome_tasto(t):
     """Il nome di un tasto per il lettore: com'e' in italiano, coi nomi inglesi in inglese (Maiusc+Tab -> Shift+Tab)"""
     if not inglese():
@@ -200,7 +211,7 @@ def tasti_schermate(dati):
                 if gruppo:
                     out.append(f'**{T(gruppo)}**\n')
                 out += [T('| Tasti | Che cosa fa |'), '|---|---|']
-            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {T(r['cosa'].strip())} |")
+            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {cosa_tradotta(r['cosa'].strip())} |")
         out.append('')
     return '\n'.join(out)
 

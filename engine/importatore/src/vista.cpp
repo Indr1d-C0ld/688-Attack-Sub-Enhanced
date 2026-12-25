@@ -4,6 +4,7 @@
 #include "nucleo/sistema.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <fstream>
 #include <iterator>
 #include <random>
@@ -105,6 +106,28 @@ void specchia(const fs::path& sorgente, const fs::path& destinazione, const fs::
     }
 }
 
+// Che cosa c'e' nei dati del pacchetto: nome, misura e data di ogni file. Chi estrae la versione nuova sopra la vecchia,
+// nella stessa cartella, deve avere una vista nuova: le cartelle miste sono elenchi fatti una volta, e su Windows i file
+// collegati (hard link) restano quelli di prima. La somma non dipende dall'ordine in cui il disco elenca i file
+std::string impronta_dati(const fs::path& dati) {
+    std::uint64_t somma = 0, quanti = 0;
+    std::error_code ec;
+    for (fs::recursive_directory_iterator i(dati, fs::directory_options::skip_permission_denied, ec), fine; !ec && i != fine; i.increment(ec)) {
+        std::error_code e1, e2, e3;
+        if (!i->is_regular_file(e1)) continue;
+        const auto misura = i->file_size(e2);
+        const auto data = i->last_write_time(e3);
+        std::uint64_t h = 14695981039346656037ULL;   // FNV-1a a 64 bit
+        const auto mescola = [&h](std::uint64_t v) { for (int b = 0; b < 8; ++b, v >>= 8) h = (h ^ (v & 0xff)) * 1099511628211ULL; };
+        for (const char c : i->path().lexically_relative(dati).generic_string()) h = (h ^ static_cast<unsigned char>(c)) * 1099511628211ULL;
+        mescola(e2 ? 0 : static_cast<std::uint64_t>(misura));
+        mescola(e3 ? 0 : static_cast<std::uint64_t>(data.time_since_epoch().count()));
+        somma += h;
+        ++quanti;
+    }
+    return std::to_string(quanti) + " " + std::to_string(somma);
+}
+
 }  // namespace
 
 std::optional<fs::path> prepara_vista(const fs::path& dati_pacchetto, const fs::path& importati, std::string* errore) {
@@ -114,9 +137,9 @@ std::optional<fs::path> prepara_vista(const fs::path& dati_pacchetto, const fs::
     try {
         std::error_code ec;
         // la firma: da dove viene la vista. Uguale: si riusa (piu' processi insieme, come le serie della sandbox, non la
-        // rifanno). Diversa (pacchetto spostato, nuova importazione): si rifa' a parte e si scambia con una rinomina
+        // rifanno). Diversa (pacchetto spostato o aggiornato, nuova importazione): si rifa' a parte e si scambia con una rinomina
         std::ostringstream f;
-        f << fs::absolute(dati_pacchetto).lexically_normal().string() << "\n";
+        f << fs::absolute(dati_pacchetto).lexically_normal().string() << "\n" << impronta_dati(dati_pacchetto) << "\n";
         const auto t = fs::last_write_time(importati / "importazione.toml", ec);
         f << (ec ? 0LL : static_cast<long long>(t.time_since_epoch().count())) << "\n";
         for (const auto& i : s.importati) f << i << "\n";

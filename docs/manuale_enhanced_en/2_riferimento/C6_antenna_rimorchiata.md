@@ -401,8 +401,8 @@ In the Enhanced, with acoustics on:
   or RETRIEVE). In the Enhanced button 5 selects the sensor, and the array's waterfall shows the double trace and
   the blind sectors. With the array model (§2.9) the panel shows the depth of the center in parentheses (“RETRIEVE
   (230 M)”), or “ON BOTTOM” or “DAMAGED”, and “LOST” when the model loses it (`app/interfaccia.cpp`).
-- **Maneuvering (F4)**, only on the Enhanced 688: the ARRAY light next to the depth drum, off with the array in order or
-  stowed, amber on the bottom or damaged, red lost (chapter B1 §5).
+- **Ship Control (F4)**, only on the Enhanced 688: the ARRAY warning, off with the array in order or stowed, lit when it is on the
+  bottom, damaged or lost (chapter B1 §5).
 - **Chart (F6)** and plotting: the mirror's second X on the bearing, until the track is solid; in the replay the mirror
   is a dashed line.
 - **Target bar**: the sensor of the last detection, which can be the array, and the signal excess.

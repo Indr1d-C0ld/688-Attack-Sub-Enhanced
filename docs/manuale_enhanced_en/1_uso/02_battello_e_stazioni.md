@@ -105,9 +105,8 @@ any lighting.
 
 ![The 688's Ship Control](../figure/manovra_688.png)
 
-*The 688's Ship Control station: SHIP CONTROL with course, rudder, planes, depth and speed; ENGINE ORDER with the
-engine order telegraph; BALLAST CONTROL with the hull openings, the tanks, the autopilot and the emergency blow. Above,
-with the periscope down, the repeaters: the depth profile for the last two minutes, the orders and the current state.*
+*The 688's Ship Control station, at 960×540: on the left the ballast control panel, in the middle the dials and the two
+yokes, on the right the screen and the engine order telegraph. The boat is going down in a right turn with 15° of rudder.*
 
 Ship control commands work **from any station**, so you can drive the boat while you watch the sonar or the chart.
 
@@ -132,27 +131,81 @@ press Ctrl+P. The engine order telegraph goes ahead first, and the boat picks up
 4 minutes, one press of `+` gives 1.4 knots and two give 5.1. When the depth is reached the PERI indicator light comes
 on. The steps for raising the periscope are in §4.1.
 
-**The depth drum** (Enhanced) shows keel depth, as on the real 688: at periscope depth it reads about 60 feet
+**Depth** (Enhanced) is keel depth, as on the real 688: at periscope depth it reads about 60 feet
 (18.3 m), because the keel sits a dozen meters below the periscope heads. Coming up from 60 m the number decreases
 smoothly down to that point. Higher up, toward the surface, it decreases with the draft.
 
-**Two indicator lights next to the drum**, only on the Enhanced 688:
-- **PERI** (green): lit at periscope depth, where the periscopes and antennas clear the water;
-- **ARRAY** (the towed array, if the boat has one): off with the array streamed normally or stowed, amber if it is
-  touching the bottom or damaged, red if it is lost.
-
-In the Classic and on the Alfa the panel stays as it was.
-
 **Autopilot** (`.`): follows the waypoints on the chart (ch. 5) one after another.
 
-Every console button can also be clicked.
+**The Ship Control console** (688, Enhanced) is drawn at **960×540** and works with the mouse too. Every instrument shows the
+real state of the boat and, wherever it can, controls it:
+- **emergency blow**: the two red levers and the pressure gauge for the high-pressure air;
+- **the ballast mimic panel**: the water in the forward and aft main ballast tanks, the vents (green shut, red open), water and fire
+  in the three compartments, the pumps. Below it, the trim: how many tons the boat weighs above neutral;
+- **the hull openings**: one light per opening, green shut and red open. STRAIGHT BOARD in green means you can dive. The tubes open
+  when the weapon is armed, the masts when they go up;
+- **the warnings**: flooding, fire, rudder, planes, air, pumps, propulsion, and ARRAY when the towed array touches the bottom, is
+  damaged or is lost. At the top, three lights: the autopilot, periscope depth, the screw cavitating;
+- **speed**: the orange wedge is the ordered speed, the red sector is where the screw cavitates at this depth;
+- **the gyrocompass**: the card turns around the boat, the bow is at the top. The orange wedge is the ordered course, the light blue
+  arc shows where the bow will be in 30 seconds;
+- **depth**, in meters and in feet: the wedge is the ordered depth, red starts at test depth, brown is the bottom from the last
+  sounding, the light blue mark is the layer;
+- **trim angle, planes and rudder**, heel and vertical speed. The orange wedge is the ordered rudder;
+- **the yokes**: the right one turns with the rudder, the left one goes forward and back with the planes;
+- **the engine order telegraph**: the lever is the order, the red wedge is the engines' answer. The light of the bell blinks until the
+  turns get there. If damaged engines refuse the order, the lever goes back to where it was;
+- **the screen**, with five sheets (Tab): PROFILE, the depth over the last minutes with the bottom and the layer; ORDERS, ordered and
+  actual; TANKS; SCREW, how fast you can go at each depth without cavitating; LOG, the latest ship control orders.
+
+| Where | Click | Wheel |
+|---|---|---|
+| compass | comes to that course | the ordered course, 1° (Shift 10°) |
+| speed dial | turns for that many knots | 1 knot (Shift 5) |
+| depth dial | goes to that depth, in 5 m steps | 5 m (Shift 25) |
+| rudder indicator | that much rudder, in 5° steps | 5° of rudder |
+| telegraph | that bell; also keys 1 (back full) to 9 (flank), 4 is stop | one bell |
+| COURSE, DEPTH and MAX ANGLE knobs | right side 5 more, left side 5 less | turn the knob |
+| right yoke | dragged around it gives rudder; a tap on the right or on the left gives 5°, on the hub it goes amidships | 5° of rudder |
+| left yoke | dragged up it puts the bow down, dragged down it brings it up; let go and the boat holds the depth she is at | 15 m |
+| red levers | **pulled down** they blow all the tanks; a single click does nothing | |
+| trim scale | orders that many tons | |
+| screen | the tabs | changes the sheet |
+
+An order from a knob or from the wheel goes out when the hand stops. The **maximum angle** (`[` and `]`, from 5° to 30°) applies to
+the depth order in progress and to the next ones: 15° is doctrine, 5° is a quiet descent, 30° an emergency. The SOUNDING key gives a
+single fathometer ping, which can be heard outside too (§5.5).
+
+![The orders](../figure/manovra_688_ordini.png)
+
+*A course clicked on the compass and the orders sheet. With the pointer on an instrument, the right side of the strip at the bottom says
+what a click would order.*
+
+![Ship Control at night](../figure/manovra_688_notte.png)
+
+*At night the console is in red light. The engines are speeding up from ahead 2/3 to full: the screw is already turning for 20 knots while
+the boat makes 5, and it cavitates.*
+
+In the Classic and on the Alfa the station stays at 640×480, as it was.
 
 ## 2.5 Emergencies
 
-**Emergency surface** (Ctrl+E, or EMER BLOW on the console). High-pressure air empties the main ballast tanks and
+**Emergency surface** (Ctrl+E, or the red levers of Ship Control pulled down; EMER BLOW on the 640×480 panel). High-pressure air empties the main ballast tanks and
 the boat rises uncontrollably to the surface, with the bow up as far as it goes (30° in the Enhanced). It is extremely
-noisy and hard to stop; on the Alfa the vents (VENTIL, §2.6) are there for exactly that. You need it when water is
-coming in faster than the pumps can remove it.
+noisy and hard to stop. You need it when water is coming in faster than the pumps can remove it.
+
+![The emergency blow](../figure/manovra_688_emergenza.png)
+
+*The levers pulled at 200 m, half a minute later: half of the high-pressure air is already gone, the tanks begin to empty and the boat rises
+off the scale, with the bow 30° up. VENTS is lit: there is air in the tanks.*
+
+**Going back under** (Ctrl+G, Enhanced only). After a blow the tanks are full of air and the boat stays on the surface whatever depth
+you order. Ctrl+G, or the VENTS key, opens the vents: in about fifteen seconds the air goes out, the water comes back in and you can
+dive. Opened during the ascent, they stop it.
+
+**Trimming by hand** (Ctrl+K and Ctrl+J, Enhanced only). They flood or pump out half a cubic meter of water in the trim tanks: heavier,
+you hold your depth while stopped when something pushes you up; lighter, you make up for the water from a small leak. The deeper you are,
+the slower the pumps: half their rate at 100 m, half a cubic meter in four minutes beyond 200 m.
 
 **Emergency dive** (Ctrl+D, Enhanced only). Ahead full and planes on dive, toward a safe depth worked out by the crew:
 - at least 45.7 m (150 feet);

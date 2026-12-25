@@ -14,7 +14,8 @@ https://www.youtube.com/watch?v=CFubJLEGWzI
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
 > and an in-game museum and encyclopedia. It runs on **Linux x86-64 and on Windows 10/11 (64-bit)**: the Windows build
 > plays exactly the same games as the Linux one, number for number, so seeds, mission codes and replays carry over.
-> The preview packages are self-contained: binaries, data, FM and MT-32 music and a four-volume PDF manual; unpack and
+> Six stations of the 688 (Sonar, Chart, Periscope, Ship Control, Radio, Status) are redrawn at 960×540 in 256-color pixel
+> art and work with the mouse; everything else is at 640×480 for now. The preview packages are self-contained: binaries, data, FM and MT-32 music and a four-volume PDF manual; unpack and
 > play, no installation. The distributable package carries no Electronic Arts files: on first start it imports fonts,
 > palettes, missions and music from your own copy of the 1989 DOS game.
 > **The game is fully playable in English or Italian**: press `L` in the menu (*Lingua / Language*) or start it with
@@ -82,8 +83,8 @@ Il modo si cambia quando si vuole dal menu delle missioni, col tasto `O`, e la s
 
 ## Schermate
 
-Le schermate sono state prese dal pacchetto di anteprima, sotto X, a 640×480: è la risoluzione del gioco, che in
-finestra si ingrandisce a multipli interi. Le due segnate «Windows» vengono da `melchior688.exe` del pacchetto Windows, girato
+Sei stazioni del 688 (Sonar, Carta, Periscopio, Manovra, Radio e Stato) sono a 960×540; le altre schermate sono a
+640×480. In finestra il gioco ingrandisce i pixel a multipli interi. Le due segnate «Windows» vengono da `melchior688.exe` del pacchetto Windows, girato
 sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è identico.
 
 | | |
@@ -91,9 +92,9 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 | ![Menu iniziale: Classico o Enhanced](docs/immagini_readme/01_menu.png) | ![Sala briefing di una missione Enhanced](docs/immagini_readme/02_briefing.png) |
 | Il menu iniziale: Classico o Enhanced. | La sala briefing: ordini, livelli d'informazione, regole d'ingaggio. |
 | ![Sonar Enhanced: cascata, LOFAR e tracker](docs/immagini_readme/03_sonar_cascata.png) | ![Carta di navigazione d'epoca delle Fær Øer, attorno a Suðuroy](docs/immagini_readme/04_carta_navigazione.png) |
-| Il sonar Enhanced: cascata della sfera, LOFAR, DEMON e tracker. | La carta d'epoca delle Fær Øer (Suðuroy), con i contatti e l'anello dei rilevamenti. |
+| Il Sonar del 688 a 960×540: cascata dei rilevamenti, LOFAR, DEMON e contatti. | La Carta del 688 a 960×540: il tavolo da carteggio con la carta d'epoca delle Fær Øer e lo schermo del plottaggio. |
 | ![Periscopio d'attacco a quota periscopica](docs/immagini_readme/05_periscopio.png) | ![Quadro danni con lo spaccato del Los Angeles](docs/immagini_readme/06_quadro_danni.png) |
-| Il periscopio d'attacco Type 2, di giorno, a quota periscopica. | Il quadro danni con lo spaccato del battello. |
+| Il Periscopio del 688 a 960×540: la testa del Type 2 d'attacco, coi rilevamenti, lo stadimetro e il cronometro dell'esposizione. | Lo Stato del 688 a 960×540: lo spaccato dopo un'esplosione vicina, i sistemi in ordine di riparazione, i compartimenti e i rapporti. |
 | ![Museo ed enciclopedia: scheda del Los Angeles](docs/immagini_readme/07_museo_enciclopedia.png) | ![Sandbox: sala analisi dal vivo con la verità delle unità](docs/immagini_readme/08_sandbox_dal_vivo.png) |
 | Il Museo: la scheda del Los Angeles (SSN-688). | La sandbox: la sala analisi dal vivo, col registro dell'IA. |
 | ![Classico: carta di navigazione del 1989](docs/immagini_readme/09_classico_carta.png) | ![Classico: sonar del 1989](docs/immagini_readme/10_classico_sonar.png) |
@@ -104,8 +105,69 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 | Il sonar Enhanced in inglese (`--lingua en`, o tasto `L` nel menu). | La sala briefing in inglese. |
 | ![Windows: la scelta della missione](docs/immagini_readme/15_windows_scelta_missione.png) | ![Windows: il sonar a Gibilterra col traffico civile](docs/immagini_readme/16_windows_sonar_gibilterra.png) |
 | La versione Windows: la scelta della missione, in inglese. | La versione Windows: il sonar a Gibilterra, coi mercantili nello stretto. |
+| ![Il Sonar del 688 nel modo 1989, a fosforo verde](docs/immagini_readme/19_sonar_1989.png) | ![La pagina dell'analizzatore](docs/immagini_readme/20_sonar_analizzatore.png) |
+| Lo stesso Sonar nel modo 1989: fosforo verde e nessun aiuto. | La pagina dell'analizzatore: le voci provate, le righe lette e gli otto spettri salvati. |
+| ![La Carta del 688 di notte, in luce rossa](docs/immagini_readme/21_carta_notte.png) | ![Il foglio bianco di plottaggio con gli anelli di distanza](docs/immagini_readme/22_carta_foglio.png) |
+| La Carta di notte: il tavolo in luce rossa, gli schermi e i numeri accesi. | Il foglio di plottaggio, con gli anelli a 1, 2 e 5 miglia. |
+| ![Il periscopio di notte, con la testa in luce rossa](docs/immagini_readme/23_periscopio_notte.png) | ![Il Type 18 in televisione, col libretto di riconoscimento](docs/immagini_readme/24_periscopio_tv.png) |
+| Il periscopio di notte: la testa in luce rossa, la vista coi suoi colori. | Il Type 18 di ricerca in televisione, col libretto di riconoscimento aperto accanto. |
+| ![La Manovra del 688: casse, quadranti, cloche e telegrafo](docs/immagini_readme/25_manovra.png) | ![La Manovra di notte, in luce rossa](docs/immagini_readme/26_manovra_notte.png) |
+| La Manovra del 688 a 960×540: il quadro delle casse, i quadranti, le due cloche e il telegrafo di macchina. | La Manovra di notte: si accelera a tutta, e il foglio ELICA dice che si sta cavitando. |
+| ![La sala radio del 688](docs/immagini_readme/27_radio.png) | ![La sala radio mentre trasmette](docs/immagini_readme/28_radio_trasmette.png) |
+| La Radio del 688 a 960×540: l'ESM, la telescrivente, il terminale del traffico e il trasmettitore. | La Radio mentre si trasmette un rapporto. |
+| ![Lo Stato: lo sgombero delle macchine](docs/immagini_readme/29_stato_sgombero.png) | ![Lo Stato di notte](docs/immagini_readme/30_stato_notte.png) |
+| Lo sgombero delle macchine prima di chiudere le porte: la targa sullo spaccato conta i secondi. | Lo Stato di notte, in luce rossa, col foglio dello scafo. |
 | ![Sala siluri: il deposito, la rastrelliera e la scheda del Mk 48](docs/immagini_readme/17_sala_siluri.png) | ![Bacheca dei riconoscimenti](docs/immagini_readme/18_bacheca.png) |
 | La sala siluri: deposito, tubi, rastrelliera e scheda dell'arma. | La bacheca dei riconoscimenti, divisi in sette schede. |
+
+## Novità della v0.6.0
+
+- **Sei stazioni del 688 a 960×540.** L'Enhanced passa a 960×540 (16:9, 256 colori) una stazione alla volta: sono pronte
+  Sonar, Carta, Periscopio, Manovra, Radio e Stato. Le Armi, la pagina dell'intercettazione, l'Alfa e le schermate di
+  contorno restano per ora a 640×480; la finestra si adatta da sola. La prima è il
+  **Sonar del 688**: la consolle ridisegnata in pixel art, la cascata dei rilevamenti con un punto per grado, LOFAR e
+  DEMON più larghi, i contatti su uno schermo a parte, nei modi moderno e 1989. A 1920×1080 la tela sta esattamente due
+  volte. Il Classico resta identico, a 640×480.
+- **La Carta del 688, un tavolo da carteggio.** Anche la seconda stazione è a 960×540: la carta d'epoca fissata al tavolo
+  di legno, righello, matite, compasso, cronometro e regolo di Ekelund nel vassoio, uno schermo del plottaggio con le
+  pagine dei contatti, della rotta, della nave e del meteo e con le letture di ogni strumento, l'ecoscandaglio con la sua
+  carta termica. La rotta fra i punti è tracciata a matita, coi gradi e le miglia. Di notte il tavolo è in luce rossa. Il
+  foglio si trascina e si ingrandisce col mouse, un clic su un contatto lo fa bersaglio.
+- **Il Periscopio del 688, la testa vera.** La terza stazione a 960×540: l'oculare grande al centro, il nastro dei
+  rilevamenti nella scala della vista coi contatti sotto, le due maniglie, il cerchio dei rilevamenti polari, il quadrante
+  dell'elevazione, lo stadimetro a dischi col volantino, il cronometro della testa fuori con una luce al secondo e uno
+  schermo coi fogli degli alberi, dei contatti, dell'ESM e delle guardate. Col Type 18 in televisione al posto dell'oculare
+  c'è il monitor. La vista si trascina con la mano, la rotella ingrandisce, ogni strumento si gira col mouse; di notte la
+  testa è in luce rossa.
+- **La Manovra del 688, il posto dei timonieri.** La quarta stazione a 960×540: a sinistra il quadro delle casse, con le
+  leve del soffiaggio d'emergenza, il sinottico dell'acqua nelle casse e nei compartimenti e diciotto spie per le aperture
+  dello scafo; al centro velocità, girobussola e quota sui quadranti, gli indicatori dei piani e del timone e le due cloche
+  che si muovono; a destra il telegrafo di macchina e uno schermo coi fogli del profilo, degli ordini, delle casse,
+  dell'elica e del diario. Si tocca una rotta sulla bussola, una quota o una velocità sui quadranti e il battello ci va; le
+  cloche e le leve si trascinano, le manopole girano con la rotella.
+- **La Radio del 688, la sala radio.** La quinta stazione a 960×540: la telescrivente scrive i messaggi sulla carta mentre
+  arrivano, l'ESM WLR-8 mostra ogni radar alla sua frequenza e la traccia nel tempo, il terminale ha i fogli del traffico,
+  delle trasmissioni in onda, delle antenne, dell'intelligence e degli inviati. Ci sono l'orologio Zulu coi minuti di
+  silenzio, le regole d'ingaggio e il trasmettitore col pulsante sotto la guardia.
+- **Lo Stato del 688, il quadro del controllo danni.** La sesta stazione a 960×540: lo spaccato del battello a tutta
+  larghezza con acqua, fiamme, guasti e squadre al lavoro, la lente su un compartimento, i tredici sistemi in ordine di
+  riparazione, i livelli di acqua, fuoco, fumo e ossigeno. Lo schermo ha cinque fogli: rapporti, squadre, scafo, impianti e
+  storico, il grafico dell'ultima mezz'ora. Le porte si chiudono e i sistemi si riordinano con un clic.
+- **Difetto corretto: il 688 torna sotto dopo un soffiaggio d'emergenza.** Restava in superficie, perché l'aria nelle casse
+  non aveva modo di uscire. Ora `Ctrl+G` apre gli sfoghi su ogni battello, e `Ctrl+K` e `Ctrl+J` regolano l'assetto a mano:
+  fino alla v0.5.1 erano comandi della sola Alfa.
+- **La costa al periscopio.** Monti e scogliere hanno pendii lisci, con bosco, roccia e neve, anche a 6× e 12×; dov'è la
+  terra lo dice sempre il fondale vero.
+- **Difetto corretto: la freccia su del periscopio.** Alza la linea di mira, come dice il manuale; nella v0.5.1 e nelle
+  precedenti l'abbassava.
+- **La consolle si usa col mouse.** Un clic sulla cascata punta il fascio, uno sul LOFAR porta il cursore; i tasti si
+  premono, le manopole girano, la sfera si trascina, la rotella ingrandisce. I comandi da tastiera sono gli stessi.
+- **Difetto corretto: la leva del telegrafo.** Dopo un ordine rifiutato restava sulla posizione chiesta; ora torna su quella
+  vera.
+- **Aggiornare il pacchetto distribuibile.** Estratto sopra la versione vecchia, il gioco si accorge dei dati nuovi e rifà
+  la sua cartella di lavoro; prima poteva continuare a usare l'elenco dei file precedente.
+- **F11 in inglese.** L'elenco dei comandi scrive in inglese anche i nomi dei tasti (Shift, Enter, le frecce) e i consigli in
+  rosso in cima alle schede, che erano rimasti in italiano.
 
 ## Novità della v0.5.1
 
@@ -173,14 +235,14 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 
 ### Linux
 
-La release [`v0.5.1-anteprima`](../../releases/tag/v0.5.1-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz` (261 MB) e il suo `.sha256`. Per giocare in inglese:
+La release [`v0.6.0-anteprima`](../../releases/tag/v0.6.0-anteprima) contiene il pacchetto per Linux x86-64
+`melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz` (273 MB) e il suo `.sha256`. Per giocare in inglese:
 tasto `L` nel menu, oppure `bin/melchior688 --lingua en`.
 
 ```bash
-sha256sum -c melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-12-23-linux-x86_64-PRIVATO
+sha256sum -c melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz.sha256
+tar -xJf melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz
+cd melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO
 bin/melchior688
 ```
 
@@ -195,7 +257,7 @@ X11 o Wayland, PulseAudio o PipeWire, ALSA.
 
 ### Windows
 
-- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-23-windows-x86_64-PRIVATO.zip` (288 MB),
+- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-25-windows-x86_64-PRIVATO.zip` (303 MB),
   controllarlo col suo `.sha256` (in PowerShell: `Get-FileHash` e confronto) ed estrarlo tutto, dove si vuole, anche in
   una cartella con spazi o lettere accentate. Non c'è niente da installare.
 - Avviare `688.bat`, o `bin\melchior688.exe` con un doppio clic: si apre il menu. Gli eseguibili non sono firmati, quindi
@@ -304,7 +366,7 @@ F1 apre la scheda del Museo e F11 l'elenco dei comandi; Alt+Invio passa allo sch
 | Cartella | Contenuto |
 |---|---|
 | `engine/nucleo/` | Simulazione deterministica a passo fisso (1/30 s): geometria nautica, mondo e cinematica, fondali, acustica, sensori, armi, danni, meteo, IA, carriera. Non dipende né dalla grafica né da SDL. |
-| `engine/grafica/` | Tela 640×480 a 256 colori, palette, sprite e modelli 3D delle navi, periscopio, carte, effetti. |
+| `engine/grafica/` | Tela a 256 colori (640×480, 960×540 per le stazioni nuove), palette, sprite e modelli 3D delle navi, periscopio, carte, effetti. |
 | `engine/missioni/` | Esecuzione delle missioni Lua in un ambiente isolato, regole del Classico (la semantica della VM del 1989), stazioni, contatti, radio. |
 | `engine/piattaforma/` | Finestra e audio SDL3. |
 | `engine/app/` | L'eseguibile `melchior688`: schermate, interfaccia delle stazioni, regia audio e musica. |
@@ -357,29 +419,28 @@ che il gioco usa sono in `data/`.
 - **Pacchetti** (`tools/rilascio/verifica_pacchetto.sh` per Linux, `verifica_pacchetto_windows.sh` per Windows sotto
   Wine): il pacchetto estratto, isolato, con la casa vuota; importazione, casi, schermate e serie.
 
-Esito della verifica completa sul codice della v0.5.1 (23/12/2026): casi 0 righe di differenza, rilievo 0 su 110, suite
-1394 casi passati, 0 falliti e 20 saltati (3.200.332 controlli), 72 scene sandbox tutte con uscita 0. In inglese: stesse
-impronte dei casi, rilievo 0 su 110, 72 scene con uscita 0, catalogo di 3715 testi senza voci mancanti. Le 144 scene hanno
-le stesse impronte della v0.5.0: la simulazione non è cambiata. Nel riferimento dei casi è cambiata una sola istantanea,
-quella del quadro danni, dove ora la quota è giusta (21 m invece di 10); la partita è la stessa.
+Esito della verifica completa sul codice della v0.6.0 (25/12/2026): rilievo del Classico 0 su 110, suite 1458 casi passati
+e 0 falliti (3.373.358 controlli), 72 scene sandbox tutte con uscita 0. In inglese: stesse impronte dei casi, rilievo 0 su
+110, 72 scene con uscita 0, catalogo di 4451 testi senza voci mancanti. Le impronte delle partite sono quelle della v0.5.1:
+la simulazione non è cambiata. Nel riferimento dei casi cambiano solo quattro istantanee, quelle delle stazioni ridisegnate.
 
-I quattro pacchetti della v0.5.1 (privato e distribuibile, Linux e Windows) sono stati estratti e provati con la casa
+I quattro pacchetti della v0.6.0 (privato e distribuibile, Linux e Windows) sono stati estratti e provati con la casa
 vuota. Su Linux, nell'isola: 0 file aperti fuori dal pacchetto, casi identici, 19 schermate, serie S e A. Su Windows,
 sotto Wine e con le sole DLL del pacchetto: casi identici a Linux in italiano e in inglese, tracce di replay identiche
 byte per byte, nessun file del pacchetto modificato. I due distribuibili non contengono file del 1989 e ricavano 43 file su
-43 dalla copia del giocatore. Sempre sotto Wine, la suite dà gli stessi 3.200.332 controlli di Linux, tutti passati, e il
+43 dalla copia del giocatore. Sempre sotto Wine, la suite dà gli stessi 3.373.358 controlli di Linux, tutti passati, e il
 rilievo 0 su 110 nelle due lingue.
 
 ## Manuale
 
 Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 
-1. **Uso**: menu, stazioni, comandi, missioni, carriera, installazione su Linux e Windows (126 pagine).
-2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (432 pagine).
+1. **Uso**: menu, stazioni, comandi, missioni, carriera, installazione su Linux e Windows (134 pagine).
+2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (436 pagine).
 3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
 4. **Tattiche** (53 pagine).
 
-In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (126 pagine), *Reference* (440), *History* (299),
+In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (134 pagine), *Reference* (444), *History* (299),
 *Tactics* (53).
 
 I sorgenti sono in `docs/manuale_enhanced/` e, in inglese, in `docs/manuale_enhanced_en/`; i PDF li impagina

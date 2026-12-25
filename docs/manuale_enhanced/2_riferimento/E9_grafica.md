@@ -14,7 +14,9 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
 
 ### 2.1 La tela e la palette
 
-- **Tela**: 640×480 a 256 colori indicizzati, pixel quadrati (lo stile del modo VESA 101h), per tutte le schermate.
+- **Tela**: 640×480 a 256 colori indicizzati, pixel quadrati (lo stile del modo VESA 101h). Dal 24/12/2026 le stazioni
+  dell'Enhanced passano una alla volta a **960×540** (16:9, sempre 256 colori): finora il Sonar, la Carta, il Periscopio, la Manovra, la Radio e lo Stato del 688 (§2.1.1). La
+  finestra segue la tela del fotogramma (`Finestra::grandezza_tela`), quindi le due misure convivono nella stessa partita.
   Sullo schermo si ingrandisce a multipli interi, al pixel più vicino (`piattaforma/src/finestra.cpp`): è
   l'uscita predefinita, e il classico resta così. Dal 31/10/2026 (decisione del 22/10/2026) ci sono anche
   (`Finestra::imposta_uscita`):
@@ -57,6 +59,126 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
 | 248-253 | liberi; 254 verde scuro delle sagome; 255 bianco |
 
 Chi aggiunge una rampa ne prende una libera e la registra in `grafica/palette.hpp`.
+
+#### 2.1.1 Le stazioni a 960×540
+
+Il Sonar del 688 (`app/sonar_largo`) è la prima stazione larga, la Carta (`app/carta_larga`) la seconda, il Periscopio
+(`app/periscopio_largo`) la terza, la Manovra (`app/manovra_larga`) la quarta, la Radio (`app/radio_larga`) la quinta, lo Stato (`app/stato_largo`) la sesta; le altre
+seguiranno con lo stesso metodo. I primi punti sono del Sonar; quelli delle altre sono in fondo.
+
+- **Quando**: regola Enhanced, battello di classe Los Angeles, stazione F8, F6, F5, F4, F3 o F2 aperta. La pagina dell'intercettazione, la
+  schermata F11 e il Museo restano a 640×480, e così ogni altra stazione, l'Alfa e tutto il classico.
+- **La consolle** è un pezzo di sfondo già disegnato (`data/motore/consolle/sonar_688_{moderno,1989}.con`), fatto da
+  `engine/strumenti/consolle_sonar_688.cpp`: un rilievo di altezze illuminato dal neon della sala e dal bagliore degli
+  schermi, con usura, viti, stampigliature, ridotto a 138 colori. Il file porta anche i pezzi che cambiano: i dodici tasti
+  accesi, ambra e premuti, le quattro spie, la sfera in otto giri, le tre manopole in 29 scatti, la gemma dell'allarme.
+  Le scritte non sono nel file: si incidono al momento, nella lingua del gioco.
+- **I colori**: 0-15 interfaccia, 16-79 cascate (64 livelli), 80-91 fosforo, 92-101 ambra dei contatti, 102-109 e 110-117
+  verde e rosso dei messaggi e dei numeri, 118-255 consolle.
+- **La cascata dei rilevamenti** ha un punto per grado: 180 fasci di 2° interpolati e 210 righe, contro i 72 fasci della
+  vista piccola. È un calcolo del solo disegno, sullo stesso campo acustico e con una grana sua: tracker, LOFAR, DEMON,
+  analizzatore e impronta della partita non cambiano, che la vista larga ci sia o no (prova «sonar largo: la cascata
+  fine»). Costa circa 3 ms ogni due secondi di partita.
+- **Lo schermo**: a 1920×1080 la tela sta esattamente due volte. Con l'uscita nitida, dove il multiplo intero lascerebbe
+  l'immagine piccola (una finestra 1280×960 contiene 960×540 solo 1,33 volte) si usa per quella tela lo sharp bilinear.
+- **Il mouse**: `SonarLargo::tocco` dice che cosa c'è sotto il puntatore, le aree attive portano i comandi dei tasti. La
+  prova con la finestra vera è `tools/re/prove/sonar_largo/prova_finestra.py`.
+
+**La Carta** (24/12/2026) è un tavolo da carteggio:
+- **Il foglio** è la carta di sempre (`disegna_carta`, §2.8), disegnata in un riquadro di 688×392 punti con
+  `VistaCarta::postazione`: stessi strati, stessi errori di posizione, ma senza le scritte sovrapposte (letture del
+  righello, CPA, legenda del meteo, errore di posizione), che vanno sullo schermo del plottaggio. In più i tratti fra i
+  punti di rotta, con rotta e miglia.
+- **I colori**: la carta usa quasi tutta la palette (terra 48-79, acqua 96-143, coste, isobate e matite 199-231), quindi
+  la consolle ha 107 indici sparsi negli spazi liberi (36-47, 80-95, 144-198, 232-255; `carta_larga_posti.hpp`), il
+  fosforo 16-27 e il rosso dei display 28-35. Il file della consolle ha i colori in fila: `ConsolleLarga::carica` li porta
+  sugli indici sparsi. Nella pagina del fondale i suoi 32 colori prendono il posto della terra.
+- **Giorno e notte**: due consolle (`carta_688_{giorno,notte}.con`, da `strumenti/consolle_carta_688.cpp`), scelte con la
+  luce di fuori come nelle altre stazioni (sotto il crepuscolo nautico, la lampada rossa). Di notte anche i colori della
+  carta si scuriscono e perdono il blu.
+- **Gli attrezzi presi** si tolgono dal vassoio, il cronometro segna il tempo dall'ultimo evento, la carta termica
+  dell'ecoscandaglio si brucia coi sondaggi veri degli ultimi minuti.
+- **Le scritte trovano posto da sole** (`PostiScritte` in `app/carta.cpp`): prima le note della carta, il battello, i
+  contatti e i punti di rotta, poi le sigle. La sigla di un tratto di rotta scorre lungo il tratto, quella di un
+  rilevamento lungo la sua linea, dalla più recente; chi non trova un posto libero non si scrive. L'alone è bianco sotto
+  le matite scure e nero sotto il giallo e il bianco.
+- **Il foglio bianco di plottaggio** è di carta avorio, con matite, cursore ed evidenza scuri come sulla carta nautica
+  (`applica_palette_carta`): vale anche per le stazioni a 640×480.
+- **Prove**: `test/prove_carta_larga.cpp`; con la finestra vera `tools/re/prove/carta_larga/prova_finestra.py`. Le
+  istantanee di ogni pagina: `tools/anteprime/carta_960.sh`; le figure del manuale: `tools/anteprime/figure_carta_manuale.sh`.
+
+**Il Periscopio** (24/12/2026) è la testa del periscopio, coi comandi attorno (`app/periscopio_largo`, i fogli e il mouse in
+`app/interfaccia_periscopio_largo.cpp`):
+- **La vista sotto, la testa sopra**: la scena esterna si disegna sulla tela 960×540 con l'oculare al posto della testa
+  (`ParametriOculare::posto`, le misure in `periscopio_largo_posti.hpp`), poi si posa la testa, che ha il foro trasparente.
+  `rifinisci_vista` ruota l'immagine col rollio e scurisce il bordo dentro l'oculare: ogni colore scende lungo la sua rampa con
+  un retino di Bayer, invece di cercare il colore più vicino, che nei blu scuri fa macchie.
+- **I colori**: la vista tiene i suoi (mare 96-143, grigi 144-158, modi notte 160-174, fuoco 175-198, cielo 199-247); alla testa
+  restano 69 indici, 33-95 e 248-253, il fosforo 16-25 e il rosso dei display 26-32. Due teste, giorno e notte
+  (`periscopio_688_{giorno,notte}.con`, da `strumenti/consolle_periscopio_688.cpp`): di notte si arrossa la testa, non la vista.
+- **La terraferma** (`app/rilievo_vista`): il fondale ha celle di 200 m, e a 6× la costa era una scala. Per la sola vista la stessa
+  terra è interpolata con una B-spline cubica, coi crinali spostati di mezza cella e pieghe più piccole della griglia, in tasselli di
+  32×32 nodi calcolati quando servono. Dov'è terra e dov'è mare lo dice sempre il fondale. In `oculare::costa` con `fine` ogni riga
+  del pendio ha il suo colore: prato e bosco, roccia, neve sopra i 450 m, scogliera a strati in basso, coi canaloni che scendono
+  lungo il pendio. I toni seguono due rampe di colori vicini (`RAMPA_PRATO`, `RAMPA_ROCCIA`), non un retino fra chiaro e scuro; il
+  raggio si ferma dove neanche la cima più alta spunterebbe più.
+
+  ![La costa al periscopio](../figure/periscopio_688_costa.png)
+
+  *Le Fær Øer dal Type 2 a 1,5 ingrandimenti.*
+
+- **Il nastro dei rilevamenti** ha la scala della vista (tangente dell'angolo per i pixel al radiante), quindi un contatto sta
+  sopra la sua sagoma. Sul cerchio dei polari le lettere che si coprirebbero prendono tre anelli.
+- **Che cosa è un ordine**: alzare, scegliere il periscopio, l'elevazione e la foto restano ordini, nel replay; il rilevamento,
+  l'ingrandimento, il filtro e i fogli sono della vista. L'impronta della partita non cambia (prova «periscopio largo: la
+  simulazione»).
+- **Prove**: `test/prove_periscopio_largo.cpp`; con la finestra vera `tools/re/prove/periscopio_larga/prova_finestra.py`. Le
+  istantanee: `tools/anteprime/periscopio_960.sh`; le figure dei manuali: `tools/anteprime/figure_periscopio_manuale.sh`.
+
+**La Manovra** (24/12/2026) è il posto dei timonieri (`app/manovra_larga`, i fogli e il mouse in `app/interfaccia_manovra_larga.cpp`):
+- **Tutta consolle**: qui non si guarda fuori, quindi al rilievo vanno 220 colori (36-255); restano il fosforo 16-27 e il rosso dei
+  display 28-35. Due file, giorno e notte (`manovra_688_{giorno,notte}.con`, da `strumenti/consolle_manovra_688.cpp`).
+- **Le parti che si muovono** sono pezzi già disegnati, con la loro ombra: la cloche del timone in 29 giri, quella dei piani in 9
+  spinte, le leve del soffiaggio, la leva del telegrafo, le manopole, le luci. Gli aghi, la rosa e l'acqua nelle casse li disegna il
+  gioco, coi bordi morbidi, sui colori della consolle.
+- **Misure in un posto solo**: `manovra_larga_posti.hpp` lo leggono il generatore dello sfondo, il disegno e il mouse. Le scale hanno
+  una funzione sola (`angolo_velocita`, `angolo_quota`) e il clic è la sua inversa: l'ago va dove si è toccato.
+- **La quota a schermo** è quella della chiglia, diversa da quella del modello: `quota_da_schermo` rovescia per bisezione la stessa
+  formula della lettura, quindi si ordina quello che si legge.
+- **Gli ordini diretti** (`campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`, `angolo` in `nucleo/comando.hpp`) sono
+  ordini come gli altri e finiscono nel replay. Con manopole e rotella l'ordine parte mezzo secondo dopo l'ultimo scatto, uno solo.
+- **Il foglio ELICA** usa i giri, non la velocità del battello: il punto è dove l'elica gira adesso, il segno sotto è la velocità vera.
+- **Prove**: `test/prove_manovra_larga.cpp`; con la finestra vera `tools/re/prove/manovra_larga/prova_finestra.py`. Le istantanee:
+  `tools/anteprime/manovra_960.sh`; le figure dei manuali: `tools/anteprime/figure_manovra_manuale.sh`.
+
+**La Radio** (24/12/2026) è la sala radio (`app/radio_larga`, i fogli, la carta e il mouse in `app/interfaccia_radio_larga.cpp`):
+- **I colori**: 212 alla consolle (44-255), carta della telescrivente compresa; il fosforo 16-27 agli schermi, il rosso 28-35 ai display,
+  il verde 36-43 alle scritte della via radio e alla mappa delle antenne. Due file, giorno e notte (`radio_688_{giorno,notte}.con`, da `strumenti/consolle_radio_688.cpp`, coi pezzi
+  comuni in `strumenti/pezzi_consolle.hpp`). Di notte la carta è attenuata a metà, come sotto la luce rossa.
+- **La carta** è un rotolo unico: ogni messaggio ricevuto si compone una volta, a capo sulla larghezza della carta, e si tiene. Quello che
+  arriva scrive tante lettere quante ne ha ricevute il battello (`testo_in_arrivo`), e la testina sta sull'ultima.
+- **La panoramica** mette ogni radar alla frequenza del suo apparato dentro la banda; la traccia nel tempo ha i lobi al periodo del
+  catalogo. Il giro scritto sotto è invece quello che l'operatore misura, col suo errore, e compare dopo qualche passaggio.
+- **Il foglio ANTENNE** usa i limiti veri della sala (`ParametriRadio`) e la quota da cui gli alberi rientrano, a quota di chiglia.
+- **Che cosa è un ordine**: antenna, filo, trasmissione, satellite, boa e verifica, come prima. Messaggio, radar, banda, foglio, guardia
+  e scala dei tempi sono della vista: l'impronta della partita non cambia.
+- **Che cosa non si mostra**: se una trasmissione è stata rilevata dal nemico, perché a bordo non si sa.
+- **Prove**: `test/prove_radio_larga.cpp`; con la finestra vera `tools/re/prove/radio_larga/prova_finestra.py`. Le istantanee:
+  `tools/anteprime/radio_960.sh`; le figure dei manuali: `tools/anteprime/figure_radio_manuale.sh`.
+
+**Lo Stato** (25/12/2026) è il quadro del controllo danni (`app/stato_largo`, i fogli e il mouse in `app/interfaccia_stato_largo.cpp`):
+- **Lo spaccato** è quello di sempre (`grafica/spaccato`), che si disegna alla misura che trova: qui 928×180 pixel, circa 8 al metro.
+  Usa le rampe 96-143 e 199-247 e le sei tinte delle fiamme (175-178, 190, 192).
+- **I colori** della consolle sono perciò 115, sparsi nei posti che restano (`COLORI_CONSOLLE` in `app/stato_largo_posti.hpp`), come
+  per la Carta; 16-25 il fosforo, 26-31 il rosso dei display, 32-37 il verde. Due file, giorno e notte
+  (`stato_688_{giorno,notte}.con`, da `strumenti/consolle_stato_688.cpp`). Di notte anche le rampe dello spaccato si abbassano.
+- **Lo storico** prende un campione ogni 5 secondi di partita (acqua, fuoco più forte, aria, l'acqua di ogni compartimento) e tiene
+  l'ultima mezz'ora; la portata al minuto viene dall'ultimo mezzo minuto. È della vista: riprendendo una partita ricomincia.
+- **Che cosa è un ordine**: isolare, chiudere, riaprire, la priorità di un sistema, emersione, sfoghi, assetto, come prima. Locale,
+  riga scelta e fogli sono della vista: l'impronta della partita non cambia.
+- **Che cosa non si mostra**: la quota a cui lo scafo cede davvero.
+- **Prove**: `test/prove_stato_largo.cpp`; con la finestra vera `tools/re/prove/stato_largo/prova_finestra.py`. Le istantanee:
+  `tools/anteprime/stato_960.sh`; le figure dei manuali: `tools/anteprime/figure_stato_manuale.sh`.
 
 ### 2.2 Gli asset dell'originale
 

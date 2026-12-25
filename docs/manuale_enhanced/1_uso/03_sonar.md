@@ -63,27 +63,49 @@ Ogni unità ha anche una piccola variazione individuale: due Victor III non suon
 
 ![Sonar del 688](../figure/sonar_688.png)
 
-*Il modo moderno, come il quadro di una radio SDR. A sinistra la cascata dei rilevamenti, col cono d'ombra poppiero
-a tratteggio e il fascio puntato in rosso sulla scala; a destra lo spettro, la striscia delle righe attese e il LOFAR
-del fascio puntato, con la barra dello zoom; sotto il DEMON, poi tracker, impostazioni e analizzatore.*
+*Il modo moderno, sulla consolle del 688 a 960×540. A sinistra la cascata dei rilevamenti, un punto per grado, col cono
+d'ombra poppiero a tratteggio e il fascio puntato fra due file di puntini gialli; a destra lo spettro, il LOFAR del
+fascio puntato e il DEMON. Sotto: i tasti, lo schermo arancione dei contatti, la sfera del cursore, le tre manopole e il
+blocco del sonarista coi rilevamenti.*
 
 ![Sonar del 688 nel modo 1989](../figure/sonar_688_1989.png)
 
-*Il modo 1989, sulla consolle del BQQ-5: gli stessi pezzi su due schermi a fosforo verde incassati nella lamiera, e a
-destra la colonna dei tasti a luce.*
+*Il modo 1989: la stessa consolle, coi due tubi a fosforo verde e senza gli aiuti (tracker automatici, righe
+automatiche, colore per rilevamento).*
 
-La stazione ha due schermi principali e una riga di stato. Le parti sono le stesse nei due modi; cambia l'aspetto:
-- **moderno:** un quadro pieno, come una radio SDR, coi colori viridis;
-- **1989:** la consolle del BQQ-5, con due CRT verdi e una colonna di tasti a luce (BTR, LOF, DEM, INT, CURS, TRK,
-  ANAL, MASC). I tasti non si premono: si accendono quando la funzione è attiva, e i comandi restano quelli della
-  tastiera.
+Sul 688 la stazione è disegnata a **960×540**: due schermi principali e, sotto, la consolle coi comandi. Le parti sono
+le stesse nei due modi; cambia l'aspetto:
+- **moderno:** schermi dai colori viridis, come una radio SDR, con gli aiuti;
+- **1989:** due CRT a fosforo verde, con la persistenza regolabile e senza aiuti.
+
+Anche lo Stato (§7.2), la Radio (§4.7), la Manovra (§2.4), il Periscopio (§4.1) e la Carta (§5.1) del 688 sono a 960×540. Le altre stazioni, l'Alfa (§3.11) e tutto il modo classico restano a 640×480: la finestra si adatta da sola
+passando dall'una all'altra.
+
+**La consolle si usa anche col mouse.** I tasti fanno quello che fa la tastiera e si accendono quando la funzione è
+attiva; l'etichetta dice lo stato (per esempio FASCIO S1, INTEGR. 4).
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| cascata dei rilevamenti | punta il fascio lì | sposta il fascio di 5° |
+| LOFAR | porta il cursore lì | ingrandisce o riduce in frequenza |
+| DEMON | porta lì la riga dell'asse | |
+| riga di un contatto, o la sua etichetta sulla cascata | il fascio segue quel tracker | |
+| spie dei sensori, in alto | sceglie sfera o antenna rimorchiata | |
+| valori sotto la cascata (PAV, TETTO...) | sceglie il campo da cambiare | |
+| manopole | a sinistra o a destra: guadagno, fascio, modo della cuffia | gira la manopola |
+| sfera | un colpo cambia il modo del cursore; trascinata, lo muove | |
+| orologio | ora Zulu o tempo della missione | |
+| modo RIGHE: la lista o le marche sul LOFAR | sceglie la riga | |
+
+In alto si leggono prua, nodi, quota, ora e compressione del tempo. La spia ATTIVO si accende per il ping, quella rossa
+del WLR-9 lampeggia quando l'intercettazione sente un siluro (più in fretta se ci ha agganciati).
 
 Le parti della stazione:
 - **La cascata dei rilevamenti** (BTR, a sinistra): una riga ogni 2 secondi, la più recente in alto. In orizzontale
   il rilevamento vero da 0° a 360°, in verticale il tempo. Un contatto è una traccia verticale; se si sposta
   lateralmente, il suo rilevamento cambia. Il cono d'ombra poppiero (i «baffles») è a tratteggio: lì il rumore del
-  proprio battello copre tutto. Sopra la scala ci sono il fascio puntato (una barra con i bordi a puntini) e i tracker,
-  come segnalibri col loro numero; il tracker seguito dal LOFAR ha la cornice. La cascata e il contatto non vanno sempre
+  proprio battello copre tutto. Il fascio puntato è fra due file di puntini; sopra la scala ci sono i tracker, come
+  segnalibri col loro numero, e quello seguito dal LOFAR è più chiaro. La cascata e il contatto non vanno sempre
   insieme: un mercantile può dare una striscia senza righe al LOFAR, e un contatto solido può stare appena sopra il fondo
   (volume 2, C5 §2.2).
 - **Il LOFAR** (a destra): lo spettro di un solo fascio, quello puntato, da 10 Hz in su. Sopra c'è lo spettro
@@ -91,10 +113,12 @@ Le parti della stazione:
   striscia delle righe attese: nel moderno quelle della voce della libreria sovrapposta, colorate per tipo; nel 1989
   le tacche fisse di 50, 60 e 400 Hz. Poi la cascata nel tempo: i toni sono righe verticali sottili. Sotto la scala
   delle frequenze, la barra dello zoom mostra quale parte della banda si sta guardando.
-- **La riga di stato**: pavimento e tetto della scala dei colori, palette, scala dei tempi, RIL nel moderno, MASCH
-  quando è accesa, cursore, DEMON e analizzatore. Nei modi STORIA e, nella sala sonar, RIGHE la riga del cursore va a
-  capo: finché resta a capo la riga delle FAMIGLIE non si scrive, e la prima famiglia resta nella pagina
-  dell'analizzatore.
+- **I valori della presentazione**, sotto la cascata: il fascio puntato, pavimento e tetto della scala dei colori,
+  palette, scala dei tempi, RIL nel moderno o PERS nel 1989, MASCH. Il campo scelto con Tab è a colori invertiti. La
+  lettura del cursore sta sopra lo spettro del LOFAR.
+- **I contatti**, sullo schermo arancione: per ogni tracker rilevamento, livello, gradi al minuto, passo della
+  classificazione e classe; in fondo l'ultimo esito dell'analizzatore. Il blocco di carta accanto tiene gli ultimi
+  rilevamenti, con SN o DR per il verso in cui si spostano.
 
 **Il colore per rilevamento** (RIL, solo nel moderno, acceso di norma) è un aiuto: sulla cascata del LOFAR, a scala
 ×1, una riga che arriva più forte da un fascio vicino (10° o 20°) si tinge di blu se il fascio vicino è a sinistra,
@@ -146,12 +170,12 @@ numero di pale e, con i giri per nodo della classe, la velocità. Senza cavitazi
 
 ![Il DEMON a cascata](../figure/sonar_demon.png)
 
-*Il DEMON su una Perry a 15 nodi a 3 km (cursore in modo DEMON): sotto il LOFAR la cascata 0-100 Hz con le frecce
-dell'asse e delle pale, e nella riga di testo «ASSE 1,5 HZ PALA 7,4 HZ 5 PALE».*
+*Il DEMON su una Perry a 15 nodi a 3 km (cursore in modo DEMON): sotto il LOFAR la cascata 0-40 Hz con le frecce
+dell'asse e delle pale, e sopra la lettura «ASSE 1,5 HZ 87 GIRI 5 PALE PALA 7,4 HZ».*
 
 **Il DEMON a cascata** sta sempre nel terzo basso della colonna del LOFAR:
-- **com'è fatto:** in alto lo spettro dell'ultima riga, sotto la cascata nel tempo, in fondo la lettura («ASSE 2,40 HZ
-  144 GIRI PALE 7 PALA 16,8 HZ»);
+- **com'è fatto:** la cascata nel tempo, da 0 a 40 Hz sul 688, con la lettura in alto («ASSE 2,4 HZ 144 GIRI 7 PALE PALA
+  16,8 HZ») o «NESSUNA CAVITAZIONE LEGGIBILE»;
 - **a che serve:** quando il bersaglio cambia giri le righe salgono o scendono, e si vede la manovra;
 - **i comandi**, col cursore in modo DEMON (9): sinistra e destra spostano l'asse a passo fine (con Maiusc a passo
   grosso), su e giù cambiano le pale. Le armoniche dell'asse sono gialle, la pala e le sue ciano;
@@ -162,14 +186,14 @@ Le pale lette vanno all'analizzatore (ANALIZZA).
 
 ![Le righe automatiche](../figure/sonar_righe.png)
 
-*Le righe automatiche (cursore in modo RIGHE, modo moderno): la finestra sopra la cascata del LOFAR, con frequenza,
-deriva, livello ed età di ogni riga trovata.*
+*Le righe automatiche (cursore in modo RIGHE, modo moderno): le marche numerate sul LOFAR e, sotto la cascata dei
+rilevamenti, la lista con frequenza, deriva, livello ed età di ogni riga trovata.*
 
 **Le righe automatiche** (solo modo moderno) sono un aiuto, come sugli A-RCI veri:
 - **le marche:** il rilevatore cerca da solo le righe stabili del LOFAR e le marca in verde sul bordo alto della
   cascata;
-- **la lista:** col cursore in modo RIGHE compare in alto a sinistra sul LOFAR. Su e giù scelgono, F aggancia il
-  verniero alla riga scelta;
+- **la lista:** col cursore in modo RIGHE compare sotto la cascata dei rilevamenti (sull'Alfa, sul LOFAR). Su e giù
+  scelgono, e sul 688 anche un clic; F aggancia il verniero alla riga scelta;
 - **gli errori:** il rilevatore sbaglia come un operatore. Qualche riga falsa nasce dalla grana, una riga che svanisce
   si perde e torna con un altro numero, due righe vicine diventano una, e una riga propria non mascherata si marca come
   le altre. Quando il fascio salta, ricomincia da capo.
@@ -246,8 +270,7 @@ sempre POSSUB, e 3 volte era un sottomarino. Il silenzio dell'analizzatore non v
 
 ![La pagina dell'analizzatore](../figure/sonar_analizzatore.png)
 
-*La pagina dell'analizzatore: il LOFAR del fascio a tutta larghezza, sotto a sinistra il DEMON, a destra la scritta e gli
-otto slot dello spettro. Il fascio è sulla Perry della figura del DEMON, a 15 nodi e 3 km: si leggono 4 righe basse, sotto i
+*La pagina dell'analizzatore: a sinistra l'esito e gli otto slot dello spettro, a destra il LOFAR del fascio e il DEMON. Il fascio è sulla Perry della figura del DEMON, a 15 nodi e 3 km: si leggono 4 righe basse, sotto i
 20 Hz, e l'analizzatore non dà un nome («NESSUN NOME: 4 RIGHE NON BASTANO»).*
 
 ![L'analizzatore con un nome](../figure/sonar_analizzatore_nome.png)
@@ -256,12 +279,10 @@ otto slot dello spettro. Il fascio è sulla Perry della figura del DEMON, a 15 n
 scritta è «MERCANTILE 3/4 RIGHE». Qui il nome è proprio quello del bersaglio; spesso invece è di un'altra sorgente nello
 stesso fascio (volume 2, C5 §7).*
 
-**La pagina dell'analizzatore** si apre con ANALIZZA (4) e si chiude ripremendo 4. Mostra:
-- il LOFAR del fascio a tutta larghezza, con lo spettro, la striscia delle righe attese e la barra dello zoom: le
-  righe vicine si separano meglio;
-- il DEMON, sotto a sinistra;
-- a destra l'esito: la scritta con le voci che le righe reggono e la famiglia di righe più chiara (indizio, frequenza,
-  pale);
+**La pagina dell'analizzatore** si apre con ANALIZZA (4) e si chiude ripremendo 4. Sul 688 prende il posto della cascata
+dei rilevamenti, e il LOFAR resta accanto; sull'Alfa il LOFAR va a tutta larghezza e l'esito sta a destra. Mostra:
+- l'esito: la scritta con le voci che le righe reggono, le voci provate con quante righe tornano, e la famiglia di righe
+  più chiara (indizio, frequenza, pale);
 - gli otto slot dello spettro in miniatura (S salva, Y cambia slot, C il confronto, §3.9); l'Alfa non ha il
   registratore.
 
@@ -318,8 +339,8 @@ prua. Nei messaggi di bordo si chiama, per brevità, la «schiera».
   loro, sul fondo.
 
 Con la schiera filata il riquadro del tasto 3 dice fra parentesi la sua quota, per esempio «RECUPERA (230 M)», oppure
-«SUL FONDO» o «DANNEGGIATA»; se il modello la perde, la scritta diventa «PERSA». Sul quadro di manovra la spia ARRAY
-dice lo stesso (cap. 2).
+«SUL FONDO» o «DANNEGGIATA»; se il modello la perde, la scritta diventa «PERSA». Alla Manovra (F4) l'avviso SCHIERA
+s'accende quando tocca il fondo, è danneggiata o è persa (§2.4).
 
 I dettagli sono nel volume 2, capitolo C6 §2.9.
 
@@ -400,7 +421,8 @@ scappano. I dettagli sono nel volume 2, capitolo C7 §2.10.
 ## 3.9 La libreria di riferimento e gli slot
 
 **La libreria** (B) raccoglie le firme di riferimento, in schede: navale, biologico, geofisico, meteo, umano. Tab
-cambia scheda, le frecce la voce, Invio sovrappone le righe di quella voce al LOFAR (Invio di nuovo le toglie). Il
+cambia scheda, le frecce la voce, Invio sovrappone le righe di quella voce al LOFAR (Invio di nuovo le toglie). Sul 688
+l'elenco è a sinistra e la scheda a destra: un clic sceglie la voce, un secondo clic la sovrappone, la rotella scorre. Il
 fattore Doppler della sovrapposizione si regola con Tab e `[` `]`. Serve a confrontare a occhio: le righe del
 contatto cadono su quelle della voce?
 
@@ -427,7 +449,7 @@ L'opzione «stazioni 1989 o moderne» della scelta della missione (Tab) cambia l
 | Slot dell'Alfa | no, perché a bordo non c'era un registratore | sì |
 
 **I colori delle cascate.** A stazione piena, e nella sala sonar, le cascate hanno 128 livelli di colore dal pavimento
-al tetto, con un fine reticolo (dithering ordinato) fra un livello e l'altro: le sfumature restano lisce, senza le
+al tetto (64 sul 688 a 960×540, dove gli altri colori servono alla consolle), con un fine reticolo (dithering ordinato) fra un livello e l'altro: le sfumature restano lisce, senza le
 fasce a gradini. Il reticolo è fermo, non tremola.
 
 **PERS** (solo nel modo 1989, col fosforo verde): quanto resta accesa la traccia dell'A-scan, come sul fosforo di un

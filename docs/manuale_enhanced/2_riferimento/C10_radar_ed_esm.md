@@ -407,6 +407,9 @@ Nell'Enhanced con la regola di simulazione:
   le intercettazioni, una riga ciascuna: rilevamento, banda, identità, ampiezza. La spia **THREAT** (UGROZA sull'Alfa)
   si accende con un rischio probabile o scoperto. Col radar acceso la prima riga è «PROPRIO RADAR ACCESO»
   (`engine/app/interfaccia.cpp`, `engine/grafica/src/sale.cpp`).
+- **Il WLR-8 sulla consolle del 688** a 960×540 (volume 1, §4.5): la panoramica con la frequenza dell'apparato, la traccia nel tempo col
+  giro dell'antenna, il tubo dei rilevamenti, il filtro per banda e il registro. Il giro misurato ha un errore che cala coi passaggi; la
+  frequenza è fissa per ogni nave, dentro la banda del radar (STIMA) (`engine/app/interfaccia_radio_larga.cpp`).
 - **Sopra le altre stazioni** (non sulla carta, la radio, i danni e il sonar), con l'antenna o il periscopio su: la
   barra ESM dell'originale e fino a cinque intercettazioni con rilevamento, banda, identità, ampiezza (A1-A5), tendenza
   (AVV., ALL.) e rischio. Verde se sicuro, giallo con attenzione, rosso con rischio alto.

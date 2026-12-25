@@ -72,8 +72,8 @@ che seguono.
 | `taglia_filo` | `Y` | siluro: taglia il filo |
 | `variante_arma` | `Ctrl+V` | Armi dell'Enhanced: arma successiva della rastrelliera nel tubo scelto |
 | `enciclopedia` | `F1` | il Museo dal menu; in missione la scheda dell'enciclopedia (Enhanced) |
-| `valore_meno` | `[` | carta: minuti -1; Armi dell'Enhanced: valore precedente. Su tastiera italiana AltGr+è |
-| `valore_piu` | `]` | carta: minuti +1; Armi dell'Enhanced: valore successivo. Su tastiera italiana AltGr++ |
+| `valore_meno` | `[` | carta: minuti -1; Armi dell'Enhanced: valore precedente; Manovra del 688: angolo massimo -5°. Su tastiera italiana AltGr+è |
+| `valore_piu` | `]` | carta: minuti +1; Armi dell'Enhanced: valore successivo; Manovra del 688: angolo massimo +5°. Su tastiera italiana AltGr++ |
 | `telegrafo_avanti` | `+`, `=`, `Tastierino +` | telegrafo avanti di una posizione |
 | `telegrafo_indietro` | `-`, `Tastierino -` | telegrafo indietro di una posizione |
 | `timone_sinistra` | `Tastierino 4` | timone uno scatto a sinistra |
@@ -95,9 +95,9 @@ che seguono.
 | `boksit_quota` | `Ctrl+U` | Alfa: Boksit, modo della quota (manuale, automatico, programma) |
 | `boksit_tappa` | `Ctrl+T` | Alfa: Boksit, il programma dai punti di rotta della carta |
 | `tan` | `Ctrl+N` | Alfa: Tan, assetto automatico inserito o disinserito |
-| `sfoga` | `Ctrl+G` | Alfa: ПОКС, apre gli sfoghi delle casse principali |
-| `compensa_piu` | `Ctrl+K` | Alfa: ПОКС, imbarca mezzo metro cubo nelle casse d'assetto |
-| `compensa_meno` | `Ctrl+J` | Alfa: ПОКС, espelle mezzo metro cubo dalle casse d'assetto |
+| `sfoga` | `Ctrl+G` | Enhanced: apre gli sfoghi delle casse principali (sull'Alfa, ПОКС) |
+| `compensa_piu` | `Ctrl+K` | Enhanced: imbarca mezzo metro cubo nelle casse d'assetto (sull'Alfa, ПОКС) |
+| `compensa_meno` | `Ctrl+J` | Enhanced: espelle mezzo metro cubo dalle casse d'assetto (sull'Alfa, ПОКС) |
 | `akkord_designa` | `Ctrl+A` | Alfa: Akkord, designa il bersaglio corrente in uno slot libero |
 | `akkord_1` | `Ctrl+5` | Alfa: Akkord, sceglie il bersaglio 1 |
 | `akkord_2` | `Ctrl+6` | Alfa: Akkord, sceglie il bersaglio 2 |
@@ -371,6 +371,8 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `F10` | l'uscita a schermo: nitida, morbida, morbida con le righe del CRT |
 | `Ctrl+L` | Enhanced: il registro dei messaggi di bordo |
 | `Ctrl+R` | Enhanced: il radar del battello, emerso o con l'albero su |
+| `Ctrl+G` | Enhanced: apre gli sfoghi delle casse principali, per tornare sotto dopo un'emersione d'emergenza (§2.5) |
+| `Ctrl+K`, `Ctrl+J` | Enhanced: imbarca o espelle mezzo metro cubo nelle casse d'assetto (§2.5) |
 | `Ctrl+M` | Enhanced, 688: il BQS-15, il sonar per le mine |
 | `Ctrl+W` | Enhanced: la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar |
 | `Ctrl+H` | Enhanced: la pagina del quadro del fondale, sulla stazione Navigazione (§5.5); di nuovo, o Esc, la chiude |
@@ -392,8 +394,6 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 |---|---|
 | `Ctrl+B`, `Ctrl+U` | Boksit: il modo della rotta o della quota (manuale, automatico, programma) |
 | `Ctrl+T` | Boksit: il programma dai punti di rotta della carta |
-| `Ctrl+G` | ПОКС: apre gli sfoghi delle casse principali |
-| `Ctrl+K`, `Ctrl+J` | ПОКС: imbarca o espelle mezzo metro cubo nelle casse d'assetto |
 | `Ctrl+A` | Akkord: designa il bersaglio in uno slot libero |
 | `Ctrl+5`, `Ctrl+6`, `Ctrl+7` | Akkord: sceglie il bersaglio 1, 2 o 3 |
 
@@ -402,7 +402,8 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | Tasti | Che cosa fa |
 |---|---|
 | `Tab`, `Maiusc+Tab` | il compartimento ingrandito, uno dopo l'altro, poi la scelta automatica |
-| `1`-`5` | Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni (§7.3) |
+| `1`-`5` | Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni; 5 il foglio successivo dello schermo (sull'Alfa la pagina delle squadre, dove valgono 2, 3 e 4) (§7.3) |
+| clic | Enhanced, 688: su un compartimento lo porta nella lente, di nuovo torna al più colpito; la luce di una porta isola, chiude subito o riapre; su un sistema lo sceglie, di nuovo lo porta in cima alle riparazioni; ALLAGAMENTO e INCENDIO mostrano il compartimento messo peggio; EMERSIONE vuole due clic; la rotella scorre |
 
 **Manovra (F4)**
 
@@ -417,6 +418,11 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `Ctrl+E` | l'emersione d'emergenza |
 | `Ctrl+D` | Enhanced: l'immersione d'emergenza, avanti tutta alla quota di sicurezza |
 | `Ctrl+F` | Enhanced: posarsi sul fondo |
+| `1`-`9` | Enhanced, 688: le campane del telegrafo, da indietro tutta (1) allo stop (4) alla massima (9) |
+| `[`, `]` | Enhanced, 688: l'angolo massimo d'immersione, 5° alla volta |
+| `Tab`, `Maiusc+Tab` | Enhanced, 688: il foglio dello schermo (profilo, ordini, casse, elica, diario) |
+| clic | Enhanced, 688: su un quadrante ordina quel valore, sul telegrafo quella campana, sull'indicatore del timone quei gradi di barra; la cloche destra si trascina in tondo per la barra, la sinistra in su e in giù per l'angolo dei piani; le leve rosse si tirano in giù per soffiare tutte le casse; sulla scala dell'assetto ordina quelle tonnellate |
+| rotella | Enhanced, 688: gira la manopola o il quadrante sotto il puntatore: rotta, quota, velocità, angolo massimo, telegrafo, cloche; l'ordine parte quando la mano si ferma (Maiusc: passi più lunghi) |
 
 **Periscopio (F5)**
 
@@ -424,12 +430,15 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 |---|---|
 | `U` | alza o abbassa il periscopio, da ogni stazione |
 | `Sinistra`, `Destra` | ruota il periscopio (Maiusc più veloce; ad alto ingrandimento più lento) |
-| `Su`, `Giu` | Enhanced: l'elevazione, per cercare gli aerei; si ferma ai fermi a molla |
+| `Su`, `Giu` | Enhanced: alzano e abbassano la linea di mira, per cercare gli aerei; si ferma ai fermi a molla |
 | `Giu`, `Su` | classico: 1,5× o 6×; Enhanced, dalle altre stazioni: l'ingrandimento successivo |
 | `I` | l'ingrandimento (Enhanced: il successivo, come il pulsante 3) |
 | `1`-`7` | Enhanced: l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro (§4.1); sull'Alfa la telecamera verticale (§4.4) |
+| clic | Enhanced, 688: sulla vista, trascinando, la porta con la mano; sul nastro e sul cerchio porta la mira lì, sulla lettera di un contatto lo designa bersaglio (nastro) o lo mette al centro (cerchio); tasti, maniglie, manopole, quadrante, volantino, spie e righe dello schermo danno il loro comando |
+| rotella | Enhanced, 688: sulla vista ingrandisce; sul nastro e sul cerchio ruota, sul quadrante e sulla maniglia sinistra alza la mira, sullo stadimetro sposta l'immagine fantasma o l'altezza, sulle manopole cambia filtro o vista |
+| `Tab`, `Maiusc+Tab` | Enhanced, 688: il foglio dello schermo (alberi, contatti, ESM, guardate) |
 | `H` | lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza (§4.3) |
-| `[`, `]` | stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%) |
+| `[`, `]` | stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%); 688, a stadimetro chiuso: l'altezza sul quadrante di 1 m (Maiusc 5 m) |
 | `Maiusc` tenuto | rotazione e stadimetro più veloci; negli strumenti della carta, passi più lunghi |
 
 **Periscopio: il libretto di riconoscimento (Enhanced, §4.3)**
@@ -473,6 +482,9 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `Ctrl+X` | Enhanced: pulisce il lucido (tratti, linee, eventi, datum) |
 | `Ctrl+O` | navigazione realistica: il menu dei punti nave; la cifra sceglie il punto nave |
 | `Ctrl+I` | DIRECT: il siluro filoguidato scelto verso un punto (frecce o clic, Invio) |
+| clic | Enhanced, 688: su un contatto lo designa bersaglio, altrove, trascinando, sposta il foglio; tasti, attrezzi del vassoio, spie, linguette e righe dello schermo danno il loro comando |
+| rotella | Enhanced, 688: sul foglio ingrandisce o riduce attorno al punto sotto il puntatore; sulle manopole cambia la scala o i minuti |
+| `Tab`, `Maiusc+Tab` | Enhanced, 688: la pagina dello schermo del plottaggio (contatti, rotta, nave, meteo, lo strumento aperto) |
 
 **Navigazione: il quadro del fondale (Ctrl+H)**
 
@@ -555,6 +567,9 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `S`, `Y`, `C` | Enhanced: salva lo spettro in uno slot; lo slot successivo; il confronto (§3.9) |
 | `B` | Enhanced: apre o chiude la libreria di riferimento |
 | `Invio`, `Tastierino Invio` | Enhanced: toglie lo spettro della libreria sovrapposto al LOFAR |
+| clic | Enhanced, 688: sulla cascata dei rilevamenti punta il fascio, sul LOFAR porta il cursore, sul DEMON l'asse, sull'elenco dei contatti sceglie il tracker da seguire; i tasti, le spie dei sensori e i campi si premono; le manopole girano a sinistra o a destra |
+| rotella | Enhanced, 688: ingrandisce il LOFAR, sposta il fascio sui rilevamenti, gira la manopola sotto il puntatore, scorre la libreria |
+| la sfera, trascinata | Enhanced, 688: muove il cursore; un colpo solo ne cambia il modo |
 
 **Sonar: libreria di riferimento (B)**
 
@@ -572,6 +587,9 @@ la stazione. Le cifre sono i pulsanti della stazione. I capitoli 2-7 spiegano og
 | `1`-`9` | Enhanced: antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT (§4.7) |
 | `[`, `]` | Enhanced: il ritardo della boa SLOT |
 | `Invio`, `Tastierino Invio` | Enhanced: verifica l'autenticazione del messaggio scelto |
+| `Tab`, `Maiusc+Tab` | Enhanced, 688: il foglio del terminale (traffico, in onda, antenne, intelligence, inviati) |
+| clic | Enhanced, 688: su un picco, un rilevamento o una riga dell'ESM sceglie quel radar, sulle bande filtra il registro; sulla carta o sul terminale sceglie il messaggio, sulle regole d'ingaggio quello che le ha date; il selettore dice che cosa trasmettere; la guardia rossa si apre al primo clic e trasmette al secondo; PUNTA gira il periscopio sul radar scelto |
+| rotella | Enhanced, 688: scorre la carta della telescrivente (Maiusc più veloce), i radar, i messaggi, i secondi della traccia dell'ESM; gira il selettore e la manopola del ritardo |
 
 ### A.17 In mare, nella sandbox
 

@@ -1,4 +1,5 @@
 #include "sonar_enhanced.hpp"
+#include "sonar_interni.hpp"
 #include "registro_tempi.hpp"
 #include "spettri_fasci.hpp"
 
@@ -26,12 +27,12 @@
 
 namespace m688 {
 
+using namespace sonar_interni;
+
 namespace {
 
 constexpr double GRANA_LOFAR_DB = 1.5;   // come la grana della cascata (nucleo/analisi_acustica.cpp)
-constexpr double F_MIN_BANDA = 10.0, F_MIN_ALTO = 100.0, F_MAX = 410.0, BIN_HZ = 0.1;   // righe strette come nella banca dati
 constexpr double SOGLIA_TRACKER_DB = 3.0, SOGLIA_AUTOMATICO_DB = 8.0;
-constexpr double C_SUONO = 1500.0;   // m/s, come confronta_rapporti per la velocita' radiale
 constexpr double DISTANZA_AUTOMATICI = 20.0;   // gradi: un contatto forte occupa piu' fasci, un tracker solo
 constexpr double UNIONE = 3.0;                 // gradi: due tracker cosi' vicini seguono lo stesso picco
 constexpr double ALFA = 0.25, BETA = 0.02;     // filtro alfa-beta del tracker, per riga (STIMA di gioco)
@@ -89,84 +90,12 @@ void massimo(Riga& acc, const Riga& r, std::vector<float> Riga::*campo) {
     for (std::size_t i = 0; i < v.size(); ++i) v[i] = std::max(v[i], w[i]);
 }
 
-// Normalizzatore a finestra divisa (split window): a ogni pixel si toglie la media dei pixel da 4 a 24 di distanza
-// da una parte e dall'altra, senza il pixel e i vicini; via il continuo a banda larga, restano le righe strette
-void finestra_divisa(std::vector<float>& px) {
-    const int n = static_cast<int>(px.size());
-    std::vector<float> somma(px.size());
-    float acc = 0.0f;
-    for (int x = 0; x < n; ++x) somma[static_cast<std::size_t>(x)] = acc += px[static_cast<std::size_t>(x)];
-    const auto tra = [&](int a, int b) {   // somma dei pixel in [a, b], ritagliata alla riga
-        a = std::max(a, 0);
-        b = std::min(b, n - 1);
-        if (a > b) return std::pair<float, int>{0.0f, 0};
-        return std::pair<float, int>{somma[static_cast<std::size_t>(b)] - (a ? somma[static_cast<std::size_t>(a - 1)] : 0.0f), b - a + 1};
-    };
-    std::vector<float> out(px.size());
-    for (int x = 0; x < n; ++x) {
-        const auto [s1, n1] = tra(x - 24, x - 4);
-        const auto [s2, n2] = tra(x + 4, x + 24);
-        out[static_cast<std::size_t>(x)] = px[static_cast<std::size_t>(x)] - (n1 + n2 ? (s1 + s2) / static_cast<float>(n1 + n2) : 0.0f);
-    }
-    px = std::move(out);
-}
-
-// Lo spettro sui `w` pixel della finestra [f0, f1]: il massimo dei bin nel pixel (o il bin del centro, se il pixel ne
-// copre meno di uno), poi il normalizzatore
-std::vector<float> pixel_lofar(const Spettro& s, double f0, double f1, int w) {
-    std::vector<float> px(static_cast<std::size_t>(w), 0.0f);
-    if (s.snr_db.empty()) return px;
-    const double n = static_cast<double>(s.snr_db.size());
-    const auto bin = [&](double f) { return (f - s.f0_hz) / s.df_hz; };
-    for (int x = 0; x < w; ++x) {
-        const double fa = f0 + (f1 - f0) * x / w, fb = f0 + (f1 - f0) * (x + 1) / w;
-        const double ba = std::clamp(bin(fa), 0.0, n - 1.0), bb = std::clamp(bin(fb), 0.0, n);
-        const auto i0 = static_cast<std::size_t>(ba);
-        const auto i1 = std::max(i0 + 1, static_cast<std::size_t>(bb));
-        float v = 0.0f;
-        for (std::size_t i = i0; i < i1 && i < s.snr_db.size(); ++i) v = std::max(v, s.snr_db[i]);
-        px[static_cast<std::size_t>(x)] = v;
-    }
-    finestra_divisa(px);
-    return px;
-}
-
-std::string maiuscolo(std::string s) {
-    for (auto& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    return s;
-}
-
 // Linee a puntini (cursori e griglia sopra le cascate)
-// gli EGA della stazione che la palette colori:: non nomina: il rosso chiaro dei tracker e del fascio, il blu e il viola
-// del colore per rilevamento (chiari e scuri)
-constexpr std::uint8_t ROSSO_CHIARO = 12, BLU_CHIARO = 9, VIOLA = 13, VIOLA_SCURO = 5;
-
 void puntini_v(Tela& t, int x, int y0, int y1, std::uint8_t c) {
     for (int y = y0; y <= y1; y += 3) t.pixel(x, y, c);
 }
 void puntini_o(Tela& t, int x0, int x1, int y, std::uint8_t c) {
     for (int x = x0; x <= x1; x += 4) t.pixel(x, y, c);
-}
-
-constexpr const char* SCHEDE[] = {"navale", "biologico", "geofisico", "meteo", "umano"};
-
-// Colore delle righe della libreria sovrapposte, per tipo
-std::uint8_t colore_riga(TipoRiga t) {
-    switch (t) {
-        case TipoRiga::rete: return colori::CIANO_CHIARO;
-        case TipoRiga::elica: return colori::GIALLO;
-        case TipoRiga::biologico: return colori::VERDE_CHIARO;
-        case TipoRiga::geofisico: return colori::MARRONE;
-        case TipoRiga::industriale: return colori::ROSSO;
-        default: return colori::BIANCO;
-    }
-}
-
-std::string tempo_indietro(double s) {
-    char b[16];
-    const int v = static_cast<int>(std::lround(s));
-    std::snprintf(b, sizeof b, "-%02d:%02d", v / 60, v % 60);
-    return b;
 }
 
 }  // namespace
@@ -248,6 +177,11 @@ void SonarEnhanced::aggiorna(const Missione& m, int bersaglio) {
     const auto scena = m.scena_acustica(g->id, sensore_);
     if (!scena.ricevitore.sensore) return;   // sensore assente o schiera non filata
     btr_misure_.push_front(cascata(scena.sorgenti, scena.ricevitore, scena.ambiente, 72, 0.0, &grana_, &scena.campi));
+    if (vista_larga_) {   // la cascata fine della stazione larga: solo schermo, con la sua grana
+        fine_misure_.push_front(cascata(scena.sorgenti, scena.ricevitore, scena.ambiente, FASCI_FINI, 0.0, &grana_fine_, &scena.campi));
+        while (fine_misure_.size() > 8) fine_misure_.pop_back();
+        nuova_riga_fine(media(fine_misure_, integrazione_, &RigaCascata::db));
+    }
     cr_scena.ferma();
     while (btr_misure_.size() > 8) btr_misure_.pop_back();
     RigaCascata b = media(btr_misure_, integrazione_, &RigaCascata::db);
@@ -522,15 +456,65 @@ void SonarEnhanced::nuova_riga(RigaCascata b, Spettro s) {
         if (++acc_n_[k] == PER_SCALA[k]) {
             btr_[k].push_front(acc_btr_[k]);
             lofar_[k].push_front(acc_lofar_[k]);
+            ++numero_lofar_[k];
             acc_n_[k] = 0;
         }
     }
     btr_[0].push_front(std::move(b));
     lofar_[0].push_front(std::move(s));
+    ++numero_lofar_[0];
     for (std::size_t k = 0; k < 3; ++k) {
         while (btr_[k].size() > RIGHE) btr_[k].pop_back();
         while (lofar_[k].size() > RIGHE) lofar_[k].pop_back();
     }
+}
+
+void SonarEnhanced::nuova_riga_fine(RigaCascata b) {
+    static constexpr int PER_SCALA[3] = {1, 4, 16};
+    for (std::size_t k = 0; k < 3; ++k) {
+        if (acc_fine_n_[k] == 0) acc_fine_[k] = b;
+        else massimo(acc_fine_[k], b, &RigaCascata::db);
+        if (++acc_fine_n_[k] < PER_SCALA[k]) continue;
+        btr_fine_[k].push_front(normalizza_fine(acc_fine_[k], ++numero_fine_[k]));
+        while (btr_fine_[k].size() > RIGHE_FINI) btr_fine_[k].pop_back();
+        acc_fine_n_[k] = 0;
+    }
+}
+
+// La riga fine in dB sopra il fondo: i fasci fra 10 e 30 gradi ai due lati, senza i ciechi, e di quelli la meta' piu'
+// bassa (un contatto accanto non scava un'ombra); poi sui 360 gradi veri, sfumata fra un fascio e il vicino
+SonarEnhanced::RigaFine SonarEnhanced::normalizza_fine(const RigaCascata& r, long numero) {
+    RigaFine out;
+    out.numero = numero;
+    const int n = static_cast<int>(r.db.size());
+    if (n == 0 || r.passo <= 0.0) return out;
+    const auto cieco = [&](int i) { return static_cast<std::size_t>(i) < r.cieco.size() && r.cieco[static_cast<std::size_t>(i)]; };
+    std::vector<float> v(r.db.size(), 0.0f), vicini;
+    const int da = std::max(1, static_cast<int>(10.0 / r.passo)), a = std::max(da, static_cast<int>(30.0 / r.passo));
+    for (int i = 0; i < n; ++i) {
+        if (cieco(i)) continue;
+        vicini.clear();
+        for (int d = da; d <= a; ++d)
+            for (const int j : {(i + d) % n, ((i - d) % n + n) % n})
+                if (!cieco(j)) vicini.push_back(r.db[static_cast<std::size_t>(j)]);
+        const std::size_t meta = vicini.size() / 2;
+        float fondo = 0.0f;
+        if (meta) {
+            std::nth_element(vicini.begin(), vicini.begin() + static_cast<std::ptrdiff_t>(meta), vicini.end());
+            for (std::size_t k = 0; k < meta; ++k) fondo += vicini[k];
+            fondo /= static_cast<float>(meta);
+        }
+        v[static_cast<std::size_t>(i)] = r.db[static_cast<std::size_t>(i)] - fondo;
+    }
+    for (int g = 0; g < 360; ++g) {
+        const double p = normalizza_360(g + 0.5 - r.rilevamento0) / r.passo;
+        const int i = static_cast<int>(p) % n, j = (i + 1) % n;
+        const double u = p - std::floor(p);
+        const auto q = static_cast<float>(u * u * (3.0 - 2.0 * u));
+        out.db[static_cast<std::size_t>(g)] = v[static_cast<std::size_t>(i)] * (1.0f - q) + v[static_cast<std::size_t>(j)] * q;
+        out.cieco[static_cast<std::size_t>(g)] = cieco(i);
+    }
+    return out;
 }
 
 std::vector<float> SonarEnhanced::normalizza_btr(const RigaCascata& r) {
@@ -672,12 +656,21 @@ void SonarEnhanced::fascio_successivo() {
 void SonarEnhanced::sensore_successivo() {
     if (sensori_.empty()) return;
     const auto it = std::find(sensori_.begin(), sensori_.end(), sensore_);
-    sensore_ = it == sensori_.end() || it + 1 == sensori_.end() ? sensori_.front() : *(it + 1);
+    scegli_sensore(it == sensori_.end() || it + 1 == sensori_.end() ? sensori_.front() : *(it + 1));
+}
+
+void SonarEnhanced::scegli_sensore(const std::string& s) {
+    if (s == sensore_ && sensori_.size() > 1) return;
+    if (std::find(sensori_.begin(), sensori_.end(), s) == sensori_.end()) return;
+    sensore_ = s;
     for (std::size_t k = 0; k < 3; ++k) {   // un altro sensore, un'altra cascata
         btr_[k].clear();
         lofar_[k].clear();
         acc_n_[k] = 0;
+        btr_fine_[k].clear();
+        acc_fine_n_[k] = 0;
     }
+    fine_misure_.clear();
     btr_misure_.clear();
     lofar_misure_.clear();
     analisi_misure_.clear();
@@ -688,6 +681,19 @@ void SonarEnhanced::sensore_successivo() {
 void SonarEnhanced::sposta_fascio(int verso) {
     fascio_fisso_ = normalizza_360((fascio_fisso_ ? *fascio_fisso_ : fascio_) + 5.0 * verso);
     segue_tracker_ = 0;
+}
+
+void SonarEnhanced::segui(int numero) {
+    const TrackerSonar* t = tracker_numero(numero);
+    if (!t) return;
+    segue_tracker_ = numero;
+    fascio_fisso_.reset();
+}
+
+void SonarEnhanced::demon_asse_a(double hz) {
+    const auto passi = [&] { return static_cast<int>(std::lround((hz - demon_casc_.asse_hz()) / CascataDemon::PASSO_FINE_HZ)); };
+    if (demon_casc_.asse_hz() <= 0.0) demon_casc_.sposta_asse(+1, true);   // il primo tocco accende i cursori a 1 Hz
+    for (int k = 0; k < 1000 && passi() != 0; ++k) demon_casc_.sposta_asse(passi() > 0 ? 1 : -1, true);
 }
 
 void SonarEnhanced::campo_successivo(int verso) {
@@ -749,7 +755,13 @@ void SonarEnhanced::cursore_successivo() {
 
 void SonarEnhanced::muovi_cursore(double d_hz, int d_righe) {
     cursore_hz_ = std::clamp(cursore_hz_ + d_hz, f_min(), F_MAX);
-    cursore_riga_ = std::clamp(cursore_riga_ + d_righe, 0, RIGHE - 1);
+    cursore_riga_ = std::clamp(cursore_riga_ + d_righe, 0, ultima_riga_cursore());
+}
+
+void SonarEnhanced::imposta_cursore(double hz, int riga) {
+    if (cursore_ == Cursore::spento) cursore_ = Cursore::lettura;
+    cursore_hz_ = std::clamp(hz, f_min(), F_MAX);
+    cursore_riga_ = std::clamp(riga, 0, ultima_riga_cursore());
 }
 
 void SonarEnhanced::zoom(int verso) { zoom_ = std::clamp(verso > 0 ? zoom_ * 2 : zoom_ / 2, 1, 16); }
@@ -1295,7 +1307,7 @@ void SonarEnhanced::disegna_enisej(Tela& t, const FontConsolle& fc, int cx, int 
 void SonarEnhanced::disegna_riga_misurata(Tela& t, const Font& f, const Disposizione& d) const {
     const int LX = d.lx, LW = d.lw, LY = d.ly;
     const RigaMisurata& r = *riga_;
-    const int w = 190, h = 92, x0 = LX + LW - w - 2, y0 = LY + 2;
+    const int w = d.misura_w, h = 92, x0 = LX + LW - w - 2, y0 = LY + 2;
     t.rettangolo_pieno(x0, y0, w, h, colori::NERO);
     t.linea_orizzontale(x0, x0 + w - 1, y0, colori::GRIGIO);
     t.linea_orizzontale(x0, x0 + w - 1, y0 + h - 1, colori::GRIGIO);

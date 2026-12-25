@@ -8,8 +8,37 @@ motion analysis.
 
 ![The 688's chart with the MATE](../figure/carta_688_mate.png)
 
-*The NATO chart of the Faroe Islands (1988 edition), with depth contours, soundings, unsurveyed areas hatched, the
-compass rose with the variation and the title block. At the bottom, the MATE tool open on a contact.*
+*The 688's chart table, at 960×540: the NATO chart of the Faroe Islands (1988 edition), with depth contours, soundings,
+unsurveyed areas hatched, the compass rose with the variation and the title block. Below it, the tools in their tray; on
+the right the plotting screen, the keys, the fathometer and the knobs. The target's bearings are in red; the MATE is open,
+and the trial at 2 miles, course 107 and 5 knots leaves an error of 0.88° over 79 bearings: the dots lie on the line.*
+
+**The chart table** (688, Enhanced) is drawn at **960×540**. The sheet is taped to the table, with the controls around it:
+- **the tray** below the sheet: the ruler, the pencils for the marks, the dividers for the rings, the stopwatch of the
+  last event, the Ekelund slide rule, the eraser. A click takes the tool, which leaves the tray while it is in use;
+- **the plotting screen**, with four pages: CONTACTS (bearing, range, sensor, and the target's data), ROUTE (the waypoints
+  with bearing, miles and time of arrival), SHIP (position, error, navigation fix, bottom), WEATHER (here and in the
+  report). When you open a tool its page appears: what the other views write over the chart is on the screen here, and
+  the sheet stays clean. Tab, with no tool open, changes page;
+- **the twelve keys** do what the keyboard does: the letter is engraved on the key, and they light up when the function is
+  active;
+- **the fathometer**, the BQN-17 with its thermal paper (a click opens the bottom picture), and **the two knobs**, the
+  scale and the minutes of the projection.
+
+At the top you read heading, knots, depth, latitude and longitude, time and time compression; the three lamps tell you
+whether the autopilot is engaged, whether a fix is in progress, whether the fathometer is pinging, and a click operates
+them. At night, as in the control room, the table is lit in red.
+
+| Where | Click | Wheel |
+|---|---|---|
+| sheet | on a contact: it becomes the target; elsewhere, dragging, moves the sheet | zooms in or out, around the point under the pointer |
+| sheet, with the ruler, the marks or W | moves the end, the pencil, places the waypoint | |
+| a contact's row, or another row on the screen | designates the target, or gives the command the row states | |
+| knobs | to the right more sea or more minutes, to the left less | turns the knob |
+| CENTER | brings the sheet back onto the boat; amber when it has been moved | |
+
+With the pointer on the sheet, the strip at the bottom gives latitude, longitude, bearing and range from the boat; over a
+contact its name appears. The waypoints are joined in pencil, with the course and miles of each leg.
 
 ![The Alfa's chart](../figure/carta_alfa.png)
 
@@ -48,10 +77,10 @@ border and names, appears in the briefing and the debriefing.
   inert, exploded) and those found by the BQS-15;
 - the **zones** and **intelligence contacts** received by radio (ch. 4), with ellipses that grow over time;
 - the **weather**: a gray wind barb here and there (actual near the boat, the latest bulletin farther out), the boat's
-  wind and sea in the legend at top right, thunderstorm cells and fog when the head is out, the ice, lightning heard
+  wind and sea in the legend at top right (on the 688, on the WEATHER page), thunderstorm cells and fog when the head is out, the ice, lightning heard
   on sonar.
 
-The chart takes up the whole upper part. Zoom and projection are in the lower panel. The period chart's edition and
+On the Alfa the chart takes up the whole upper part; zoom and projection are in the lower panel. The period chart's edition and
 the hatching of the unsurveyed areas are in the title block, at bottom left.
 
 ## 5.2 Where am I?
@@ -70,7 +99,8 @@ about carries you a few miles off in a few hours.
 
 **The chart shows where you think you are.** Boat, contacts, trails, bearing lines and mines are drawn where the
 estimated position puts them; the seabed, waypoints, zones and the overlay marks stay where they are. Around the boat
-is the dashed ellipse where the true position lies with 95% probability. On the white margin at bottom right it reads
+is the dashed ellipse where the true position lies with 95% probability. On the white margin at bottom right (on the 688, on
+the SHIP page) it reads
 “POSITION +-x NM” along with the fix in progress. So the estimated boat may sit on a bank that the real boat hasn't
 reached yet, or vice versa: the chart lies as much as the position does.
 

@@ -389,6 +389,32 @@ Opzioni leggi_opzioni(int argc, char** argv) {
     return o;
 }
 
+// Quanta luce c'e' fuori (0 notte, 1 giorno): il sole sotto le nubi, la luna, gli illuminanti
+double luce_di_fuori(const VistaPeriscopio& v, double elevazione_sole, Vec2 dove, const Effetti* effetti) {
+    double luce = cielo::luce_sotto_le_nubi(luce_ambiente(elevazione_sole), v.meteo);   // il coperto toglie luce (meteo)
+    // Enhanced: la luna schiarisce la notte quanto la vede l'IA (i lux del suo cielo, con la fase e le nubi, resi come la
+    // luce del crepuscolo con lo stesso illuminamento); il classico non ha il cielo lunare
+    if (v.cielo_lunare) luce = std::max(luce, cielo::luce_della_notte(v.cielo.lux));
+    if (effetti) {   // artiglieria (docs/16, G6): la luce degli illuminanti
+        double illuminanti = 0.0;   // sul mare dove guarda il periscopio
+        for (const double d : {300.0, 1000.0, 2500.0, 5000.0}) {
+            const Vec2 q = vettore(v.rilevamento, d);
+            illuminanti = std::max(illuminanti, effetti->luce_illuminanti({dove.x + q.x, dove.y + q.y}));
+        }
+        luce = std::min(1.0, luce + illuminanti);
+    }
+    return luce;
+}
+
+// La palette di quello che si vede fuori: la luce del momento, i modi e i filtri dell'oculare, i lampi
+Palette palette_vista(const Risorse& r, const VistaPeriscopio& v, double tempo_s, const Effetti* effetti) {
+    Palette pal = r.giorno.illuminata(v.luce, INDICI_VISTA);
+    oculare::palette(pal, v.oculare);   // Enhanced: la rampa 160-174 dei modi monocromi e i filtri dell'oculare
+    if (const double l = cielo::lampo(v.meteo, tempo_s, v.luce); l > 0.0) pal = pal.schiarita(l, INDICI_VISTA);   // fulmini
+    if (effetti && effetti->lampo() > 0) pal = pal.schiarita(0.6 * effetti->lampo(), INDICI_VISTA);   // lampo di un'esplosione
+    return pal;
+}
+
 // Disegna la scena e restituisce la palette con la luce del momento.
 Palette componi(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, VistaPeriscopio v,
                 const Opzioni& o, StatoPannello s, int id_proprio, double tempo_s, const Effetti* effetti,
@@ -400,29 +426,41 @@ Palette componi(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, 
     const Nave* np = m.trova(id_proprio);
     if (!np) throw std::runtime_error("il sottomarino del giocatore non c'e' piu'");
     const Nave& proprio = *np;
-    v.luce = cielo::luce_sotto_le_nubi(luce_ambiente(s.elevazione_sole), v.meteo);   // il coperto toglie luce (meteo)
-    // Enhanced: la luna schiarisce la notte quanto la vede l'IA (i lux del suo cielo, con la fase e le nubi, resi come la
-    // luce del crepuscolo con lo stesso illuminamento); il classico non ha il cielo lunare
-    if (v.cielo_lunare) v.luce = std::max(v.luce, cielo::luce_della_notte(v.cielo.lux));
-    if (effetti) {   // artiglieria (docs/16, G6): l'acqua delle colonne vicine sul vetro e la luce degli illuminanti
-        v.oculare.spruzzi_proietti = std::max(v.oculare.spruzzi_proietti, effetti->acqua_sul_vetro(proprio.pos));
-        double illuminanti = 0.0;   // sul mare dove guarda il periscopio
-        for (const double d : {300.0, 1000.0, 2500.0, 5000.0}) {
-            const Vec2 q = vettore(v.rilevamento, d);
-            illuminanti = std::max(illuminanti, effetti->luce_illuminanti({proprio.pos.x + q.x, proprio.pos.y + q.y}));
-        }
-        v.luce = std::min(1.0, v.luce + illuminanti);
-    }
+    v.luce = luce_di_fuori(v, s.elevazione_sole, proprio.pos, effetti);
+    if (effetti) v.oculare.spruzzi_proietti = std::max(v.oculare.spruzzi_proietti, effetti->acqua_sul_vetro(proprio.pos));   // artiglieria: l'acqua sul vetro
     v.tempo_s = tempo_s;
     pixellab::luce_vista(v.luce);   // --grafica-pixellab: la notte della centrale (senza l'opzione nessuno la legge)
     if (con_vista) p.disegna(t, m, proprio, v, effetti);
     else t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);   // la stazione la copre tutta
     disegna_pannello(t, r.font, proprio, v, s, aree);
-    Palette pal = r.giorno.illuminata(v.luce, INDICI_VISTA);
-    oculare::palette(pal, v.oculare);   // Enhanced: la rampa 160-174 dei modi monocromi e i filtri dell'oculare
-    if (const double l = cielo::lampo(v.meteo, tempo_s, v.luce); l > 0.0) pal = pal.schiarita(l, INDICI_VISTA);   // fulmini
-    if (effetti && effetti->lampo() > 0) pal = pal.schiarita(0.6 * effetti->lampo(), INDICI_VISTA);   // lampo di un'esplosione
+    Palette pal = palette_vista(r, v, tempo_s, effetti);
     if (const auto tema = tema_pannello(s, v.luce)) applica_tema(pal, *tema);   // Fase 3: le consolle, dopo la luce della vista
+    return pal;
+}
+
+// La stazione a 960x540 (InterfacciaMissione::stazione_larga) con la sua palette, al posto di componi e del pannello
+// Al Periscopio prima il mare, dentro l'oculare della postazione, poi la testa e i pannelli attorno
+Palette componi_larga(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, const InterfacciaMissione& i, const Opzioni& o, StatoPannello s, int id_proprio,
+                      double tempo_s, const Effetti* effetti, Vec2 dove) {
+    DataOra ora = o.inizio;
+    ora.ore_utc = std::fmod(o.inizio.ore_utc + tempo_s / 3600.0, 24.0);
+    s.tempo_s = ora.ore_utc * 3600.0;
+    s.elevazione_sole = elevazione_sole(ora, o.latitudine, o.longitudine);
+    s.luce = luce_di_fuori(o.vista, s.elevazione_sole, dove, effetti);
+    Palette pal;
+    if (const Nave* np = i.vista_larga() ? m.trova(id_proprio) : nullptr) {
+        VistaPeriscopio v = o.vista;
+        i.prepara_vista_larga(v);
+        v.luce = s.luce;
+        v.tempo_s = tempo_s;
+        if (effetti) v.oculare.spruzzi_proietti = std::max(v.oculare.spruzzi_proietti, effetti->acqua_sul_vetro(np->pos));
+        pal = palette_vista(r, v, tempo_s, effetti);
+        p.disegna(t, m, *np, v, effetti);
+        i.disegna_larga(t, s, &pal);
+    } else {
+        i.disegna_larga(t, s);
+    }
+    i.palette_larga(pal, s.luce);
     return pal;
 }
 
@@ -1267,6 +1305,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         Tela tela;
+        Tela tela_larga(SonarLargo::LARGO, SonarLargo::ALTO);   // le stazioni a 960x540 (roadmap 40)
 
         if (!o.immagine.empty()) {
             const Palette pal = mostra_immagine(tela, o);
@@ -2128,6 +2167,7 @@ int main(int argc, char** argv) {
                 interfaccia->mostra_mate(o.mate);
                 interfaccia->imposta_enhanced(o.regola == RegolaDanni::simulazione);
                 if (o.regola == RegolaDanni::simulazione && o.consolle) interfaccia->imposta_consolle(o.dati);   // Fase 3
+                if (o.regola == RegolaDanni::simulazione && o.consolle) interfaccia->imposta_larga(o.dati);      // le stazioni a 960x540
                 interfaccia->imposta_comandi(o.dati, carica_tasti(o.tasti), o.istantanea.empty());   // F11; il suggerimento solo in finestra
                 interfaccia->sonar().imposta_missione(o.missione);
                 interfaccia->imposta_catalogo_carico([&partita] { return partita->catalogo_carico(); });
@@ -2239,11 +2279,13 @@ int main(int argc, char** argv) {
                     }
                     punta_periscopio(mondo, id_proprio, o);
                     if (interfaccia) interfaccia->prepara_vista(o.vista);
-                    Palette pal = componi(tela, r, periscopio, mondo, o.vista, o, pannello, id_proprio, t_sim, &effetti, nullptr, !(interfaccia && interfaccia->copre_la_vista()));
-                    if (interfaccia) interfaccia->disegna(tela, r.font, o.vista);
-                    if (interfaccia) interfaccia->palette(pal);
+                    const bool larga = interfaccia && interfaccia->stazione_larga();
+                    Palette pal = larga ? componi_larga(tela_larga, r, periscopio, mondo, *interfaccia, o, pannello, id_proprio, t_sim, &effetti, mis->giocatore()->pos)
+                                        : componi(tela, r, periscopio, mondo, o.vista, o, pannello, id_proprio, t_sim, &effetti, nullptr, !(interfaccia && interfaccia->copre_la_vista()));
+                    if (interfaccia && !larga) interfaccia->disegna(tela, r.font, o.vista);
+                    if (interfaccia && !larga) interfaccia->palette(pal);
                     if (interfaccia && interfaccia->tremolio() > 0.0) pal = pal.scurita(interfaccia->tremolio(), {{0, 255}});
-                    tela.salva_bmp(file, pal);
+                    (larga ? tela_larga : tela).salva_bmp(file, pal);
                     std::printf("istantanea %s dopo %.0f s simulati (impronta %016llx, contatti %016llx)\n", file.c_str(), t_sim,
                                 static_cast<unsigned long long>(mondo.impronta()), static_cast<unsigned long long>(mis ? mis->impronta_contatti() : 0));
                 };
@@ -2318,6 +2360,10 @@ int main(int argc, char** argv) {
                                     else if (k == "giu") c.su_giu = -1;
                                     else if (k == "sinistra") c.ruota = -1;
                                     else if (k == "destra") c.ruota = +1;
+                                    else if (int x = 0, y = 0; std::sscanf(k.c_str(), "clic:%d,%d", &x, &y) == 2) c.clic.push_back({x, y}), c.mouse = {x, y};
+                                    else if (std::sscanf(k.c_str(), "mouse:%d,%d", &x, &y) == 2) c.mouse = {x, y};   // il puntatore, col tasto giu' con «tieni»
+                                    else if (k == "tieni") c.premuto = true;
+                                    else if (std::sscanf(k.c_str(), "rotella:%d", &x) == 1) c.rotella = x;
                                     else applica(k, c);
                                 }
                                 interfaccia->comandi(c, o.vista, orologio.passo());
@@ -2478,13 +2524,15 @@ int main(int argc, char** argv) {
                 const double t_sim = mis ? mis->tempo() : mondo.tempo();
                 punta_periscopio(mondo, id_proprio, o);
                 if (interfaccia) interfaccia->prepara_vista(o.vista);
-                Palette pal = componi(tela, r, periscopio, mondo, o.vista, o, pannello, id_proprio, t_sim, &effetti, nullptr, !(interfaccia && interfaccia->copre_la_vista()));
+                const bool larga = interfaccia && interfaccia->stazione_larga();
+                Palette pal = larga ? componi_larga(tela_larga, r, periscopio, mondo, *interfaccia, o, pannello, id_proprio, t_sim, &effetti, mis->giocatore()->pos)
+                                    : componi(tela, r, periscopio, mondo, o.vista, o, pannello, id_proprio, t_sim, &effetti, nullptr, !(interfaccia && interfaccia->copre_la_vista()));
                 if (interfaccia) interfaccia->messaggio_barra(pannello.messaggio);
-                if (interfaccia) interfaccia->disegna(tela, r.font, o.vista);
-                if (interfaccia) interfaccia->palette(pal);
+                if (interfaccia && !larga) interfaccia->disegna(tela, r.font, o.vista);
+                if (interfaccia && !larga) interfaccia->palette(pal);
                 if (interfaccia && interfaccia->tremolio() > 0.0) pal = pal.scurita(interfaccia->tremolio(), {{0, 255}});
                 std::printf("effetti: %zu particelle\n", effetti.numero());
-                tela.salva_bmp(o.istantanea, pal);
+                (larga ? tela_larga : tela).salva_bmp(o.istantanea, pal);
                 std::printf("istantanea %s dopo %.0f s simulati (impronta %016llx, contatti %016llx)\n", o.istantanea.c_str(), t_sim,
                             static_cast<unsigned long long>(mondo.impronta()), static_cast<unsigned long long>(mis ? mis->impronta_contatti() : 0));
                 if (mis) salva_ordini();
@@ -2806,19 +2854,24 @@ int main(int argc, char** argv) {
                 const Mondo vista = mondo.interpolato(orologio.alfa());
                 if (interfaccia && mis) interfaccia->imposta_tempo_disegno(mis->tempo() + orologio.alfa() * passo_sim);
                 if (interfaccia) interfaccia->prepara_vista(o.vista);
-                Palette pal = componi(tela, r, periscopio, vista, o.vista, o, pannello, id_proprio,
-                                            mis ? mis->tempo() : mondo.tempo(), &effetti, &aree, !(interfaccia && interfaccia->copre_la_vista()));
+                // una stazione a 960x540 (roadmap 40) ha la sua tela, che copre anche il pannello; la finestra ne segue le misure
+                const bool larga = interfaccia && interfaccia->stazione_larga();
+                Tela& schermo = larga ? tela_larga : tela;
+                const double t_disegno = mis ? mis->tempo() : mondo.tempo();
+                Palette pal = larga ? componi_larga(tela_larga, r, periscopio, vista, *interfaccia, o, pannello, id_proprio, t_disegno, &effetti, mis->giocatore()->pos)
+                                    : componi(tela, r, periscopio, vista, o.vista, o, pannello, id_proprio, t_disegno, &effetti, &aree,
+                                              !(interfaccia && interfaccia->copre_la_vista()));
                 if (interfaccia) interfaccia->messaggio_barra(pannello.messaggio);
-                if (interfaccia) interfaccia->disegna(tela, r.font, o.vista);
-                if (interfaccia && interfaccia->copre_pannello()) aree.clear();   // la pagina di tiro copre il pannello Armi
+                if (interfaccia && !larga) interfaccia->disegna(tela, r.font, o.vista);
+                if (larga || (interfaccia && interfaccia->copre_pannello())) aree.clear();   // la pagina di tiro copre il pannello Armi
                 if (interfaccia) aree.insert(aree.end(), interfaccia->aree_vista().begin(), interfaccia->aree_vista().end());
-                if (interfaccia) interfaccia->palette(pal);
+                if (interfaccia && !larga) interfaccia->palette(pal);
                 if (interfaccia && interfaccia->tremolio() > 0.0) pal = pal.scurita(interfaccia->tremolio(), {{0, 255}});   // luci che tremolano
                 cr_disegno.ferma();
                 if (c.istantanea) {
                     char nome[64];
                     std::snprintf(nome, sizeof nome, "istantanea_%03d.bmp", ++istantanee);
-                    tela.salva_bmp(nome, pal);
+                    schermo.salva_bmp(nome, pal);
                 }
                 if (interfaccia)   // F1: la scheda dell'enciclopedia pertinente, a tempo fermo (si torna dov'eri con Esc)
                     if (const auto voci = interfaccia->enciclopedia_chiesta(); !voci.empty()) {
@@ -2856,7 +2909,7 @@ int main(int argc, char** argv) {
                 }
                 if (effetti_bordo) effetti_bordo->aggiorna(*mis);
                 suona(interfaccia && interfaccia->in_pausa());
-                presenta(finestra, tela, pal, "");
+                presenta(finestra, schermo, pal, "");
                 chiudi_fotogramma(finestra, "partita", interfaccia ? interfaccia->stazione() : 0, mis ? mis->tempo() : mondo.tempo());
             }
             if (uscita_audio) uscita_audio->svuota(), uscita_audio->pausa(false);   // fuori dal mare: la musica del debriefing

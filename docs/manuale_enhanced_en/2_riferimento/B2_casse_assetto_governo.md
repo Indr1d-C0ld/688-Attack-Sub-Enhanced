@@ -99,7 +99,8 @@ dN/dt = − V_cassa · p(z) / p_atm / 15 s        for each tank (SFOGO_S)
 ```
 
 A tank full of air empties in 15 s, at any depth. When the air has left all the tanks, the vents close again by
-themselves. The command exists only on the player's Alfa (§2.7).
+themselves. The command (Ctrl+G) exists on every boat the player commands in the Enhanced. Up to version 0.5.1 only the Alfa had it,
+and a 688 that had made an emergency blow stayed on the surface: the air in the tanks had no way out.
 
 ### 2.4 Trim and compensating tanks
 
@@ -159,8 +160,9 @@ The **tank fault** (the small red window) lights up with the air or the pumps be
 
 ### 2.7 The Alfa's ПОКС panel
 
-The Alfa's tank orders (`sfoga`, `compensa`, `tan`) are taken by `DanniSottomarini::consegna`. They apply only in the
-Enhanced and only to the player on an Alfa.
+The tank orders (`sfoga`, `compensa`, `tan`) are taken by `DanniSottomarini::consegna`, only in the Enhanced and only for the player.
+`sfoga` and `compensa` work on every boat: on the 688 they are the VENTS, FLOOD and PUMP keys of Ship Control and the trim scale
+(Volume 1, §2.4). `tan` belongs to the Alfa alone.
 - **PRODUV** (blow): the emergency blow of §2.2, like Ctrl+E.
 - **VENTIL** (vent, Ctrl+G): §2.3.
 - **URAV+ and URAV−** (Ctrl+K and Ctrl+J): half a cubic meter more or less on the trim tank target.
@@ -282,14 +284,15 @@ In the Enhanced, with the simulation rules:
 
 ## 5. How it shows in the game
 
-- **Ship Control (F4)** of the 688 (Volume 1, §2.4-2.5): the BALLAST CONTROL panel with the hull openings, the tanks,
-  the autopilot and the emergency blow (EMER BLOW).
+- **Ship Control (F4)** of the 688 (Volume 1, §2.4-2.5): the ballast control panel. The two blow levers with the air gauge, the mimic
+  panel with the water in the tanks (`aria_piena_Nm3` gives the full volume) and in the compartments, the vents, the pumps, the trim
+  scale from −15 to +15 t, the eighteen lights of the hull openings; the TANKS sheet on the screen gives the same numbers.
 - **Ship Control (F4)** of the Alfa (Volume 1, §2.6): the Boksit pult with KURS and GLUB and the three modes, the
   program button with the current leg (“P 3/7”), the ПОКС panel with PRODUV, VENTIL, URAV+, URAV−, TAN and the AVAR
   window.
 - **Damage control board (F3)** (Volume 1, ch. 7): the water in the compartments, the air and pump systems.
-- **Keys**: Ctrl+E emergency surface, Ctrl+D emergency dive, Ctrl+F bottoming; on the Alfa Ctrl+B and Ctrl+U the
-  Boksit modes, Ctrl+T the program, Ctrl+N the Tan, Ctrl+G the vents, Ctrl+K and Ctrl+J compensation.
+- **Keys**: Ctrl+E emergency surface, Ctrl+D emergency dive, Ctrl+F bottoming, Ctrl+G the vents, Ctrl+K and
+  Ctrl+J compensation; on the Alfa Ctrl+B and Ctrl+U the Boksit modes, Ctrl+T the program, Ctrl+N the Tan.
 - **Messages**:
   - 216 settling on the bottom; 217, 218 and 219 the refusals; 282 bottomed and heavy;
   - 277 emergency blow; 278 HP air banks exhausted;

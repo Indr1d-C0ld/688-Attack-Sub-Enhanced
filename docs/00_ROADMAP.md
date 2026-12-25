@@ -683,8 +683,18 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
     - palette: 256 colori;
     - stile: pixel art estremamente dettagliata e curata.
 
-    Stato: il gioco è ancora a 640×480, anche nella v0.5.1. Il passaggio comincia da una schermata di prova da far
-    approvare all'utente. Proposta, da confermare con quella: il Classico resta 640×480, identico, centrato nella nuova tela.
+    Stato: la v0.5.1 è ancora a 640×480. La schermata di prova (Sonar del 688, `docs/bozze_960/`) è stata approvata
+    dall'utente il 23/12/2026: è lo stile di riferimento. Il Classico resta 640×480, identico, centrato. Le schermate
+    dell'Enhanced passano a 960×540 una alla volta, a cominciare dal Sonar del 688.
+
+    24/12/2026: **il Sonar del 688 è nel gioco** a 960×540, nei due modi e nelle due lingue, con tasti, clic, rotella e
+    sfera (`app/sonar_largo`, `app/consolle_larga`; volume 2, E9 §2.1.1). Lo stesso giorno **la Carta del 688** (F6), un
+    tavolo da carteggio con lo schermo del plottaggio, di giorno e di notte (`app/carta_larga`), e **il Periscopio del 688** (F5),
+    la testa con l'oculare, i dischi e le maniglie (`app/periscopio_largo`), e **la Manovra del 688** (F4), il quadro delle casse, i
+    quadranti, le cloche e il telegrafo (`app/manovra_larga`), e **la Radio del 688** (F2), la telescrivente, l'ESM WLR-8, il terminale
+    del traffico e il trasmettitore (`app/radio_larga`). 25/12/2026: **lo Stato del 688** (F3), il quadro del controllo danni con lo
+    spaccato a tutta larghezza (`app/stato_largo`). Da portare: Armi (F7), la pagina dell'intercettazione, poi l'Alfa con consolle sue, le
+    schermate di contorno e la misura della finestra all'avvio.
 
 41. **Tablet Android come monitor di postazione** (idea dell'utente, 22/12/2026; da studiare con cura insieme a lui, dopo
     la v0.5.1). Un'app fatta apposta riporta sul tablet il monitor di una postazione a scelta (sonar, carta, armi, stato,

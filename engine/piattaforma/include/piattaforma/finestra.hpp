@@ -1,6 +1,12 @@
 #pragma once
-// Finestra SDL3: presenta la tela 640x480 indicizzata attraverso la palette, ingrandita a multipli interi
-// senza filtri (pixel nitidi, bande nere ai lati se la finestra non e' un multiplo esatto).
+// Finestra SDL3: presenta la tela indicizzata attraverso la palette, ingrandita a multipli interi senza filtri (pixel
+// nitidi, bande nere ai lati se la finestra non e' un multiplo esatto).
+//
+// Due grandezze di tela (docs/00_ROADMAP.md, punto 40): 640x480, il Classico e le schermate di sempre, e 960x540 (16:9), le
+// stazioni nuove dell'Enhanced. La finestra segue la tela che riceve: al cambio rifa' la trama e la presentazione, e da li'
+// i clic e il puntatore sono nei pixel della tela nuova. La 640x480 si presenta come sempre; la 960x540 a multipli interi
+// quando la finestra ne tiene almeno due (Full HD a schermo intero: 2x esatto), altrimenti riempie la finestra in 16:9 con la
+// scala «sharp bilinear», perche' a 1x resterebbe piccola in mezzo al nero.
 
 #include <cstdint>
 #include <functional>
@@ -52,7 +58,7 @@ struct Comandi {
     bool enciclopedia = false;        // F1: il Museo dal menu, la scheda dell'enciclopedia in missione (Enhanced)
     bool pausa = false;               // P: pausa (ferma il tempo finche' non si ripreme)
     bool stadimetro = false;          // H: misura della distanza al periscopio
-    std::vector<std::pair<int, int>> clic;   // clic del tasto sinistro, in pixel della tela 640x480
+    std::vector<std::pair<int, int>> clic;   // clic del tasto sinistro, in pixel della tela presentata
     std::vector<std::pair<int, int>> clic_destro;   // clic del tasto destro (editor: menu sul punto)
     std::pair<int, int> mouse{-1, -1};       // posizione del puntatore sulla tela (-1: fuori o sconosciuta)
     bool premuto = false;                    // tasto sinistro tenuto giu': col movimento di `mouse`, il trascinamento
@@ -95,6 +101,9 @@ public:
     // Digitazione del testo (le note sulla carta): con la digitazione accesa i caratteri arrivano in Comandi::testo
     void modo_testo(bool si);
     void presenta(const Tela& t, const Palette& p);
+    std::pair<int, int> grandezza_tela() const { return {tela_w_, tela_h_}; }   // dell'ultima tela presentata
+    // Vero se la tela di quella grandezza, in una finestra w x h (pixel), va a multipli interi (vedi sopra)
+    static bool a_multipli_interi(int tela_w, int tela_h, int w, int h);
     // L'uscita a schermo (E9 §2.1): nitida a multipli interi (predefinita, come il classico), o «sharp bilinear»
     // (multiplo intero e poi lineare fino alla finestra intera); con `crt` righe di scansione e maschera leggere
     enum class Uscita { nitida, sharp_bilinear };
@@ -113,6 +122,8 @@ public:
 
 private:
     void comandi_schermo(Comandi& c);
+    void adatta_tela(int w, int h);      // trame e presentazione per una tela di quella grandezza
+    void adatta_presentazione();         // multipli interi o finestra intera, dall'uscita scelta, dalla tela e dalla finestra
 
     SDL_Window* finestra_ = nullptr;
     SDL_Renderer* renderer_ = nullptr;
@@ -121,6 +132,9 @@ private:
     SDL_Texture* intermedia_ = nullptr;   // sharp bilinear: la tela al multiplo intero
     SDL_Texture* crt_ = nullptr;          // le righe di scansione e la maschera, sopra
     int scala_intermedia_ = 0, crt_w_ = 0, crt_h_ = 0;
+    int tela_w_ = 0, tela_h_ = 0;         // la tela presentata: le trame e i clic sono di questa grandezza
+    bool interi_ = true;                  // la presentazione in uso: multipli interi (vero) o la finestra intera
+    bool presentata_ = false;             // la presentazione e' quella di questa tela
     Uscita uscita_ = Uscita::nitida;
     bool con_crt_ = false;
     std::function<void(Uscita, bool)> salva_uscita_;

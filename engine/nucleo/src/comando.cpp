@@ -133,7 +133,10 @@ double PostoEnhanced::nodi_campana(int c) const {
 void PostoEnhanced::osserva(const Ordine& o) {
     switch (o.tipo) {
         case TipoOrdine::barra: barra_ = static_cast<int>(std::lround(o.a)); break;
-        case TipoOrdine::quota_con_angolo: quota_ = o.a; break;
+        case TipoOrdine::quota_con_angolo:
+            quota_ = o.a;
+            if (o.b > 0.0) angolo(o.b);   // negativo: la discesa per posarsi, che non e' una scelta
+            break;
         case TipoOrdine::emersione_emergenza: quota_ = 0.0; break;
         case TipoOrdine::giri: {
             double scarto = 1e9;
@@ -147,11 +150,34 @@ void PostoEnhanced::osserva(const Ordine& o) {
     }
 }
 
+Ordine PostoEnhanced::campana_diretta(int campana, double tempo) {
+    campana_ = std::clamp(campana, 0, CAMPANE - 1);
+    const double giri = campana_ < STOP ? -0.5 * (STOP - campana_) / STOP
+                                        : campana_ == STOP ? 0.0 : std::clamp(giri_per_nodi_(nodi_campana(campana_)), 0.0, 1.0);
+    return {tempo, TipoOrdine::giri, giri, 0.0, 0};
+}
+
+Ordine PostoEnhanced::giri_diretti(double nodi, double tempo) {
+    const Ordine o{tempo, TipoOrdine::giri, nodi < 0.0 ? std::max(-0.5, -giri_per_nodi_(-nodi)) : nodi > 0.0 ? std::clamp(giri_per_nodi_(nodi), 0.0, 1.0) : 0.0, 0.0, 0};
+    osserva(o);   // la campana piu' vicina
+    return o;
+}
+
+Ordine PostoEnhanced::barra_diretta(int gradi, double tempo) {
+    barra_ = std::clamp(gradi, -BARRA_MAX, BARRA_MAX);
+    return {tempo, TipoOrdine::barra, static_cast<double>(barra_), 0.0, 0};
+}
+
+Ordine PostoEnhanced::quota_diretta(double quota_m, double tempo) {
+    quota_ = std::max(0.0, quota_m);
+    return {tempo, TipoOrdine::quota_con_angolo, quota_, angolo_, 0};
+}
+
 std::optional<Ordine> PostoEnhanced::azione(Azione a, const StatoProprio& s) {
     auto ordine = [&](TipoOrdine t, double x = 0.0, double y = 0.0) { return Ordine{s.tempo, t, x, y, 0}; };
     auto quota = [&](double q) {
         quota_ = std::max(0.0, q);
-        return ordine(TipoOrdine::quota_con_angolo, quota_, ANGOLO_MAX);
+        return ordine(TipoOrdine::quota_con_angolo, quota_, angolo_);
     };
     switch (a) {
         case Azione::timone_sinistra:
@@ -164,10 +190,7 @@ std::optional<Ordine> PostoEnhanced::azione(Azione a, const StatoProprio& s) {
         case Azione::telegrafo_indietro: {
             const int nuova = std::clamp(campana_ + (a == Azione::telegrafo_avanti ? 1 : -1), 0, CAMPANE - 1);
             if (nuova == campana_) return std::nullopt;
-            campana_ = nuova;
-            const double giri = campana_ < STOP ? -0.5 * (STOP - campana_) / STOP
-                                                : campana_ == STOP ? 0.0 : std::clamp(giri_per_nodi_(nodi_campana(campana_)), 0.0, 1.0);
-            return ordine(TipoOrdine::giri, giri);
+            return campana_diretta(nuova, s.tempo);
         }
         case Azione::barra_su: return quota(quota_ - QUOTA_PASSO_M);
         case Azione::barra_giu: return quota(quota_ + QUOTA_PASSO_M);

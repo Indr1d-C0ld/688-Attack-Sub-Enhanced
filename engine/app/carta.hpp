@@ -41,6 +41,8 @@ struct VistaCarta {
     int x = 0, y = 0, w = LARGHEZZA_TELA, h = 360;   // area della tela
     Vec2 centro;                                     // metri, il proprio battello
     double metri_per_pixel = 1.0;                    // S unita' di gioco per pixel originale, su due pixel della tela
+    bool postazione = false;                         // come `area` di disegna_carta: la stazione a 960x540 (app/carta_larga),
+                                                     // con la posizione stimata e senza le letture sopra il foglio
     Vec2 a_tela(Vec2 p) const;
     Vec2 a_mondo(Vec2 q) const;
 };
@@ -78,7 +80,9 @@ void scrivi_contornato(Tela& t, const Font& f, int x, int y, const std::string& 
 void imposta_cartella_dati_carta(std::string cartella);
 
 // `bersaglio`: evidenziato; `cursore`: punto in scelta (SET), in metri
-// `area`: un'altra porzione della tela e un altro centro (la carta del briefing); senza, la vista della stazione
+// `area`: un'altra porzione della tela e un altro centro (la carta del briefing); senza, la vista della stazione. Con
+// `area->postazione` e' ancora la stazione, su un altro foglio: le letture (Ekelund, tempo-rilevamento, segni, CPA, meteo,
+// errore di posizione) le scrive la postazione sui suoi schermi
 void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocatore& c, const std::vector<SegnoContatto>& segni,
                    int bersaglio, std::optional<Vec2> cursore, const VistaCarta* area = nullptr);
 

@@ -70,7 +70,7 @@ void spruzzo_a_prua(Tela& t, double x, double y, double lunghezza_m, double aob_
 // Con l'oculare (P3) il fondo segue l'elevazione della riga: il cielo si fa blu salendo, il mare scuro scendendo
 double indice_fondo(const VistaPeriscopio& v, int y, int yo) {
     if (!v.oculare.attivo) return indice_fondo(y, yo);
-    const double el = radianti(v.oculare.elevazione_gradi) + std::atan((RIGA_OCCHIO - (y + 0.5)) / Periscopio::pixel_per_radiante(v));
+    const double el = radianti(v.oculare.elevazione_gradi) + std::atan((v.oculare.posto.cy - (y + 0.5)) / Periscopio::pixel_per_radiante(v));
     if (y < yo) {
         const double f = std::pow(std::clamp(gradi(el) / 35.0, 0.0, 1.0), 0.8);
         return colori::CIELO_ORIZZONTE + f * (colori::CIELO_ALTO - colori::CIELO_ORIZZONTE);
@@ -113,7 +113,7 @@ std::pair<std::uint8_t, std::uint8_t> colori_fanale(luci::Colore c) {
 void punto_fanale(Tela& t, int x, int y, luci::Colore c, double k, bool foschia, int limite);
 void riflesso_fanale(Tela& t, double x_luce, double distanza_m, double quota_luce_m, double quota_occhio_m, double k,
                      luci::Colore colore, double vento_m_s, double ppr, bool oculare, double elevazione_ottica, double tempo_s,
-                     std::uint32_t seme, int riga_min);
+                     std::uint32_t seme, int riga_min, const PostoOculare& posto);
 
 // I fari (C9 §2.15): come i fanali, ma fermi sulla costa e coi loro lampi. Oltre l'orizzonte si vedono finche' la
 // luce sta sopra il calo della curvatura; la portata e la foschia vengono da luce_fanale. La terra fra il faro e chi
@@ -128,10 +128,10 @@ void disegna_fari(Tela& t, const VistaPeriscopio& v, Vec2 occhio) {
         const double rl = std::max(distanza(occhio, f.pos), 1.0);
         const double rel = radianti(normalizza_180(rilevamento(occhio, f.pos) - v.rilevamento));
         if (std::cos(rel) < 0.05) continue;
-        const double xl = CENTRO_X + std::tan(rel) * ppr;
-        if (xl < 0.0 || xl >= LARGHEZZA_TELA) continue;
+        const double xl = v.oculare.posto.cx + std::tan(rel) * ppr;
+        if (xl < v.oculare.posto.tela.x || xl >= v.oculare.posto.destra()) continue;
         double yl = Periscopio::riga_elevazione(v, std::atan2(f.quota_m - h, rl) - rl / (2.0 * re));
-        int lim = ALTEZZA_VISTA;
+        int lim = v.oculare.posto.fondo();
         if (rl > d_orizzonte) {
             const double oltre = rl - d_orizzonte;
             if (f.quota_m <= oltre * oltre / (2.0 * re)) continue;
@@ -141,7 +141,7 @@ void disegna_fari(Tela& t, const VistaPeriscopio& v, Vec2 occhio) {
         const double k = luce_fanale(f.portata_m, rl, v.visibilita_m, v.luce, v.oculare.attivo ? v.oculare.guadagno_luci : 1.0);
         const double riga_mare = Periscopio::riga_elevazione(v, -std::atan2(h, std::min(rl, d_orizzonte)) - std::min(rl, d_orizzonte) / (2.0 * re));
         riflesso_fanale(t, xl, rl, f.quota_m, h, k, f.colore, vento, ppr, v.oculare.attivo, elevazione_ottica, v.tempo_s,
-                        static_cast<std::uint32_t>(f.seme), static_cast<int>(std::ceil(std::max(riga_mare, yo))) + 1);
+                        static_cast<std::uint32_t>(f.seme), static_cast<int>(std::ceil(std::max(riga_mare, yo))) + 1, v.oculare.posto);
         punto_fanale(t, static_cast<int>(std::lround(xl)), std::min(static_cast<int>(std::lround(yl)), lim - 1), f.colore, k,
                      v.visibilita_m < 4000.0, lim);
     }
@@ -188,7 +188,7 @@ double scintilla(std::uint32_t a, std::uint32_t b, std::uint32_t c) {
 // creste sulle faccette alla radente, e senza la schiuma
 void riflesso_fanale(Tela& t, double x_luce, double distanza_m, double quota_luce_m, double quota_occhio_m, double k,
                      luci::Colore colore, double vento_m_s, double ppr, bool oculare, double elevazione_ottica, double tempo_s,
-                     std::uint32_t seme, int riga_min) {
+                     std::uint32_t seme, int riga_min, const PostoOculare& posto) {
     if (k < 1.0 || distanza_m < 1.0) return;
     const double h = quota_occhio_m, re = RAGGIO_TERRA_RIFRAZIONE;
     const double sigma2 = 0.003 + 0.00512 * std::max(vento_m_s, 0.0);
@@ -198,7 +198,7 @@ void riflesso_fanale(Tela& t, double x_luce, double distanza_m, double quota_luc
     struct Pendenza { bool ok; double s, medio; };
     const auto pendenza = [&](double y) -> Pendenza {
         // la depressione sotto l'orizzontale, come la inverte riga_elevazione (oculare) o riga_mare (vista del classico)
-        const double a = oculare ? std::atan((y - RIGA_OCCHIO) / ppr) - elevazione_ottica : (y - RIGA_OCCHIO) / ppr;
+        const double a = oculare ? std::atan((y - posto.cy) / ppr) - elevazione_ottica : (y - posto.cy) / ppr;
         const double disc = a * a - 2.0 * h / re;
         if (a <= 0.0 || disc < 0.0) return {false, 0.0, 0.0};
         const double d = (a - std::sqrt(disc)) * re;   // il punto di mare piu' vicino con quella depressione
@@ -207,8 +207,8 @@ void riflesso_fanale(Tela& t, double x_luce, double distanza_m, double quota_luc
         const double a_luce = (quota_luce_m - resto * resto / (2.0 * re)) / resto;
         return {true, std::tan(0.5 * (a - a_luce)), 0.5 * (a + a_luce)};
     };
-    const int y0 = std::max(riga_min, 0);
-    for (int y = y0; y < ALTEZZA_VISTA; ++y) {
+    const int y0 = std::max(riga_min, posto.tela.y);
+    for (int y = y0; y < posto.fondo(); ++y) {
         const Pendenza p = pendenza(y), q = pendenza(y + 1.0);
         if (!p.ok || !q.ok) continue;
         const double densita = std::exp(-p.s * p.s / sigma2) / std::sqrt(PI * sigma2);
@@ -236,12 +236,12 @@ double Periscopio::pixel_per_radiante(const VistaPeriscopio& v) {
 
 double Periscopio::riga_orizzonte(const VistaPeriscopio& v) {
     if (v.oculare.attivo) return riga_elevazione(v, -depressione_orizzonte(v.quota_occhio_m));
-    return RIGA_OCCHIO + depressione_orizzonte(v.quota_occhio_m) * pixel_per_radiante(v.alto_ingrandimento);
+    return v.oculare.posto.cy + depressione_orizzonte(v.quota_occhio_m) * pixel_per_radiante(v.alto_ingrandimento);
 }
 
 double Periscopio::riga_elevazione(const VistaPeriscopio& v, double elevazione) {
     const double e = v.oculare.attivo ? radianti(v.oculare.elevazione_gradi) : 0.0;
-    return RIGA_OCCHIO - std::tan(elevazione - e) * pixel_per_radiante(v);
+    return v.oculare.posto.cy - std::tan(elevazione - e) * pixel_per_radiante(v);
 }
 
 void applica_meteo(VistaPeriscopio& v, const StatoMeteo& s, const std::vector<Lampo>& lampi, Vec2 occhio) {
@@ -276,18 +276,18 @@ void applica_meteo(VistaPeriscopio& v, const StatoMeteo& s, const std::vector<La
 
 GeometriaVista Periscopio::geometria(const VistaPeriscopio& v) {
     GeometriaVista q;
-    q.cx = CENTRO_X;
-    q.cy = RIGA_OCCHIO;
+    q.cx = v.oculare.posto.cx;
+    q.cy = v.oculare.posto.cy;
     q.ppr = pixel_per_radiante(v);
     q.elevazione_rad = v.oculare.attivo ? radianti(v.oculare.elevazione_gradi) : 0.0;
     q.rilevamento_gradi = v.rilevamento;
-    q.area = v.oculare.attivo ? oculare::area(v.oculare) : Rettangolo{0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA};
+    q.area = v.oculare.attivo ? oculare::area(v.oculare) : v.oculare.posto.tela;
     q.quota_occhio_m = v.quota_occhio_m;
     return q;
 }
 
 void Periscopio::disegna(Tela& t, const Mondo& mondo, const Nave& proprio, const VistaPeriscopio& v, const Effetti* effetti) const {
-    t.imposta_ritaglio({0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA});
+    t.imposta_ritaglio(v.oculare.posto.tela);
     if (!v.oculare.attivo) {
         disegna_fondo(t, v);
         if (v.meteo.attivo) {   // meteo (M3) anche nella vista rettangolare
@@ -376,16 +376,19 @@ void Periscopio::disegna(Tela& t, const Mondo& mondo, const Nave& proprio, const
     oculare::guasto(t, w.oculare, w.luce, w.tempo_s);   // la testa colpita dall'artiglieria (G4): nulla se intatta
     oculare::disegna_reticolo(t, w.oculare);
     oculare::maschera(t, w.oculare);
-    t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, 30, colori::NERO);
-    disegna_scala(t, v);
+    if (v.oculare.posto.scala) {
+        t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, 30, colori::NERO);
+        disegna_scala(t, v);
+    }
     t.togli_ritaglio();
 }
 
 void Periscopio::disegna_fondo(Tela& t, const VistaPeriscopio& v) const {
     const int yo = static_cast<int>(std::lround(riga_orizzonte(v)));
-    for (int y = 0; y < ALTEZZA_VISTA; ++y) {
+    const Rettangolo& r = v.oculare.posto.tela;
+    for (int y = r.y; y < r.y + r.h; ++y) {
         const double indice = indice_fondo(v, y, yo);
-        for (int x = 0; x < LARGHEZZA_TELA; ++x) t.pixel(x, y, sfumatura(indice, x, y));
+        for (int x = r.x; x < r.x + r.w; ++x) t.pixel(x, y, sfumatura(indice, x, y));
     }
 }
 
@@ -408,7 +411,7 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
     // riga del pelo dell'acqua a distanza r (quota dell'occhio e curvatura terrestre)
     auto riga_mare = [&](double r) {
         const double d = h / r + r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
-        return v.oculare.attivo ? riga_elevazione(v, -d) : RIGA_OCCHIO + d * ppr;
+        return v.oculare.attivo ? riga_elevazione(v, -d) : v.oculare.posto.cy + d * ppr;
     };
     const double yo = riga_orizzonte(v);
     const double d_orizzonte = distanza_orizzonte(h);
@@ -440,10 +443,10 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
         if (p) {   // particella: proiezione come le navi, con la sua quota sul mare
             const double rel = radianti(normalizza_180(rilevamento(proprio.pos, {p->x, p->y}) - v.rilevamento));
             if (std::cos(rel) < 0.05) continue;
-            const double x = CENTRO_X + std::tan(rel) * ppr;
+            const double x = v.oculare.posto.cx + std::tan(rel) * ppr;
             const double elevazione = std::atan2(p->z - h, r) - r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
             const double y = riga_elevazione(v, elevazione);
-            int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : ALTEZZA_VISTA;
+            int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : v.oculare.posto.fondo();
             if (!p->piatta) {   // niente sotto il pelo dell'acqua: fumo e spruzzi finiscono sul mare
                 const double mare = riga_mare(r);
                 limite = std::min(limite, static_cast<int>(std::ceil(mare)) + 1);
@@ -471,9 +474,9 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
         if (n->quota < 0.0) {   // in volo (A4): all'altezza vera, lo sprite visto dal basso con l'elevazione piu' vicina
             const double el = std::atan2(-n->quota - h, r);
             const Sprite& s = is->second.per_angolo(aob.gradi, aob.dritta, std::max(0.0, el * 180.0 / PI));
-            const double x = CENTRO_X + std::tan(rel) * ppr;
+            const double x = v.oculare.posto.cx + std::tan(rel) * ppr;
             const double y = riga_elevazione(v, el - r / (2.0 * RAGGIO_TERRA_RIFRAZIONE));
-            const int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : ALTEZZA_VISTA;
+            const int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : v.oculare.posto.fondo();
             const double foschia = 1.0 - std::exp(-3.912 * r / std::max(v.visibilita_m, 1.0));
             if (v.meteo.attivo && n->velocita < 3.0) {
                 // in hover col vento (M3): muso al vento e un po' basso, oscillazioni con le raffiche (STIMA)
@@ -523,11 +526,11 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
             }
         }
         const Sprite& s = *sp;
-        const double x = CENTRO_X + std::tan(rel) * ppr;
+        const double x = v.oculare.posto.cx + std::tan(rel) * ppr;
         // galleggiamento: sotto l'orizzontale per la quota dell'occhio e per la curvatura terrestre
         double y = riga_mare(r);
         // oltre l'orizzonte geometrico la parte bassa della nave e' nascosta dal mare
-        const int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : ALTEZZA_VISTA;
+        const int limite = r > d_orizzonte ? static_cast<int>(std::lround(yo)) : v.oculare.posto.fondo();
         const double foschia = 1.0 - std::exp(-3.912 * r / std::max(v.visibilita_m, 1.0));
         if (v.meteo.attivo && v.altezza_onde_m > 0.0) {
             // moto col mare (M3): sussulto, rollio e beccheggio col periodo d'incontro, spruzzo quando la prua si pianta
@@ -574,12 +577,12 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
                         // delle onde, col periodo del mare (STIMA)
                         if (v.altezza_onde_m > 0.0) {
                             const double cresta = 0.5 * v.altezza_onde_m *
-                                                  (1.0 + std::sin(v.tempo_s * 2.0 * PI / tp + 0.37 * (CENTRO_X + std::tan(rel_l) * ppr) + n->id));
+                                                  (1.0 + std::sin(v.tempo_s * 2.0 * PI / tp + 0.37 * (v.oculare.posto.cx + std::tan(rel_l) * ppr) + n->id));
                             if (std::atan2(z - h, rl) < std::atan2(cresta - h, 40.0)) continue;
                         }
-                        const double xl = CENTRO_X + std::tan(rel_l) * ppr;
+                        const double xl = v.oculare.posto.cx + std::tan(rel_l) * ppr;
                         double yl = riga_elevazione(v, std::atan2(z - h, rl) - rl / (2.0 * RAGGIO_TERRA_RIFRAZIONE));
-                        int lim = ALTEZZA_VISTA;
+                        int lim = v.oculare.posto.fondo();
                         if (rl > d_orizzonte) {
                             // oltre l'orizzonte: nascosto solo se il fanale sta sotto l'orizzonte geometrico (piu' basso
                             // del calo della curvatura dopo l'orizzonte di chi guarda); se si vede, almeno sulla riga
@@ -595,7 +598,7 @@ void Periscopio::disegna_navi(Tela& t, const Mondo& mondo, const Nave& proprio, 
                         // il riflesso sul mare, sotto il pelo dell'acqua della luce (e sotto l'orizzonte se e' oltre)
                         riflesso_fanale(t, xl, rl, z, h, k, f->colore, vento, ppr, v.oculare.attivo, elevazione_ottica, v.tempo_s,
                                         static_cast<std::uint32_t>(n->id * 131 + (f - icf->second.fanali.data())),
-                                        static_cast<int>(std::ceil(std::max(riga_mare(rl), yo))) + 1);
+                                        static_cast<int>(std::ceil(std::max(riga_mare(rl), yo))) + 1, v.oculare.posto);
                         punto_fanale(t, static_cast<int>(std::lround(xl)), std::min(static_cast<int>(std::lround(yl)), lim - 1), f->colore,
                                      k, nella_foschia, lim);
                     }

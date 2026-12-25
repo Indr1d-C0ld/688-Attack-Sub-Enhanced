@@ -42,6 +42,14 @@
 #include "piattaforma/finestra.hpp"
 #include "scena_prova.hpp"
 #include "sonar_enhanced.hpp"
+#include "carta.hpp"
+#include "carta_larga.hpp"
+#include "manovra_larga.hpp"
+#include "radio_larga.hpp"
+#include "stato_largo.hpp"
+#include "periscopio_largo.hpp"
+#include "rilievo_vista.hpp"
+#include "sonar_largo.hpp"
 #include "pagina_intercettazione.hpp"
 #include "ripetitori.hpp"
 #include "vista_fondale.hpp"
@@ -63,6 +71,16 @@ class DanniMissione;
 // il cirillico traslitterato e senza virgolette, come OKEAN e SARGAN («Сигнал»: SIGNAL)
 std::string nome_periscopio_pulsante(const std::string& nome);
 
+// I nomi dei punti nave (data/motore/navigazione.toml) e perche' uno non si puo' fare adesso, nella lingua della partita
+std::string nome_punto_nave(const std::string& id);
+const char* motivo_punto_nave(MotivoPuntoNave m);
+
+// La quota a schermo (la chiglia vera, raccordata sopra i 60 m) di un'unita' alla sua quota della missione, e il contrario
+double quota_a_schermo(const Missione& m, UnitaClassica u);
+double quota_da_schermo(const Missione& m, UnitaClassica u, double mostrata_m);
+// il nome di un radar per le tabelle dell'ESM, senza la banda (interfaccia_periscopio_largo.cpp)
+std::string radar_breve(const Intercettazione& x);
+
 class InterfacciaMissione {
 public:
     InterfacciaMissione(Missione& m, StazioniMissione& st, PostoDiComando& posto, RegistroOrdini& ordini,
@@ -73,6 +91,7 @@ public:
     void imposta_consolle(const std::string& dati);
     // Le aree cliccabili della vista dell'ultimo fotogramma (Centrale delle consolle: i posti aprono le stazioni)
     const std::vector<AreaAttiva>& aree_vista() const { return aree_vista_; }
+    double altezza_albero() const { return quadrante(st_.armi().bersaglio()).altezza_m; }   // quella sul quadrante dello stadimetro
     DatiApp dati_app() const;   // per la traccia del replay: sonar, stazione, silenzio, bersaglio, soluzione proposta   // del battello del giocatore (scafi/<classe>.toml)
     bool silenzio() const;      // il silenzio a bordo (stazione armi), per i transitori dello scafo della missione
     // Altezza dell'albero sul galleggiamento per classe (dai modelli 3D), per lo stadimetro
@@ -143,6 +162,19 @@ public:
     // La stazione copre tutta la vista: il periscopio sotto non si vede, e costa la maggior parte del fotogramma. Solo disegno: niente
     // della partita lo legge
     bool copre_la_vista() const;
+    // Le stazioni a 960x540, 16:9 (roadmap 40), che prendono tutto lo schermo, pannello compreso: per ora il Sonar del 688
+    // nell'Enhanced. main le disegna su una tela di SonarLargo::LARGO x ALTO con la loro palette, al posto della vista e del
+    // pannello, coi dati di `p` (l'ora, la compressione, la manovra, i messaggi); i clic arrivano nelle misure di quella
+    // tela. Senza i file di <dati>/consolle resta la stazione a 640x480
+    void imposta_larga(const std::string& dati);
+    bool stazione_larga() const;   // il Sonar, e dal 24/12/2026 la Carta (app/interfaccia_carta_larga.cpp), il Periscopio e la Manovra
+    // `vista`: la palette con cui si vede il mare gia' disegnato sulla tela (solo il Periscopio, che ci posa sopra la testa)
+    void disegna_larga(Tela& t, const StatoPannello& p, const Palette* vista = nullptr) const;
+    void palette_larga(Palette& p, double luce) const;   // la luce di fuori: di notte la lampada rossa
+    // La stazione larga in cui si guarda fuori (app/interfaccia_periscopio_largo.cpp): main vi disegna prima il mare, nel
+    // posto della tela che prepara_vista_larga mette nella vista, con la terraferma liscia
+    bool vista_larga() const { return stazione_ == 5 && stazione_larga(); }
+    void prepara_vista_larga(VistaPeriscopio& v) const;
     void messaggio_barra(std::string m) { messaggio_barra_ = std::move(m); }   // dal pannello: per le pagine che lo coprono
     // Stazione Radio del classico: l'archivio dei messaggi di bordo gia' composti (da main, che ha i testi)
     void storico(std::vector<RigaStorico> s) { storico_ = std::move(s); }
@@ -172,7 +204,7 @@ private:
     void chiudi_bersaglio(bool annulla);
     std::vector<SegnoContatto> segni() const;
     std::string nome_classe(const std::string& classe) const;
-    void disegna_tma(Tela& t, const Font& f) const;
+    void disegna_tma(Tela& t, const Font& f, bool letture = true) const;   // senza `letture` solo le linee e la croce
     PostoEnhanced* posto_enhanced();   // creato alla prima occasione con la dinamica del giocatore
     void disegna_danni(Tela& t, const Font& f) const;   // quadro danni dell'Enhanced al posto della vista (F3)
     double scossa_attuale() const;                       // fattore d'urto che si spegne in 1,5 s
@@ -248,10 +280,130 @@ private:
     Quadrante quadrante_tavola(const libretto::Voce& v) const;
     bool libretto_possibile() const { return enhanced_ && !libretto_.empty() && m_.con_periscopi() && m_.posto_periscopi(); }
     void comandi_libretto(const Comandi& c, double t);
-    void disegna_libretto(Tela& t, const Font& f) const;
+    void disegna_libretto(Tela& t, const Font& f, Rettangolo r = {422, 8, 210, 340}) const;
     int campo_siluro_ = 0;                         // Armi dell'Enhanced: campo delle impostazioni scelto con Tab
     std::optional<PostoEnhanced> posto_enh_;
     SonarEnhanced sonar_enh_;                      // stazione Sonar completa (S3)
+    std::unique_ptr<SonarLargo> sonar_largo_;      // la stessa a 960x540 (imposta_larga)
+    void disegna_sonar_largo(Tela& t, const StatoPannello& p) const;
+    void comandi_sonar_largo(const Comandi& c);    // i clic, la rotella, la sfera del cursore
+    // la stazione Navigazione a 960x540 (app/interfaccia_carta_larga.cpp): il tavolo, le pagine del suo schermo, il mouse
+    friend struct PagineCarta;
+    enum class StrumentoCarta : std::uint8_t { nessuno, punto_nave, scelta, segni, righello, ekelund, mate, tempo, fondale };
+    std::unique_ptr<CartaLarga> carta_larga_;
+    Vec2 scarto_carta_;                            // quanto il foglio e' stato trascinato lontano dal battello (m)
+    struct Presa { bool presa = false; int x = 0, y = 0; } foglio_preso_;
+    std::pair<int, int> mouse_carta_{-1, -1};
+    int pagina_carta_ = 0;                         // 0 contatti, 1 rotta, 2 nave, 3 meteo
+    mutable StrumentoCarta strumento_in_vista_ = StrumentoCarta::nessuno;   // la quinta linguetta: l'ultimo strumento aperto
+    mutable bool mostra_strumento_ = false;
+    mutable std::vector<StrumentoCarta> strumenti_visti_;
+    std::vector<StrumentoCarta> strumenti_aperti() const;
+    VistaCarta vista_del_foglio() const;           // la carta sulla tela, dovunque stia: 640x360, o il foglio del tavolo
+    VistaCarta vista_dei_contatti() const;         // la stessa per quello che viene dai sensori (navigazione realistica)
+    void comandi_carta_larga(const Comandi& c);
+    void disegna_carta_larga(Tela& t, const StatoPannello& p) const;
+    void foglio_fondale(Tela& t) const;
+    void sopra_la_carta(Tela& t, const Font& f, const VistaCarta& v) const;   // le misure del fondale, la volta, gli echi falsi
+    std::optional<SegnoSuCarta> contatto_vicino(std::pair<int, int> dove) const;
+    static void cerchia_contatto(Tela& t, Vec2 q, std::uint8_t colore);
+    std::string tasto_vero(const char* comando) const;
+    std::string titolo_contatto(const BarraBersaglio& b) const;   // come lo dice la barra del bersaglio
+    std::string nome_breve(const BarraBersaglio& b) const;        // per le tabelle: la classe, SUPERFICIE, IMMERSIONE, SCONOSCIUTO
+    // la stazione Periscopio a 960x540 (app/interfaccia_periscopio_largo.cpp): la testa col mare dentro, i fogli, il mouse
+    friend struct PaginePeriscopio;
+    std::unique_ptr<PeriscopioLargo> periscopio_largo_;
+    mutable std::unique_ptr<RilievoVista> rilievo_vista_;   // la terraferma del fondale di adesso, da guardare
+    int pagina_periscopio_ = 0;                    // 0 gli alberi, 1 i contatti, 2 l'ESM, 3 le guardate
+    std::pair<int, int> mouse_periscopio_{-1, -1};
+    std::optional<double> brandeggio_;             // il rilevamento verso cui il periscopio sta girando da solo
+    int maniglia_ = 0;                             // la maniglia dell'elevazione tenuta, come c.su_giu
+    struct PresaPeriscopio {                       // che cosa tiene il tasto sinistro
+        enum class Cosa : std::uint8_t { niente, vista, maniglia, volantino } cosa = Cosa::niente;
+        int x = 0, y = 0, verso = 0;
+    } presa_periscopio_;
+    void disegna_periscopio_largo(Tela& t, const StatoPannello& p, const Palette* vista) const;
+    void comandi_periscopio_largo(const Comandi& c, VistaPeriscopio& vista, double dt);
+    double scala_vista_larga() const;
+    static double posto_vista_y(bool tv);
+    double s_campo() const;
+    int contatto_sul_nastro(int x) const;
+    void zone_nastro();
+    std::vector<std::pair<int, Vec2>> sul_cerchio() const;   // l'id e il posto di ogni contatto sul cerchio dei polari
+    // la stazione Manovra a 960x540 (app/interfaccia_manovra_larga.cpp): il quadro delle casse, il governo, il telegrafo
+    friend struct PagineManovra;
+    std::unique_ptr<ManovraLarga> manovra_larga_;
+    int pagina_manovra_ = 0;                       // 0 il profilo, 1 gli ordini, 2 le casse, 3 la cavitazione, 4 il diario
+    std::pair<int, int> mouse_manovra_{-1, -1};
+    struct PresaManovra {                          // che cosa tiene il tasto sinistro
+        enum class Cosa : std::uint8_t { niente, timone, piani, leva } cosa = Cosa::niente;
+        int x = 0, y = 0, x0 = 0, y0 = 0;
+        double valore = 0.0, ordinato = 0.0;       // gradi di barra o di piani: dove sta la cloche, l'ultimo ordine dato
+        bool mossa = false;
+    } presa_manovra_;
+    struct Cloche { double volante = 0.0, vela = 0.0, poppa = 0.0; };   // dove stanno le cloche e i piani, con la loro inerzia
+    std::optional<Cloche> cloche_;
+    Cloche cloche_volute() const;                  // dove tendono: la barra ordinata, la stima dei piani
+    // le manopole e la rotella: il valore si vede subito, l'ordine parte quando la mano si ferma
+    struct AttesaManovra { std::optional<double> rotta, quota_m, nodi; double fra_s = 0.0; } attesa_manovra_;
+    std::deque<Ordine> ordini_manovra_;            // il diario: gli ultimi ordini di governo consegnati
+    void annota_manovra(const Ordine& o);
+    void comandi_manovra_larga(const Comandi& c, double dt);
+    void lascia_manovra_larga();                   // cambiando stazione: gli ordini in attesa partono, la cloche si lascia
+    void manda_attesa_manovra();
+    void disegna_manovra_larga(Tela& t, const StatoPannello& p) const;
+    // la stazione Radio a 960x540 (app/interfaccia_radio_larga.cpp): la telescrivente, l'ESM, le antenne, il trasmettitore
+    friend struct PagineRadio;
+    std::unique_ptr<RadioLarga> radio_larga_;
+    int pagina_radio_ = 0;                         // 0 il traffico, 1 in onda, 2 le antenne, 3 l'intelligence, 4 gli invii
+    std::pair<int, int> mouse_radio_{-1, -1};
+    struct RadioViva {
+        double riga = 0.0;                         // la prima riga della carta che si vede (scorre verso quella voluta)
+        bool a_mano = false, posta = false;        // la rotella ha mosso la carta; la carta ha gia' un posto
+        int scelto = -1;                           // il messaggio di prima: cambiando, la carta lo va a cercare
+        std::size_t ricevuti = 0;
+        int banda = -1, foglio = 0;                // il filtro dell'ESM, le righe saltate del foglio
+        std::optional<std::pair<int, std::string>> emettitore;   // quello scelto: l'unita' e il radar
+        int tempi = 1;                             // la scala della traccia
+        int guardia = 0;                           // la guardia del pulsante: 0 chiusa, 1 aperta, 2 premuto
+        double guardia_s = 0.0;                    // e quanto resta cosi'
+        std::array<double, 3> giri{};
+    } radio_viva_;
+    mutable std::vector<RigaCarta> carta_radio_;   // il rotolo della telescrivente, rifatto quando cambia
+    mutable std::size_t carta_ferma_ = 0;          // le righe dei messaggi finiti; dopo, quello in arrivo
+    mutable std::string carta_radio_chiave_;
+    const std::vector<RigaCarta>& rotolo_radio() const;
+    double posto_sulla_carta(int messaggio) const; // la riga alta che lo fa vedere tutto (-1: l'ultima cosa stampata)
+    std::vector<const Intercettazione*> intercetti_radio() const;   // quelli del filtro, i pericolosi per primi
+    int intercetto_scelto(const std::vector<const Intercettazione*>& v) const;
+    void comandi_radio_larga(const Comandi& c, double dt);
+    void disegna_radio_larga(Tela& t, const StatoPannello& p) const;
+    // la stazione Stato a 960x540 (app/interfaccia_stato_largo.cpp): lo spaccato, i sistemi, i compartimenti, i rapporti
+    friend struct PagineStato;
+    std::unique_ptr<StatoLargo> stato_largo_;
+    std::pair<int, int> mouse_stato_{-1, -1};
+    struct StatoVivo {
+        int pagina = 0, foglio = 0;                // 0 i rapporti, 1 le squadre, 2 lo scafo, 3 gli impianti, 4 lo storico; le righe saltate
+        double conferma_s = 0.0;                   // l'emersione col mouse aspetta il secondo colpo
+    } stato_vivo_;
+    struct CampioneDanni {
+        double tempo = 0.0, acqua_t = 0.0, fuoco = 0.0, aria = 1.0;
+        std::array<double, posti_stato::COMPARTIMENTI> acqua_m3{};
+    };
+    std::deque<CampioneDanni> storia_danni_;       // uno ogni 5 s, l'ultima mezz'ora
+    void annota_danni();
+    double acqua_al_minuto(std::size_t compartimento) const;
+    void pagina_stato_larga();
+    StatoSpaccato stato_spaccato() const;          // i danni di adesso e il carico vero delle rastrelliere
+    void comandi_stato_largo(const Comandi& c, double dt);
+    void disegna_stato_largo(Tela& t, const StatoPannello& p) const;
+    double campana_dei_giri(double giri) const;    // 3,5: a mezza strada fra lo STOP e avanti 1/3
+    quadro::ProfiloQuota profilo_della_quota(double adesso_m) const;
+    void sposta_telemetro(int passi, bool veloce); // lo stadimetro aperto: l'immagine fantasma, o il cursore del reticolo
+    void imposta_altezza(int bersaglio, double metri);   // l'altezza d'albero a mano, da quella di adesso
+    bool orologio_missione_ = false;               // il display dell'ora: l'ora Z, o il tempo di missione
+    double ultimo_impulso_ = -1.0;                 // l'ultimo ping del sonar attivo del battello
+    struct Sfera { bool presa = false, mossa = false; int x = 0, y = 0; double righe = 0.0; } sfera_;
     // la pagina di tiro dei missili della stazione Armi (docs/21 §3-4; app/stazione_missili di trailer-1): si apre da
     // sola quando il tubo scelto ha un missile del catalogo, Tab torna ai siluri
     StazioneMissili missili_;
@@ -268,7 +420,7 @@ private:
     // il quadro del fondale (docs/24; app/vista_fondale): Ctrl+H apre la pagina alla Navigazione da ogni stazione
     // (ecoscandaglio, sezione di prua, prospettiva dei ritorni; 1 ping, 2 periodo, 3 potenza, 4 misure sulla carta)
     bool pagina_fondale_ = false, misure_fondale_ = false;
-    void disegna_pagina_fondale(Tela& t, const Font& f) const;
+    void disegna_pagina_fondale(Tela& t, const Font& f, Rettangolo r = {0, 0, LARGHEZZA_TELA, 360}) const;
     int prec_su_giu_int_ = 0, prec_ruota_int_ = 0;
     int prec_su_giu_demon_ = 0, prec_ruota_demon_ = 0;   // i cursori armonici del DEMON, un passo per pressione
     Allarme ultimo_allarme_ = Allarme::nessuno;

@@ -336,7 +336,7 @@ In the Enhanced, gunfire is switched on by the simulation rule (`DanniMissione::
 
 ## 5. How it shows in the game
 
-- **Volume 1**, ch. 8 §8.3 (gunfire and the response: the emergency deep, Ctrl+D); ch. 4 for the periscope; ch. 7 for
+- **Volume 1**, ch. 8 §8.3 (gunfire and the response: the emergency dive, Ctrl+D); ch. 4 for the periscope; ch. 7 for
   damage.
 - **The difficulty** is option K in mission selection, “ENEMIES: …”: easy (the dossier's novice), normal,
   realistic, perceived threat.
@@ -372,7 +372,7 @@ In the Enhanced, gunfire is switched on by the simulation rule (`DanniMissione::
 | Test | Scene | Result | Expected (dossier 22 §9.10) |
 |---|---|---|---|
 | G7.1 | Alfa raising the periscope for 30 s at 3 km from a Perry at battle stations | head hit 0.41 over 100 seeds (was 0.63); median first round 22.6 s after the head is up | about 0.5 |
-| G7.2 | 688 on the surface at 8 km from a Kara that started in Condition III (the alert takes her to battle stations: median first round at 25.5 s), emergency deep 10 s after the first round | always under, on average 18 s after the first round; direct hits in 0.49 of the runs (0.8 on average); hull hit 0.42; serious damage 0.02 | almost always under before serious damage |
+| G7.2 | 688 on the surface at 8 km from a Kara that started in Condition III (the alert takes her to battle stations: median first round at 25.5 s), emergency dive 10 s after the first round | always under, on average 18 s after the first round; direct hits in 0.49 of the runs (0.8 on average); hull hit 0.42; serious damage 0.02 | almost always under before serious damage |
 | G7.3 | Kara against Perry at 7 km with `fra_navi`, 688 listening at 100 m | rounds heard in 75-76% of the samples at 10, 20 and 40 km (91% without the forces); maximum SE 62.8, 49.3 and 36.3 dB | the battle can be heard on sonar |
 
 The results are those of the evening of 27/10/2026, with the new bottom loss and the outcome of the shells checked on

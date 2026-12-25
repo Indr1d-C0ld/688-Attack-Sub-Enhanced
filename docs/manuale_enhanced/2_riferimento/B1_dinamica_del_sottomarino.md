@@ -283,21 +283,25 @@ dinamica, il giocatore e l'IA. Il rilievo delle 110 partite del classico resta i
 
 ## 5. Come si vede in gioco
 
-- **Manovra (F4)** (volume 1, §2.4): campane, barra in gradi, giri, assetto, quota in metri, la soglia di cavitazione
-  e la scritta «CAVITA!» quando la si supera.
-  - **Il tamburo della quota** nell'Enhanced segna la chiglia vera (`Missione::chiglia_vera`). Sotto la quota
+- **Manovra (F4)** (volume 1, §2.4): sul 688 la consolle a 960×540, coi quadranti di velocità, rotta e quota, gli indicatori dei
+  piani e del timone, il telegrafo e la spia CAVITA; il settore rosso della velocità comincia alla soglia di cavitazione di questa
+  quota. Sull'Alfa, e senza le consolle, il pannello a 640×480: campane, barra, giri, assetto, quota e la scritta «CAVITA!».
+  - **Gli ordini diretti** del mouse (`PostoEnhanced::campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`): una
+    campana qualunque, i giri per una velocità, i gradi di barra, una quota a passi di 5 m con l'angolo massimo scelto
+    (`angolo`, da 5° a 30°, 15° all'inizio). Sono gli stessi ordini dei tasti, con valori liberi, e finiscono nel replay.
+  - **La quota** nell'Enhanced segna la chiglia vera (`Missione::chiglia_vera`). Sotto la quota
     periscopica della classe (688: 18,3 m) è la quota del motore. Fra la superficie e la quota periscopica della
     missione (6,096 m) si interpola dal pescaggio alla quota periscopica della classe. Così a 6,096 m segna 60 piedi,
     e a 5,5 m (Ctrl+P) circa 57.
   - **Sullo schermo** la quota scende senza scalini da 60 m alla quota periscopica della missione
     (`quota_a_schermo`, `app/interfaccia.cpp`): prima restava ferma a 18 m per 12 m di risalita. Le collisioni tengono
     `chiglia_vera`.
-  - **La spia PERI** (solo 688): verde fra 1 m e 6,6 m sulla scala della missione, la stessa soglia del rifiuto del
+  - **La spia PERISC.** (solo 688; PERI sul pannello a 640×480): verde fra 1 m e 6,6 m sulla scala della missione, la stessa soglia del rifiuto del
     periscopio.
   - **Sotto i 3 nodi** Ctrl+P dà il messaggio 469 («Timoniere: sotto i 3 nodi i piani non portano su, serve velocità»).
     Il periscopio o l'antenna fuori quota danno il 500 («... Ctrl+P e almeno 3 nodi»); nel classico resta il 212.
-  - **La spia ARRAY** (688 con la schiera): spenta se la schiera è a posto o dentro, ambra se tocca il fondo o è
-    danneggiata, rossa se è persa (capitolo C6 §2.9).
+  - **L'avviso SCHIERA** (688 con la schiera): acceso se la schiera tocca il fondo, è danneggiata o è persa (capitolo C6 §2.9). Sul
+    pannello a 640×480 è la spia ARRAY, ambra o rossa.
   - Il classico e l'Alfa non cambiano (`DatiGoverno::quota_periscopica` e `schiera` a −1 in `grafica/sale`).
 - **Tasti** (volume 1, §2.9 e appendice A): tastierino 4 e 6 la barra, 5 al centro; `+` e `-` il telegrafo; tastierino
   8 e 2 la quota di 15 m in 15 m, 0 per tenerla; Ctrl+P quota periscopica (5,5 m sul quadro, la chiglia a circa

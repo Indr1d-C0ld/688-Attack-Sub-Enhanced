@@ -109,7 +109,9 @@ bool DanniSottomarini::consegna(const Missione& m, const Ordine& o) {
     }
     if (o.tipo != TipoOrdine::sfoga && o.tipo != TipoOrdine::compensa && o.tipo != TipoOrdine::tan) return false;
     const auto* g = m.giocatore();
-    if (!g || g->classe != "alfa" || !ha_fisica(*g)) return false;
+    // gli sfoghi e le casse d'assetto li ha ogni battello: senza, chi soffia tutto in emergenza (Ctrl+E) resta in superficie
+    // per sempre. Il Tan e' una macchina dell'Alfa
+    if (!g || !ha_fisica(*g) || (o.tipo == TipoOrdine::tan && g->classe != "alfa")) return false;
     auto& s = prendi(*g, m.tempo());
     auto& b = *s.danni;
     if (s.distrutto) return false;

@@ -47,6 +47,33 @@ TEST_CASE("enhanced: posto di comando con barra in gradi, campane e quote") {
     CHECK(PostoEnhanced::nome_campana(p.campana()) == "STANDARD");
 }
 
+TEST_CASE("enhanced: gli ordini diretti del posto di comando, con l'angolo massimo che si sceglie") {
+    PostoEnhanced p([](double kn) { return kn / 32.0; }, 32.0);
+    CHECK(p.campana_diretta(4, 1.0).a == doctest::Approx(5.0 / 32.0));          // AV. 1/3
+    CHECK(p.campana() == 4);
+    CHECK(p.campana_diretta(99, 1.0).a == doctest::Approx(1.0));                // oltre il telegrafo: la MASSIMA
+    CHECK(p.campana_diretta(0, 1.0).a == doctest::Approx(-0.5));
+    Ordine o = p.giri_diretti(12.0, 2.0);
+    CHECK(o.tipo == TipoOrdine::giri);
+    CHECK(o.a == doctest::Approx(12.0 / 32.0));
+    CHECK(PostoEnhanced::nome_campana(p.campana()) == "AV. 2/3");               // la piu' vicina: 10 nodi
+    CHECK(p.giri_diretti(-40.0, 2.0).a == doctest::Approx(-0.5));
+    CHECK(p.barra_diretta(50, 3.0).a == doctest::Approx(PostoEnhanced::BARRA_MAX));
+    CHECK(p.barra() == PostoEnhanced::BARRA_MAX);
+    CHECK(p.quota_diretta(120.0, 4.0).b == doctest::Approx(PostoEnhanced::ANGOLO_MAX));
+    p.angolo(25.0);
+    o = p.quota_diretta(-3.0, 5.0);
+    CHECK(o.a == 0.0);
+    CHECK(o.b == doctest::Approx(25.0));
+    CHECK(p.azione(Azione::barra_giu, {5.0, 40.0})->b == doctest::Approx(25.0));   // vale anche per i tasti
+    p.angolo(99.0);
+    CHECK(p.angolo() == PostoEnhanced::ANGOLO_MASSIMO);
+    p.osserva({6.0, TipoOrdine::quota_con_angolo, 90.0, 10.0});                 // da un replay
+    CHECK(p.angolo() == doctest::Approx(10.0));
+    p.osserva({7.0, TipoOrdine::quota_con_angolo, 200.0, -1.0});                // la discesa per posarsi non cambia la scelta
+    CHECK(p.angolo() == doctest::Approx(10.0));
+}
+
 namespace {
 const std::string SCENA = std::string(M688_MISSIONI) + "/SCENE1A.lua";
 bool ci_sono() { return std::filesystem::exists(SCENA) && std::filesystem::exists(std::string(M688_DATI) + "/classi.toml"); }

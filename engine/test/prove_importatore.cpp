@@ -259,6 +259,13 @@ TEST_CASE("vista: lo specchio del pacchetto base con i file importati" * doctest
     const auto prima = fs::last_write_time(*v / ".firma");
     REQUIRE(prepara_vista(pac, imp));
     CHECK(fs::last_write_time(*v / ".firma") == prima);
+    // la versione nuova estratta sopra la vecchia: un file in piu' e uno cambiato si vedono subito
+    std::ofstream(pac / "motore" / "nuovo_nella_versione.txt") << "consolle";
+    fs::remove(pac / "motore" / "font" / "fosforo688_5x7.fnt");
+    std::ofstream(pac / "motore" / "font" / "fosforo688_5x7.fnt") << "font nuovo";
+    REQUIRE(prepara_vista(pac, imp));
+    CHECK(collegato(*v / "motore" / "nuovo_nella_versione.txt"));
+    CHECK(fs::file_size(*v / "motore" / "font" / "fosforo688_5x7.fnt") == 10);
     fs::remove(*v / ".firma");   // firma diversa: si rifa', anche con otto fili insieme
     std::vector<std::thread> fili;
     std::atomic<int> riusciti{0};

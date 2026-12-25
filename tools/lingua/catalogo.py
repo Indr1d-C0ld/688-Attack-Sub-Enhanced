@@ -294,14 +294,22 @@ def _da_toml(nome, *percorsi):
     return estrai
 
 
+def _tasti_fissi():
+    """I tasti scritti a parole nella schermata dei comandi («fisso:le frecce»), tradotti da scrivi_tasti_voci. Quelli fatti
+    di soli nomi di tasti (Su, Giu; Maiusc+L; F2-F9) li traduce gia' tasto_in_lingua, parola per parola"""
+    t = tomllib.loads((RADICE / 'data' / 'motore' / 'comandi_schermata.toml').read_text(encoding='utf-8'))
+    voci = {k[6:] for s in t['scheda'] for g in s.get('gruppo', []) for r in g.get('riga', []) for k in r.get('tasti', []) if k.startswith('fisso:')}
+    return sorted(v for v in voci if v[0].islower() or v == 'Maiusc tenuto')
+
+
 DATI = {
     # file del catalogo -> estrattore; si aggiungono man mano che il motore passa i campi a tr()
     # il libretto di riconoscimento (grafica/libretto.cpp): sottotitolo, sezione, riferimento, segni, armi e sensori;
     # nomi delle classi ed emettitori NATO restano
     'libretto': _da_toml('libretto.toml', '*.sottotitolo', '*.sezione', '*.riferimento_nome', '*.segni', '*.armi', '*.sensori'),
     # la schermata dei comandi (app/schermata_comandi.cpp, dal generatore manuale_tasti.py)
-    'comandi_schermata': _da_toml('comandi_schermata.toml', 'scheda.*.etichetta', 'scheda.*.consiglio',
-                                  'scheda.*.gruppo.*.titolo', 'scheda.*.gruppo.*.riga.*.cosa'),
+    'comandi_schermata': lambda: _da_toml('comandi_schermata.toml', 'scheda.*.etichetta', 'scheda.*.consiglio.*.testo', 'scheda.*.gruppo.*.titolo',
+                                          'scheda.*.gruppo.*.riga.*.cosa')() + _tasti_fissi(),
     # i gradi sovietici (app/esito.hpp, nome_grado_lingua: tr(nome_it)); quelli americani hanno il nome inglese
     'carriera': _da_toml('carriera.toml', 'gradi.vmf.*.nome_it'),
     # l'uso dei compartimenti negli spaccati del quadro danni (app/interfaccia.cpp, tr(c.uso))

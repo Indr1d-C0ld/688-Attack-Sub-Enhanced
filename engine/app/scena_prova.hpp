@@ -151,6 +151,7 @@ struct StatoPannello {
     double tempo_s = 0.0;          // ora UTC del giorno, s
     double compressione = 1.0;
     double elevazione_sole = 0.0;  // gradi
+    double luce = 1.0;             // la luce di fuori (componi_larga): sotto le consolle del 688 la lampada rossa della notte
     std::string missione;          // titolo della missione in corso (vuoto nella scena di prova)
     std::string messaggio;         // ultimo messaggio di bordo
     bool due_righe = false;        // Enhanced (punto 21): il messaggio lungo va a capo invece di tagliarsi

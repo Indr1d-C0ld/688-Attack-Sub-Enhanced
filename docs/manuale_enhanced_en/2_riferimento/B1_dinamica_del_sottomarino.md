@@ -285,9 +285,14 @@ AI alike. The 110-game survey of the Classic stays identical (`docs/11` §10).
 
 ## 5. How it shows in the game
 
-- **Ship Control (F4)** (Volume 1, §2.4): bells, rudder in degrees, revolutions, pitch, depth in meters, the cavitation
-  threshold and the “CAVITATING!” legend when it is exceeded.
-  - **The depth drum** in the Enhanced shows the true keel (`Missione::chiglia_vera`). Below the class's periscope
+- **Ship Control (F4)** (Volume 1, §2.4): on the 688 the console at 960×540, with the speed, course and depth dials, the planes and
+  rudder indicators, the engine order telegraph and the CAVITAT. light; the red sector of the speed dial starts at the cavitation
+  threshold for this depth. On the Alfa, and without the consoles, the 640×480 panel: bells, rudder, revolutions, pitch, depth and
+  the “CAVITATING!” legend.
+  - **The direct orders** of the mouse (`PostoEnhanced::campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`): any bell,
+    the turns for a speed, the degrees of rudder, a depth in 5 m steps with the chosen maximum angle (`angolo`, from 5° to 30°, 15° at
+    the start). They are the same orders the keys give, with free values, and they go into the replay.
+  - **Depth** in the Enhanced shows the true keel (`Missione::chiglia_vera`). Below the class's periscope
     depth (688: 18.3 m) it is the engine's depth. Between the surface and the mission's periscope depth (6.096 m) it
     interpolates from the draft to the class's periscope depth. So at 6.096 m it reads 60 feet, and at 5.5 m
     (Ctrl+P) about 57.
@@ -297,8 +302,8 @@ AI alike. The 110-game survey of the Classic stays identical (`docs/11` §10).
     periscope refusal.
   - **Below 3 knots** Ctrl+P gives message 469 (“Helm: below 3 knots the planes won't lift us, we need speed”). The
     periscope or the antenna out of depth give 500 (“... Ctrl+P and at least 3 knots”); in the Classic 212 remains.
-  - **The ARRAY light** (688 with the array): off if the array is fine or stowed, amber if it touches the bottom or
-    is damaged, red if it is lost (chapter C6 §2.9).
+  - **The ARRAY warning** (688 with the array): lit if the array touches the bottom, is damaged or is lost (chapter C6 §2.9). On the
+    640×480 panel it is the ARRAY light, amber or red.
   - The Classic and the Alfa do not change (`DatiGoverno::quota_periscopica` and `schiera` at −1 in `grafica/sale`).
 - **Keys** (Volume 1, §2.9 and Appendix A): keypad 4 and 6 the rudder, 5 amidships; `+` and `-` the telegraph; keypad
   8 and 2 the depth in 15 m steps, 0 to hold it; Ctrl+P periscope depth (5.5 m on the display, the keel at about

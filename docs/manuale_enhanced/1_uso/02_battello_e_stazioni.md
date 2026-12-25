@@ -103,9 +103,8 @@ Sull'Alfa la luce resta bianca. Lampade, spie e schermi a fosforo restano accesi
 
 ![Manovra del 688](../figure/manovra_688.png)
 
-*La stazione Manovra del 688: SHIP CONTROL con rotta, timone, timoni orizzontali, quota e velocità; ENGINE ORDER col
-telegrafo; BALLAST CONTROL con le aperture dello scafo, le casse, il pilota automatico e l'esaurimento d'emergenza.
-Sopra, a periscopio giù, i ripetitori: il profilo di quota degli ultimi due minuti, gli ordini e lo stato attuale.*
+*La stazione Manovra del 688, a 960×540: a sinistra il quadro delle casse, al centro il governo coi quadranti e le due
+cloche, a destra lo schermo e il telegrafo di macchina. Si scende accostando a dritta con 15° di barra.*
 
 I comandi di manovra valgono **da qualunque stazione**, così si può governare mentre si guarda il sonar o la carta.
 
@@ -127,29 +126,83 @@ battello si muove. A battello fermo non tengono la quota, e un battello appesant
 
 **Da fermo non si sale.** Sotto i 3 nodi i piani non portano su, e il timoniere lo dice quando si dà Ctrl+P. Il telegrafo
 va prima avanti, e il battello accelera piano: da fermo, dopo 4 minuti, una pressione di `+` dà 1,4 nodi e due ne danno
-5,1. Quando la quota è raggiunta si accende la spia PERI. I passi per alzare il periscopio sono al §4.1.
+5,1. Quando la quota è raggiunta si accende la spia PERISC. I passi per alzare il periscopio sono al §4.1.
 
-**Il tamburo della quota** (Enhanced) segna la quota della chiglia, come sul 688 vero: a quota periscopica legge circa
+**La quota** (Enhanced) è quella della chiglia, come sul 688 vero: a quota periscopica si legge circa
 60 piedi (18,3 m), perché la chiglia sta una dozzina di metri sotto le teste dei periscopi. Risalendo da 60 m il numero
 scende senza scalini fino a lì. Più su, verso la superficie, scende col pescaggio.
 
-**Due spie accanto al tamburo**, solo sul 688 dell'Enhanced:
-- **PERI** (verde): accesa alla quota periscopica, dove periscopi e antenne escono dall'acqua;
-- **ARRAY** (la schiera, se il battello la ha): spenta con la schiera a posto o dentro, ambra se tocca il fondo o è
-  danneggiata, rossa se è persa.
-
-Nel classico e sull'Alfa il quadro resta com'era.
-
 **Pilota automatico** (`.`): segue i punti di rotta della carta (cap. 5) uno dopo l'altro.
 
-Ogni pulsante della consolle si può anche cliccare.
+**La consolle della Manovra** (688, Enhanced) è disegnata a **960×540** e si governa anche col mouse. Ogni strumento segna lo
+stato vero del battello e, dove si può, lo comanda:
+- **il soffiaggio d'emergenza**: le due leve rosse e il manometro dell'aria nelle bombole;
+- **il sinottico delle casse**: l'acqua nelle casse principali di prua e di poppa, gli sfoghi (verdi chiusi, rossi aperti),
+  l'acqua e il fuoco nei tre compartimenti, le pompe. Sotto, l'assetto: quante tonnellate il battello pesa oltre il neutro;
+- **le aperture dello scafo**: una spia per portello, verde chiusa e rossa aperta. SCAFO CHIUSO in verde vuol dire che ci si può
+  immergere. I tubi si aprono quando l'arma è armata, gli alberi quando escono;
+- **gli avvisi**: allagamento, incendio, timone, piani, aria, pompe, propulsione, e SCHIERA quando l'antenna rimorchiata tocca il
+  fondo, è danneggiata o è persa. In alto, tre spie: il pilota automatico, la quota periscopica, l'elica che cavita;
+- **la velocità**: il cuneo arancione è quella ordinata, il settore rosso quella da cui l'elica cavita a questa quota;
+- **la girobussola**: la rosa gira attorno al battello, la prua è in alto. Il cuneo arancione è la rotta ordinata, l'arco azzurro
+  dice dove sarà la prua fra 30 secondi;
+- **la quota**, in metri e in piedi: il cuneo è quella ordinata, il rosso comincia alla quota di collaudo, il marrone è il fondo
+  dell'ultimo sondaggio, il segno azzurro lo strato;
+- **l'assetto, i piani e il timone**, lo sbandamento e la velocità verticale. Il cuneo arancione è la barra ordinata;
+- **le cloche**: la destra gira col timone, la sinistra va avanti e indietro coi piani;
+- **il telegrafo**: la leva è l'ordine, il cuneo rosso la risposta delle macchine. La luce della campana lampeggia finché i giri non
+  ci arrivano. Se le macchine in avaria rifiutano l'ordine, la leva torna dov'era;
+- **lo schermo**, con cinque fogli (Tab): PROFILO, la quota degli ultimi minuti col fondo e lo strato; ORDINI, l'ordinato e
+  l'effettivo; CASSE; ELICA, quanto si può correre a ogni quota senza cavitare; DIARIO, gli ultimi ordini di governo.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| bussola | accosta per quella rotta | la rotta ordinata, 1° (Maiusc 10°) |
+| quadrante della velocità | i giri per quei nodi | 1 nodo (Maiusc 5) |
+| quadrante della quota | va a quella quota, a passi di 5 m | 5 m (Maiusc 25) |
+| indicatore del timone | quei gradi di barra, a passi di 5° | 5° di barra |
+| telegrafo | quella campana; anche i tasti da 1 (indietro tutta) a 9 (massima), 4 è lo stop | una campana |
+| manopole ROTTA, QUOTA, ANGOLO MAX | a destra 5 in più, a sinistra 5 in meno | girano la manopola |
+| cloche destra | trascinata in tondo dà la barra; un tocco a destra o a sinistra dà 5°, sul mozzo la rimette al centro | 5° di barra |
+| cloche sinistra | trascinata in su abbassa la prua, in giù la alza; lasciandola il battello tiene la quota dov'è | 15 m |
+| leve rosse | **tirate in giù** soffiano tutte le casse; un clic solo non fa niente | |
+| scala dell'assetto | ordina quelle tonnellate | |
+| schermo | le linguette | cambia foglio |
+
+L'ordine di una manopola o della rotella parte quando la mano si ferma. L'**angolo massimo** (`[` e `]`, da 5° a 30°) vale per
+l'ordine di quota in corso e per quelli dopo: 15° è la dottrina, 5° è una discesa silenziosa, 30° un'emergenza. Il tasto SCANDAGLIO dà
+un colpo solo di ecoscandaglio, che si sente anche fuori (§5.5).
+
+![Gli ordini](../figure/manovra_688_ordini.png)
+
+*Una rotta toccata sulla bussola e il foglio degli ordini. Col puntatore su uno strumento la striscia in basso, a destra, dice che cosa
+ordinerebbe un clic.*
+
+![La Manovra di notte](../figure/manovra_688_notte.png)
+
+*Di notte la consolle è in luce rossa. Le macchine accelerano da avanti 2/3 a tutta: l'elica gira già per 20 nodi mentre il battello
+ne fa 5, e cavita.*
+
+Nel classico e sull'Alfa la stazione resta a 640×480, com'era.
 
 ## 2.5 Le emergenze
 
-**Emersione d'emergenza** (Ctrl+E, o EMER BLOW sulla consolle). L'aria ad alta pressione svuota le casse principali
+**Emersione d'emergenza** (Ctrl+E, o le leve rosse della Manovra tirate in giù; EMER BLOW sul pannello a 640×480). L'aria ad alta pressione svuota le casse principali
 e il battello sale in modo incontrollabile fino alla superficie, con la prua alzata al massimo (30° nell'Enhanced).
-È rumorosissima e difficile da fermare; sull'Alfa gli sfoghi (VENTIL, §2.6) servono proprio a questo. Serve quando
-l'acqua entra più in fretta di quanto le pompe la tolgano.
+È rumorosissima e difficile da fermare. Serve quando l'acqua entra più in fretta di quanto le pompe la tolgano.
+
+![Il soffiaggio d'emergenza](../figure/manovra_688_emergenza.png)
+
+*Le leve tirate a 200 m, mezzo minuto dopo: l'aria delle bombole è già a metà, le casse cominciano a vuotarsi e si sale oltre il fondo
+scala, con la prua a 30° in su. SFOGHI è acceso: c'è aria nelle casse.*
+
+**Tornare sotto** (Ctrl+G, solo Enhanced). Dopo un soffiaggio le casse sono piene d'aria e il battello resta in superficie qualunque
+quota gli si ordini. Ctrl+G, o il tasto SFOGHI, apre gli sfoghi: in una quindicina di secondi l'aria esce, rientra l'acqua e ci si può
+immergere. Aperti durante la risalita, la fermano.
+
+**L'assetto a mano** (Ctrl+K e Ctrl+J, solo Enhanced). Imbarcano o espellono mezzo metro cubo d'acqua nelle casse d'assetto: più
+pesanti si tiene la quota da fermi quando qualcosa spinge su, più leggeri si compensa l'acqua entrata da una falla piccola. Più si è
+profondi, più le pompe espellono piano: a 100 m a metà portata, oltre i 200 m mezzo metro cubo in quattro minuti.
 
 **Immersione d'emergenza** (Ctrl+D, solo Enhanced). Avanti tutta e piani a scendere, verso una quota di sicurezza
 calcolata dall'equipaggio:
@@ -212,7 +265,7 @@ mano.
 - PRODUV (soffia): l'esaurimento d'emergenza, come Ctrl+E. Il grande pulsante rosso coperto fa lo stesso;
 - VENTIL (sfoga, Ctrl+G): apre gli sfoghi, l'aria esce dalle casse e rientra l'acqua. Ferma una risalita dopo un
   soffiaggio;
-- URAV+ e URAV- (Ctrl+K e Ctrl+J): imbarca o espelle mezzo metro cubo nelle casse d'assetto. Con Tan acceso non
+- URAV+ e URAV- (Ctrl+K e Ctrl+J, §2.5): imbarca o espelle mezzo metro cubo nelle casse d'assetto. Con Tan acceso non
   servono;
 - la finestrella AVAR si accende col guasto delle casse.
 

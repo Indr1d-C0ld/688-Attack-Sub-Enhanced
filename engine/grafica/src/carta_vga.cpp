@@ -296,14 +296,14 @@ SpazioMobilia disegna_mobilia(Tela& t, const GeometriaCarta& g, const Fondale& f
     }
     int y_scala = basso - 6;
     if (m.scala) {
-        const int w = scala_grafica(t, g.x + margine + 4, y_scala, g.metri_per_pixel, m.sovietica, font);
-        spazio.occupati.push_back({g.x + margine, y_scala - font.righe() - 4, w + 10, font.righe() + 12});
+        const int w = scala_grafica(t, g.x + margine + m.rientro + 4, y_scala, g.metri_per_pixel, m.sovietica, font);
+        spazio.occupati.push_back({g.x + margine + m.rientro, y_scala - font.righe() - 4, w + 10, font.righe() + 12});
         y_scala -= font.righe() + 10;
     }
-    if (m.cartiglio) spazio.occupati.push_back(cartiglio(t, g.x + margine, y_scala, m, font));
+    if (m.cartiglio) spazio.occupati.push_back(cartiglio(t, g.x + margine + m.rientro, y_scala, m, font));
     if (m.rosa) {
         const int r = std::max(24, std::min(46, g.h / 7));
-        const int cx = g.x + g.w - margine - r - 8, cy = basso - r - 6;
+        const int cx = g.x + g.w - margine - m.rientro - r - 8, cy = basso - r - 6;
         rosa_dei_venti(t, cx, cy, r, m.declinazione_gradi, m.anno_declinazione, m.sovietica, font);
         spazio.occupati.push_back({cx - r - 12, cy - r - 12, 2 * r + 24, 2 * r + 24});
     }

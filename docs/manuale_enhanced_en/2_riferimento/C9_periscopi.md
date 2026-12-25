@@ -305,8 +305,9 @@ with light below 0.2 (`NAVE_VISTA_GIORNO_M`, `NAVE_VISTA_NOTTE_M`, ESTIMATE).
 
 ### 2.11 Elevation and detents
 
-Elevation is the line of sight above the horizontal, within the model's limits. At the Periscope station the up and
-down arrow keys move it 20° per second (`periscopi_vista`). The Type 2's spring detents, at 14° and 44°, stop the line
+Elevation is the line of sight above the horizontal, within the model's limits. At the Periscope station the up
+arrow raises it and the down arrow lowers it, 20° per second (`periscopi_vista`); up to v0.5.1 the direction was reversed. On the
+688 the left handle, the quadrant and dragging the view move it too (§5). The Type 2's spring detents, at 14° and 44°, stop the line
 of sight; a new press starts it moving again. The station sends the `elevazione_periscopio` order when the difference
 exceeds 0.5°, at most every 0.2 s: elevation is in the replay. The air search of the NWP list counts as done when the
 line of sight reaches the first detent (14°, less half a degree).
@@ -820,6 +821,8 @@ coast.
   station), 3 magnification (also I), 4 viewing mode, 5 photo, 6 filter; the left and right arrow keys train the
   periscope, up and down move the elevation; H stadimeter, `[` `]` the split; F1 the periscope's card in the
   encyclopedia. Ctrl+Z the recognition book (§2.16).
+- **The 688's periscope head** at 960×540, with the mouse (Volume 1, §4.1; how it is drawn: chapter E9, §2.1.1). The items below
+  belong to the 640×480 frame, which stays on the Alfa and with `--consolle no`; on the head the same data sit in the instruments.
 - **Frame**: the travel (DOWN, RAISING, UP, LOWERING, DISABLED), the bearing, the elevation, the warnings
   “WAVE OVER THE WINDOW”, “SHAKING” and “SHAKING: TOO FAST” (shake above 0.05 and above 0.5).
 - **EXPOSED counter**: green, yellow beyond 8 s (one sweep of the horizon), red from 30 s.

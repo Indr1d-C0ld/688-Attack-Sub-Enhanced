@@ -3,6 +3,7 @@
 (DAL LANCIO) [ROTTA 000] PASSIVO VEL. ALTA	(FROM LAUNCH) [CRS 000] PASSIVE HIGH SPD
 , 	, 
 , QUOTA 100 M, FILO	, DEPTH 100 M, WIRE
+1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni	1 isolates the compartment shown, then shuts it at once; with doors shut, reopens; 5 the DC parties page or back to the cutaway; on that page 2 and 3 select a system, 4 moves it to the top of the repairs
 1,5X DALLA POLYNYA, CIELO COPERTO: IL CIELO D'ACQUA SOPRA UN CANALE A 1,5-2,5 KM	1.5X FROM THE POLYNYA, OVERCAST: THE WATER SKY OVER A LEAD AT 1.5-2.5 KM
 1,5X, CIELO COPERTO A 300 M, IL PACK A 4 KM: IL SUO RIFLESSO SULLA BASE DELLE NUBI	1.5X, OVERCAST AT 300 M, THE PACK AT 4 KM: ITS BLINK ON THE CLOUD BASE
 6X NEL FIORDO: IL CARGO SOTTO LE PARETI	6X IN THE FJORD: THE CARGO SHIP UNDER THE WALLS
@@ -85,7 +86,15 @@ TYPE 2 6X, 1,5 KM: 	TYPE 2 6X, 1.5 KM:
 TYPE 2 6X: LE CRESTE DI PRESSIONE SUL BORDO DELLA POLYNYA	TYPE 2 6X: THE PRESSURE RIDGES AT THE EDGE OF THE POLYNYA
 TYPE 2 6X: STADIMETRO, IMMAGINE FANTASMA	TYPE 2 6X: STADIMETER, GHOST IMAGE
 TYPE 2 IN ALZATA: LA TESTA E' ANCORA SOTT'ACQUA	TYPE 2 RAISING: THE HEAD IS STILL UNDER WATER
+Terma (radar di navigazione)	Terma (navigation radar)
 UN ARCIPELAGO BASSO NELLA FOSCHIA: UNA KONI DIETRO UN'ISOLA	A LOW ARCHIPELAGO IN THE HAZE: A KONI BEHIND AN ISLAND
+carta: minuti +1; Armi dell'Enhanced: valore successivo; Manovra del 688: angolo massimo +5°. Su tastiera italiana AltGr++	chart: minutes +1; Enhanced Weapons: next value; the 688's Ship Control: maximum angle +5°. On an Italian keyboard AltGr++
+carta: minuti -1; Armi dell'Enhanced: valore precedente; Manovra del 688: angolo massimo -5°. Su tastiera italiana AltGr+è	chart: minutes -1; Enhanced Weapons: previous value; the 688's Ship Control: maximum angle -5°. On an Italian keyboard AltGr+è
+l'elevazione, per cercare gli aerei; si ferma ai fermi a molla	elevation, to search for aircraft; stops at the spring detents
+radar di navigazione civile (X + S)	civil navigation radar (X + S)
+radar di tiro	fire control radar
+stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%)	split-image stadimeter: moves the ghost image 2% (Shift 10%)
+testa del Granit	Granit seeker
 arma	weapon	acustica
 asw	asw	acustica
 biologico	biologic	acustica
@@ -152,6 +161,22 @@ costiero	coastal	compito
 minamento	mining	compito
 saturazione	saturation	compito
 scorta	escort	compito
+CASSE	TANKS	linguetta
+CONTATTI	CONTACTS	linguetta
+DIARIO	LOG	linguetta
+EKEL.	EKEL.	linguetta
+ELICA	SCREW	linguetta
+FONDO	BOTTOM	linguetta
+METEO	WEATHER	linguetta
+NAVE	SHIP	linguetta
+P.NAVE	FIX	linguetta
+PROFILO	PROFILE	linguetta
+PUNTO	POINT	linguetta
+RIGA	RULER	linguetta
+ROTTA	ROUTE	linguetta
+SEGNI	MARKS	linguetta
+T/RIL	T/BRG	linguetta
+VERIFICA	VERIFY	radio
 attivo	active	sensore
 intercettazione	intercept	sensore
 nave	ship	sensore
@@ -159,6 +184,9 @@ passivo	passive	sensore
 sfera	sphere	sensore
 sovietica	soviet	sensore
 sovietico	soviet	sensore
+COI TRACKER	+ TRACKERS	tasto
+DEL BERSAGLIO	TARGET	tasto
+SPENTE	OFF	tasto
 ARMI	ARMS	tavola
 SEGNI	MARKS	tavola
 SENSORI	SENSORS	tavola

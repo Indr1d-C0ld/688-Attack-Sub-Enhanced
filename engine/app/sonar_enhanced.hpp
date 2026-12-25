@@ -24,6 +24,7 @@
 // Il modulo e' deterministico (la grana del rumore ha i suoi semi); non cambia la simulazione: lo stesso replay da' le
 // stesse righe.
 
+#include <algorithm>
 #include <array>
 #include <deque>
 #include <map>
@@ -49,6 +50,7 @@
 #include "nucleo/ascolto.hpp"
 #include "nucleo/misure_sonar.hpp"
 #include "nucleo/casuale.hpp"
+#include "nucleo/geometria.hpp"
 
 namespace m688 {
 
@@ -127,9 +129,14 @@ public:
     const std::vector<std::string>& sensori() const { return sensori_; }
     const std::string& sensore() const { return sensore_; }
     void sensore_successivo();
+    void scegli_sensore(const std::string& s);   // dalle spie della stazione larga; lo stesso sensore non fa niente
     // Fascio del LOFAR: il bersaglio, poi i tracker a giro; Z e X lo fissano a mano a passi di 5 gradi
     void fascio_successivo();
     void sposta_fascio(int verso);
+    void punta(double ril) { fascio_fisso_ = normalizza_360(ril); segue_tracker_ = 0; }   // dal clic sulla cascata
+    void segui(int numero);                                // dal clic su un tracker: il LOFAR lo segue
+    // dove punta il fascio adesso: la mano sul fascio si vede subito, le misure arrivano con la riga dopo
+    double fascio_puntato() const { return fascio_fisso_ ? *fascio_fisso_ : fascio_; }
     void segui_bersaglio() { fascio_fisso_.reset(); segue_tracker_ = 0; }
     int segue_tracker() const { return segue_tracker_; }   // 0: il bersaglio o il fascio fisso
     // Filtri del punto 24: banda passante del LOFAR (passa banda 10-410 Hz o passa alto 100-410 Hz)
@@ -143,6 +150,7 @@ public:
     void cambia_valore(int verso);
     void automatico();
     Campo campo() const { return campo_; }
+    void scegli_campo(Campo c) { campo_ = c; }
     double pavimento() const { return pavimento_; }
     double tetto() const { return tetto_; }
     PaletteSonar palette() const { return palette_; }
@@ -150,6 +158,7 @@ public:
     // Cursori sul LOFAR: spento, lettura, delta (il riferimento e' dove era il cursore), armonico; frecce per muoverli
     void cursore_successivo();
     void muovi_cursore(double d_hz, int d_righe);
+    void imposta_cursore(double hz, int riga);   // dal clic sul LOFAR: il cursore spento si accende in lettura
     Cursore cursore() const { return cursore_; }
     double cursore_hz() const { return cursore_hz_; }
     // Zoom in frequenza del LOFAR attorno al cursore (o al centro), 1-16
@@ -187,6 +196,9 @@ public:
     bool libreria_aperta() const { return libreria_aperta_; }
     void scheda_successiva(int verso);
     void voce_successiva(int verso);
+    void scegli_scheda(int k) { scheda_successiva(k - scheda_); }
+    int voce() const { return voce_; }
+    void scegli_voce(int k) { voce_successiva(k - voce_); }
     void sovrapponi();
     const std::optional<VoceLibreria>& voce_scelta() const { return scelta_; }
     void togli_sovrapposizione() { sovrapposta_.reset(); }
@@ -209,6 +221,7 @@ public:
     // salvarli, sceglierli e confrontarli non fa nulla. Il 688 e l'Alfa nel modo moderno li hanno
     bool slot_disponibili() const { return !(modo_ == ModoSonar::anni_89 && classe_ == "alfa"); }
     void salva_slot();
+    void scegli_slot(int k) { if (slot_disponibili()) slot_ = std::clamp(k, 0, SLOT - 1); }
     void slot_successivo() { if (slot_disponibili()) slot_ = (slot_ + 1) % SLOT; }
     void confronto_successivo() {
         if (slot_disponibili()) confronto_ = static_cast<Confronto>((static_cast<int>(confronto_) + 1) % 4);
@@ -262,6 +275,18 @@ public:
     void modo_cuffia_successivo() { modo_cuffia_ = static_cast<ModoCuffia>((static_cast<int>(modo_cuffia_) + 1) % 4); }
     ModoCuffia modo_cuffia() const { return modo_cuffia_; }
 
+    // La stazione larga (960x540, app/sonar_largo): una cascata dei rilevamenti piu' fine, 180 fasci, calcolata solo per
+    // lo schermo con un generatore di grana suo. Tracker, avvisi, misure e impronte restano quelli dei 72 fasci
+    static constexpr int FASCI_FINI = 180, RIGHE_FINI = 210, RIGHE_LARGHE = 92;   // le righe del LOFAR che ci si vedono
+    struct RigaFine {
+        long numero = 0;                 // progressivo della riga nella sua scala: la grana dello schermo scorre col dato
+        std::array<float, 360> db{};     // dB sopra il fondo dei fasci vicini, per grado vero
+        std::array<bool, 360> cieco{};
+    };
+    void usa_vista_larga(bool si) { vista_larga_ = si; }
+    bool vista_larga() const { return vista_larga_; }
+    const std::deque<RigaFine>& btr_fine(int scala) const { return btr_fine_[static_cast<std::size_t>(indice_scala(scala))]; }
+
     // Storie alla scala x1, la riga piu' recente per prima (prove)
     const std::deque<RigaCascata>& btr() const { return btr_[0]; }
     const std::deque<Spettro>& lofar() const { return lofar_[0]; }
@@ -287,6 +312,7 @@ public:
     // cursore in modo demon
     void demon_asse(int verso, bool fine) { demon_casc_.sposta_asse(verso, fine); }
     void demon_pale(int verso) { demon_casc_.pale(verso); }
+    void demon_asse_a(double hz);   // dal clic sul DEMON: l'asse alla frequenza, al decimo di Hz
     bool demon_aggancia() { return modo_ == ModoSonar::moderno && demon_casc_.aggancia(); }   // nel 1989 a mano
     const CascataDemon& cascata_demon() const { return demon_casc_; }
     // le righe automatiche (ALI/ALT, solo moderno; app/righe_automatiche di trailer-1): su e giu' la scelta, F il verniero
@@ -298,6 +324,14 @@ public:
     void storia_cursore(int verso, bool grosso) { vista_storia_.cursore(verso, grosso); }
     void storia_risoluzione(int verso) { vista_storia_.risoluzione(verso); }
     bool storia_cerca();
+    std::pair<double, double> vista_hz() const;   // finestra del LOFAR in frequenza, con lo zoom
+    void scegli_riga(int id) { righe_auto_.scegli(id); }    // dal clic su una marca del modo RIGHE
+    int riga_scelta() const { return righe_auto_.scelta(); }   // l'id, -1 nessuna
+    void scegli_riga_lista(int i) {                         // dal clic sulla lista: i nell'ordine in cui si vede
+        const auto v = VistaRigheAutomatiche::in_ordine(rilevatore_.confermate());
+        if (i >= 0 && i < static_cast<int>(v.size())) righe_auto_.scegli(v[static_cast<std::size_t>(i)].id);
+    }
+    void storia_cursore_a(double t) { vista_storia_.cursore_a(t, tempo_); }   // dal clic sulla storia
     const std::vector<RigaPropria>& righe_proprie_nel_fascio() const { return righe_proprie_; }
     // il fosforo con persistenza, bagliore, grana e righe: modo 1989, palette fosforo, scala lunga
     bool con_fosforo() const { return scala_lunga_ && modo_ == ModoSonar::anni_89 && palette_ == PaletteSonar::fosforo; }
@@ -315,18 +349,22 @@ public:
     void disegna_enisej(Tela& t, const FontConsolle& fc, int cx, int cy, int r) const;
 
 private:
+    friend class SonarLargo;   // il disegno a 960x540 (app/sonar_largo): legge lo stato, non lo cambia
+    void nuova_riga_fine(RigaCascata b);
+    static RigaFine normalizza_fine(const RigaCascata& r, long numero);
+    int ultima_riga_cursore() const { return (vista_larga_ ? RIGHE_LARGHE : RIGHE) - 1; }
     static int indice_scala(int s) { return s >= 16 ? 2 : s >= 4 ? 1 : 0; }
     void nuova_riga(RigaCascata b, Spettro s);
     void aggiorna_tracker(const RigaCascata& riga);
     TrackerSonar* tracker_numero(int n);
     double f_min() const;
-    std::pair<double, double> vista_hz() const;   // finestra del LOFAR in frequenza, con lo zoom
     // la disposizione delle parti nell'area (nella vista intera i numeri di sempre)
     struct Disposizione {
         bool consolle = false;                     // la consolle BQQ-5 del 1989 (la bozza B): due CRT e i tasti
         Rettangolo area;
         int bw = 0, top = 0, fondo = 0;            // cascata dei rilevamenti: larghezza, prima riga, fine delle cascate
         int lx = 0, lw = 0, ay = 0, ah = 0, ly = 0;  // LOFAR: x, larghezza, A-scan (y e altezza), prima riga
+        int misura_w = 190;                        // il riquadro del verniero
         int fl = 0;                                // fine del LOFAR: sotto, fino a fondo, il DEMON a cascata
     };
     Disposizione disposizione(Rettangolo a) const;
@@ -383,6 +421,14 @@ private:
     Spettro demon_;
     std::optional<LetturaDemon> lettura_;
     std::vector<Ipotesi> ipotesi_;
+    // la cascata fine della stazione larga
+    bool vista_larga_ = false;
+    std::array<std::deque<RigaFine>, 3> btr_fine_;
+    std::array<RigaCascata, 3> acc_fine_;
+    std::array<int, 3> acc_fine_n_{};
+    std::array<long, 3> numero_fine_{}, numero_lofar_{};   // il progressivo dell'ultima riga di ogni scala
+    std::deque<RigaCascata> fine_misure_;
+    Casuale grana_fine_{0xf19eu};
     Casuale grana_{0x50a4u};
     Casuale grana_lofar_{0x10fau};
     Casuale grana_analisi_{0x5a11au};   // la grana dello spettro dell'analizzatore: un generatore suo, il LOFAR resta com'era

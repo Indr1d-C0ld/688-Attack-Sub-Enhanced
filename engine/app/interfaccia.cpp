@@ -187,6 +187,7 @@ namespace {
 // e quella quota (688: 18,3 m), e li' il periscopio e' ancora rifiutato: chi risaliva leggeva «18 M» per 12 m. Sullo schermo
 // la quota scende senza scalini da RACCORDO_M in su; le collisioni tengono chiglia_vera
 constexpr double RACCORDO_M = 60.0;
+}  // namespace
 double quota_a_schermo(const Missione& m, UnitaClassica u) {
     const double q = u.quota, chiglia = m.chiglia_vera(u);
     if (q <= QUOTA_PERISCOPICA_MISSIONE_M || q >= RACCORDO_M) return chiglia;
@@ -194,6 +195,17 @@ double quota_a_schermo(const Missione& m, UnitaClassica u) {
     const double periscopica = m.chiglia_vera(u);
     return periscopica + (q - QUOTA_PERISCOPICA_MISSIONE_M) * (RACCORDO_M - periscopica) / (RACCORDO_M - QUOTA_PERISCOPICA_MISSIONE_M);
 }
+double quota_da_schermo(const Missione& m, UnitaClassica u, double mostrata_m) {
+    if (mostrata_m >= RACCORDO_M) return mostrata_m;
+    double su = 0.0, giu = RACCORDO_M;   // cresce sempre: si dimezza
+    for (int k = 0; k < 40; ++k) {
+        u.quota = 0.5 * (su + giu);
+        if (quota_a_schermo(m, u) < mostrata_m) su = u.quota;
+        else giu = u.quota;
+    }
+    return 0.5 * (su + giu);
+}
+namespace {
 constexpr double VELOCITA_PER_SALIRE_KN = 3.0;   // sotto, i piani non portano su: Ctrl+P ci mette troppo (misura del 06/11/2026)
 constexpr int MSG_SERVE_VELOCITA = 469, MSG_SOLO_PERISCOPICA_COME = 500;
 }  // namespace
@@ -243,7 +255,10 @@ void InterfacciaMissione::azione_posto(Azione a) {
 // di rotta, Tan, gli sfoghi e la compensazione di ПОКС, i tre bersagli di Akkord. Tutto passa dagli ordini, quindi
 // entra nello storico, nel replay e nella ripresa
 void InterfacciaMissione::comando_alfa(const std::string& k) {
-    if (!alfa() || !m_.con_dinamica()) return;
+    if (!m_.con_dinamica()) return;
+    // gli sfoghi e la compensazione li ha ogni battello con le casse del modello (dal 24/12/2026: il 688 che aveva soffiato in
+    // emergenza non poteva piu' immergersi); il resto e' dell'Alfa
+    if (!alfa() && !(st_.danni() && (k == "sfoga" || k == "compensa_piu" || k == "compensa_meno"))) return;
     const double t = m_.tempo();
     if (k == "boksit_rotta" || k == "boksit_quota") {   // manuale -> automatico -> programma
         const int asse = k == "boksit_quota" ? 1 : 0;
@@ -385,8 +400,11 @@ void InterfacciaMissione::inizia_bersaglio(const VistaPeriscopio& v) {
         candidati_.emplace_back(s.traccia() && s.lettera ? s.lettera : '\0', s.id);
         posizioni_.push_back(q);
     };
-    if (stazione_ == 6) {
-        for (const auto& [s, q] : segni_su_carta(vista_carta(m_, carta_), m_, lista)) zona(s, q);
+    if (vista_larga()) {
+        ril_vista_ = v.rilevamento;
+        zone_nastro();
+    } else if (stazione_ == 6) {
+        for (const auto& [s, q] : segni_su_carta(vista_dei_contatti(), m_, lista)) zona(s, q);
     } else {
         for (const auto& s : lista) {
             const double d = normalizza_180(s.rilevamento - v.rilevamento);
@@ -542,7 +560,7 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
                 for (std::size_t i = 0; i < candidati_.size(); ++i)
                     if (candidati_[i].first == l) { scelto_ = candidati_[i].second; zona_ = static_cast<int>(i); }
             for (const auto& [x, y] : c.clic)   // mouse: il segno piu' vicino entro 10 pixel, e la scelta si chiude
-                for (std::size_t i = 0; i < posizioni_.size(); ++i)
+                for (std::size_t i = 0; i < posizioni_.size() && !(stazione_larga() && stazione_ == 8); ++i)   // sul sonar largo non ci sono segni
                     if (std::hypot(posizioni_[i].x - x, posizioni_[i].y - y) <= 10.0) {
                         zona_ = static_cast<int>(i);
                         scelto_ = candidati_[i].second;
@@ -561,13 +579,13 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
         case Scelta::punto: {
             const int dx = c.ruota, dy = c.su_giu;
             tenuto_ = dx || dy ? tenuto_ + dt : 0.0;
-            const double passo = CURSORE_PX_S * (tenuto_ > 0.5 ? 4.0 : 1.0) * dt * vista_carta(m_, carta_).metri_per_pixel;
+            const double passo = CURSORE_PX_S * (tenuto_ > 0.5 ? 4.0 : 1.0) * dt * vista_del_foglio().metri_per_pixel;
             cursore_.x += dx * passo;
             cursore_.y += dy * passo;
             bool clic = false;
             for (const auto& [x, y] : c.clic)   // mouse: il punto e' dove si clicca sulla carta
-                if (y < ALTEZZA_VISTA) {
-                    cursore_ = vista_carta(m_, carta_).a_mondo({static_cast<double>(x), static_cast<double>(y)});
+                if (const VistaCarta v = vista_del_foglio(); x >= v.x && y >= v.y && x < v.x + v.w && y < v.y + v.h) {
+                    cursore_ = v.a_mondo({static_cast<double>(x), static_cast<double>(y)});
                     clic = true;
                 }
             if ((c.invio || clic) && scelta_ == Scelta::direct) {   // DIRECT: il siluro filoguidato scelto verso il punto
@@ -659,6 +677,13 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
         if (c.tab > 0) dettaglio_danni_ = dettaglio_danni_ + 1 >= n ? -1 : dettaglio_danni_ + 1;
         else dettaglio_danni_ = dettaglio_danni_ < 0 ? n - 1 : dettaglio_danni_ - 1;
     }
+    if (stazione_ == 6 && stazione_larga()) comandi_carta_larga(c);
+    if (vista_larga()) comandi_periscopio_largo(c, vista, dt);
+    else maniglia_ = 0, brandeggio_.reset(), presa_periscopio_ = {};
+    if (stazione_ == 4 && stazione_larga()) comandi_manovra_larga(c, dt);
+    else lascia_manovra_larga();
+    if (stazione_ == 2 && stazione_larga()) comandi_radio_larga(c, dt);
+    if (stazione_ == 3 && stazione_larga()) comandi_stato_largo(c, dt);
     if (stazione_ == 6 && carta_.restyle && !tma_vista_ && m_.giocatore()) {   // carta dell'Enhanced: strumenti (N2)
         const auto* g = m_.giocatore();
         auto& r = carta_.righello;
@@ -667,7 +692,7 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
             carta_.lucido.evento(Evento::Tipo::segno, m_.con_navigazione() ? m_.posizione_stimata(g->id) : g->pos, m_.tempo());
         if (c.pulisci) carta_.lucido.pulisci();
         resto.evento = resto.pulisci = resto.ekelund = false;
-        const VistaCarta vc = vista_carta(m_, carta_);
+        const VistaCarta vc = vista_del_foglio();
         auto& ek = carta_.ekelund;
         auto& sm = carta_.segni;
         if (c.ekelund) {   // Q: il regolo sulle linee del bersaglio, o della fonte con l'ultima linea
@@ -717,9 +742,10 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
             return comandi_stazioni(resto, vista, dt);
         }
         if (r.aperto) {   // frecce sull'estremo attivo, Tab cambia estremo, F aggancia, Invio fissa il tratto, K lo toglie
-            const VistaCarta v = vista_carta(m_, carta_);
+            const VistaCarta v = vista_del_foglio();
             if (c.tab) r.sposta_b = !r.sposta_b;
-            if (!r.sposta_b && r.a_battello && (c.ruota || c.su_giu || !c.clic.empty())) {
+            const bool sul_foglio = std::any_of(c.clic.begin(), c.clic.end(), [&](const auto& q) { return q.first >= v.x && q.second >= v.y && q.first < v.x + v.w && q.second < v.y + v.h; });
+            if (!r.sposta_b && r.a_battello && (c.ruota || c.su_giu || sul_foglio)) {
                 r.a = g->pos;   // l'estremo A si stacca dal battello quando lo si muove
                 r.a_battello = false;
             }
@@ -777,6 +803,7 @@ bool InterfacciaMissione::comandi(const Comandi& c, VistaPeriscopio& vista, doub
         return comandi_stazioni(resto, vista, dt);
     }
     if (stazione_ == 8 && m_.con_acustica()) {   // Sonar dell'Enhanced: presentazione, cursori, zoom, tracker, libreria
+        if (stazione_larga()) comandi_sonar_largo(c);
         if (c.sfondo) sonar_enh_.commuta_libreria();
         if (sonar_enh_.libreria_aperta()) {   // libreria: Tab la scheda, frecce la voce, Invio la sovrappone al LOFAR
             if (c.tab) sonar_enh_.scheda_successiva(c.tab);
@@ -1139,19 +1166,9 @@ bool InterfacciaMissione::comandi_stazioni(const Comandi& c, VistaPeriscopio& vi
     // stadimetro sdoppiato aperto (periscopi veri): [ ] spostano l'immagine fantasma, del 2 per cento (Maiuscolo 10)
     const PostoPeriscopi* pps = m_.con_periscopi() ? m_.posto_periscopi() : nullptr;
     const bool sdoppiato = pps && pps->stato().sdoppiamento_gradi > 0.0;
-    if (sdoppiato && c.minuti) {
-        const StatoPeriscopio& s = pps->stato();
-        const double massimo = std::max(pps->dati()->telemetro_angolo_max_gradi, 0.01);
-        double nuovo;
-        if (pps->dati()->telemetro == "reticolo") {   // il cursore del reticolo: un decimo di divisione (Maiuscolo una)
-            const double fine = passo_fine_reticolo(*pps);
-            nuovo = std::clamp(s.sdoppiamento_gradi + c.minuti * (c.veloce ? fine : fine / 10.0), fine / 10.0, massimo);
-        } else {
-            nuovo = std::clamp(s.sdoppiamento_gradi * (1.0 + c.minuti * (c.veloce ? 0.10 : 0.02)), 0.005, massimo);
-        }
-        m_.vista_periscopio(s.ingrandimento, s.modo, s.filtro, nuovo, s.telecamera_verticale);
-    }
-    const bool quadrante_a_mano = stazione_ == 5 && libretto_aperto_;   // [ ] l'altezza del quadrante (comandi_libretto)
+    if (sdoppiato && c.minuti) sposta_telemetro(c.minuti, c.veloce);
+    const bool quadrante_a_mano = (stazione_ == 5 && (libretto_aperto_ || stazione_larga())) ||   // [ ] l'altezza del quadrante (comandi_libretto)
+                                 (stazione_ == 4 && stazione_larga());                          // e alla Manovra l'angolo massimo
     if (c.minuti > 0 && stazione_ != 7 && stazione_ != 2 && !sdoppiato && !quadrante_a_mano) carta_.minuti_piu();
     if (c.minuti < 0 && stazione_ != 7 && stazione_ != 2 && !sdoppiato && !quadrante_a_mano) carta_.minuti_meno();
     if (c.cancella_punto) {   // CLEAR: l'ultimo punto; senza punti il pilota si spegne
@@ -1230,6 +1247,28 @@ std::vector<int> InterfacciaMissione::tavole_filtrate() const {
     return v;
 }
 
+void InterfacciaMissione::imposta_altezza(int b, double metri) {
+    const DatiPeriscopio& d = *m_.posto_periscopi()->dati();
+    double h = std::round(quadrante(b).altezza_m) + metri;
+    if (d.telemetro_altezza_max_m > 0.0) h = std::clamp(h, d.telemetro_altezza_min_m, d.telemetro_altezza_max_m);
+    quadrante_[b] = {h, false};
+}
+
+void InterfacciaMissione::sposta_telemetro(int passi, bool veloce) {
+    const PostoPeriscopi* pp = m_.con_periscopi() ? m_.posto_periscopi() : nullptr;
+    if (!pp || pp->stato().sdoppiamento_gradi <= 0.0) return;
+    const StatoPeriscopio& s = pp->stato();
+    const double massimo = std::max(pp->dati()->telemetro_angolo_max_gradi, 0.01);
+    double nuovo;
+    if (pp->dati()->telemetro == "reticolo") {   // il cursore del reticolo: un decimo di divisione (Maiuscolo una)
+        const double fine = passo_fine_reticolo(*pp);
+        nuovo = std::clamp(s.sdoppiamento_gradi + passi * (veloce ? fine : fine / 10.0), fine / 10.0, massimo);
+    } else {
+        nuovo = std::clamp(s.sdoppiamento_gradi * (1.0 + passi * (veloce ? 0.10 : 0.02)), 0.005, massimo);
+    }
+    m_.vista_periscopio(s.ingrandimento, s.modo, s.filtro, nuovo, s.telecamera_verticale);
+}
+
 // I comandi col libretto aperto alla stazione Periscopio (docs/25 §3.1-3.4)
 void InterfacciaMissione::comandi_libretto(const Comandi& c, double t) {
     if (c.aggancia) scheda_filtro_ = !scheda_filtro_;   // F: la scheda del filtro
@@ -1267,10 +1306,7 @@ void InterfacciaMissione::comandi_libretto(const Comandi& c, double t) {
     }
     const PostoPeriscopi* pp = m_.posto_periscopi();
     if (c.minuti && pp->stato().sdoppiamento_gradi <= 0.0) {   // [ ] l'altezza a mano, 1 m (Maiuscolo 5): non e' piu' la tavola
-        const DatiPeriscopio& d = *pp->dati();
-        double h = std::round(quadrante(b).altezza_m) + c.minuti * (c.veloce ? 5.0 : 1.0);
-        if (d.telemetro_altezza_max_m > 0.0) h = std::clamp(h, d.telemetro_altezza_min_m, d.telemetro_altezza_max_m);
-        quadrante_[b] = {h, false};
+        imposta_altezza(b, c.minuti * (c.veloce ? 5.0 : 1.0));
     }
     // Spazio: l'osservazione completa alla TMA, a periscopio alzato; l'incertezza e' il passo, piu' larga a basso
     // ingrandimento
@@ -1288,8 +1324,7 @@ Sprite sagoma_libretto(const Modello& m, double aob, double scala, int largo_max
 }  // namespace
 
 // La pagina del libretto nel terzo destro della vista, e sotto la riga del quadrante e dell'AOB
-void InterfacciaMissione::disegna_libretto(Tela& t, const Font& f) const {
-    const Rettangolo r{422, 8, 210, 340};
+void InterfacciaMissione::disegna_libretto(Tela& t, const Font& f, Rettangolo r) const {
     if (scheda_filtro_) {
         libretto::scheda_filtro(t, r, f, *piccolo_, libretto_, filtro_, riga_filtro_,
                                 tr("FRECCE SCELGONO, INVIO O SPAZIO CAMBIA, BACKSPACE TUTTE, F O ESC CHIUDE"));
@@ -1357,6 +1392,226 @@ void InterfacciaMissione::imposta_consolle(const std::string& dati) {
     }
 }
 
+void InterfacciaMissione::imposta_larga(const std::string& dati) {
+    const auto* g = m_.giocatore();
+    if (!g || g->classe != "los_angeles" || !consolle_) return;   // --consolle no: le stazioni di prima
+    try {
+        sonar_largo_ = std::make_unique<SonarLargo>(dati);
+        sonar_enh_.usa_vista_larga(true);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "sonar a 960x540 non disponibile: %s\n", e.what());
+        sonar_largo_.reset();
+    }
+    try {
+        carta_larga_ = std::make_unique<CartaLarga>(dati);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "carta a 960x540 non disponibile: %s\n", e.what());
+        carta_larga_.reset();
+    }
+    try {
+        periscopio_largo_ = std::make_unique<PeriscopioLargo>(dati);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "periscopio a 960x540 non disponibile: %s\n", e.what());
+        periscopio_largo_.reset();
+    }
+    try {
+        manovra_larga_ = std::make_unique<ManovraLarga>(dati);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "manovra a 960x540 non disponibile: %s\n", e.what());
+        manovra_larga_.reset();
+    }
+    try {
+        radio_larga_ = std::make_unique<RadioLarga>(dati);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "radio a 960x540 non disponibile: %s\n", e.what());
+        radio_larga_.reset();
+    }
+    try {
+        stato_largo_ = std::make_unique<StatoLargo>(dati);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "stato a 960x540 non disponibile: %s\n", e.what());
+        stato_largo_.reset();
+    }
+}
+
+bool InterfacciaMissione::stazione_larga() const {
+    if (schermata_aperta_ || !m_.giocatore()) return false;
+    if (stazione_ == 6) return carta_larga_ && carta_.restyle;
+    if (stazione_ == 5) return periscopio_largo_ && m_.con_periscopi() && m_.posto_periscopi();
+    if (stazione_ == 4) return manovra_larga_ && m_.con_dinamica() && m_.dinamica(m_.giocatore()->id) && posto_enh_;
+    if (stazione_ == 2) return radio_larga_ && m_.radio();
+    if (stazione_ == 3) {
+        const SottomarinoColpito* sc = stato_largo_ && spaccato_ && st_.danni() ? st_.danni()->sottomarino(m_.giocatore()->id) : nullptr;
+        return sc && sc->danni;
+    }
+    return sonar_largo_ && stazione_ == 8 && m_.con_acustica() && !pagina_intercetti_;
+}
+
+void InterfacciaMissione::palette_larga(Palette& p, double luce) const {
+    if (stazione_ == 6) carta_larga_->palette(p, carta_.stile, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa, pagina_fondale_);
+    else if (stazione_ == 5) periscopio_largo_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 4) manovra_larga_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 2) radio_larga_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 3) stato_largo_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else sonar_largo_->palette(p, sonar_enh_);
+}
+
+void InterfacciaMissione::disegna_larga(Tela& t, const StatoPannello& p, const Palette* vista) const {
+    aree_vista_.clear();
+    const auto* g = m_.giocatore();
+    if (!g || !stazione_larga()) return;
+    if (stazione_ == 6) disegna_carta_larga(t, p);
+    else if (stazione_ == 5) disegna_periscopio_largo(t, p, vista);
+    else if (stazione_ == 4) disegna_manovra_larga(t, p);
+    else if (stazione_ == 2) disegna_radio_larga(t, p);
+    else if (stazione_ == 3) disegna_stato_largo(t, p);
+    else disegna_sonar_largo(t, p);
+    if (scelta_ != Scelta::nessuna) aree_vista_.clear();   // una scelta in corso ferma il tempo: prima si chiude quella
+    if (const double k = scossa_attuale(); k > 0.0) {   // la scossa: lo schermo sobbalza a scatti, come le altre viste
+        const double ora = tempo_disegno_ >= 0.0 ? tempo_disegno_ : m_.tempo();
+        const int d = std::clamp(static_cast<int>(std::lround(k * 30.0)), 1, 8) * (static_cast<long>(ora * 30.0) % 2 ? 1 : -1);
+        const std::size_t w = static_cast<std::size_t>(t.larghezza());
+        const std::vector<std::uint8_t> copia(t.dati(), t.dati() + w * static_cast<std::size_t>(t.altezza()));
+        for (int y = 0; y < t.altezza(); ++y)
+            std::copy_n(copia.data() + static_cast<std::size_t>(std::clamp(y - d, 0, t.altezza() - 1)) * w, w, t.riga(y));
+    }
+}
+
+void InterfacciaMissione::disegna_sonar_largo(Tela& t, const StatoPannello& p) const {
+    const auto* g = m_.giocatore();
+    if (sonar_enh_.colore_rilevamento()) ril_visto_ = true;
+    const double ora = tempo_disegno_ >= 0.0 ? tempo_disegno_ : m_.tempo();
+    StatoSonarLargo s;
+    s.ora_utc_s = p.tempo_s;
+    s.missione_s = m_.tempo();
+    s.orologio_missione = orologio_missione_;
+    s.prua = p.manovra ? p.manovra->rotta : g->rotta;
+    s.nodi = p.manovra ? p.manovra->velocita_kn : g->velocita / 0.5144;
+    s.quota_m = p.manovra ? p.manovra->quota_m : quota_a_schermo(m_, *g);
+    s.compressione = in_pausa() ? 0.0 : p.compressione;   // a tempo fermo il display segna 0
+    s.missione = maiuscole(p.missione);
+    s.messaggio = p.messaggio;
+    s.barra_titolo = p.barra_titolo;
+    s.barra_dati = p.barra_dati;
+    if (p.sonar) s.schiera = p.sonar->schiera, s.schiera_stato = p.sonar->manovra;
+    const StazioneSonar& so = st_.sonar();
+    s.schiera_fuori = so.schiera() == StatoSchiera::filata || so.manovra() != ManovraSchiera::nessuna;
+    s.impulso = ultimo_impulso_ >= 0.0 && m_.tempo() >= ultimo_impulso_ && m_.tempo() - ultimo_impulso_ < 3.0;
+    if (const RicevitoreIntercettazione* r = m_.intercettatore_giocatore()) s.allarme = r->allarme();
+    s.lampeggio_s = ora;
+    static constexpr const char* COMANDI[] = {"sfondo", "siluro", "mate", "cancella_punto"};
+    for (std::size_t i = 0; i < s.lettere.size(); ++i)   // il tasto vero, se l'utente l'ha cambiato
+        if (const auto k = tasti_comandi_.tasti(COMANDI[i]); !k.empty() && k.front().size() <= 7) s.lettere[i] = maiuscole(k.front());
+    if (scelta_ == Scelta::bersaglio)
+        for (std::size_t i = 0; i < candidati_.size(); ++i)
+            s.scelte.emplace_back(std::string(1, candidati_[i].first ? candidati_[i].first : 'X'), static_cast<int>(i) == zona_);
+    if (registro_aperto_) s.registro = &registro_;
+    sonar_largo_->disegna(t, sonar_enh_, s, &aree_vista_);
+}
+
+// La stazione Sonar larga col mouse: un clic sulle cascate punta il fascio o il cursore, sui comandi della consolle vale il
+// tasto; la rotella fa lo zoom sul LOFAR e gira il fascio sui rilevamenti; la sfera si trascina
+void InterfacciaMissione::comandi_sonar_largo(const Comandi& c) {
+    using Zona = SonarLargo::Zona;
+    SonarEnhanced& s = sonar_enh_;
+    const bool storia = s.cursore() == SonarEnhanced::Cursore::storia;
+    if (tempo_disegno_ >= 0.0) {   // in finestra il cappuccio va giu' (nelle istantanee resterebbe premuto)
+        for (const int n : c.cifre) sonar_largo_->premi(SonarLargo::tasto_di("pulsante_" + std::to_string(n)));
+        if (c.sfondo) sonar_largo_->premi(8);
+        if (c.siluro) sonar_largo_->premi(9);
+        if (c.tma) sonar_largo_->premi(10);
+        if (c.cancella_punto) sonar_largo_->premi(11);
+    }
+    const auto manopola = [&](int quale, int verso) {
+        if (quale == 0) {   // il guadagno: a destra la traccia piu' luminosa, cioe' il tetto della scala piu' basso
+            const auto campo = s.campo();
+            s.scegli_campo(SonarEnhanced::Campo::tetto);
+            s.cambia_valore(-verso);
+            s.scegli_campo(campo);
+        } else if (quale == 1) {
+            s.sposta_fascio(verso);
+        } else {
+            for (int k = 0; k < (verso > 0 ? 1 : 3); ++k) s.modo_cuffia_successivo();   // quattro modi in giro
+        }
+    };
+    for (const auto& k : c.nominati) {
+        const auto numero = [&](const char* prefisso) -> std::optional<int> {
+            const std::string p = prefisso;
+            return k.rfind(p, 0) == 0 && k.size() > p.size() ? std::optional<int>(std::atoi(k.c_str() + p.size())) : std::nullopt;
+        };
+        if (k == "sonar_orologio") orologio_missione_ = !orologio_missione_;
+        if (const auto n = numero("sonar_sensore_"); n && *n >= 0 && *n < static_cast<int>(s.sensori().size())) s.scegli_sensore(s.sensori()[static_cast<std::size_t>(*n)]);
+        if (const auto n = numero("sonar_tracker_")) s.segui(*n);
+        if (const auto n = numero("sonar_campo_")) s.scegli_campo(static_cast<SonarEnhanced::Campo>(*n));
+        if (const auto n = numero("sonar_slot_")) s.scegli_slot(*n);
+        if (const auto n = numero("sonar_scheda_")) s.scegli_scheda(*n);
+        if (const auto n = numero("sonar_voce_")) {   // il primo clic sceglie la voce, il secondo la sovrappone al LOFAR
+            if (*n == s.voce()) s.sovrapponi();
+            else s.scegli_voce(*n);
+        }
+        if (const auto n = numero("riga_auto_marca_")) s.scegli_riga(*n);
+        else if (const auto i = numero("riga_auto_")) s.scegli_riga_lista(*i);
+    }
+    for (const auto& [x, y] : c.clic) {
+        const auto q = SonarLargo::tocco(s, x, y);
+        switch (q.zona) {
+            case Zona::rilevamenti:
+                if (storia) s.storia_cursore_a(q.istante);
+                else s.punta(q.valore);
+                break;
+            case Zona::lofar:
+                if (storia) s.storia_cursore_a(q.istante);
+                else s.imposta_cursore(q.valore, q.riga);
+                break;
+            case Zona::demon: s.demon_asse_a(q.valore); break;
+            case Zona::sfera: sfera_ = {true, false, x, y, 0.0}; break;
+            case Zona::manopola: manopola(q.riga, q.verso); break;
+            case Zona::nessuna: break;
+        }
+    }
+    if (sfera_.presa) {   // trascinata muove il cursore; un colpo solo cambia il suo modo, come il 9
+        if (c.mouse.first >= 0) {
+            const int dx = c.mouse.first - sfera_.x, dy = c.mouse.second - sfera_.y;
+            if (dx || dy) {
+                sfera_.mossa = true;
+                sfera_.x = c.mouse.first;
+                sfera_.y = c.mouse.second;
+                sfera_.righe += dy * 0.5;
+                const int righe = static_cast<int>(sfera_.righe);
+                sfera_.righe -= righe;
+                const auto [f0, f1] = s.vista_hz();
+                if (s.cursore() == SonarEnhanced::Cursore::spento) s.cursore_successivo();
+                s.muovi_cursore(dx * (f1 - f0) / 400.0, righe);
+            }
+        }
+        if (!c.premuto || !c.rilascio.empty()) {
+            if (!sfera_.mossa) s.cursore_successivo();
+            sfera_ = {};
+        }
+    }
+    if (c.rotella && c.mouse.first >= 0) {
+        const auto q = SonarLargo::tocco(s, c.mouse.first, c.mouse.second);
+        if (s.libreria_aperta()) s.voce_successiva(-c.rotella);
+        else if (q.zona == Zona::lofar) s.zoom(c.rotella > 0 ? +1 : -1);
+        else if (q.zona == Zona::rilevamenti) s.sposta_fascio(c.rotella > 0 ? +1 : -1);
+        else if (q.zona == Zona::demon) s.demon_asse(c.rotella > 0 ? +1 : -1, true);
+        else if (q.zona == Zona::manopola) manopola(q.riga, c.rotella > 0 ? 1 : -1);
+        else if (q.zona == Zona::sfera) s.muovi_cursore(0.0, c.rotella > 0 ? -1 : +1);
+    }
+}
+
+std::string InterfacciaMissione::titolo_contatto(const BarraBersaglio& bb) const {
+    switch (bb.titolo) {
+        case BarraBersaglio::Titolo::sconosciuto: return tr("CONTATTO SCONOSCIUTO");
+        case BarraBersaglio::Titolo::sconosciuto_superficie: return tr("CONTATTO DI SUPERFICIE SCONOSCIUTO");
+        case BarraBersaglio::Titolo::sconosciuto_immersione: return tr("CONTATTO IN IMMERSIONE SCONOSCIUTO");
+        case BarraBersaglio::Titolo::classe:   // il nome dell'originale per tipo, altrimenti quello della classe
+            return nome_tipo_originale(bb.tipo_originale).empty() ? nome_classe(bb.classe) : std::string(nome_tipo_originale(bb.tipo_originale));
+        case BarraBersaglio::Titolo::nessuno: break;
+    }
+    return {};
+}
+
 void InterfacciaMissione::pannello(StatoPannello& p) const {
     p.consolle = consolle_.get();
     if (const auto* g = m_.giocatore()) p.battello = g->classe == "alfa" ? BattelloTema::alfa : BattelloTema::usa688;
@@ -1380,18 +1635,7 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
         if (const auto it = m_.unita().find(b); it != m_.unita().end()) passa = (it->second.flag & 0x20) != 0;
     const BarraBersaglio bb = barra_bersaglio(m_, b);
     if (passa && bb.titolo != BarraBersaglio::Titolo::nessuno) {
-        std::string titolo;
-        switch (bb.titolo) {
-            case BarraBersaglio::Titolo::sconosciuto: titolo = tr("CONTATTO SCONOSCIUTO"); break;
-            case BarraBersaglio::Titolo::sconosciuto_superficie: titolo = tr("CONTATTO DI SUPERFICIE SCONOSCIUTO"); break;
-            case BarraBersaglio::Titolo::sconosciuto_immersione: titolo = tr("CONTATTO IN IMMERSIONE SCONOSCIUTO"); break;
-            case BarraBersaglio::Titolo::classe:   // il nome dell'originale per tipo, altrimenti quello della classe
-                titolo = nome_tipo_originale(bb.tipo_originale).empty() ? nome_classe(bb.classe)
-                                                                        : std::string(nome_tipo_originale(bb.tipo_originale));
-                break;
-            case BarraBersaglio::Titolo::nessuno: break;
-        }
-        p.barra_titolo = (bb.lettera ? std::string(1, bb.lettera) + "  " : std::string{}) + titolo;
+        p.barra_titolo = (bb.lettera ? std::string(1, bb.lettera) + "  " : std::string{}) + titolo_contatto(bb);
         if (barra_.bersaglio != b) barra_ = {b};
         if (bb.dati) {   // velocita' +-v/16 e quota +-50 ft (non in superficie), estratti solo quando il valore cambia
             barra_.validi = true;
@@ -1584,7 +1828,7 @@ void InterfacciaMissione::pannello(StatoPannello& p) const {
                     if (k >= 0 && k < 90)
                         s.panoramica[static_cast<std::size_t>(k)] =
                             std::max(s.panoramica[static_cast<std::size_t>(k)], picco * (1.0f - static_cast<float>(std::abs(k - c)) / 4.0f));
-                std::string identita = x.identita.substr(0, 8);
+                std::string identita = std::string(tr(x.identita)).substr(0, 8);
                 for (auto& ch : identita) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
                 char riga[48];
                 std::snprintf(riga, sizeof riga, "%03.0f %s %s %d", normalizza_360(x.rilevamento), x.banda.c_str(), identita.c_str(), x.ampiezza);
@@ -1728,8 +1972,6 @@ void linea(Tela& t, Vec2 a, Vec2 b, std::uint8_t c) {   // Bresenham semplice (i
 }  // namespace
 
 // MATE sulla carta: le linee di rilevamento, le posizioni della soluzione agli stessi istanti e la striscia degli scarti
-namespace {
-// i nomi dei punti nave (data/motore/navigazione.toml) e perche' uno non si puo' fare adesso
 std::string nome_punto_nave(const std::string& id) {
     static const std::map<std::string, std::string> NOMI = {
         {"transit", "TRANSIT"}, {"gps", "GPS"}, {"loran_c", "LORAN-C"}, {"cajka", "CAJKA"}, {"omega", "OMEGA"},
@@ -1759,7 +2001,6 @@ const char* motivo_punto_nave(MotivoPuntoNave m) {
     }
     return "";
 }
-}  // namespace
 
 // Il menu dei punti nave (navigazione realistica, Ctrl+O alla carta): quelli della propria marina con la precisione, la
 // durata dell'esposizione e se emettono; quelli che non si possono fare adesso in grigio, col motivo
@@ -1787,9 +2028,9 @@ void InterfacciaMissione::disegna_menu_punto_nave(Tela& t, const Font& f) const 
     }
 }
 
-void InterfacciaMissione::disegna_tma(Tela& t, const Font& f) const {
+void InterfacciaMissione::disegna_tma(Tela& t, const Font& f, bool letture) const {
     const Tma& tma = st_.tma();
-    const VistaCarta v = vista_carta(m_, carta_);
+    const VistaCarta v = vista_del_foglio();
     t.imposta_ritaglio({v.x, v.y, v.w, v.h});
     const auto& r = tma.rilevamenti();
     for (std::size_t i = 0; i < r.size(); i += 3) {
@@ -1805,6 +2046,10 @@ void InterfacciaMissione::disegna_tma(Tela& t, const Font& f) const {
         const Vec2 q = v.a_tela(*p);
         if (carta_.restyle) simboli::disegna_croce_tma(t, q, simboli::indice_croce_tma(carta_.stile == StileCarta::vga));
         else f.scrivi(t, static_cast<int>(q.x) - 3, static_cast<int>(q.y) - 3, "+", 12, 1);
+    }
+    if (!letture) {   // la postazione a 960x540 le scrive sul suo schermo
+        t.togli_ritaglio();
+        return;
     }
     // striscia degli scarti: un punto per rilevamento, +-5 gradi a tutta altezza
     const int x0 = 20, y0 = v.y + v.h - 50, w = v.w - 40, h = 40;
@@ -1873,6 +2118,17 @@ void InterfacciaMissione::ricostruzione(bool si) {
 }
 
 void InterfacciaMissione::dopo_passo() {
+    annota_danni();   // l'andamento dell'acqua, del fuoco e dell'aria per il foglio dello storico (Stato larga)
+    // la Manovra larga ha il telegrafo in vista dal primo momento: la campana di partenza e' quella dei giri con cui si comincia
+    if (manovra_larga_ && !posto_enh_)
+        if (PostoEnhanced* p = posto_enhanced()) p->osserva({m_.tempo(), TipoOrdine::giri, m_.dinamica(m_.giocatore()->id)->giri()});
+    // un ordine rifiutato (le macchine in avaria) o dato dall'equipaggio (posarsi, l'immersione d'emergenza): la leva torna
+    // dove sono i giri ordinati davvero, come il telegrafo del classico
+    if (const DinamicaSottomarino* d = posto_enh_ && m_.giocatore() ? m_.dinamica(m_.giocatore()->id) : nullptr) {
+        const auto& cd = st_.comandi_dinamica();
+        const double giri = cd ? cd->giri : d->giri();
+        if (std::fabs(campana_dei_giri(giri) - posto_enh_->campana()) > 0.6) posto_enh_->osserva({m_.tempo(), TipoOrdine::giri, giri});
+    }
     // il ripetitore di manovra (gruppo 5): un campione della quota della chiglia ogni 10 s e lo strato del momento.
     // Solo nell'Enhanced con la dinamica: il classico resta com'era
     if (const auto* gq = m_.giocatore(); gq && enhanced_ && m_.con_dinamica() && m_.tempo() + 1e-9 >= prossimo_campione_quota_) {
@@ -2007,12 +2263,12 @@ void InterfacciaMissione::dopo_passo() {
 
 // La pagina del quadro del fondale (docs/24 §4): la prospettiva dei ritorni, la striscia dell'ecoscandaglio, la sezione
 // di prua; tutto dalla posizione stimata e dalla chiglia vera, mai dal fondale vero
-void InterfacciaMissione::disegna_pagina_fondale(Tela& t, const Font& f) const {
-    t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);
+void InterfacciaMissione::disegna_pagina_fondale(Tela& t, const Font& f, Rettangolo r) const {
+    t.rettangolo_pieno(r.x, r.y, r.w, r.h, colori::NERO);
     const auto* g = m_.giocatore();
     const QuadroFondale* q = g ? m_.quadro_fondale(g->id) : nullptr;
     if (!q) {
-        f.scrivi(t, 12, 12, tr("NESSUN QUADRO DEL FONDALE"), colori::GRIGIO, 1);
+        f.scrivi(t, r.x + 12, r.y + 12, tr("NESSUN QUADRO DEL FONDALE"), colori::GRIGIO, 1);
         return;
     }
     const Vec2 pos = m_.con_navigazione() ? m_.posizione_stimata(g->id) : g->pos;
@@ -2030,9 +2286,23 @@ void InterfacciaMissione::disegna_pagina_fondale(Tela& t, const Font& f) const {
         se.periodo_min = e->periodo_min;
         se.potenza_piena = e->potenza == PotenzaEco::piena;
     }
-    disegna_ritorni_prospettiva(t, f, {6, 6, 400, 214}, *q, pos, g->rotta, chiglia, ora);
-    disegna_ecoscandaglio(t, f, {412, 6, 222, 214}, *q, ora, se);
-    disegna_sezione_prua(t, f, {6, 226, LARGHEZZA_TELA - 12, ALTEZZA_VISTA - 232}, *q, pos, g->rotta, chiglia, 30.0, ora);
+    const int sopra = r.h * 214 / 360, eco = 222 * r.w / 640;   // a 640x360 le misure di sempre
+    disegna_ritorni_prospettiva(t, f, {r.x + 6, r.y + 6, r.w - eco - 18, sopra}, *q, pos, g->rotta, chiglia, ora);
+    disegna_ecoscandaglio(t, f, {r.x + r.w - eco - 6, r.y + 6, eco, sopra}, *q, ora, se);
+    disegna_sezione_prua(t, f, {r.x + 6, r.y + sopra + 12, r.w - 12, r.h - sopra - 18}, *q, pos, g->rotta, chiglia, 30.0, ora);
+}
+
+void InterfacciaMissione::sopra_la_carta(Tela& t, const Font& f, const VistaCarta& v) const {
+    if (misure_fondale_)   // le misure del quadro del fondale sulla carta (4 nella pagina del fondale)
+        if (const QuadroFondale* q = m_.quadro_fondale(m_.giocatore()->id)) disegna_misure_carta(t, v, *q, m_.tempo());
+    // la volta del ghiaccio misurata: sempre, sotto la banchisa (un'informazione di sicurezza; la principale, 29/10/2026)
+    if (const QuadroVolta* volta = m_.giocatore() ? m_.quadro_volta(m_.giocatore()->id) : nullptr; volta && volta->celle() > 0)
+        disegna_volta_carta(t, v, piccolo_ ? *piccolo_ : f, *volta, battello_volta(), m_.tempo());
+    if (m_.giocatore() && !sonar_enh_.echi_falsi().empty()) {   // gli echi falsi delle chiglie dell'ultimo ping attivo
+        std::vector<EcoCarta> echi;
+        for (const auto& e : sonar_enh_.echi_falsi()) echi.push_back({e.t, e.rilevamento, e.distanza_m, e.eccesso_db});
+        disegna_echi_carta(t, v, echi, battello_volta().pos, m_.tempo(), SonarEnhanced::ECO_DURATA_S);
+    }
 }
 
 // Il battello per le viste della volta: la posizione stimata, la chiglia vera e la cima della vela (classi.toml)
@@ -2077,6 +2347,7 @@ void InterfacciaMissione::palette(Palette& p) const {
 
 void InterfacciaMissione::osserva(const Ordine& o) {
     if (o.tipo == TipoOrdine::lancia && !m_.con_acustica()) suoni_classici_.lancio_proprio();   // classico: TORPRAMP
+    if (o.tipo == TipoOrdine::impulso_sonar) ultimo_impulso_ = m_.tempo();   // la spia ATTIVO del sonar a 960x540
     // Enhanced: la soluzione del MATE del giocatore al lancio, per le statistiche tecniche (errore della TMA al lancio)
     if (o.tipo == TipoOrdine::lancia && m_.con_acustica() && !m_.sandbox() && !st_.tma().rilevamenti().empty())
         if (const auto pos = st_.tma().posizione(soluzione_, m_.tempo())) {
@@ -2089,6 +2360,7 @@ void InterfacciaMissione::osserva(const Ordine& o) {
         }
     if (StazioniMissione::dinamica(o) || o.tipo == TipoOrdine::emersione_emergenza)
         if (PostoEnhanced* p = posto_enhanced()) p->osserva(o);
+    annota_manovra(o);
 }
 
 void InterfacciaMissione::manovra_enhanced(StatoManovra& s) const {
@@ -2350,9 +2622,9 @@ void InterfacciaMissione::periscopi_vista(const Comandi& c, VistaPeriscopio& vis
     const StatoPeriscopio& s = pp->stato();
     const DatiPeriscopio& d = *pp->dati();
     const double t = m_.tempo();
-    if (stazione_ == 5 && c.su_giu && !frecce_al_libretto()) {
+    if (const int su_giu = c.su_giu ? c.su_giu : maniglia_; stazione_ == 5 && su_giu && !frecce_al_libretto()) {
         const double prima = elevazione_voluta_;
-        double e = std::clamp(prima - c.su_giu * 20.0 * dt, d.elevazione_min, d.elevazione_max);   // su: in alto
+        double e = std::clamp(prima + su_giu * 20.0 * dt, d.elevazione_min, d.elevazione_max);   // su: in alto
         for (const double fermo : d.fermi_gradi)   // il fermo a molla: ci si ferma, poi si riparte con un'altra pressione
             if ((prima < fermo && e > fermo) || (prima > fermo && e < fermo)) e = fermo;
         elevazione_voluta_ = e;
@@ -2507,15 +2779,17 @@ void InterfacciaMissione::pulsante_squadre(int n, double t) {
     if (!sc || !sc->danni) return;
     const BattelloDanni& b = *sc->danni;
     const int ultimo = static_cast<int>(b.ordine_riparazioni().size()) - 1;
+    const bool larga = stazione_larga();   // a 960x540 i sistemi si vedono sempre, il 5 gira i fogli dello schermo
     if (n == 5) {
-        pagina_squadre_ = !pagina_squadre_;
+        if (larga) pagina_stato_larga();
+        else pagina_squadre_ = !pagina_squadre_;
     } else if (n == 1) {
         const int k = compartimento_danni();
         if (k < 0) return;
         dettaglio_danni_ = k;   // il secondo comando resta su questo compartimento, anche se un altro diventa il piu' colpito
         const auto& c = b.compartimenti()[static_cast<std::size_t>(k)];
         ordina({t, TipoOrdine::isola_compartimento, c.isolato ? 2.0 : c.porte_s >= 0.0 ? 1.0 : 0.0, 0.0, k});
-    } else if (pagina_squadre_) {
+    } else if (pagina_squadre_ || larga) {
         if (n == 2) sistema_scelto_ = std::max(sistema_scelto_ - 1, 0);
         if (n == 3) sistema_scelto_ = std::min(sistema_scelto_ + 1, ultimo);
         if (n == 4) {
@@ -2525,7 +2799,6 @@ void InterfacciaMissione::pulsante_squadre(int n, double t) {
     }
 }
 
-namespace {
 // I dati della pagina delle squadre e dei pulsanti (grafica/pagina_squadre del kit), dallo stato del battello
 DatiPaginaSquadre dati_squadre(const BattelloDanni& b, int scelto, int cursore, bool alfa) {
     static constexpr const char* OTSEK[] = {"I TORP.", "II AKK.", "III TSP", "IV REA.", "V TURB.", "VI VSP."};
@@ -2567,7 +2840,20 @@ DatiPaginaSquadre dati_squadre(const BattelloDanni& b, int scelto, int cursore, 
     }
     return d;
 }
-}  // namespace
+
+StatoSpaccato InterfacciaMissione::stato_spaccato() const {
+    const auto* g = m_.giocatore();
+    const DinamicaSottomarino* din = m_.con_dinamica() ? m_.dinamica(g->id) : nullptr;
+    StatoSpaccato stato = StatoSpaccato::da(*st_.danni()->sottomarino(g->id)->danni, g->quota, din ? radianti(din->assetto_deg()) : 0.0, m_.tempo());
+    if (catalogo_carico_ && catalogo_carico_()) {   // le rastrelliere col carico vero, un'arma per volta
+        rastrelliera_.clear();
+        const StazioneArmi& armi = st_.armi();
+        for (const auto& [var, n] : armi.rastrelliera())
+            for (int k = 0; k < n; ++k) rastrelliera_.push_back(sagoma_arma(var, arma_da_nome(var)));
+        stato.rastrelliera = &rastrelliera_;
+    }
+    return stato;
+}
 
 // Quadro danni (D6d): spaccato dei compartimenti con l'acqua imbarcata e l'elenco dei rapporti dell'equipaggio
 void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
@@ -2576,15 +2862,7 @@ void InterfacciaMissione::disegna_danni(Tela& t, const Font& f) const {
     if (spaccato_ && sc && sc->danni) {   // lo spaccato del kit: intero, didascalie, dettaglio, ultimi rapporti
         const auto* g = m_.giocatore();
         const DinamicaSottomarino* din = m_.con_dinamica() ? m_.dinamica(id) : nullptr;
-        const double assetto = din ? radianti(din->assetto_deg()) : 0.0;
-        StatoSpaccato stato = StatoSpaccato::da(*sc->danni, g->quota, assetto, m_.tempo());
-        if (catalogo_carico_ && catalogo_carico_()) {   // le rastrelliere col carico vero, un'arma per volta
-            rastrelliera_.clear();
-            const StazioneArmi& armi = st_.armi();
-            for (const auto& [var, n] : armi.rastrelliera())
-                for (int k = 0; k < n; ++k) rastrelliera_.push_back(sagoma_arma(var, arma_da_nome(var)));
-            stato.rastrelliera = &rastrelliera_;
-        }
+        const StatoSpaccato stato = stato_spaccato();
         t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_VISTA, colori::NERO);
         char riga[96];
         f.scrivi(t, 8, 4, alfa() ? "PULT ZHIVUCHESTI" : tr("QUADRO DANNI"), colori::CIANO_CHIARO, 1);   // l'Alfa: kit, 31/10/2026
@@ -2734,16 +3012,7 @@ void InterfacciaMissione::disegna(Tela& t, const Font& f, const VistaPeriscopio&
     } else if (stazione_ == 6) {
         disegna_carta(t, f, m_, carta_, lista, st_.armi().bersaglio(),
                       scelta_ == Scelta::punto || scelta_ == Scelta::direct ? std::optional<Vec2>(cursore_) : std::nullopt);
-        if (misure_fondale_)   // le misure del quadro del fondale sulla carta (4 nella pagina del fondale)
-            if (const QuadroFondale* q = m_.quadro_fondale(m_.giocatore()->id)) disegna_misure_carta(t, vista_carta(m_, carta_), *q, m_.tempo());
-        // la volta del ghiaccio misurata: sempre, sotto la banchisa (un'informazione di sicurezza; la principale, 29/10/2026)
-        if (const QuadroVolta* v = m_.giocatore() ? m_.quadro_volta(m_.giocatore()->id) : nullptr; v && v->celle() > 0)
-            disegna_volta_carta(t, vista_carta(m_, carta_), piccolo_ ? *piccolo_ : f, *v, battello_volta(), m_.tempo());
-        if (m_.giocatore() && !sonar_enh_.echi_falsi().empty()) {   // gli echi falsi delle chiglie dell'ultimo ping attivo
-            std::vector<EcoCarta> echi;
-            for (const auto& e : sonar_enh_.echi_falsi()) echi.push_back({e.t, e.rilevamento, e.distanza_m, e.eccesso_db});
-            disegna_echi_carta(t, vista_carta(m_, carta_), echi, battello_volta().pos, m_.tempo(), SonarEnhanced::ECO_DURATA_S);
-        }
+        sopra_la_carta(t, f, vista_carta(m_, carta_));
         if (consolle_ && alfa()) {   // Fase 3: il plottatore Sozh, col pennino sul battello
             const Rettangolo carta{8, 8, LARGHEZZA_TELA - 16, ALTEZZA_VISTA - 16};
             const auto* g = m_.giocatore();   // il pennino sulla posizione stimata, con la navigazione realistica
@@ -2791,7 +3060,7 @@ void InterfacciaMissione::disegna(Tela& t, const Font& f, const VistaPeriscopio&
         if (n) t.rettangolo_pieno(200, ALTEZZA_VISTA - 4 - n * 11, corte ? 218 : LARGHEZZA_TELA - 204, n * 11 + 2, colori::NERO);
         for (int i = 0; i < n; ++i) {
             const auto& x = esm[static_cast<std::size_t>(i)];
-            std::string identita = x.identita.substr(0, corte ? 12 : 34);
+            std::string identita = std::string(tr(x.identita)).substr(0, corte ? 12 : 34);
             for (auto& ch : identita) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
             const char* tendenza = x.tendenza == Tendenza::avvicinamento ? tr("AVV.") : x.tendenza == Tendenza::allontanamento ? tr("ALL.") : "";
             char riga[160];
@@ -2880,25 +3149,16 @@ bool InterfacciaMissione::ripetitore() const {
     return stazione_ == 7 && !pagina_missili_;
 }
 
-void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) const {
+// La quota degli ultimi minuti col fondo dell'ecoscandaglio, lo strato e la quota periscopica: il ripetitore e la Manovra larga
+quadro::ProfiloQuota InterfacciaMissione::profilo_della_quota(double adesso_m) const {
     const auto* g = m_.giocatore();
-    ripetitori::DatiManovra dm;
-    // gli stessi valori del pannello: la chiglia vera, la barra, la stima dei piani, i giri e la cavitazione
-    StatoManovra s;
-    s.rotta = g->rotta;
-    s.quota_m = g->quota;
-    s.quota_ordinata_m = g->quota_ordinata;
-    manovra_enhanced(s);
     // il profilo: i campioni della storia, il fondo dai sondaggi del quadro del fondale nello stesso passo di 10 s
-    quadro::ProfiloQuota& pq = dm.profilo;
+    quadro::ProfiloQuota pq;
     std::vector<double> tempi;
     for (const auto& [tc, quota] : storia_quota_) tempi.push_back(tc), pq.quota_m.push_back(quota);
-    if (pq.quota_m.empty()) tempi.push_back(m_.tempo()), pq.quota_m.push_back(s.quota_m);
+    if (pq.quota_m.empty()) tempi.push_back(m_.tempo()), pq.quota_m.push_back(adesso_m);
     if (pq.quota_m.size() == 1) tempi.push_back(tempi.back()), pq.quota_m.push_back(pq.quota_m.back());   // una linea piatta
     pq.durata_s = std::max(PASSO_QUOTA_S, tempi.back() - tempi.front());
-    const int minuti = std::max(1, static_cast<int>(std::lround(pq.durata_s / 60.0)));
-    dm.titolo = alfa() ? trf("PROFIL GLUBINY, ULTIMI {} MIN", minuti) : trf("PROFILO DI QUOTA, ULTIMI {} MIN", minuti);
-    dm.alfa = alfa();
     // il fondo a ogni campione: fra due echi a meno di 3 minuti l'uno dall'altro la retta che li unisce (l'ecoscandaglio
     // a periodo), attorno a un eco isolato mezzo minuto; altrove non misurato (0)
     pq.fondo_m.assign(pq.quota_m.size(), 0.0);
@@ -2936,6 +3196,24 @@ void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) con
         if (x > 0.0) fondo_alto = fondo_alto > 0.0 ? std::min(fondo_alto, x) : x;
     if (fondo_alto > 0.0 && fondo_alto * 1.1 <= std::max(3.0 * scala, 300.0)) scala = std::max(scala, fondo_alto * 1.1);
     pq.scala_m = std::ceil(scala / 50.0) * 50.0;
+    return pq;
+}
+
+void InterfacciaMissione::disegna_ripetitore_manovra(Tela& t, const Font& f) const {
+    const auto* g = m_.giocatore();
+    ripetitori::DatiManovra dm;
+    // gli stessi valori del pannello: la chiglia vera, la barra, la stima dei piani, i giri e la cavitazione
+    StatoManovra s;
+    s.rotta = g->rotta;
+    s.quota_m = g->quota;
+    s.quota_ordinata_m = g->quota_ordinata;
+    manovra_enhanced(s);
+    dm.profilo = profilo_della_quota(s.quota_m);
+    const int minuti = std::max(1, static_cast<int>(std::lround(dm.profilo.durata_s / 60.0)));
+    dm.titolo = alfa() ? trf("PROFIL GLUBINY, ULTIMI {} MIN", minuti) : trf("PROFILO DI QUOTA, ULTIMI {} MIN", minuti);
+    dm.alfa = alfa();
+    const QuadroFondale* qf = m_.quadro_fondale(g->id);
+    const auto eco = m_.ecoscandaglio(g->id);
 
     // gli ordini contro lo stato
     const auto& c = st_.comandi_dinamica();

@@ -93,6 +93,15 @@ public:
 
     // Ordine dell'Enhanced (barra, giri, quota_con_angolo, ...) o nessuno; i rifiuti per i danni li fa la missione
     std::optional<Ordine> azione(Azione a, const StatoProprio& s);
+    // Gli ordini diretti della postazione a 960x540: la campana toccata sul telegrafo, i giri per tanti nodi (+ avanti, indietro
+    // con la frazione dei giri di indietro tutta), la barra in gradi, la quota con l'angolo scelto
+    Ordine campana_diretta(int campana, double tempo);
+    Ordine giri_diretti(double nodi, double tempo);
+    Ordine barra_diretta(int gradi, double tempo);
+    Ordine quota_diretta(double quota_m, double tempo);
+    static constexpr double ANGOLO_MINIMO = 5.0, ANGOLO_MASSIMO = 30.0;
+    void angolo(double gradi) { angolo_ = gradi < ANGOLO_MINIMO ? ANGOLO_MINIMO : gradi > ANGOLO_MASSIMO ? ANGOLO_MASSIMO : gradi; }
+    double angolo() const { return angolo_; }     // l'angolo massimo degli ordini di quota che verranno
     void imposta(int campana, int barra_gradi, double quota_m) { campana_ = campana; barra_ = barra_gradi; quota_ = quota_m; }
     // Aggiorna le posizioni da un ordine consegnato (anche da un replay): la campana piu' vicina ai giri, ecc.
     void osserva(const Ordine& o);
@@ -107,7 +116,7 @@ private:
     std::function<double(double)> giri_per_nodi_;
     double nodi_max_;
     int campana_ = STOP, barra_ = 0;
-    double quota_ = 0.0;
+    double quota_ = 0.0, angolo_ = ANGOLO_MAX;
 };
 
 }  // namespace m688

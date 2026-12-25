@@ -65,8 +65,8 @@ hull gives way, the compartments implode one after another.
 
 ![The 688's damage control panel](../figure/stato_688.png)
 
-*The 688's damage control panel after a nearby explosion: the full cutaway and, enlarged, the hardest-hit compartment,
-the parties at work, the crew's reports and the systems with their efficiency.*
+*The 688's damage control panel, at 960×540, after a nearby explosion: the full cutaway above; below it, the lens on the
+hardest-hit space, the systems in repair order, the compartments with their levels and the crew's reports.*
 
 The Status station (F3) shows the cutaway of the boat, with the hull's real profile and, inside it, the decks, the
 bulkheads, the machinery, the racks with the actual load. Over the cutaway you see the condition of the boat:
@@ -82,10 +82,36 @@ bulkheads, the machinery, the racks with the actual load. Over the cutaway you s
 - **the damage control parties**: blue figures at the breaches and at the repairs, amber ones with masks and nozzles at
   the fires, the yellow hose of the pumps.
 
-Below: the enlarged cutaway of one compartment (Tab moves to the next one, then back to the hardest hit; Shift+Tab goes
-backward), the row of buttons (§7.3), the crew's reports with the time, the efficiency of the systems.
+**The Status console** (688, Enhanced) is drawn at **960×540** and also works with the mouse. Every instrument shows the real state:
+- **the three warning lights** at the top: FLOODING, more than half a ton of water aboard; FIRE; SCRAM, the reactor shut down;
+- **the cutaway** across the full width. The strip under the keel says what is in each compartment; the yellow bracket marks the one
+  in the lens. A sealed compartment has red bulkheads, one being evacuated yellow ones, with a plate counting the seconds;
+- **the lens**: one compartment enlarged (Tab moves to the next one, then back to the hardest hit; Shift+Tab goes backward);
+- **the four gauges**: depth in hundreds of meters (green down to test depth, 290 m; yellow and red lie beyond), pitch,
+  high-pressure air, the reserve battery;
+- **the thirteen systems** in repair order. The solid bar is what they deliver, the hatching what the parties can still recover, and
+  what lies past the red mark is lost for good. One figure for each party at work;
+- **the three compartments**: the level tubes for water, fire, smoke and oxygen (a full tube is normal air, 21%; yellow below 17%, red
+  below 12%, when the fire goes out), one lamp per party (cyan repairs, amber plugs or fights fire, green pumps) and the door
+  light;
+- **the screen**, with five sheets (key 5): REPORTS, what the crew says, latest first; PARTIES, who is doing what and where; HULL, the
+  water in each compartment and how much comes in or goes out per minute, the breaches, the bulkheads, the tanks; PLANT, what still
+  works; HISTORY, the chart of water, fire and air over the last half hour.
 
-On the Alfa the station is the **PULT ZHIVUCHESTI**, the survivability panel: the same cutaway, with the six
+| Where | Click | Wheel |
+|---|---|---|
+| cutaway, level tubes of a compartment | the lens goes there; again, back to the hardest hit | the next compartment |
+| lens | holds it where it is, or puts it back on the hardest hit | the next compartment |
+| a door light | seals; during the evacuation, shuts at once; with the doors shut, reopens | |
+| a system's row | selects it; again, to the top of the repairs | the row before or after |
+| FLOODING and FIRE lights | the lens on the most flooded compartment, or the one burning hardest | |
+| screen | the tabs | scrolls the sheet |
+| SURFACE key | two clicks: the first asks for confirmation (Ctrl+E on the keyboard is immediate) | |
+
+The depth at which the hull really fails is not shown: on board only the test depth is known, and the HULL sheet says whether the
+structure is deformed.
+
+On the Alfa the station stays at 640×480 and is the **PULT ZHIVUCHESTI**, the survivability panel: the same cutaway, with the six
 compartments in Roman numerals (I torpedoes, II batteries, III central command post, IV reactor, V turbines, VI
 auxiliaries) and the ballast tanks (TSGB).
 
@@ -120,15 +146,22 @@ your call, with the row of buttons at the Status station.
 | **1 SEAL** | on the compartment shown. The parties leave at once; on the 688 the doors shut after one minute |
 | **1 SHUT NOW** | during that minute: the doors shut now, and whoever hasn't come out yet stays inside |
 | **1 REOPEN** | with the doors shut: the parties can go back in, and whoever was inside comes back out |
-| **5 PARTIES** | opens, in place of the enlarged cutaway, the page with the repairs and the compartments; **5 CUTAWAY** goes back |
-| **2 UP, 3 DOWN** | on the page: select a system |
-| **4 TOP** | on the page: moves the selected system to the top of the repairs. Breaches and fires always come before systems |
+| **2 UP, 3 DOWN** | select a system |
+| **4 TOP** | moves the selected system to the top of the repairs. Breaches and fires always come before systems |
+| **5** | on the 688, the screen's next sheet. On the Alfa it opens, in place of the enlarged cutaway, the parties page, where 2, 3 and 4 work; 5 again goes back to the cutaway |
 
-![The parties page on the 688](../figure/squadre_688.png)
+![Evacuating the engine room on the 688](../figure/squadre_688.png)
 
-*The parties page on the 688, while the engine room is being evacuated: on the left the thirteen systems in repair
-order, with their efficiency and the party at work; on the right the compartments. Button 1 is now SHUT NOW, and on the
-cutaway the plate counts the seconds.*
+*Evacuating the engine room on the 688: the plate on the cutaway and the door light count the seconds, and key 1 is now SHUT
+NOW. The screen is on the PARTIES sheet.*
+
+![The damage history](../figure/stato_688_storico.png)
+
+*The HISTORY sheet: the water aboard, the fire and the air in the flasks, minute by minute.*
+
+![The damage control panel at night](../figure/stato_688_notte.png)
+
+*At night the console is under red light.*
 
 If you haven't chosen a compartment with Tab, button 1 acts on the hardest-hit one and from then on stays on it, even
 if another becomes more serious. The command post can't be sealed: C1 on the 688, III on the Alfa.
@@ -150,7 +183,7 @@ again. The details are in Volume 2, chapter B3 §2.13.
 
 ![The parties page on the Alfa](../figure/squadre_alfa.png)
 
-*The same page on the Alfa's PULT ZHIVUCHESTI, with the turbines (V) shut: no evacuation and nobody inside.*
+*The parties page on the Alfa's PULT ZHIVUCHESTI, with the turbines (V) shut: no evacuation and nobody inside.*
 
 **The Alfa's labels.** On the PULT ZHIVUCHESTI the page and the buttons are in transliterated Russian. The choice of
 words is ours, without a source (**ESTIMATE**):

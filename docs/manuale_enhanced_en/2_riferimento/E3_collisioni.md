@@ -149,7 +149,7 @@ about each other: mutual contact with position.
 - **AI collision avoidance** (`missioni/src/missione_difesa.cpp`): an AI submarine holding in contact a unit within
   1,000 m and 30 m of depth, with a predicted pass under 150 m, changes depth by 40 m (deeper if it can) and turns away
   for 2 minutes.
-- **Emergency deep** (message 430): the safe depth is at least 150 feet (45.7 m) and puts the top of the sail 10 m below
+- **Emergency dive** (message 430): the safe depth is at least 150 feet (45.7 m) and puts the top of the sail 10 m below
   the keels of the ships within 5 km, without going deeper than maximum depth minus 10 m or closer than 15 m to the
   bottom.
 - **Ships' cables**: ships streaming an array (chapter C6 §2.10: the SQR-19 of Perry, Spruance and Ticonderoga, the
@@ -173,7 +173,7 @@ about each other: mutual contact with position.
 | Capacities of the parts | calibrated on historical cases | **ESTIMATE** |
 | Blade × 0.3 | | **ESTIMATE** |
 | Acoustic levels | dossier 16 §2.6 | **ESTIMATE** |
-| Near-miss thresholds, emergency deep, collision avoidance | dossier 16 §4.3-4.6 | medium |
+| Near-miss thresholds, emergency dive, collision avoidance | dossier 16 §4.3-4.6 | medium |
 | SQR-19 cable | dossier 04 §2.2 and §3 | medium; the fouling **ESTIMATE** |
 | Crazy Ivan | dossier 03 §C4 | medium |
 
@@ -197,7 +197,7 @@ through each other as in 1989.
   avoidance maneuver (`missioni/src/registro_missione.cpp`); among the commendations, a near miss with a unit we did not
   hold in contact counts.
 
-Volume 1 covers it in ch. 8 §8.5 and, for the emergency deep, in ch. 2.
+Volume 1 covers it in ch. 8 §8.5 and, for the emergency dive, in ch. 2.
 
 ## 6. Calibration and tests
 
@@ -221,7 +221,7 @@ Plus the energies of dossier §2.1, determinism, the fishing vessels that float 
 `collisioni:` “the new fishing vessels (agi, peschereccio) float; a 688's sail floods them”).
 
 Other tests:
-- `test/prove_collisioni_missione.cpp`: ramming, near miss, the Classic passing through, Crazy Ivan, emergency deep
+- `test/prove_collisioni_missione.cpp`: ramming, near miss, the Classic passing through, Crazy Ivan, emergency dive
   under the keels, the Perry's array cable in the 688's propeller (`S10:` “…”); “after the ramming the Victor makes more
   noise”; “the ship with the lost dome no longer hears, with the rudder jammed she does not turn”;
 - `test/prove_acustica_urto.cpp`: `urto:` “the sources of the scene”, `urto:` “two submarines touching at 10 knots can

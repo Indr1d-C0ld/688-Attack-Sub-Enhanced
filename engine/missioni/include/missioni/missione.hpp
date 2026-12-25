@@ -435,6 +435,7 @@ public:
     void elettronica_enhanced(const std::string& cartella_dati);
     bool con_elettronica() const { return catalogo_el_ != nullptr; }
     const std::vector<Intercettazione>& intercettazioni() const;
+    const CatalogoElettronico* catalogo_elettronico() const { return catalogo_el_.get(); }   // la libreria dei radar dell'ESM
     std::optional<StatoEmcon> emcon(int id) const;
     const std::vector<Messaggio>& messaggi_esm() const { return messaggi_esm_; }
     // scia della carta: anello di 150 punti (solo quelli scritti); pieno, il piu' vecchio e' quello che segue l'ultimo
@@ -543,6 +544,8 @@ public:
     bool radio_slot(double ritardo_s);
     int boe_slot() const { return slot_.boe; }
     std::optional<double> slot_in_attesa() const;
+    StatoAntenne antenne_giocatore() const;                  // quello che la sala radio sa del battello
+    bool esm_in_testa() const;                               // il periscopio fuori ha l'antenna dell'ESM
     // R2: zone dello spazio d'acqua che conosce il giocatore, con la forma calcolata adesso (le mobili seguono il loro
     // battello); verifica del gruppo d'autenticazione di un messaggio ricevuto (falso: avviso 339)
     struct ZonaCarta {
@@ -1836,7 +1839,6 @@ private:
     void casse_squarciate_ia(const DanniSottomarini& sub);   // missione_artiglieria.cpp: l'IA con la cassa squarciata resta a galla
     bool testa_ia_fuori(int id) const;
     std::optional<TestaEsposta> testa_giocatore() const;   // per il radar: la testa vera, se e' fuori
-    bool esm_in_testa() const;
     std::optional<GuidaAsw> guida_asw(const UnitaClassica& u) const;
     std::optional<ComandoEvasione> guida_evasione(const UnitaClassica& u) const;
     BattelloEvasione battello_evasione(const UnitaClassica& u) const;
@@ -2230,7 +2232,6 @@ private:
     int giorno_ = 24, mese_data_ = 10, anno_ = 1989;
     std::vector<std::string> briefing_it_, briefing_en_;
     void passo_radio(double dt);
-    StatoAntenne antenne_giocatore() const;
     void messaggio_radio(int codice);
     void contatto_da_radiogoniometria(std::optional<Vec2> pos, int solo_a, std::optional<Vec2> sorgente = std::nullopt);
     // acustica dell'Enhanced

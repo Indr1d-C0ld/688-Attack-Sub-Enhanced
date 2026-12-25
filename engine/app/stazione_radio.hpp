@@ -30,12 +30,14 @@ public:
     // Scelta nell'archivio: 0 e' il piu' recente; PREC. va indietro nel tempo, SUCC. in avanti
     void precedente() { ++scelto_; }
     void successivo() { if (scelto_ > 0) --scelto_; }
+    void scegli(int n) { scelto_ = std::max(n, 0); }   // il posto nell'archivio (la postazione a 960x540: un clic sulla carta)
     // Enhanced: solo gli ordini di missione (serie 0 e i messaggi che li cambiano) o tutto
     void commuta_ordini() { solo_ordini_ = !solo_ordini_; scelto_ = 0; }
     bool solo_ordini() const { return solo_ordini_; }
     // Enhanced: tipo della prossima trasmissione, a giro
     void tipo_successivo() { tipo_ = static_cast<TipoTrasmissione>((static_cast<int>(tipo_) + 1) % 6); }
     TipoTrasmissione tipo() const { return tipo_; }
+    void scegli_tipo(TipoTrasmissione t) { tipo_ = t; }
     // Enhanced: ritardo della prossima boa SLOT, a passi di 5 minuti
     void cambia_ritardo(int verso) { ritardo_s_ = std::clamp(ritardo_s_ + 300.0 * verso, 300.0, 1800.0); }
     double ritardo_s() const { return ritardo_s_; }

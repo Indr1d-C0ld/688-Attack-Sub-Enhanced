@@ -7,7 +7,7 @@
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd); export R
 B=$R/engine/build-principale; export B
-P=$R/tools/re/prove/verifica; export P
+P=${VERIFICA:-$R/tools/re/prove/verifica}; export P   # VERIFICA=cartella: due verifiche insieme non si scrivono addosso
 export PATH=$R/tools/venv/bin:$PATH
 # senza, prove_museo, prove_frecce e prove_menu non partono (rc 127, libsndio): visto il 23/12/2026
 export LD_LIBRARY_PATH=$R/tools/deps/sysroot/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}

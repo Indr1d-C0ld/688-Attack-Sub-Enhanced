@@ -222,7 +222,7 @@ tasto = [
 
 [[schermata]]
 titolo = "In mare"
-funzioni = ["interfaccia.cpp:InterfacciaMissione::comandi", "interfaccia.cpp:InterfacciaMissione::comandi_stazioni",
+funzioni = ["interfaccia.cpp:InterfacciaMissione::comandi", "interfaccia.cpp:InterfacciaMissione::comandi_sonar_largo", "interfaccia_carta_larga.cpp:InterfacciaMissione::comandi_carta_larga", "interfaccia_periscopio_largo.cpp:InterfacciaMissione::comandi_periscopio_largo", "interfaccia_manovra_larga.cpp:InterfacciaMissione::comandi_manovra_larga", "interfaccia.cpp:InterfacciaMissione::comandi_stazioni",
             "interfaccia.cpp:InterfacciaMissione::periscopi_vista", "interfaccia.cpp:InterfacciaMissione::comando_alfa",
             "interfaccia.cpp:InterfacciaMissione::comandi_libretto",
             "interfaccia.cpp:InterfacciaMissione::comandi_schermata", "../piattaforma/src/finestra.cpp:Finestra::comandi_schermo"]
@@ -249,6 +249,8 @@ tasto = [
     { gruppo = "Da ogni stazione", uso = ["comando:uscita_schermo"], cosa = "l'uscita a schermo: nitida, morbida, morbida con le righe del CRT" },
     { gruppo = "Da ogni stazione", uso = ["comando:registro_messaggi"], cosa = "Enhanced: il registro dei messaggi di bordo" },
     { gruppo = "Da ogni stazione", uso = ["comando:radar_giocatore"], cosa = "Enhanced: il radar del battello, emerso o con l'albero su" },
+    { gruppo = "Da ogni stazione", uso = ["comando:sfoga"], cosa = "Enhanced: apre gli sfoghi delle casse principali, per tornare sotto dopo un'emersione d'emergenza (§2.5)" },
+    { gruppo = "Da ogni stazione", uso = ["comando:compensa_piu", "comando:compensa_meno"], cosa = "Enhanced: imbarca o espelle mezzo metro cubo nelle casse d'assetto (§2.5)" },
     { gruppo = "Da ogni stazione", uso = ["comando:bqs15"], cosa = "Enhanced, 688: il BQS-15, il sonar per le mine" },
     { gruppo = "Da ogni stazione", uso = ["comando:intercettazione"], cosa = "Enhanced: la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar" },
     { gruppo = "Da ogni stazione", uso = ["comando:quadro_fondale"], cosa = "Enhanced: la pagina del quadro del fondale, sulla stazione Navigazione (§5.5); di nuovo, o Esc, la chiude" },
@@ -260,12 +262,11 @@ tasto = [
     { gruppo = "Scelta del bersaglio (dopo TARGET)", uso = ["campo:invio"], cosa = "conferma; Esc senza bersaglio" },
     { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:boksit_rotta", "comando:boksit_quota"], cosa = "Boksit: il modo della rotta o della quota (manuale, automatico, programma)" },
     { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:boksit_tappa"], cosa = "Boksit: il programma dai punti di rotta della carta" },
-    { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:sfoga"], cosa = "ПОКС: apre gli sfoghi delle casse principali" },
-    { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:compensa_piu", "comando:compensa_meno"], cosa = "ПОКС: imbarca o espelle mezzo metro cubo nelle casse d'assetto" },
     { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:akkord_designa"], cosa = "Akkord: designa il bersaglio in uno slot libero" },
     { gruppo = "Alfa (Enhanced), da ogni stazione", uso = ["comando:akkord_1", "comando:akkord_2", "comando:akkord_3"], cosa = "Akkord: sceglie il bersaglio 1, 2 o 3" },
     { gruppo = "Stato (F3)", uso = ["campo:tab"], cosa = "il compartimento ingrandito, uno dopo l'altro, poi la scelta automatica" },
-    { gruppo = "Stato (F3)", uso = ["campo:cifre"], tasti = ["pulsanti:1-5"], cosa = "Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni (§7.3)" },
+    { gruppo = "Stato (F3)", uso = ["campo:cifre"], tasti = ["pulsanti:1-5"], cosa = "Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni; 5 il foglio successivo dello schermo (sull'Alfa la pagina delle squadre, dove valgono 2, 3 e 4) (§7.3)" },
+    { gruppo = "Stato (F3)", uso = ["campo:clic"], cosa = "Enhanced, 688: su un compartimento lo porta nella lente, di nuovo torna al più colpito; la luce di una porta isola, chiude subito o riapre; su un sistema lo sceglie, di nuovo lo porta in cima alle riparazioni; ALLAGAMENTO e INCENDIO mostrano il compartimento messo peggio; EMERSIONE vuole due clic; la rotella scorre" },
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:telegrafo_avanti", "comando:telegrafo_indietro"], cosa = "il telegrafo, avanti o indietro di una posizione: è la velocità" },
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:timone_sinistra", "comando:timone_dritta", "comando:timone_centro"], cosa = "il timone: a sinistra, a dritta, al centro" },
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:barra_su", "comando:barra_giu", "comando:barra_zero"], cosa = "la quota: più su, più giù, tiene questa (Enhanced: a passi di 15 m)" },
@@ -275,14 +276,22 @@ tasto = [
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:emersione_emergenza"], cosa = "l'emersione d'emergenza" },
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:immersione_emergenza"], cosa = "Enhanced: l'immersione d'emergenza, avanti tutta alla quota di sicurezza" },
     { gruppo = "Manovra (F4)", uso = ["campo:azioni"], tasti = ["comando:posati"], cosa = "Enhanced: posarsi sul fondo" },
+    { gruppo = "Manovra (F4)", uso = ["campo:cifre"], tasti = ["pulsanti:1-9"], cosa = "Enhanced, 688: le campane del telegrafo, da indietro tutta (1) allo stop (4) alla massima (9)" },
+    { gruppo = "Manovra (F4)", uso = ["campo:minuti"], cosa = "Enhanced, 688: l'angolo massimo d'immersione, 5° alla volta" },
+    { gruppo = "Manovra (F4)", uso = ["campo:tab"], cosa = "Enhanced, 688: il foglio dello schermo (profilo, ordini, casse, elica, diario)" },
+    { gruppo = "Manovra (F4)", uso = ["campo:clic"], cosa = "Enhanced, 688: su un quadrante ordina quel valore, sul telegrafo quella campana, sull'indicatore del timone quei gradi di barra; la cloche destra si trascina in tondo per la barra, la sinistra in su e in giù per l'angolo dei piani; le leve rosse si tirano in giù per soffiare tutte le casse; sulla scala dell'assetto ordina quelle tonnellate" },
+    { gruppo = "Manovra (F4)", uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "Enhanced, 688: gira la manopola o il quadrante sotto il puntatore: rotta, quota, velocità, angolo massimo, telegrafo, cloche; l'ordine parte quando la mano si ferma (Maiusc: passi più lunghi)" },
     { gruppo = "Periscopio (F5)", uso = ["campo:azioni"], tasti = ["comando:periscopio"], cosa = "alza o abbassa il periscopio, da ogni stazione" },
     { gruppo = "Periscopio (F5)", uso = ["campo:ruota"], cosa = "ruota il periscopio (Maiusc più veloce; ad alto ingrandimento più lento)" },
-    { gruppo = "Periscopio (F5)", uso = ["campo:su_giu"], cosa = "Enhanced: l'elevazione, per cercare gli aerei; si ferma ai fermi a molla" },
+    { gruppo = "Periscopio (F5)", uso = ["campo:su_giu"], cosa = "Enhanced: alzano e abbassano la linea di mira, per cercare gli aerei; si ferma ai fermi a molla" },
     { gruppo = "Periscopio (F5)", uso = ["campo:cambia_ingrandimento"], cosa = "classico: 1,5× o 6×; Enhanced, dalle altre stazioni: l'ingrandimento successivo" },
     { gruppo = "Periscopio (F5)", uso = ["campo:ingrandisci"], cosa = "l'ingrandimento (Enhanced: il successivo, come il pulsante 3)" },
     { gruppo = "Periscopio (F5)", uso = ["campo:cifre"], tasti = ["pulsanti:1-7"], cosa = "Enhanced: l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro (§4.1); sull'Alfa la telecamera verticale (§4.4)" },
+    { gruppo = "Periscopio (F5)", uso = ["campo:clic"], cosa = "Enhanced, 688: sulla vista, trascinando, la porta con la mano; sul nastro e sul cerchio porta la mira lì, sulla lettera di un contatto lo designa bersaglio (nastro) o lo mette al centro (cerchio); tasti, maniglie, manopole, quadrante, volantino, spie e righe dello schermo danno il loro comando" },
+    { gruppo = "Periscopio (F5)", uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "Enhanced, 688: sulla vista ingrandisce; sul nastro e sul cerchio ruota, sul quadrante e sulla maniglia sinistra alza la mira, sullo stadimetro sposta l'immagine fantasma o l'altezza, sulle manopole cambia filtro o vista" },
+    { gruppo = "Periscopio (F5)", uso = ["campo:tab"], cosa = "Enhanced, 688: il foglio dello schermo (alberi, contatti, ESM, guardate)" },
     { gruppo = "Periscopio (F5)", uso = ["campo:stadimetro"], cosa = "lo stadimetro; coi telemetri sdoppiati apre l'immagine fantasma e poi legge la distanza (§4.3)" },
-    { gruppo = "Periscopio (F5)", uso = ["campo:minuti"], cosa = "stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%)" },
+    { gruppo = "Periscopio (F5)", uso = ["campo:minuti"], cosa = "stadimetro sdoppiato: sposta l'immagine fantasma del 2% (Maiusc del 10%); 688, a stadimetro chiuso: l'altezza sul quadrante di 1 m (Maiusc 5 m)" },
     { gruppo = "Periscopio (F5)", uso = ["campo:veloce"], cosa = "rotazione e stadimetro più veloci; negli strumenti della carta, passi più lunghi" },
     { gruppo = "Periscopio: il libretto di riconoscimento (Enhanced, §4.3)", uso = ["comando:libretto"], cosa = "apre o chiude il libretto accanto alla vista; da un'altra stazione porta al Periscopio" },
     { gruppo = "Periscopio: il libretto di riconoscimento (Enhanced, §4.3)", uso = ["campo:tab"], cosa = "la tavola seguente o precedente" },
@@ -311,6 +320,9 @@ tasto = [
     { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["campo:pulisci"], cosa = "Enhanced: pulisce il lucido (tratti, linee, eventi, datum)" },
     { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["comando:punto_nave"], cosa = "navigazione realistica: il menu dei punti nave; la cifra sceglie il punto nave" },
     { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["comando:guida_punto"], cosa = "DIRECT: il siluro filoguidato scelto verso un punto (frecce o clic, Invio)" },
+    { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["campo:clic"], cosa = "Enhanced, 688: su un contatto lo designa bersaglio, altrove, trascinando, sposta il foglio; tasti, attrezzi del vassoio, spie, linguette e righe dello schermo danno il loro comando" },
+    { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "Enhanced, 688: sul foglio ingrandisce o riduce attorno al punto sotto il puntatore; sulle manopole cambia la scala o i minuti" },
+    { gruppo = "Navigazione: la carta (F6; sull'Alfa il Sozh)", uso = ["campo:tab"], cosa = "Enhanced, 688: la pagina dello schermo del plottaggio (contatti, rotta, nave, meteo, lo strumento aperto)" },
     { gruppo = "Navigazione: il quadro del fondale (Ctrl+H)", uso = ["campo:cifre"], tasti = ["pulsanti:1-4"], cosa = "Enhanced: un ping dell'ecoscandaglio, il periodo successivo, la potenza piena o bassa, le misure sulla carta (§5.5)" },
     { gruppo = "Navigazione: il quadro del fondale (Ctrl+H)", uso = ["campo:esc"], cosa = "chiude la pagina, non il gioco" },
     { gruppo = "Carta: righello (4)", uso = ["campo:ruota", "campo:su_giu"], tasti = ["fisso:le frecce"], cosa = "muovono l'estremo attivo (Maiusc più veloce); anche il clic" },
@@ -358,6 +370,9 @@ tasto = [
     { gruppo = "Sonar (F8)", uso = ["campo:siluro", "campo:taglia_filo", "campo:cerca"], cosa = "Enhanced: salva lo spettro in uno slot; lo slot successivo; il confronto (§3.9)" },
     { gruppo = "Sonar (F8)", uso = ["campo:sfondo"], cosa = "Enhanced: apre o chiude la libreria di riferimento" },
     { gruppo = "Sonar (F8)", uso = ["campo:invio"], cosa = "Enhanced: toglie lo spettro della libreria sovrapposto al LOFAR" },
+    { gruppo = "Sonar (F8)", uso = ["campo:clic"], cosa = "Enhanced, 688: sulla cascata dei rilevamenti punta il fascio, sul LOFAR porta il cursore, sul DEMON l'asse, sull'elenco dei contatti sceglie il tracker da seguire; i tasti, le spie dei sensori e i campi si premono; le manopole girano a sinistra o a destra" },
+    { gruppo = "Sonar (F8)", uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "Enhanced, 688: ingrandisce il LOFAR, sposta il fascio sui rilevamenti, gira la manopola sotto il puntatore, scorre la libreria" },
+    { gruppo = "Sonar (F8)", uso = ["campo:clic"], tasti = ["fisso:la sfera, trascinata"], cosa = "Enhanced, 688: muove il cursore; un colpo solo ne cambia il modo" },
     { gruppo = "Sonar: libreria di riferimento (B)", uso = ["campo:tab"], cosa = "la scheda" },
     { gruppo = "Sonar: libreria di riferimento (B)", uso = ["campo:su_giu"], cosa = "la voce" },
     { gruppo = "Sonar: libreria di riferimento (B)", uso = ["campo:invio"], cosa = "sovrappone la voce al LOFAR" },
@@ -365,6 +380,9 @@ tasto = [
     { gruppo = "Radio (F2)", uso = ["campo:cifre"], tasti = ["pulsanti:1-9"], cosa = "Enhanced: antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT (§4.7)" },
     { gruppo = "Radio (F2)", uso = ["campo:minuti"], cosa = "Enhanced: il ritardo della boa SLOT" },
     { gruppo = "Radio (F2)", uso = ["campo:invio"], cosa = "Enhanced: verifica l'autenticazione del messaggio scelto" },
+    { gruppo = "Radio (F2)", uso = ["campo:tab"], cosa = "Enhanced, 688: il foglio del terminale (traffico, in onda, antenne, intelligence, inviati)" },
+    { gruppo = "Radio (F2)", uso = ["campo:clic"], cosa = "Enhanced, 688: su un picco, un rilevamento o una riga dell'ESM sceglie quel radar, sulle bande filtra il registro; sulla carta o sul terminale sceglie il messaggio, sulle regole d'ingaggio quello che le ha date; il selettore dice che cosa trasmettere; la guardia rossa si apre al primo clic e trasmette al secondo; PUNTA gira il periscopio sul radar scelto" },
+    { gruppo = "Radio (F2)", uso = ["campo:rotella"], tasti = ["fisso:rotella"], cosa = "Enhanced, 688: scorre la carta della telescrivente (Maiusc più veloce), i radar, i messaggi, i secondi della traccia dell'ESM; gira il selettore e la manopola del ritardo" },
 ]
 
 [[schermata]]
@@ -512,7 +530,7 @@ tasto = [
 [[consiglio]]
 scheda = "F5"
 solo = "enhanced"
-testo = "PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}, CON ALMENO 3 NODI: DA FERMO NON SALE). SULLA F4 SI ACCENDE LA SPIA PERI. POI AL MASSIMO 6 NODI: OLTRE TREMA, A 10 NON SI VEDE, A 15 SI ROMPE."
+testo = "PRIMA DI ALZARLO: QUOTA PERISCOPICA ({comando:quota_periscopica}, CON ALMENO 3 NODI: DA FERMO NON SALE). SULLA F4 SI ACCENDE LA SPIA PERISC. POI AL MASSIMO 6 NODI: OLTRE TREMA, A 10 NON SI VEDE, A 15 SI ROMPE."
 
 [[consiglio]]
 scheda = "F5"

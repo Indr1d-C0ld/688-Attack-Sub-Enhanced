@@ -1,0 +1,120 @@
+#pragma once
+// La postazione Periscopio del 688 a 960x540, 16:9, 256 colori (roadmap 40, dopo Sonar e Carta): la testa del periscopio
+// con l'oculare di gomma (o il monitor della TV), il nastro dei rilevamenti coi contatti, le due maniglie, lo stadimetro
+// coi suoi dischi, il contatore dell'esposizione, il cerchio dei rilevamenti polari, lo schermo coi suoi fogli.
+//
+// Il mare lo disegna grafica/periscopio sulla stessa tela, dentro posti_periscopio::posto(tv); qui ci si posa sopra la
+// consolle, che dentro l'oculare e' trasparente. Lo stato e i comandi restano quelli della stazione di sempre
+// (PostoPeriscopi, InterfacciaMissione): la classe disegna uno StatoPeriscopioLargo e dice che cosa sta sotto un clic.
+
+#include <array>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "consolle_larga.hpp"
+#include "larga_comune.hpp"
+#include "periscopio_largo_posti.hpp"
+#include "scena_prova.hpp"
+
+namespace m688 {
+
+struct StatoPeriscopioLargo {
+    double ora_utc_s = 0.0, prua = 0.0, nodi = 0.0, quota_m = 0.0, compressione = 1.0;
+    int mare = -1;                                   // lo stato del mare, -1 senza bollettino
+    double visibilita_m = -1.0;
+    bool notte = false;                              // la luce rossa
+    bool tv = false;                                 // il monitor al posto dell'oculare
+    // il periscopio in uso
+    std::array<std::string, 2> nomi;                 // TYPE 2, TYPE 18: le due spie
+    std::string nome, ruolo;                         // la targa sulla testa
+    std::array<bool, posti_periscopio::SPIE> spie{};
+    bool testa_fuori = false;
+    double rilevamento = 0.0, elevazione = 0.0, campo_gradi = 32.0, ingrandimento = 1.5;
+    double pixel_per_radiante = 700.0;               // della vista: il nastro ha la sua stessa scala
+    int filtro = 0, modo = 0;                        // la posizione delle manopole
+    std::string nome_filtro, nome_modo;
+    double tremolio = 0.0, altezza_testa_m = 0.0, onda_m = 0.0;   // la cresta media sopra l'acqua calma
+    // la guardata
+    double esposto_s = 0.0;
+    int giri = 0;
+    bool aria = false;
+    // i contatti sul nastro e sul cerchio
+    struct Segno {
+        double rilevamento = 0.0;
+        std::string lettera;                         // «X» senza traccia
+        std::uint8_t colore = 14;
+        bool bersaglio = false, specchio = false;    // specchio: l'altro rilevamento della schiera
+        Vec2 sul_cerchio{};                          // da posti_cerchio
+    };
+    std::vector<Segno> contatti;
+    // lo stadimetro
+    double altezza_m = 30.0, angolo_gradi = 0.0;     // l'angolo dell'immagine sdoppiata, 0 chiuso
+    double distanza_m = -1.0;                        // quella che i dischi danno adesso, o l'ultima misura
+    double distanza_min_m = 300.0, distanza_max_m = 20000.0, altezza_min_m = 5.0, altezza_max_m = 40.0;
+    enum class Fonte : std::uint8_t { presunta, a_mano, tavola } fonte = Fonte::presunta;
+    // i tasti
+    enum Luce { spento, acceso, avviso };
+    struct Tasto {
+        std::string lettera, nome, sotto, comando;
+        Luce luce = spento;
+    };
+    std::array<Tasto, posti_periscopio::TASTI> tasti;
+    // lo schermo
+    std::vector<std::pair<std::string, bool>> linguette;
+    std::vector<RigaSchermo> righe;
+    // gli avvisi sopra la testa: l'allarme siluro, il periscopio in avaria
+    std::string allarme;
+    bool allarme_rosso = false, allarme_acceso = false;
+    larga::Messaggi messaggi;
+    const std::vector<std::pair<double, std::string>>* registro = nullptr;
+};
+
+class PeriscopioLargo {
+public:
+    explicit PeriscopioLargo(const std::string& dati);   // <dati>/consolle e <dati>/font; lancia std::runtime_error
+
+    // I colori della consolle e degli schermi sopra quelli della vista, che restano (la luce, i filtri, i modi notte)
+    void palette(Palette& p, bool notte) const;
+    // La vista appena disegnata: s'inclina col rollio (gradi) e si scurisce verso il bordo del campo. `colori`: la palette
+    // con cui si vede
+    static void rifinisci_vista(Tela& t, const Palette& colori, bool tv, double rollio_gradi);
+    // Sulla tela LARGO x ALTO che ha gia' la vista: la consolle attorno, e tutto quello che si muove
+    void disegna(Tela& t, const StatoPeriscopioLargo& s, std::vector<AreaAttiva>* aree = nullptr) const;
+    const larga::Caratteri& caratteri() const { return c_; }
+    void premi(int tasto) const;                         // il cappuccio va giu' per qualche fotogramma
+
+    enum class Zona : std::uint8_t { nessuna, vista, nastro, cerchio, maniglia, manopola, stadimetro, altezza, schermo, quadrante };
+    struct Tocco {
+        Zona zona = Zona::nessuna;
+        int quale = 0, verso = 0;   // maniglia e manopola: 0 a sinistra, 1 a destra; il verso della meta' toccata, -1 o +1
+        double gradi = 0.0;         // cerchio: il rilevamento polare; quadrante: l'elevazione
+    };
+    static Tocco tocco(int x, int y, bool tv);
+    static std::vector<Vec2> posti_cerchio(const std::vector<double>& polari);   // le lettere, senza metterle una sull'altra
+    static double x_nastro(double scarto_gradi, double pixel_per_radiante);   // dove cade sul nastro
+
+private:
+    void base(Tela& t, const StatoPeriscopioLargo& s) const;
+    void architrave(Tela& t, const StatoPeriscopioLargo& s) const;
+    void nastro(Tela& t, const StatoPeriscopioLargo& s) const;
+    void testa(Tela& t, const StatoPeriscopioLargo& s) const;
+    void cerchio(Tela& t, const StatoPeriscopioLargo& s) const;
+    void mira(Tela& t, const StatoPeriscopioLargo& s) const;
+    void esposizione(Tela& t, const StatoPeriscopioLargo& s) const;
+    void stadimetro(Tela& t, const StatoPeriscopioLargo& s) const;
+    void tasti(Tela& t, const StatoPeriscopioLargo& s) const;
+    void lancetta(Tela& t, const StatoPeriscopioLargo& s, double cx, double cy, double gradi, double da, double a, ConsolleLarga::Rgb col, double mezza) const;
+    void area(Rettangolo r, std::string comando) const;
+    const ConsolleLarga& consolle(bool notte) const { return notte ? *notte_ : *giorno_; }
+
+    std::shared_ptr<const ConsolleLarga> giorno_, notte_;
+    larga::Caratteri c_;
+    mutable std::vector<AreaAttiva>* aree_ = nullptr;
+    mutable std::optional<Tela> base_;                   // lo sfondo con le scritte ferme; 0 dove si vede il mare
+    mutable std::string base_chiave_;
+    mutable int premuto_ = -1, premuto_ancora_ = 0;
+};
+
+}  // namespace m688

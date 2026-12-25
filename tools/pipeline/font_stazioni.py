@@ -5,6 +5,7 @@ Un solo disegno di riferimento a tratto, 5x7, solo maiuscole (MASTER: tratti di 
 45 gradi, alla Hershey). Da qui:
 - «Fosforo 688» 5x7 (cella 6x9) e 7x9 (cella 8x12): terminale monospaziato, tratto (2) e alone (1) per la rampa del fosforo;
 - «Incisione 688» alta 7 e 5: incisioni alla Gorton (MIL-M-18012), proporzionale, estremita' dei tratti a mezzo tono;
+- «Incisione 960» alta 5: la stessa, disegnata a mano, per le postazioni a 960x540 del 688;
 - «Stampino URSS» alto 10 e 7: latino nelle proporzioni del tipo Б del GOST 2.304 (E, F, C, S 5 px; normali 6; A, M, X
   7; W 8), con le varianti inclinata (75 gradi) e a ponticelli dello stampino;
 - «Cifre»: 7 segmenti 5x9 e 6x11, coi segmenti spenti a mezzo tono (i LED rossi del 688).
@@ -76,6 +77,7 @@ MASTER = {
     '*': ['.....', '#.#.#', '.###.', '#####', '.###.', '#.#.#', '.....'],
     '<': ['...#', '..#.', '.#..', '#...', '.#..', '..#.', '...#'],
     '>': ['#...', '.#..', '..#.', '...#', '..#.', '.#..', '#...'],
+    '^': ['..#..', '.#.#.', '#...#', '.....', '.....', '.....', '.....'],   # Ctrl sui cappucci delle consolle larghe
     '_': ['....', '....', '....', '....', '....', '....', '####'],
     '°': ['.#.', '#.#', '.#.', '...', '...', '...', '...'],
     '×': ['.....', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '.....'],
@@ -175,13 +177,33 @@ def scrivi_fnt(percorso, glifi, righe, spazio):
             o.write(struct.pack('<IB', cp, w) + b''.join(struct.pack('<I', x) for x in r))
 
 
-def famiglia(w_di, h, alto, cella_h, alone=False, estremita=False, monospazio=None, trasforma=None):
+# Incisione alta 5 disegnata a mano, per le postazioni a 960x540: ridotte dal 5x7 la G si legge 0, la V U, la M N
+A_MANO_5 = {c: r.split() for c, r in {
+    'A': '.##. #..# #### #..# #..#', 'B': '###. #..# ###. #..# ###.', 'C': '.### #... #... #... .###', 'D': '###. #..# #..# #..# ###.',
+    'E': '#### #... ###. #... ####', 'F': '#### #... ###. #... #...', 'G': '.### #... #.## #..# .###', 'H': '#..# #..# #### #..# #..#',
+    'I': '### .#. .#. .#. ###', 'J': '..## ...# ...# #..# .##.', 'K': '#..# #.#. ##.. #.#. #..#', 'L': '#... #... #... #... ####',
+    'M': '#...# ##.## #.#.# #...# #...#', 'N': '#..# ##.# #.## #..# #..#', 'O': '.##. #..# #..# #..# .##.', 'P': '###. #..# ###. #... #...',
+    'Q': '.##. #..# #..# .##. ...#', 'R': '###. #..# ###. #.#. #..#', 'S': '.### #... .##. ...# ###.', 'T': '### .#. .#. .#. .#.',
+    'U': '#..# #..# #..# #..# .##.', 'V': '#...# #...# .#.#. .#.#. ..#..', 'W': '#...# #...# #.#.# #.#.# .#.#.', 'X': '#..# #..# .##. #..# #..#',
+    'Y': '#.# #.# .#. .#. .#.', 'Z': '#### ...# .##. #... ####',
+    '0': '.##. #..# #..# #..# .##.', '1': '.#. ##. .#. .#. ###', '2': '###. ...# .##. #... ####', '3': '###. ...# .##. ...# ###.',
+    '4': '#..# #..# #### ...# ...#', '5': '#### #... ###. ...# ###.', '6': '.##. #... ###. #..# .##.', '7': '#### ...# ..#. .#.. .#..',
+    '8': '.##. #..# .##. #..# .##.', '9': '.##. #..# .### ...# .##.', '°': '.#. #.# .#. ... ...', '^': '.#. #.# ... ... ...',
+    '+': '... .#. ### .#. ...', '-': '... ... ### ... ...', '%': '#..# ...# .##. #... #..#', '/': '..# ..# .#. #.. #..',
+    '[': '## #. #. #. ##', ']': '## .# .# .# ##', '×': '... #.# .#. #.# ...',
+}.items()}
+
+
+def famiglia(w_di, h, alto, cella_h, alone=False, estremita=False, monospazio=None, trasforma=None, a_mano=None):
     """Tutti i caratteri: w_di(c) larghezza del glifo, h altezza delle maiuscole, alto riga della cima nella cella."""
     out = {}
     for c in list(MASTER) + list(ACCENTI):
         base, acc = ACCENTI.get(c, (c, None))
         w = w_di(base)
         pix = {(x, y + alto) for x, y in riscala(base, w, h)}
+        if a_mano and base in a_mano:
+            w = len(a_mano[base][0])
+            pix = {(x, y + alto) for y, r in enumerate(a_mano[base]) for x, ch in enumerate(r) if ch == '#'}
         if acc: pix = accento(pix, w, acc, alto)
         if trasforma: pix, w = trasforma(base, pix, w)
         if base == ' ': pix = set()
@@ -254,6 +276,7 @@ def esporta_font_stazioni(radice):
     # Incisione 688 (Gorton): proporzionale, larghezza 0,6-0,7 h; M e W piu' larghe; estremita' ammorbidite
     metti('incisione688_7', famiglia(lambda c: len(MASTER[c][0]), 7, 2, 9, estremita=True), 9, 1)
     metti('incisione688_5', famiglia(lambda c: max(1, round((len(MASTER[c][0]) - 1) * 0.75) + 1), 5, 2, 7, estremita=True), 7, 1)
+    metti('incisione960_5', famiglia(lambda c: max(1, round((len(MASTER[c][0]) - 1) * 0.75) + 1), 5, 2, 7, a_mano=A_MANO_5), 7, 1)
     # Stampino URSS: GOST tipo Б, alto 10 (riga ogni 17 nella pagina) e 7 per i pannelli bassi; varianti
     for h, cella, alto in ((10, 13, 3), (7, 10, 3)):
         for var, kw in (('', {}), ('_ponti', {'ponti': True}), ('_inclinato', {'inclinato': True})):

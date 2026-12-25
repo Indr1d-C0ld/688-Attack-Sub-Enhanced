@@ -11,9 +11,9 @@ Everything that follows applies to the Enhanced. In the Classic the periscope an
 
 ![The 688's periscope](../figure/periscopio_688.png)
 
-*The Type 2 attack periscope raised at periscope depth, at 1.5 power. Below: the status (up, bearing, elevation,
-shake), the look checklist and the exposure counter. On the right, the recognition book (Ctrl+Z) open at the Kirov,
-with the mast height for the rangefinder; under the view, the AOB line.*
+*The 688's periscope head, at 960×540: the Type 2 attack periscope at 6 power, with target B, a Kara cruiser nine tenths of a
+mile away in the Strait of Gibraltar. Above the eyepiece the bearing tape, at its sides the two handles; on the left the screen, the relative bearing circle and the elevation
+quadrant; on the right the exposure clock, the stadimeter and the keys.*
 
 The 688 has two periscopes, and you choose which one to raise: they are different on purpose.
 
@@ -55,11 +55,56 @@ at least 3 knots.” F11 recalls these steps on the periscope card.
 | 6 | filter: polaroid, red, green, yellow, none |
 | 7 | Alfa only: the sail's vertical camera, on or off |
 | left and right arrows | rotate the periscope (Shift for faster; at 6× rotation slows down) |
-| up and down arrows | line-of-sight elevation, to search for aircraft; stops at the spring detents |
+| up and down arrows | line-of-sight elevation: up to search for aircraft, down for the water nearby; stops at the spring detents |
+| Tab | 688: the next page of the screen |
 | I | magnification (same as button 3) |
 | H | stadimeter (§4.3) |
 | Ctrl+Z | the recognition book beside the view (§4.3), from another station too; Tab pages through, Enter identifies, Z X the angle on the bow, Space sends it to the TMA |
 | F1 | the periscope card in the Encyclopedia |
+
+**The periscope head** (688, Enhanced) is drawn at **960×540** and works with the mouse too. Every instrument shows the real
+state and, where it can, controls it:
+- **the eyepiece**, with the reticle; with the Type 18 on television the 4:3 monitor takes its place;
+- **the bearing tape** above the eyepiece, on the same scale as the view: what lies under a number lies on that bearing. The
+  lower row carries the contacts' letters; at the edges, with an arrow, the two nearest ones out of the field;
+- **the circle** on the left: the boat from above with the bow up, the line of sight, the field in view and the contacts all
+  around. Beside it, the shake and the height of the head above the water;
+- **the displays**: bearing, relative bearing (R starboard, L port), field, elevation and power;
+- **the EXPOSED clock**, with thirty lights, one per second: green, then amber, then red. The four lamps are the look
+  checklist (§4.2). The red lamp on the head says we are out of the water;
+- **the stadimeter**: the black disc is the range, the ivory one the height; the three displays give height, angle and range,
+  and three lamps tell where the height comes from: ASSUMED, BY HAND or from the PLATE;
+- **the screen**, with four pages (Tab): MASTS, the sail to scale with the real sea, the periscopes and the antenna; CONTACTS;
+  ESM, with the radars on the air; LOOKS, how many and how long.
+
+| Where | Click | Wheel |
+|---|---|---|
+| view | drag it by hand, upwards too | zooms in or out |
+| tape | on a contact's letter designates it; elsewhere brings the line of sight there | turns a little |
+| circle | brings the line of sight to that bearing; on a letter, to that contact | turns by 5° |
+| elevation quadrant | brings the line of sight to that elevation | raises and lowers by 1° |
+| left handle | hold it down: the upper half raises the line of sight, the lower half lowers it | raises and lowers by 1° |
+| right handle | towards the knob it magnifies, on the other side it reduces | zooms in or out |
+| FILTER and SIGHT knobs | to the right the next position, to the left the one before | turns the knob |
+| stadimeter | with the rangefinder open you turn the handwheel; the key opens it and then measures | the black disc moves the ghost image, the ivory one changes the height |
+| TYPE 2 and TYPE 18 lamps | selects that periscope; on the one already selected, raises or lowers it | |
+| a row on the screen | brings the line of sight to that contact or that radar | changes page |
+
+With the pointer on the view or on the tape, the strip at the bottom gives the bearing and the elevation it points at. The
+recognition book opens on the left, in front of the screen and the circle. At night the head is lit in red, like the rest of
+the control room, and the colors of the view do not change. The land has its slopes, woods, rock and snow; where land ends and
+sea begins is always decided by the real bottom, the same as on the chart.
+
+![The Type 18 on television, with the recognition book](../figure/periscopio_688_libretto.png)
+
+*The Type 18 search periscope on television: the monitor in place of the eyepiece, and on the left the book open at the Kara's
+plate, the same ship you see.*
+
+![The periscope at night](../figure/periscopio_688_notte.png)
+
+*At 22:00: the head in red light, the view in its night colors.*
+
+The Alfa's periscope, the intercept page and the Classic stay at 640×480.
 
 Away from the Periscope station the Type 18's image reaches the control room on the television monitor: black and
 white, with video grain.
@@ -101,8 +146,8 @@ At the periscope you ask three questions: **who is it** (for the rules of engage
 is it going**. The recognition book and the stadimeter answer them, as on real submarines, which carried ONI
 recognition manuals.
 
-**The book** (Enhanced, Ctrl+Z from any station: it takes you to the Periscope; Esc closes it) opens in the right
-third of the screen, next to the eyepiece. It has 68 plates: Soviet and NATO warships, submarines, ASW aircraft and
+**The book** (Enhanced, Ctrl+Z from any station: it takes you to the Periscope; Esc closes it) opens beside the
+eyepiece: on the left on the 688, in the right third of the screen on the Alfa. It has 68 plates: Soviet and NATO warships, submarines, ASW aircraft and
 helicopters, civilian ships. Each plate has:
 - the ink silhouettes, in profile, bow-on and three-quarter (45° and 135°). For submarines only the sail and the
   masts, since that is what you see;
@@ -144,12 +189,17 @@ dial, and that is what you aim at: the bridge roof or the stack, not the mast.
 (Shift for bigger steps) bring the copy's waterline onto the masthead of the real ship; H again reads the range. The
 range is only as good as the height on the dial:
 - after IDENTIFY it is the plate's: the mast, or the second reference for the eight tallest ships;
-- with the stadimeter closed and the book open, `[` and `]` change it by hand in 1 m steps (Shift 5 m), within the
-  dial's limits (4.6-39.6 m); from then on it is no longer the plate's;
+- with the stadimeter closed, `[` and `]` change it by hand in 1 m steps (Shift 5 m), within the dial's limits (4.6-39.6 m);
+  from then on it is no longer the plate's. On the Alfa the book has to be open;
 - without an identification the dial sits at 30 m. Only with enemies on “easy” does the helmsman read the plate on his
   own, once the contact has been known for a while.
 
 With the wrong class, or a wrong height, the range is wrong in the same proportion.
+
+![The stadimeter](../figure/periscopio_688_stadimetro.png)
+
+*The stadimeter open on the Kara, after IDENTIFY: 35 m from the plate (the PLATE lamp), 1.18° between the ship and its ghost,
+1696 m on the black disc. Another H reads the measurement.*
 
 **The angle on the bow** (AOB): compare the silhouette with the views in the book and set it with Z (port) and X
 (starboard), in 10° steps. Space, with the periscope raised, sends the observation to the TMA: the target's course is
@@ -232,6 +282,20 @@ which has ESM; the Type 2 does not.
 
 An ESM contact has only a bearing, never a position.
 
+**The WLR-8 on the panel** (688, Enhanced; top left in the radio room, §4.7):
+- **the panorama**, the nine bands from B to J: one peak for each radar heard, as tall as it is strong, yellow or red with the
+  risk;
+- **the time trace**, below it: the chosen radar is heard at every turn of its antenna. The distance between two peaks gives the scan
+  period, after a few passes: a search radar turns slowly, a navigation radar takes a couple of seconds, a fire control radar does
+  not turn and holds the signal steady. A scan that speeds up, or a signal that stops pulsing, means somebody is looking for us;
+- **the bearing tube**: one line per radar, with the bow at the top; the N marks north;
+- **the band keys**, lit where there is something: a click keeps only that band in the register;
+- **the register**: bearing, frequency, radar, risk and level. The question mark says that the operator has recognized only the job of
+  the radar, not the model; below it, the models that look like it. With the masts down the last radars heard stay there, with how
+  long ago.
+
+The frequency is a value inside that radar's band, always the same for the same ship (ESTIMATE: the real values are not public).
+
 **Enemy radars** are not always on. Each unit follows an emission control (EMCON) policy: silent, navigation, search,
 intermittent (aircraft), engagement. US ships usually sail with their navigation radar, Soviet ones search. When they
 see something (a mast, a direction-finding fix) they go to engagement, and step back down after twenty quiet minutes.
@@ -263,11 +327,56 @@ radio as long as it radiates.
 
 ![The 688's radio room](../figure/radio_688.png)
 
-*The 688's radio room: at the top, the teletype with antennas, broadcasts on the air and scheduled, rules of
-engagement, the mission orders and the message archive; at the bottom, the console with the radio, the WLR-8 ESM and
-the controls.*
+*The 688's radio room, at 960×540: on the left the WLR-8 ESM and the antennas, in the middle the teletype and the keys, on the right the
+traffic terminal, the Zulu clock, the rules of engagement and the transmitter. SOSUS has given two intelligence contacts.*
 
 The Radio station (F2) shows what you are receiving, what is on the air and what you have missed.
+
+**The Radio console** (688, Enhanced) is drawn at **960×540** and works with the mouse too. Every instrument shows the real state:
+- **the teletype**, an AN/UGC-136CX: messages are typed on the paper as they come in, one below the other, and the paper stays. The line
+  on the side marks the chosen message; the stamp says AUTHENTIC or FALSE once verified. Below it, four lights: LINE, you are
+  receiving; COPY, a message is coming in; FLASH; VERIFY, there is a group to check;
+- **the antennas**: the shape of the boat with the mast, the periscope, the wire streaming out (one light per length), the SLOT buoy in
+  the water and the satellite, lit where it covers. Next to it the wire meter, in hundreds of meters, and the two levers;
+- **the four meters** at the bottom: how well you receive on VLF, HF and UHF, and how complete the message coming in is;
+- **the terminal**, with five sheets (Tab): TRAFFIC, the messages received and the missing serials; ON THE AIR, the broadcast now, the
+  next ones and the window; ANTENNAS, at what depth and speed you receive, with a cross where the boat is; INTEL, the contacts, the
+  areas and the tasks; SENT, the message count and the transmissions made;
+- **the Zulu clock**, 24 hours: the sectors are the minutes of silence when everyone listens for distress calls, red for telegraphy on
+  500 kHz and green for voice on 2182 kHz, as on the real radio room clocks; the arc on the rim is the communication window;
+- **the rules of engagement**: one light per category. It blinks if it comes from a message found to be false;
+- **the transmitter**: the report selector, the length, the path, the power and the red button under its guard.
+
+| Where | Click | Wheel |
+|---|---|---|
+| ESM panorama and tube, register | chooses that radar | the next radar |
+| time trace | | how many seconds to show (6 to 120) |
+| a band key | only that band; again, all of them | |
+| antenna levers | raise the mast, stream the wire | |
+| teletype paper | chooses that message | scrolls the paper (Shift faster) |
+| terminal | the tabs; a line of the traffic chooses the message | the message before or after, or the lines of the sheet |
+| a line of the rules of engagement | the message that gave that rule | |
+| selector and report names | what to transmit | the next one |
+| red guard | the first click opens it, the second **transmits**; left open, it closes again | |
+| delay knob | 5 minutes more or less | 5 minutes |
+| POINT key | the periscope, on the bearing of the chosen radar | |
+
+Key 7 transmits at once, without the guard.
+
+![A report to the satellite](../figure/radio_688_trasmette.png)
+
+*The guard open and the button pressed: a situation report by satellite. At the top and on the panel, ON THE AIR.*
+
+![Masts down](../figure/radio_688_antenne.png)
+
+*The masts have just come down: the wire still receives on VLF, the ESM hears nothing any more and the register keeps the last radars. On
+the terminal the ANTENNAS sheet: solid green where you receive everything, thin where half of it is lost, red where the wire parts.*
+
+![The radio room at night](../figure/radio_688_notte.png)
+
+*Before dawn, in red light: the FLASH about a missile submarine has just come in.*
+
+On the Alfa the radio room stays at 640×480, as it was.
 
 **The antennas:**
 - **mast or periscope raised**, at periscope depth: they receive everything (VLF, HF, UHF, satellite). Above 10 knots
@@ -320,4 +429,4 @@ the launch point. It is useful if there is a friendly aircraft that can receive 
 not on the boat.
 
 **The other keys:** 1 antenna, 3 and 4 previous and next message in the archive, 5 mission orders only or
-everything.
+everything; on the 688 Tab changes the sheet of the terminal.

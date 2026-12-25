@@ -762,6 +762,12 @@ void BattelloDanni::esaurisci() {
     evento(EventoBattello::Tipo::esaurimento, -1, N_("esaurimento d'emergenza delle casse zavorra"));
 }
 
+double BattelloDanni::aria_piena_Nm3() const {
+    double casse = 0.0;
+    for (const auto& c : casse_) casse += c.volume;
+    return ARIA_CASSE * casse;
+}
+
 void BattelloDanni::ferma_esaurimento() { soffia_ = false; }
 
 void BattelloDanni::sfoga() {

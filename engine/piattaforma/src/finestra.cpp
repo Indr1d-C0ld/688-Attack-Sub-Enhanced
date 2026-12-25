@@ -3,6 +3,7 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <map>
 #include <stdexcept>
@@ -20,8 +21,7 @@ namespace {
 
 std::string forma_tasti_valore();
 
-Finestra::Finestra(const std::string& titolo, int scala_iniziale)
-    : argb_(static_cast<std::size_t>(LARGHEZZA_TELA) * ALTEZZA_TELA) {
+Finestra::Finestra(const std::string& titolo, int scala_iniziale) {
     if (!SDL_Init(SDL_INIT_VIDEO)) errore_sdl("SDL_Init");
     if (!std::getenv("M688_TASTI_VALORE")) tasti_valore() = forma_tasti_valore();
     finestra_ = SDL_CreateWindow(titolo.c_str(), LARGHEZZA_TELA * scala_iniziale, ALTEZZA_TELA * scala_iniziale,
@@ -30,13 +30,42 @@ Finestra::Finestra(const std::string& titolo, int scala_iniziale)
     renderer_ = SDL_CreateRenderer(finestra_, nullptr);
     if (!renderer_) errore_sdl("SDL_CreateRenderer");
     SDL_SetRenderVSync(renderer_, 1);
-    if (!SDL_SetRenderLogicalPresentation(renderer_, LARGHEZZA_TELA, ALTEZZA_TELA,
-                                          SDL_LOGICAL_PRESENTATION_INTEGER_SCALE))
-        errore_sdl("SDL_SetRenderLogicalPresentation");
-    trama_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, LARGHEZZA_TELA,
-                               ALTEZZA_TELA);
+    adatta_tela(LARGHEZZA_TELA, ALTEZZA_TELA);
+}
+
+void Finestra::adatta_tela(int w, int h) {
+    if (trama_ && w == tela_w_ && h == tela_h_) return;
+    for (SDL_Texture** x : {&trama_, &intermedia_, &crt_}) {   // intermedia e CRT si rifanno alla prima presentazione
+        if (*x) SDL_DestroyTexture(*x);
+        *x = nullptr;
+    }
+    tela_w_ = w;
+    tela_h_ = h;
+    argb_.assign(static_cast<std::size_t>(w) * static_cast<std::size_t>(h), 0u);
+    trama_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, w, h);
     if (!trama_) errore_sdl("SDL_CreateTexture");
     SDL_SetTextureScaleMode(trama_, SDL_SCALEMODE_NEAREST);
+    presentata_ = false;   // un'altra tela: la presentazione si imposta comunque
+    adatta_presentazione();
+}
+
+bool Finestra::a_multipli_interi(int tela_w, int tela_h, int w, int h) {
+    if (tela_w == LARGHEZZA_TELA && tela_h == ALTEZZA_TELA) return true;   // come sempre
+    const double k = std::min(static_cast<double>(w) / tela_w, static_cast<double>(h) / tela_h);
+    return k >= 2.0 || (k >= 1.0 && k < 1.1);
+}
+
+void Finestra::adatta_presentazione() {
+    int w = 0, h = 0;
+    SDL_GetRenderOutputSize(renderer_, &w, &h);
+    // nitida: multipli interi con le bande nere; sharp bilinear: la finestra intera nelle proporzioni della tela
+    const bool interi = uscita_ == Uscita::nitida && a_multipli_interi(tela_w_, tela_h_, w, h);
+    if (presentata_ && interi == interi_) return;
+    interi_ = interi;
+    presentata_ = true;
+    if (!SDL_SetRenderLogicalPresentation(renderer_, tela_w_, tela_h_,
+                                          interi ? SDL_LOGICAL_PRESENTATION_INTEGER_SCALE : SDL_LOGICAL_PRESENTATION_LETTERBOX))
+        errore_sdl("SDL_SetRenderLogicalPresentation");
 }
 
 Finestra::~Finestra() {
@@ -246,7 +275,7 @@ Comandi Finestra::eventi() {
         float wx = 0, wy = 0, x = 0, y = 0;
         const SDL_MouseButtonFlags b = SDL_GetMouseState(&wx, &wy);
         SDL_RenderCoordinatesFromWindow(renderer_, wx, wy, &x, &y);
-        if (x >= 0 && y >= 0 && x < LARGHEZZA_TELA && y < ALTEZZA_TELA) c.mouse = {static_cast<int>(x), static_cast<int>(y)};
+        if (x >= 0 && y >= 0 && x < tela_w_ && y < tela_h_) c.mouse = {static_cast<int>(x), static_cast<int>(y)};
         c.premuto = (b & SDL_BUTTON_LMASK) != 0;
     }
     const bool* tasti = SDL_GetKeyboardState(nullptr);
@@ -293,10 +322,7 @@ bool Finestra::schermo_intero() const { return (SDL_GetWindowFlags(finestra_) & 
 void Finestra::imposta_uscita(Uscita u, bool crt) {
     uscita_ = u;
     con_crt_ = crt;
-    // nitida: multipli interi con le bande nere (come sempre); sharp bilinear: la finestra intera in 4:3
-    SDL_SetRenderLogicalPresentation(renderer_, LARGHEZZA_TELA, ALTEZZA_TELA,
-                                     u == Uscita::nitida ? SDL_LOGICAL_PRESENTATION_INTEGER_SCALE
-                                                         : SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    adatta_presentazione();
 }
 
 namespace {
@@ -305,8 +331,7 @@ namespace {
 constexpr int CRT_SOTTO = 3;
 constexpr std::uint8_t CRT_RIGA = 168, CRT_MASCHERA = 228;
 
-std::vector<std::uint32_t> pixel_crt() {
-    const int w = LARGHEZZA_TELA * CRT_SOTTO, h = ALTEZZA_TELA * CRT_SOTTO;
+std::vector<std::uint32_t> pixel_crt(int w, int h) {
     std::vector<std::uint32_t> px(static_cast<std::size_t>(w) * h);
     for (int y = 0; y < h; ++y)
         for (int x = 0; x < w; ++x) {
@@ -320,24 +345,27 @@ std::vector<std::uint32_t> pixel_crt() {
 }  // namespace
 
 void Finestra::presenta(const Tela& t, const Palette& p) {
+    adatta_tela(t.larghezza(), t.altezza());
+    adatta_presentazione();   // la finestra puo' essere cambiata di grandezza
     std::uint32_t lut[256];
     for (int i = 0; i < 256; ++i) lut[i] = p.argb(i);
     const std::uint8_t* src = t.dati();
     for (std::size_t i = 0; i < argb_.size(); ++i) argb_[i] = lut[src[i]];
-    SDL_UpdateTexture(trama_, nullptr, argb_.data(), LARGHEZZA_TELA * 4);
+    SDL_UpdateTexture(trama_, nullptr, argb_.data(), tela_w_ * 4);
     SDL_SetRenderDrawColor(renderer_, 0, 0, 0, 255);
     SDL_RenderClear(renderer_);
-    if (uscita_ == Uscita::nitida) {
+    if (interi_) {
         SDL_RenderTexture(renderer_, trama_, nullptr, nullptr);
     } else {
         // sharp bilinear: la tela al multiplo intero che copre la finestra, nitida, poi lineare fino alla finestra
         int w = 0, h = 0;
-        SDL_GetCurrentRenderOutputSize(renderer_, &w, &h);
-        const int k = std::clamp((std::max(h, 1) + ALTEZZA_TELA - 1) / ALTEZZA_TELA, 1, 8);
+        SDL_GetRenderOutputSize(renderer_, &w, &h);
+        const double quanto = std::min(static_cast<double>(w) / tela_w_, static_cast<double>(h) / tela_h_);
+        const int k = std::clamp(static_cast<int>(std::ceil(quanto - 1e-6)), 1, 8);
         if (!intermedia_ || k != scala_intermedia_) {
             if (intermedia_) SDL_DestroyTexture(intermedia_);
             intermedia_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET,
-                                            LARGHEZZA_TELA * k, ALTEZZA_TELA * k);
+                                            tela_w_ * k, tela_h_ * k);
             scala_intermedia_ = k;
             if (intermedia_) SDL_SetTextureScaleMode(intermedia_, SDL_SCALEMODE_LINEAR);
         }
@@ -351,11 +379,11 @@ void Finestra::presenta(const Tela& t, const Palette& p) {
     }
     if (con_crt_) {
         if (!crt_) {
-            crt_w_ = LARGHEZZA_TELA * CRT_SOTTO;
-            crt_h_ = ALTEZZA_TELA * CRT_SOTTO;
+            crt_w_ = tela_w_ * CRT_SOTTO;
+            crt_h_ = tela_h_ * CRT_SOTTO;
             crt_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, crt_w_, crt_h_);
             if (crt_) {
-                const auto px = pixel_crt();
+                const auto px = pixel_crt(crt_w_, crt_h_);
                 SDL_UpdateTexture(crt_, nullptr, px.data(), crt_w_ * 4);
                 SDL_SetTextureBlendMode(crt_, SDL_BLENDMODE_MOD);
                 SDL_SetTextureScaleMode(crt_, SDL_SCALEMODE_LINEAR);

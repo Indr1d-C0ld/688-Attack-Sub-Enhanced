@@ -1151,7 +1151,9 @@ Prove:
 ### 10.18 Le casse dell'Alfa: ПОКС e Tan (26/10/2026)
 
 Dossier 19 §3.1-3.2 e §6.2; proposta della sessione dell'acustica (nota condivisa `alfa-boksit-tan-poks-akkord-proposta.md`).
-Solo nell'Enhanced e solo per l'Alfa del giocatore; gli altri battelli restano neutri come prima.
+Solo nell'Enhanced e solo per l'Alfa del giocatore; gli altri battelli restano neutri come prima. Dal 24/12/2026 SFOGA e COMPENSA
+valgono per ogni battello del giocatore: senza gli sfoghi, un 688 che aveva soffiato in emergenza restava in superficie. Il peso
+variabile e il Tan restano dell'Alfa.
 
 - **SFOGA** (`BattelloDanni::sfoga`): ferma l'esaurimento e apre gli sfoghi delle casse principali. Una cassa piena d'aria
   si svuota in 15 s (STIMA 10-20 s), poi gli sfoghi si richiudono.

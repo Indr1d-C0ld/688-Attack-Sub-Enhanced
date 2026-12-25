@@ -401,7 +401,9 @@ Tutto il modello di questo capitolo vale solo nell'Enhanced con la regola di sim
   ricevitore ELF; la ricezione per banda (SI, 50 PER CENTO, NO). Poi il broadcast in onda (serie, precedenza, orari,
   quale messa in onda) con la barra della ricezione, i prossimi cinque in programma, le sessioni (fatte e mancate),
   la serie completa o i numeri che mancano, la riga delle ROE ricevute con la serie che le ha stabilite (DUBBIA in
-  giallo). Al centro la telescrivente, sotto l'archivio dei messaggi ricevuti con la banda.
+  giallo). Al centro la telescrivente, sotto l'archivio dei messaggi ricevuti con la banda. Sul 688 è una consolle a 960×540, col
+  mouse: i fogli del terminale, la carta che si scrive, le antenne, il trasmettitore sotto la guardia (volume 1, §4.7; com'è
+  disegnata: capitolo E9, §2.1.1).
 - **Tasti** (volume 1, appendice A): 1 antenna, 2 cala o recupera il filo, 3 e 4 archivio, 5 solo gli ordini, 6 tipo
   di trasmissione, 7 trasmetti, 8 satellite, 9 boa SLOT; `[` `]` il ritardo della boa (da 5 a 30 minuti, passi di 5);
   Invio verifica l'autenticazione del messaggio scelto.

@@ -142,6 +142,10 @@ Verifica del 23/12/2026 (v0.5.1, build rifatte da zero): casi identici a Linux i
 110 nelle due lingue, suite 1394 su 1394 con gli stessi 3.200.332 controlli di Linux, `prove_importatore` 10 su 10. I due
 pacchetti estratti: casi, schermate, musica, serie S (tracce identiche byte per byte a Linux) e A, importazione 43 su 43.
 
+Verifica del 25/12/2026 (v0.6.0, build rifatte da zero): casi identici a Linux in italiano e in inglese, rilievo 0 su
+110 nelle due lingue, suite 1458 su 1458 con gli stessi 3.373.358 controlli di Linux, `prove_importatore` 10 su 10. I due
+pacchetti estratti: casi, schermate, musica, serie S (tracce identiche byte per byte a Linux) e A, importazione 43 su 43.
+
 ## 5. Partite identiche a Linux: la libreria matematica e l'ordine degli argomenti
 
 Le prime prove sotto Wine davano impronte diverse in c2, e1, e2, e4, e5, due partite del rilievo (SCENE8A semi 4 e 5)

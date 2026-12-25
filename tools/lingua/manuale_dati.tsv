@@ -175,8 +175,12 @@ Effetti di bordo sintetizzati (periscopio, tubi, zavorra, scafo, allarmi sovieti
 Eglefino (Melanogrammus aeglefinus): coro	Haddock (Melanogrammus aeglefinus): chorus
 Elicottero in hover: rotore e spruzzi	Helicopter in hover: rotor and spray
 Enhanced, 688: il BQS-15, il sonar per le mine	Enhanced, 688: the BQS-15 mine-detection sonar
+Enhanced, 688: il foglio dello schermo (alberi, contatti, ESM, guardate)	Enhanced, 688: the screen's page (masts, contacts, ESM, looks)
+Enhanced, 688: sulla vista ingrandisce; sul nastro e sul cerchio ruota, sul quadrante e sulla maniglia sinistra alza la mira, sullo stadimetro sposta l'immagine fantasma o l'altezza, sulle manopole cambia filtro o vista	Enhanced, 688: on the view it magnifies; on the tape and the circle it trains, on the quadrant and the left handle it raises the line of sight, on the stadimeter it moves the ghost image or the height, on the knobs it changes filter or sight mode
+Enhanced, 688: sulla vista, trascinando, la porta con la mano; sul nastro e sul cerchio porta la mira lì, sulla lettera di un contatto lo designa bersaglio (nastro) o lo mette al centro (cerchio); tasti, maniglie, manopole, quadrante, volantino, spie e righe dello schermo danno il loro comando	Enhanced, 688: dragging the view moves it by hand; on the tape and the circle it brings the line of sight there, on a contact's letter it designates the target (tape) or centers it (circle); keys, handles, knobs, quadrant, handwheel, lamps and the screen's rows give their command
 Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 5 la pagina delle squadre o di nuovo lo spaccato; nella pagina 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni (§7.3)	Enhanced: 1 isolates the compartment shown, then shuts it at once; with doors shut, reopens; 5 the DC parties page or back to the cutaway; on that page 2 and 3 select a system, 4 moves it to the top of the repairs (§7.3)
 Enhanced: aggancia o sgancia il verniero alla riga del cursore; nel modo DEMON la serie trovata, nel modo RIGHE il verniero alla riga scelta, nel modo STORIA «quando è comparsa»	Enhanced: locks or releases the vernier on the cursor line; in DEMON mode the series found, in LINES mode the vernier on the selected line, in HISTORY mode “when it appeared”
+Enhanced: alzano e abbassano la linea di mira, per cercare gli aerei; si ferma ai fermi a molla	Enhanced: raise and lower the line of sight, to search for aircraft; it stops at the spring detents
 Enhanced: antenna, filo galleggiante, messaggio precedente e successivo, solo gli ordini, tipo di trasmissione, trasmetti, scarico via satellite (688), boa SLOT (§4.7)	Enhanced: antenna, floating wire, previous and next message, orders only, transmission type, transmit, satellite download (688), SLOT buoy (§4.7)
 Enhanced: apre o chiude la libreria di riferimento	Enhanced: opens or closes the reference library
 Enhanced: il campo delle impostazioni del tubo	Enhanced: tube settings field
@@ -192,7 +196,7 @@ Enhanced: il valore del campo	Enhanced: field value
 Enhanced: ingrandisce o riduce il LOFAR in frequenza	Enhanced: zooms the LOFAR in or out in frequency
 Enhanced: l'altro periscopio, alza o abbassa, ingrandimento, modo di visione, foto, filtro (§4.1); sull'Alfa la telecamera verticale (§4.4)	Enhanced: the other periscope, raise or lower, magnification, view mode, photo, filter (§4.1); on the Alfa, the vertical camera (§4.4)
 Enhanced: l'elevazione, per cercare gli aerei; si ferma ai fermi a molla	Enhanced: elevation, to search for aircraft; stops at the spring detents
-Enhanced: l'immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency deep, all ahead flank to safe depth
+Enhanced: l'immersione d'emergenza, avanti tutta alla quota di sicurezza	Enhanced: emergency dive, all ahead flank to safe depth
 Enhanced: la pagina del quadro del fondale, sulla stazione Navigazione (§5.5); di nuovo, o Esc, la chiude	Enhanced: bottom display page, at the Navigation station (§5.5); again, or Esc, closes it
 Enhanced: la pagina dell'intercettazione e dell'allarme siluro, sulla stazione Sonar	Enhanced: intercept and torpedo warning page, at the Sonar station
 Enhanced: la quota del siluro scelto via filo, 15 m più su o più giù	Enhanced: depth of the selected torpedo over the wire, 15 m shallower or deeper
@@ -609,7 +613,6 @@ i due tasti del piede: indietro (o il debriefing) e avanti (o fine)	the two foot
 i quattro tasti del piede (Esc, R, P, E); una riga dell'elenco va a quell'evento; trascinare sposta la carta	the four footer buttons (Esc, R, P, E); a list row goes to that event; dragging pans the chart
 i riconoscimenti del comandante o quelli globali	the captain's achievements or the global ones
 i tasti del piede: indietro, replay, pagina prima e dopo	the footer buttons: back, replay, previous and next page
-i tasti di manovra	the ship control keys
 i teatri	the theaters
 il battello del giocatore va ai posti di combattimento (livello 1) o torna alla condizione normale (0); classe_arma = la causa (siluro, lancio, contatto, normale)	the player's boat goes to battle stations (`livello` 1) or returns to the normal condition (0); `classe_arma` = the cause (`siluro`, `lancio`, `contatto`, `normale`)
 il battello: 688 a sinistra, Alfa a destra (se la missione li ha tutti e due)	the boat: 688 on the left, Alfa on the right (if the mission has both)
@@ -721,7 +724,6 @@ lascia la partita (col pannello aperto, torna indietro nel pannello)	leaves the 
 lastroni che si sfregano e si piegano (pressione), Oceano Australe; credito come chiede la licenza	slabs rubbing and buckling (pressure), Southern Ocean; credited as the license requires
 le ROM dell'MT-32 restano dell'utente, fuori dal progetto	the MT-32 ROMs remain the user's, outside the project
 le foto delle voci del Museo	the photos of the Museum entries
-le frecce	the arrow keys
 le gambe di TMA di un sottomarino dell'IA: unita' = chi, altra = il bersaglio, livello = gambe fatte; codice 0 gamba nuova, 1 soluzione, 2 rinuncia	an AI submarine's TMA legs: `unita` = who, `altra` = the target, `livello` = legs run; `codice` 0 new leg, 1 solution, 2 gave up
 le luci di navigazione d'un'unita' cambiano (docs/27): valore = lo stato (luci::Stato)	a unit's navigation lights change (docs/27): `valore` = the state (luci::Stato)
 le statistiche cumulate (senza un comandante scelto, le globali)	cumulative statistics (with no captain selected, the global ones)
@@ -815,7 +817,6 @@ rifiuta la missione e torna alla scelta della missione	declines the mission and 
 riprende la missione da quell'istante	resumes the mission from that moment
 riprende la missione dall'evento scelto (Invio conferma, Esc annulla)	resumes the mission from the selected event (Enter confirms, Esc cancels)
 ronzio di micro-scoppi per 1-3 s: AK-630	buzz of micro-bursts for 1-3 s: AK-630
-rotella	mouse wheel
 ruggito a larga banda di 2 s: missile da sottomarino	2 s broadband roar: submarine-launched missile
 ruggito di 30 s con bolle grosse: risalita d'emergenza	30 s roar with large bubbles: emergency surfacing
 rumore di superficie localizzato entro 0,5-1 nm	localized surface noise within 0.5-1 nm

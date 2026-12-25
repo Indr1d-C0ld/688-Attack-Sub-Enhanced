@@ -410,6 +410,9 @@ In the Enhanced with the simulation rule:
   the intercepts, one line each: bearing, band, identity, amplitude. The **THREAT** light (UGROZA on the Alfa) comes on
   with a likely or detected risk. With the radar on, the first line is “OWN RADAR ON” (`engine/app/interfaccia.cpp`,
   `engine/grafica/src/sale.cpp`).
+- **The WLR-8 on the 688's console** at 960×540 (Volume 1, §4.5): the panorama with the frequency of the set, the time trace with the
+  antenna's scan, the bearing tube, the band filter and the register. The measured scan has an error that shrinks with the passes; the
+  frequency is fixed for each ship, inside the radar's band (ESTIMATE) (`engine/app/interfaccia_radio_larga.cpp`).
 - **Over the other stations** (not on the chart, the radio, damage and sonar), with the antenna or the periscope up:
   the original's ESM bar and up to five intercepts with bearing, band, identity, amplitude (A1-A5), trend (CLS.,
   OPN.) and risk. Green if safe, yellow on caution, red with high risk.

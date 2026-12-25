@@ -84,7 +84,7 @@ void applica_palette_carta(Palette& p, StileCarta stile) {
     static constexpr Rgb VGA[] = {{176, 236, 244}, {96, 196, 228}, {40, 140, 200}, {24, 84, 160}, {14, 40, 104}, {6, 14, 56}};
     static constexpr Rgb NAUTICA[] = {{110, 176, 232}, {150, 200, 238}, {190, 222, 244}, {220, 236, 248}, {240, 247, 252}};
     for (int b = 0; b < 16; ++b) {
-        const Rgb c = stile == StileCarta::nautica ? lungo(NAUTICA, b / 15.0) : lungo(VGA, b / 15.0);
+        const Rgb c = stile != StileCarta::vga ? lungo(NAUTICA, b / 15.0) : lungo(VGA, b / 15.0);
         metti(p, ACQUA + b * 3, c, 0.80);   // versante in ombra (luce da nord-ovest)
         metti(p, ACQUA + b * 3 + 1, c);
         metti(p, ACQUA + b * 3 + 2, mescola(c, {255, 255, 255}, 0.18));
@@ -93,7 +93,8 @@ void applica_palette_carta(Palette& p, StileCarta stile) {
     static constexpr Rgb TERRE[] = {{226, 206, 158}, {212, 184, 124}, {196, 162, 100}, {176, 140, 84}, {156, 120, 72}, {136, 104, 62}, {118, 90, 56}};
     metti(p, COSTA, {70, 46, 22});
     for (int i = 0; i < 7; ++i) metti(p, TERRA + i, TERRE[i]);
-    const bool chiara = stile == StileCarta::nautica;
+    if (stile == StileCarta::foglio) metti(p, ACQUA + 15 * 3 + 2, {238, 232, 214});   // il foglio di plottaggio: carta avorio
+    const bool chiara = stile != StileCarta::vga;
     metti(p, ISOBATA, chiara ? Rgb{110, 140, 175} : Rgb{150, 200, 230});
     metti(p, ISOBATA_PRINCIPALE, chiara ? Rgb{40, 70, 120} : Rgb{230, 245, 255});
     metti(p, SICUREZZA, {220, 0, 140});
@@ -114,8 +115,8 @@ void applica_palette_carta(Palette& p, StileCarta stile) {
     metti(p, ZONA + 1, {0, 160, 160});
     metti(p, ZONA + 2, {255, 90, 90});
     metti(p, MAGENTA, {180, 0, 140});
-    metti(p, CURSORE, {255, 255, 255});
-    metti(p, EVIDENZA, {255, 230, 0});
+    metti(p, CURSORE, chiara ? Rgb{40, 40, 60} : Rgb{255, 255, 255});   // sulla carta chiara il bianco e il giallo non si leggono
+    metti(p, EVIDENZA, chiara ? Rgb{205, 105, 0} : Rgb{255, 230, 0});
 }
 
 namespace {
@@ -213,8 +214,28 @@ std::string ora_hhmm(double ora_inizio_s, double t) {
     return b;
 }
 
+// Le scritte del tavolo da carteggio: ognuna prende il suo posto, e chi non ne trova uno libero non si scrive
+struct PostiScritte {
+    std::vector<Rettangolo> presi;
+    bool libero(const Rettangolo& r) const {
+        return std::none_of(presi.begin(), presi.end(), [&](const Rettangolo& p) { return r.x < p.x + p.w && p.x < r.x + r.w && r.y < p.y + p.h && p.y < r.y + r.h; });
+    }
+    bool prendi(const Rettangolo& r) {
+        if (!libero(r)) return false;
+        presi.push_back(r);
+        return true;
+    }
+};
+
+// l'alone di una scritta a matita: bianco sotto i colori scuri, nero sotto il giallo e il bianco
+std::uint8_t alone_matita(std::uint8_t col, bool vga) {
+    using namespace colori_carta;
+    return col == MATITA + 4 || col == MATITA + 5 || (vga && (col == EVIDENZA || col == CURSORE)) ? colori::NERO : colori::BIANCO;
+}
+
 // Gli strumenti dell'Enhanced (N2): tratti fissati, linee di rilevamento, eventi, datum, anelli, CPA e righello
-void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missione& m, const CartaGiocatore& c, int bersaglio) {
+void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missione& m, const CartaGiocatore& c, int bersaglio, bool letture = true,
+                       PostiScritte* posti = nullptr) {
     using namespace colori_carta;
     const auto* g = m.giocatore();
     const double ora = m.tempo();
@@ -222,7 +243,10 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
     const auto matita = [&](int i) {   // sul blu della VGA il nero diventa bianco
         return static_cast<std::uint8_t>(MATITA + (vga && i == 0 ? 5 : i));
     };
-    const auto scrivi = [&](Vec2 q, const std::string& s, std::uint8_t col) { f.scrivi(t, static_cast<int>(q.x), static_cast<int>(q.y), s, col, 1); };
+    const auto scrivi = [&](Vec2 q, const std::string& s, std::uint8_t col) {
+        if (posti) scrivi_contornato(t, f, static_cast<int>(q.x), static_cast<int>(q.y), s, col, alone_matita(col, vga));
+        else f.scrivi(t, static_cast<int>(q.x), static_cast<int>(q.y), s, col, 1);
+    };
     // anelli attorno al battello: fissi a 1, 2 e 5 nm; con il secondo modo anche il filo del Mk 48 (7,5 nm, docs/11 §1.1)
     if (c.anelli) {
         for (const double nm : {1.0, 2.0, 5.0}) {
@@ -241,9 +265,25 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
         const Vec2 b{a.x + lungh * std::sin(r), a.y - lungh * std::cos(r)};
         const bool vecchia = !c.anni_89 && ora - l.tempo > 600.0;   // nel moderno le linee oltre i 10 minuti sbiadiscono
         linea(t, a, b, vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(l.colore));
+        if (posti) continue;
         const Vec2 q{a.x + 60.0 * std::sin(r), a.y - 60.0 * std::cos(r)};
         scrivi(q + Vec2{2, -3}, tr(l.fonte) + " " + ora_hhmm(c.ora_inizio_s, l.tempo), vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(l.colore));
     }
+    // sul tavolo da carteggio le sigle vengono dopo tutte le linee, dalla piu' recente: ognuna cerca posto lungo la sua linea
+    if (posti)
+        for (auto it = c.lucido.linee().rbegin(); it != c.lucido.linee().rend(); ++it) {
+            const Vec2 a = v.a_tela(it->origine);
+            const double r = radianti(it->rilevamento);
+            const std::string s = tr(it->fonte) + " " + ora_hhmm(c.ora_inizio_s, it->tempo);
+            const bool vecchia = !c.anni_89 && ora - it->tempo > 600.0;
+            for (const double d : {98.0, 116.0, 134.0, 152.0, 170.0, 188.0}) {   // fuori dai numeri della rosa
+                const int x = static_cast<int>(a.x + d * std::sin(r)) + 4, y = static_cast<int>(a.y - d * std::cos(r)) - 3;
+                if (x < v.x + 24 || y < v.y + 16 || x + f.larghezza(s, 1) > v.x + v.w - 24 || y + f.righe() > v.y + v.h - 16) continue;
+                if (!posti->prendi({x - 1, y + 1, f.larghezza(s, 1) + 2, f.righe()})) continue;
+                scrivi({static_cast<double>(x), static_cast<double>(y)}, s, vecchia ? static_cast<std::uint8_t>(NTDS + 4 + 2) : matita(it->colore));
+                break;
+            }
+        }
     // tratti fissati col righello
     for (const auto& tr : c.lucido.tratti()) {
         const Vec2 a = v.a_tela(tr.a), b = v.a_tela(tr.b);
@@ -285,8 +325,8 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
             if (k.tempo_s > 0.0)
                 std::snprintf(riga, sizeof riga, "CPA %.1f NM  TCPA %.0f MIN  %s %03.0f°", nm, k.tempo_s / 60.0, tr("RIL."), k.rilevamento);
             else std::snprintf(riga, sizeof riga, "%s", tr("CPA PASSATO"));
-            f.scrivi(t, v.x + 8, v.y + v.h - 24, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
-        } else {
+            if (letture) f.scrivi(t, v.x + 8, v.y + v.h - 24, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
+        } else if (letture) {
             f.scrivi(t, v.x + 8, v.y + v.h - 24, tr("CPA: SERVE LA TRACCIA DEL BERSAGLIO"), static_cast<std::uint8_t>(EVIDENZA), 1);
         }
     }
@@ -298,6 +338,7 @@ void disegna_strumenti(Tela& t, const Font& f, const VistaCarta& v, const Missio
         linea(t, qa, qb, static_cast<std::uint8_t>(CURSORE));
         for (const auto& [q, attivo] : {std::pair{qa, !c.righello.sposta_b}, std::pair{qb, c.righello.sposta_b}})
             t.rettangolo_pieno(static_cast<int>(q.x) - 2, static_cast<int>(q.y) - 2, 5, 5, static_cast<std::uint8_t>(attivo ? EVIDENZA : CURSORE));
+        if (!letture) return;
         const double kn = m.metri_al_secondo(g->velocita) / NODO;
         const std::string s = testo_misura(misura(a, b, m.metri_al_secondo(g->velocita)), kn, c.anni_89, c.scala());
         t.rettangolo_pieno(static_cast<int>(qb.x) + 6, static_cast<int>(qb.y) - 4, f.larghezza(s, 1) + 4, 10, colori::NERO);
@@ -360,7 +401,7 @@ void disegna_reticolo(Tela& t, const Font& f, const VistaCarta& v, const Fondale
 // `dentro`: con la mobilia, lo spazio dentro la cornice; una nota si disegna solo se punto e scritta ci stanno interi,
 // altrimenti finirebbe sulla banda dei minuti o sul margine bianco del foglio
 void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fondale& fondo, bool urss, bool riga_carta,
-                        const Rettangolo* dentro = nullptr) {
+                        const Rettangolo* dentro = nullptr, bool postazione = false) {
     const auto col = static_cast<std::uint8_t>(colori_carta::MAGENTA);
     for (const auto& a : fondo.annotazioni()) {
         const Vec2 q = v.a_tela(a.pos);
@@ -379,9 +420,10 @@ void disegna_note_carta(Tela& t, const Font& f, const VistaCarta& v, const Fonda
             if (x0 < dentro->x || y0 < dentro->y || x1 >= dentro->x + dentro->w || y1 >= dentro->y + dentro->h) continue;
         }
         t.rettangolo_pieno(static_cast<int>(q.x) - 1, static_cast<int>(q.y) - 1, 3, 3, col);
-        simboli::scrivi(t, f, static_cast<int>(q.x) + 4, static_cast<int>(q.y) - 3, s, col, 1);   // con l'alone: sul blu scuro non si legge
+        if (postazione) scrivi_contornato(t, f, static_cast<int>(q.x) + 4, static_cast<int>(q.y) - 3, s, col, colori::BIANCO);
+        else simboli::scrivi(t, f, static_cast<int>(q.x) + 4, static_cast<int>(q.y) - 3, s, col, 1);   // con l'alone: sul blu scuro non si legge
     }
-    if (!riga_carta) return;   // con la mobilia l'edizione e il tratteggio stanno nel cartiglio (la carta grande)
+    if (!riga_carta || postazione) return;   // con la mobilia l'edizione e il tratteggio stanno nel cartiglio (la carta grande)
     char riga[80];
     std::snprintf(riga, sizeof riga, "%s", trf("CARTA {} ED. {} - ZONE TRATTEGGIATE NON RILEVATE", urss ? "VMF" : "NATO", fondo.edizione()).c_str());
     f.scrivi(t, v.x + v.w - 8 - f.larghezza(riga, 1), v.y + 18, riga, col, 1);   // sotto la riga dell'ingrandimento
@@ -473,13 +515,13 @@ void disegna_zona_radio(Tela& t, const Font& f, const VistaCarta& v, const Missi
 }
 
 // Regolo di Ekelund: la striscia lungo la rotta stimata con una tacca per linea, e la lettura
-void disegna_ekelund(Tela& t, const Font& f, const VistaCarta& v, const CartaGiocatore& c, const Missione& m) {
+void disegna_ekelund(Tela& t, const Font& f, const VistaCarta& v, const CartaGiocatore& c, const Missione& m, bool lettura = true) {
     using namespace colori_carta;
     const auto linee = c.lucido.linee_di(c.ekelund.fonte);
     char riga[128];
     if (linee.size() < 2) {
         std::snprintf(riga, sizeof riga, "%s", trf("EKELUND {}: SERVONO ALMENO DUE LINEE DI RILEVAMENTO (5)", c.ekelund.fonte).c_str());
-        f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
+        if (lettura) f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, static_cast<std::uint8_t>(EVIDENZA), 1);
         return;
     }
     const Ekelund e = regolo_ekelund(linee, c.ekelund.distanza_m, c.ekelund.rotta, m.metri_al_secondo(c.ekelund.velocita_kn));
@@ -493,7 +535,7 @@ void disegna_ekelund(Tela& t, const Font& f, const VistaCarta& v, const CartaGio
     std::snprintf(riga, sizeof riga, "EKELUND %s  %s %03.0f°  %.1f KN  %s %.1f NM  %s %.1f°  %s", c.ekelund.fonte.c_str(), tr("ROTTA"),
                   normalizza_360(c.ekelund.rotta), c.ekelund.velocita_kn, tr("DIST."), c.ekelund.distanza_m / MIGLIO, tr("SCARTO"),
                   e.scarto_gradi, tr("(INVIO AL MATE)"));
-    f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, col, 1);
+    if (lettura) f.scrivi(t, v.x + 8, v.y + v.h - 36, riga, col, 1);
 }
 
 // Pannello tempo-rilevamento a destra: un punto per linea negli ultimi 20 minuti, la retta ai minimi quadrati e il rateo
@@ -779,6 +821,7 @@ void imposta_font_isobate(const Font* nato, const Font* urss) {
 void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocatore& c, const std::vector<SegnoContatto>& segni,
                    int bersaglio, std::optional<Vec2> cursore, const VistaCarta* area) {
     const VistaCarta v = area ? *area : vista_carta(m, c);
+    const bool postazione = area && area->postazione, vero = area && !postazione;   // il debriefing e il briefing mostrano il vero
     t.imposta_ritaglio({v.x, v.y, v.w, v.h});
     // sfondo: il fondale campionato ogni due pixel, o il riempimento uniforme (B)
     // nell'Enhanced la carta della parte del giocatore (d'epoca, se la partita la usa; altrimenti il fondale vero)
@@ -788,7 +831,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         OpzioniCarta o{c.stile, c.contorno_sicurezza_m, true, c.urss ? font_isobate_urss : font_isobate_nato};
         o.scandagli = c.livelli.mobilia;   // nelle zone rilevate della carta d'epoca, sotto contatti e simboli
         o.passo_tratteggio = 12;            // la carta pulita: il tratteggio delle zone non rilevate piu' leggero
-        if (!area) o.tempo_s = m.tempo();   // il debriefing resta esatto
+        if (!vero) o.tempo_s = m.tempo();   // il debriefing resta esatto
         fondale_in_cache(c.urss).disegna(t, g, *fondo, o);
         t.imposta_ritaglio({v.x, v.y, v.w, v.h});
     } else if (c.restyle && (c.stile == StileCarta::foglio || !c.livelli.fondale)) {   // foglio di plottaggio: carta chiara
@@ -813,7 +856,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
     // posizione stimata, cioe' spostato dell'errore di navigazione; fondale, punti di rotta, zone, intelligence e segni
     // del lucido restano dove sono. Il debriefing (con `area`) mostra il vero
     Vec2 errore{};
-    if (!area && m.con_navigazione()) {
+    if (!vero && m.con_navigazione()) {
         const Vec2 st = m.posizione_stimata(g->id);
         errore = {st.x - g->pos.x, st.y - g->pos.y};
     }
@@ -835,6 +878,50 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
             const Vec2 q = vs.a_tela(p.pos);
             t.rettangolo_pieno(static_cast<int>(q.x), static_cast<int>(q.y), 2, 2, col);
         }
+    PostiScritte posti;   // solo sul tavolo da carteggio: note della carta, battello e contatti, poi rotta e rilevamenti
+    if (postazione) {
+        if (fondo && fondo->carta_epoca())
+            for (const auto& a : fondo->annotazioni())
+                if (const Vec2 q = v.a_tela(a.pos); q.x > v.x && q.y > v.y && q.x < v.x + v.w && q.y < v.y + v.h)
+                    posti.presi.push_back({static_cast<int>(q.x) - 2, static_cast<int>(q.y) - 4, 60, f.righe() + 2});
+        const Vec2 b = vs.a_tela(g->pos);
+        posti.presi.push_back({static_cast<int>(b.x) - 6, static_cast<int>(b.y) - 6, 13, 13});
+        for (const auto& [s, q] : segni_su_carta(vs, m, segni)) posti.presi.push_back({static_cast<int>(q.x) - 6, static_cast<int>(q.y) - 6, 13, 13});
+        for (const auto& pr : m.punti_di_rotta()) {
+            const Vec2 q = v.a_tela(pr);
+            posti.presi.push_back({static_cast<int>(q.x) - 7, static_cast<int>(q.y) - 7, 15, 15});
+        }
+    }
+    if (postazione && !m.punti_di_rotta().empty()) {   // sul tavolo da carteggio la rotta e' tracciata a matita, tratto per tratto
+        const auto matita = static_cast<std::uint8_t>(c.stile == StileCarta::vga ? MAGENTA_CHIARO : colori_carta::MAGENTA);
+        Vec2 da = v.a_mondo(vs.a_tela(g->pos));
+        for (std::size_t i = 0; i < m.punti_di_rotta().size(); ++i) {
+            const Vec2 a = m.punti_di_rotta()[i], p0 = v.a_tela(da), p1 = v.a_tela(a);
+            const double l = std::hypot(p1.x - p0.x, p1.y - p0.y);
+            if (l > 14.0) {   // dal cerchietto di un punto a quello dopo
+                const Vec2 u{(p1.x - p0.x) / l, (p1.y - p0.y) / l};
+                linea(t, {p0.x + u.x * 6, p0.y + u.y * 6}, {p1.x - u.x * 6, p1.y - u.y * 6}, matita, i ? 0 : 3);
+                if (l > 84.0) {   // rotta e miglia accanto al tratto, dalla parte di sopra
+                    char s[32];
+                    std::snprintf(s, sizeof s, "%03d° %.1f", static_cast<int>(std::lround(normalizza_360(rilevamento(da, a)))) % 360, distanza(da, a) / MIGLIO);
+                    const double largo = f.larghezza(s, 1), pende = std::fabs(u.y);
+                    // un tratto coricato ha la scritta sopra, alta quanto basta a non toccarlo; uno ripido accanto, a destra
+                    const bool coricato = pende < 0.5;
+                    for (const double k : {0.5, 0.36, 0.64, 0.24, 0.76}) {   // a meta' del tratto, o dove c'e' posto
+                        const double x = p0.x + (p1.x - p0.x) * k, y = p0.y + (p1.y - p0.y) * k;
+                        const int qx = static_cast<int>(coricato ? x - largo / 2 : x + (u.x * u.y < 0 ? 8 : 6));
+                        const int qy = static_cast<int>(coricato ? y - 11 - largo / 2 * pende / std::fabs(u.x) : u.x * u.y < 0 ? y + 2 : y - 10);
+                        if (!posti.prendi({qx - 1, qy + 1, static_cast<int>(largo) + 2, f.righe()})) continue;
+                        scrivi_contornato(t, f, qx, qy, s, matita, c.stile == StileCarta::vga ? colori::NERO : colori::BIANCO);
+                        break;
+                    }
+                }
+            }
+            for (int k = 0; k < 32; ++k)
+                t.pixel(static_cast<int>(std::lround(p1.x + 6.0 * std::sin(k * PI / 16.0))), static_cast<int>(std::lround(p1.y - 6.0 * std::cos(k * PI / 16.0))), matita);
+            da = a;
+        }
+    }
     // punti di rotta: cifre di colore 13
     for (std::size_t i = 0; i < m.punti_di_rotta().size(); ++i)
         testo(v.a_tela(m.punti_di_rotta()[i]), std::to_string(i + 1), MAGENTA_CHIARO);
@@ -891,7 +978,8 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
             // (senza intestazione) la sua riga d'aiuto
             mm.riserva_alto = 0;   // la carta grande (scelta dell'utente del 29/10/2026): niente fascia in alto
             mm.zone_non_rilevate = fondo->carta_epoca();
-            mm.riserva_basso = c.livelli.intestazione ? 12 : 16;
+            mm.rientro = postazione ? 32 : 0;
+            mm.riserva_basso = postazione ? 0 : c.livelli.intestazione ? 12 : 16;   // il tavolo da carteggio non ha scritte sul margine
             mm.declinazione_gradi = declinazione_stima(m.teatro());
             mm.sovietica = c.urss;
             mm.titolo = m.teatro();
@@ -902,15 +990,15 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
             SpazioMobilia sm = disegna_mobilia(t, geo, *fondo, fm ? *fm : f, mm);
             dentro_cornice = sm.interno;
             t.imposta_ritaglio({v.x, v.y, v.w, v.h});
-            if (c.livelli.meteo && g && m.meteo()) sm.occupati.push_back(legenda_meteo(t, fm ? *fm : f, sm.interno, *m.meteo(), g->pos));
+            if (c.livelli.meteo && g && m.meteo() && !postazione) sm.occupati.push_back(legenda_meteo(t, fm ? *fm : f, sm.interno, *m.meteo(), g->pos));
             // i nomi di mari, stretti, isole, capi, citta' e basi (kit, Natural Earth e aggiunte): sotto zone e simboli
             if (c.livelli.toponimi)
                 disegna_toponimi(t, geo, toponimi_del_teatro(m.teatro()), fm ? *fm : f, {sm.interno, sm.occupati});
         }
-        if (fondo->carta_epoca()) disegna_note_carta(t, f, v, *fondo, c.urss, !mobilia, dentro_cornice ? &*dentro_cornice : nullptr);
+        if (fondo->carta_epoca()) disegna_note_carta(t, f, v, *fondo, c.urss, !mobilia, dentro_cornice ? &*dentro_cornice : nullptr, postazione);
     }
     // senza la mobilia (il foglio di plottaggio) la legenda del meteo sta sotto le due righe in alto
-    if (c.restyle && !mobilia && c.livelli.meteo && m.meteo())
+    if (c.restyle && !mobilia && c.livelli.meteo && m.meteo() && !postazione)
         legenda_meteo(t, f, {v.x, v.y + 28, v.w, v.h - 28}, *m.meteo(), g->pos);
     if (c.restyle) {
         for (const auto& z : c.lucido.zone()) disegna_zona(t, f, v, z);
@@ -920,9 +1008,9 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         for (const auto& sg : c.cadute) disegna_simbolo(t, f, vs.a_tela(sg.pos), sg, c.anni_89, c.stile == StileCarta::vga);
     }
     if (c.restyle) disegna_mine(t, f, vs, m, g->id, c.ora_inizio_s);
-    if (c.restyle) disegna_strumenti(t, f, vs, m, c, bersaglio);
-    if (c.restyle && c.ekelund.aperto) disegna_ekelund(t, f, vs, c, m);
-    if (c.restyle && c.tempo_rilevamento) disegna_tempo_rilevamento(t, f, v, c, m.tempo());
+    if (c.restyle) disegna_strumenti(t, f, vs, m, c, bersaglio, !postazione, postazione ? &posti : nullptr);
+    if (c.restyle && c.ekelund.aperto) disegna_ekelund(t, f, vs, c, m, !postazione);
+    if (c.restyle && c.tempo_rilevamento && !postazione) disegna_tempo_rilevamento(t, f, v, c, m.tempo());
     if (c.restyle && c.segni.aperto) {   // modo segno: il cursore, l'anteprima del segno o della zona, l'aiuto
         const Vec2 q = v.a_tela(c.segni.cursore);
         const auto col = static_cast<std::uint8_t>(colori_carta::CURSORE);
@@ -946,7 +1034,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         const std::string aiuto = c.segni.scrivendo ? std::string(tr("SCRIVI LA NOTA, INVIO CHIUDE")) :
                                   trf("SEGNO {}   TAB AFFILIAZIONE  {} TIPO  INVIO METTE  K TOGLIE", tipo, tasti_valore()) +
                                       (c.segni.tipo == 5 ? "  " + std::string(tr("MAIUSC+SU/GIU RAGGIO")) : std::string());
-        f.scrivi(t, v.x + 8, v.y + v.h - 36, aiuto, static_cast<std::uint8_t>(colori_carta::EVIDENZA), 1);
+        if (!postazione) f.scrivi(t, v.x + 8, v.y + v.h - 36, aiuto, static_cast<std::uint8_t>(colori_carta::EVIDENZA), 1);
     }
     if (!c.livelli.battello) {
         t.togli_ritaglio();
@@ -962,7 +1050,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
     }
     // l'ellisse d'incertezza della posizione stimata, al 95%, tratteggiata
     std::optional<EllisseErrore> ellisse;
-    if (!area && m.con_navigazione()) ellisse = m.ellisse_navigazione(g->id, ELLISSE_95);
+    if (!vero && m.con_navigazione()) ellisse = m.ellisse_navigazione(g->id, ELLISSE_95);
     if (ellisse) {   // il modulo comune: tratteggiata, col verde del battello e l'alone
         const Vec2 c0{g->pos.x + errore.x, g->pos.y + errore.y};
         simboli::disegna_ellisse(t, v.a_tela(c0), ellisse->maggiore_m / v.metri_per_pixel, ellisse->minore_m / v.metri_per_pixel,
@@ -976,7 +1064,8 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
         char riga[64];
         const Vec2 da{g->pos.x + errore.x, g->pos.y + errore.y};   // dalla posizione che il giocatore crede sua
         std::snprintf(riga, sizeof riga, "%03.0f°  %.1f NM", normalizza_360(rilevamento(da, *cursore)), distanza(da, *cursore) / MIGLIO);
-        f.scrivi(t, v.x + 8, v.y + v.h - 12, riga, colori::BIANCO, 1);
+        if (postazione) simboli::scrivi(t, f, std::min(cx + 10, v.x + v.w - 10 - f.larghezza(riga, 1)), cy - 12, riga, colori::BIANCO, 1);   // accanto alla croce
+        else f.scrivi(t, v.x + 8, v.y + v.h - 12, riga, colori::BIANCO, 1);
     }
     char riga[128];
     const std::string spenta = " " + std::string(tr("(SPENTA)"));
@@ -1000,7 +1089,7 @@ void disegna_carta(Tela& t, const Font& f, const Missione& m, const CartaGiocato
     }
     // con la cornice (la carta grande) l'errore di posizione sta sul margine bianco in basso, a destra, a matita nera;
     // senza, la riga resta in alto come prima
-    if (c.livelli.intestazione) {
+    if (c.livelli.intestazione && !postazione) {
         std::string r = riga;
         while (!r.empty() && r.front() == ' ') r.erase(r.begin());
         if (!mobilia) f.scrivi(t, v.x + 8, v.y + 6, r, colori::BIANCO, 1);

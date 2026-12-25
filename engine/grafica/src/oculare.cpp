@@ -117,24 +117,24 @@ bool monocromo(ModoOculare m) { return m != ModoOculare::giorno; }
 }  // namespace
 
 double pixel_per_radiante(const ParametriOculare& p) {
-    const double ampiezza = p.modo == ModoOculare::tv ? 2.0 * TV_MEZZA_L : 2.0 * RAGGIO;
+    const double ampiezza = p.modo == ModoOculare::tv ? 2.0 * p.posto.tv_mezza_l : 2.0 * p.posto.raggio;
     return ampiezza / radianti(p.campo_gradi);
 }
 
 Rettangolo area(const ParametriOculare& p) {
-    if (p.modo == ModoOculare::tv) return {CENTRO_X - TV_MEZZA_L, CENTRO_Y - RAGGIO, 2 * TV_MEZZA_L, 2 * RAGGIO};
-    return {CENTRO_X - RAGGIO, CENTRO_Y - RAGGIO, 2 * RAGGIO, 2 * RAGGIO};
+    if (p.modo == ModoOculare::tv) return {p.posto.cx - p.posto.tv_mezza_l, p.posto.cy - p.posto.tv_mezza_a, 2 * p.posto.tv_mezza_l, 2 * p.posto.tv_mezza_a};
+    return {p.posto.cx - p.posto.raggio, p.posto.cy - p.posto.raggio, 2 * p.posto.raggio, 2 * p.posto.raggio};
 }
 
 namespace {
 // distanza dal bordo in frazione (0 al centro, 1 sul bordo; oltre, fuori)
 double bordo(const ParametriOculare& p, int x, int y) {
-    const double dx = x + 0.5 - CENTRO_X, dy = y + 0.5 - CENTRO_Y;
-    if (p.modo != ModoOculare::tv) return std::hypot(dx, dy) / RAGGIO;
+    const double dx = x + 0.5 - p.posto.cx, dy = y + 0.5 - p.posto.cy;
+    if (p.modo != ModoOculare::tv) return std::hypot(dx, dy) / p.posto.raggio;
     constexpr double R = 28.0;   // angoli tondi del tubo
-    const double ax = std::fabs(dx) - (TV_MEZZA_L - R), ay = std::fabs(dy) - (RAGGIO - R);
-    const double b = std::max(std::fabs(dx) / TV_MEZZA_L, std::fabs(dy) / RAGGIO);
-    if (ax > 0 && ay > 0) return std::hypot(ax, ay) > R ? 1.01 : std::max(b, 1.0 - (R - std::hypot(ax, ay)) / TV_MEZZA_L);
+    const double ax = std::fabs(dx) - (p.posto.tv_mezza_l - R), ay = std::fabs(dy) - (p.posto.tv_mezza_a - R);
+    const double b = std::max(std::fabs(dx) / p.posto.tv_mezza_l, std::fabs(dy) / p.posto.tv_mezza_a);
+    if (ax > 0 && ay > 0) return std::hypot(ax, ay) > R ? 1.01 : std::max(b, 1.0 - (R - std::hypot(ax, ay)) / p.posto.tv_mezza_l);
     return b;
 }
 }  // namespace
@@ -247,21 +247,21 @@ void disegna_reticolo(Tela& t, const ParametriOculare& p) {
             const int o = static_cast<int>(std::lround(std::tan(radianti(g)) * ppr));
             const int l = lunga ? lato_lungo : lato_corto;
             for (int s = solo_un_lato ? 0 : -l; s <= l; ++s)
-                orizzontale ? px(CENTRO_X + o, CENTRO_Y - s) : px(CENTRO_X + s, CENTRO_Y + o);
+                orizzontale ? px(p.posto.cx + o, p.posto.cy - s) : px(p.posto.cx + s, p.posto.cy + o);
         }
     };
     switch (p.reticolo) {
     case Reticolo::americano:
     case Reticolo::britannico:
         // croce sottile a tutto campo con le tacche (foto dei 688: Houston, Tucson; dossier 20 §6.1)
-        for (int x = a.x; x < a.x + a.w; ++x) px(x, CENTRO_Y);
-        for (int y = a.y; y < a.y + a.h; ++y) px(CENTRO_X, y);
-        tacche(true, 6, 3, false);
-        tacche(false, 6, 3, false);
+        for (int x = a.x; x < a.x + a.w; ++x) px(x, p.posto.cy);
+        for (int y = a.y; y < a.y + a.h; ++y) px(p.posto.cx, y);
+        tacche(true, p.posto.tacca_lunga, p.posto.tacca_corta, false);
+        tacche(false, p.posto.tacca_lunga, p.posto.tacca_corta, false);
         if (p.reticolo == Reticolo::britannico)   // pali spessi dal bordo verso il centro
             for (int s = -1; s <= 1; ++s) {
-                for (int x = a.x; x < CENTRO_X - RAGGIO / 3; ++x) { px(x, CENTRO_Y + s); px(2 * CENTRO_X - x, CENTRO_Y + s); }
-                for (int y = CENTRO_Y + RAGGIO / 3; y < a.y + a.h; ++y) px(CENTRO_X + s, y);
+                for (int x = a.x; x < p.posto.cx - p.posto.raggio / 3; ++x) { px(x, p.posto.cy + s); px(2 * p.posto.cx - x, p.posto.cy + s); }
+                for (int y = p.posto.cy + p.posto.raggio / 3; y < a.y + a.h; ++y) px(p.posto.cx + s, y);
             }
         break;
     case Reticolo::sovietico: {
@@ -269,18 +269,18 @@ void disegna_reticolo(Tela& t, const ParametriOculare& p) {
         // tacche a destra, vuoto al centro e un vertice a punta sul bersaglio
         const int vuoto = 8;
         for (int x = a.x; x < a.x + a.w; ++x)
-            if (std::abs(x - CENTRO_X) > vuoto) px(x, CENTRO_Y);
+            if (std::abs(x - p.posto.cx) > vuoto) px(x, p.posto.cy);
         for (int y = a.y; y < a.y + a.h; ++y)
-            if (std::abs(y - CENTRO_Y) > vuoto) px(CENTRO_X, y);
-        tacche(true, 8, 4, true);
-        tacche(false, 8, 4, true);
-        for (int s = 0; s <= 5; ++s) { px(CENTRO_X - s, CENTRO_Y + vuoto + s); px(CENTRO_X + s, CENTRO_Y + vuoto + s); }
+            if (std::abs(y - p.posto.cy) > vuoto) px(p.posto.cx, y);
+        tacche(true, p.posto.tacca_lunga + 2, p.posto.tacca_corta + 1, true);
+        tacche(false, p.posto.tacca_lunga + 2, p.posto.tacca_corta + 1, true);
+        for (int s = 0; s <= 5; ++s) { px(p.posto.cx - s, p.posto.cy + vuoto + s); px(p.posto.cx + s, p.posto.cy + vuoto + s); }
         // il telemetro a reticolo: il galleggiamento del bersaglio sulla linea di mezzo, il cursore sulla testa d'albero;
         // le divisioni fra i due le conta il giocatore (una barra a sinistra della scala, col dente verso la scala)
         if (p.reticolo_misura && p.sdoppiamento_gradi > 0.0) {
-            const int yc = CENTRO_Y - static_cast<int>(std::lround(std::tan(radianti(p.sdoppiamento_gradi)) * ppr));
-            for (int x = CENTRO_X - 16; x <= CENTRO_X - 2; ++x) { px(x, yc); px(x, yc - 1); }
-            for (int s = 1; s <= 3; ++s) { px(CENTRO_X - 16, yc - 1 - s); px(CENTRO_X - 16, yc + s); }
+            const int yc = p.posto.cy - static_cast<int>(std::lround(std::tan(radianti(p.sdoppiamento_gradi)) * ppr));
+            for (int x = p.posto.cx - 16; x <= p.posto.cx - 2; ++x) { px(x, yc); px(x, yc - 1); }
+            for (int s = 1; s <= 3; ++s) { px(p.posto.cx - 16, yc - 1 - s); px(p.posto.cx - 16, yc + s); }
         }
         break;
     }
@@ -292,10 +292,10 @@ void maschera(Tela& t, const ParametriOculare& p) {
     const double inizio = p.modo == ModoOculare::tv ? 0.9 : 0.8;   // vignettatura: dal bordo del campo verso il nero
     per_righe(rit.y, rit.y + rit.h, [&](int y) {
         for (int x = rit.x; x < rit.x + rit.w; ++x) {
-            if (y < 30) continue;   // la scala dei rilevamenti in alto resta
+            if (p.posto.scala && y < 30) continue;   // la scala dei rilevamenti in alto resta
             const double b = bordo(p, x, y);
             if (b > 1.0) { t.pixel(x, y, colori::NERO); continue; }
-            if (b <= inizio) continue;
+            if (b <= inizio || !p.posto.vignetta) continue;
             const double f = std::pow((b - inizio) / (1.0 - inizio), 1.6);
             if (f > soglia(x, y)) t.pixel(x, y, colori::NERO);
         }
@@ -596,11 +596,11 @@ void mare(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double o
         for (int y = a.y; y < a.y + a.h; ++y)
             if (dentro(p, x, y)) { y_alto = y; break; }
         if (y_basso < 0) return;
-        const double alfa = std::atan((x + 0.5 - CENTRO_X) / ppr), ca = std::cos(alfa);
+        const double alfa = std::atan((x + 0.5 - p.posto.cx) / ppr), ca = std::cos(alfa);
         const double az = r_ril + alfa, vx = std::sin(az), vy = std::cos(az);
         // da dove si comincia: a meta' strada dal punto del mare che l'occhio, alto h sul mare che ha davanti, vede sul
         // bordo basso dell'oculare
-        const double el_basso = el0 + std::atan((CENTRO_Y - (y_basso + 1.0)) / ppr);
+        const double el_basso = el0 + std::atan((p.posto.cy - (y_basso + 1.0)) / ppr);
         double r = el_basso < -0.01 ? 0.5 * h / std::tan(-el_basso) / ca : 5.0;
         r = std::max(r, 1.0);
         int y_coperto = y_basso + 1;   // le righe da qui in giu' sono gia' mare
@@ -615,7 +615,7 @@ void mare(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double o
             double pend = 0.0;
             const double eta = superficie(wx, wy, vx, vy, px_m, std::clamp(h / r_asse, 0.004, 1.0), pend);
             const double el = std::atan2(eta - occhio, r_asse) - r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
-            const double yf = CENTRO_Y - ppr * std::tan(el - el0);
+            const double yf = p.posto.cy - ppr * std::tan(el - el0);
             const int y = static_cast<int>(std::floor(yf));
             const double f = std::clamp(-gradi(el) / 16.0, 0.0, 1.0);
             const double base = colori::MARE_ORIZZONTE - std::sqrt(f) * (colori::MARE_ORIZZONTE - colori::MARE_VICINO);
@@ -661,7 +661,7 @@ void mare(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double o
     });
     // 2. il mare lontano per righe (onde sotto il pixel in verticale), solo sopra il mare vicino gia' disegnato
     per_righe(a.y, a.y + a.h, [&](int y) {
-        const double el = el0 + std::atan((CENTRO_Y - (y + 0.5)) / ppr);
+        const double el = el0 + std::atan((p.posto.cy - (y + 0.5)) / ppr);
         const double delta = -el;
         if (delta <= dep * 1.02) return;
         const double r_asse = std::min(h / std::tan(delta - dep * 0.98), d_or);
@@ -676,7 +676,7 @@ void mare(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double o
         }
         for (int x = a.x; x < a.x + a.w; ++x) {
             if (y >= coperto[static_cast<std::size_t>(x - a.x)] || !dentro(p, x, y)) continue;
-            const double alfa = std::atan((x + 0.5 - CENTRO_X) / ppr);
+            const double alfa = std::atan((x + 0.5 - p.posto.cx) / ppr);
             const double r = r_asse / std::cos(alfa);
             const double az = r_ril + alfa;
             const double wx = ox + r * std::sin(az), wy = oy + r * std::cos(az);
@@ -843,9 +843,9 @@ void banchisa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, doub
         for (int y = a.y; y < a.y + a.h; ++y)
             if (dentro(p, x, y)) { y_alto = y; break; }
         if (y_basso < 0) continue;
-        const double alfa = std::atan((x + 0.5 - CENTRO_X) / ppr), ca = std::cos(alfa);
+        const double alfa = std::atan((x + 0.5 - p.posto.cx) / ppr), ca = std::cos(alfa);
         const double az = r_ril + alfa, vx = std::sin(az), vy = std::cos(az);
-        const double el_basso = el0 + std::atan((CENTRO_Y - (y_basso + 1.0)) / ppr);
+        const double el_basso = el0 + std::atan((p.posto.cy - (y_basso + 1.0)) / ppr);
         double r = std::max(el_basso < -0.01 ? 0.5 * h / std::tan(-el_basso) / ca : 5.0, 1.0);
         int y_coperto = y_basso + 1;
         double r_prec = r, y_prec = y_basso + 1.0;
@@ -856,7 +856,7 @@ void banchisa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, doub
             const double r_asse = r * ca;
             const Punto s = superficie(ox + r * vx, oy + r * vy, r);
             const double el = std::atan2(s.z - h, r_asse) - r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
-            const double yf = CENTRO_Y - ppr * std::tan(el - el0);
+            const double yf = p.posto.cy - ppr * std::tan(el - el0);
             const int y = static_cast<int>(std::floor(yf));
             const bool acqua = s.lume < 0.0;
             if (r > 1000.0) ++lontani, lontani_ghiaccio += acqua ? 0 : 1;
@@ -901,7 +901,7 @@ void banchisa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, doub
                 if (!dentro(p, x, yy)) continue;
                 const int c0 = t.at(x, yy);
                 if (c0 < colori::GRIGI || c0 >= GHIACCIO_CHIARO) continue;   // solo le nubi, nel cielo
-                const double el = el0 + std::atan((CENTRO_Y - (yy + 0.5)) / ppr);
+                const double el = el0 + std::atan((p.posto.cy - (yy + 0.5)) / ppr);
                 if (el <= 0.0005) continue;
                 const double d = std::min((plafond - h) / std::tan(el), 60000.0);
                 const double i = c0 + nubi * std::exp(-d / 40000.0) * (6.0 * albedo(ox + d * vx, oy + d * vy) - 1.0);
@@ -935,6 +935,36 @@ namespace {
 constexpr int BOSCO_SCURO = 198, BOSCO_CHIARO = 196, ROCCIA_SCURA = colori::GRIGI + 5, ROCCIA_CHIARA = colori::GRIGI + 10;
 constexpr int NEVE_SCURA = colori::GRIGI + 12, NEVE_CHIARA = colori::GRIGI + 14, LONTANANZA = colori::GRIGI + 13;
 constexpr double QUOTA_NEVE_M = 450.0;   // sopra, a chiazze, la neve (STIMA per i teatri del nord)
+
+// I colori dei pendii dal piu' scuro al piu' chiaro, col loro tono (0-255 alla luce del giorno): un punto prende uno dei due
+// vicini, col retino. L'erba va dai bruni ai grigi chiari, la roccia e la neve stanno sui grigi
+struct Gradino { int colore, tono; };
+constexpr std::array<Gradino, 9> RAMPA_PRATO{{{BOSCO_SCURO, 54}, {BOSCO_CHIARO, 81}, {197, 125}, {colori::GRIGI + 9, 154}, {colori::GRIGI + 10, 170}, {colori::GRIGI + 11, 186}, {colori::GRIGI + 12, 207}, {colori::GRIGI + 13, 223}, {colori::GRIGI + 14, 239}}};
+constexpr std::array<Gradino, 12> RAMPA_ROCCIA{{{colori::GRIGI + 3, 48}, {colori::GRIGI + 4, 69}, {colori::GRIGI + 5, 85}, {colori::GRIGI + 6, 101}, {colori::GRIGI + 7, 117}, {colori::GRIGI + 8, 138}, {colori::GRIGI + 9, 154}, {colori::GRIGI + 10, 170}, {colori::GRIGI + 11, 186}, {colori::GRIGI + 12, 207}, {colori::GRIGI + 13, 223}, {colori::GRIGI + 14, 239}}};
+constexpr double TONO_FOSCHIA = 219.0;
+template <std::size_t N>
+std::uint8_t in_rampa(const std::array<Gradino, N>& r, double tono, double s) {
+    std::size_t k = 0;
+    while (k + 2 < N && tono >= r[k + 1].tono) ++k;
+    return static_cast<std::uint8_t>(s < (tono - r[k].tono) / (r[k + 1].tono - r[k].tono) ? r[k + 1].colore : r[k].colore);
+}
+
+// La trama dei pendii, 0-1: frattale2 su una tavola che si ripete ogni 32 onde, per leggerla a ogni pixel
+double grana(double x, double y) {
+    constexpr int N = 256;   // otto caselle per onda
+    static const std::vector<float> tavola = [] {
+        std::vector<float> v(static_cast<std::size_t>(N) * N);
+        for (int j = 0; j < N; ++j)
+            for (int i = 0; i < N; ++i) {
+                const double a = i / 8.0, b = j / 8.0, u = i / static_cast<double>(N), w = j / static_cast<double>(N);   // ai bordi si fonde con se stessa
+                const double alto = frattale2(a, b, 251) * (1.0 - u) + frattale2(a - 32.0, b, 251) * u, basso = frattale2(a, b - 32.0, 251) * (1.0 - u) + frattale2(a - 32.0, b - 32.0, 251) * u;
+                v[static_cast<std::size_t>(j * N + i)] = static_cast<float>(alto * (1.0 - w) + basso * w);
+            }
+        return v;
+    }();
+    const auto casella = [](double z) { return static_cast<int>(static_cast<long long>(std::floor(z * 8.0)) & (N - 1)); };
+    return tavola[static_cast<std::size_t>(casella(y) * N + casella(x))];
+}
 }  // namespace
 
 void costa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double ox, double oy, double h, double visibilita_m,
@@ -949,7 +979,16 @@ void costa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double 
     const double passo_min = std::max(c.cella_m * 0.25, 10.0);
     const double sole_x = std::sin(radianti(200.0)), sole_y = std::cos(radianti(200.0));
     auto nebbia = [&](double r) { return 1.0 - std::exp(-3.912 * r / std::max(visibilita_m, 1.0)); };
-    auto riga = [&](double el) { return CENTRO_Y - ppr * std::tan(el - el0); };
+    // i passi del raggio, gli stessi per ogni colonna: la curvatura e la tangente dell'asse si calcolano una volta
+    struct Passo { double r, curva, asse; };
+    std::vector<Passo> passi;
+    for (double r = 20.0; r < r_max; r += std::max(passo_min, 0.006 * r)) {
+        const double curva = r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
+        passi.push_back({r, curva, std::tan(el0 + curva)});
+    }
+    const double asse0 = std::tan(el0);
+    // la riga di un punto che sta `su` metri piu' in alto dell'occhio a `lontano` metri: ppr * tan(atan(su / lontano) - asse)
+    auto riga = [&](double su, double lontano, double asse) { const double s = su / lontano; return p.posto.cy - ppr * (s - asse) / (1.0 + s * asse); };
     const Rettangolo a = area(p);
     std::vector<std::vector<std::pair<float, short>>> coperture(static_cast<std::size_t>(a.w));
     for (int x = a.x; x < a.x + a.w; ++x) {
@@ -959,31 +998,70 @@ void costa(Tela& t, const ParametriOculare& p, double rilevamento_gradi, double 
         for (int y = a.y; y < a.y + a.h; ++y)
             if (dentro(p, x, y)) { y_alto = y; break; }
         if (y_basso < 0) continue;
-        const double alfa = std::atan((x + 0.5 - CENTRO_X) / ppr), ca = std::cos(alfa);
+        const double alfa = std::atan((x + 0.5 - p.posto.cx) / ppr), ca = std::cos(alfa);
         const double az = r_ril + alfa, vx = std::sin(az), vy = std::cos(az);
         int y_cima = INT_MAX;   // la riga piu' alta coperta dalla terra piu' vicina (INT_MAX: ancora niente terra)
         bool in_terra = false;
+        struct { double r = 0.0, q = 0.0, lume = -1.0, materia = 0.0; int y = 0; } prima;   // il campione di prima, per il pendio fine
         auto& cop = coperture[static_cast<std::size_t>(x - a.x)];
-        for (double r = 20.0; r < r_max; r += std::max(passo_min, 0.006 * r)) {
+        for (const auto& [r, curva, asse] : passi) {
             const double wx = ox + r * vx, wy = oy + r * vy, r_asse = r * ca;
+            // la cima piu' alta, piu' in la', si vede sempre piu' bassa: se non spunta qui non spunta piu'
+            if (c.massima_m < 1e6 && riga(c.massima_m - h, r_asse, asse0) >= std::min(y_cima, y_basso + 1)) break;
             const double q = c.quota({wx, wy});
             if (!(q > 0.0)) { in_terra = false; continue; }
-            const double curva = r / (2.0 * RAGGIO_TERRA_RIFRAZIONE);
             if (!in_terra) {   // la linea di costa: la terra comincia al livello del mare, con la risacca chiara
-                const int y_mare = static_cast<int>(std::floor(riga(std::atan2(-h, r_asse) - curva)));
+                const int y_mare = static_cast<int>(std::floor(riga(-h, r_asse, asse)));
                 if (y_cima == INT_MAX) y_cima = std::min(y_mare + 1, y_basso + 1);
                 if (r < 8000.0 && y_mare < y_cima && y_mare >= y_alto && dentro(p, x, y_mare) &&
                     soglia(x, y_mare) < 0.7 * (1.0 - nebbia(r)))
                     t.pixel(x, y_mare, static_cast<std::uint8_t>(NEVE_CHIARA));
                 in_terra = true;
+                prima = {r, 0.0, -1.0, 0.0, y_mare + 1};
             }
-            const int y = static_cast<int>(std::floor(riga(std::atan2(q - h, r_asse) - curva)));
-            if (y >= y_cima) continue;
+            const int y = static_cast<int>(std::floor(riga(q - h, r_asse, asse)));
+            if (y >= y_cima) {
+                prima = {r, q, -1.0, 0.0, y};
+                continue;
+            }
             // il colore del pendio: l'ombreggiatura dal sole, il materiale dalla quota e da un rumore, la foschia
             const double d = std::max(c.cella_m * 0.5, 30.0);
             const double gx = (c.quota({wx + d, wy}) - c.quota({wx - d, wy})) / (2.0 * d);
             const double gy = (c.quota({wx, wy + d}) - c.quota({wx, wy - d})) / (2.0 * d);
             const double lume = std::clamp(0.55 - 1.2 * (gx * sole_x + gy * sole_y), 0.0, 1.0);
+            if (c.fine) {   // fra un campione e l'altro il punto del pendio scorre: ogni riga ha il suo colore
+                const double materia = frattale2(wx * 0.0015, wy * 0.0015, 241);
+                if (prima.lume < 0.0) prima.lume = lume, prima.materia = materia;
+                const double alta = std::max(1, prima.y - y);
+                // le pieghe scendono lungo il pendio: di traverso alla vista contano i metri di lato, in su quelli di quota
+                const auto canaloni = [&](double px, double py, double qq, double onda) {
+                    const double z = qq / (1.8 * onda);
+                    return vy * vy * grana(px / onda, z) + vx * vx * grana(py / onda + 11.3, z);
+                };
+                for (int yy = std::max(y, y_alto); yy < y_cima; ++yy) {
+                    if (!dentro(p, x, yy)) continue;
+                    const double f = std::clamp((prima.y - yy - 0.5) / alta, 0.0, 1.0), rr = prima.r + f * (r - prima.r), qq = prima.q + f * (q - prima.q);
+                    const double px = ox + rr * vx, py = oy + rr * vy, metri = rr / ppr;   // quanto e' grande un pixel laggiu'
+                    double l = prima.lume + f * (lume - prima.lume);
+                    for (const double onda : {240.0, 70.0, 22.0})   // le pieghe che da qui si distinguono
+                        if (const double si_vede = std::clamp(onda / (5.0 * metri) - 0.6, 0.0, 1.0); si_vede > 0.0)
+                            l += 0.95 * si_vede * (canaloni(px, py, qq, onda) - 0.5);
+                    const double m = prima.materia + f * (materia - prima.materia) + 0.16 * (canaloni(px, py, qq, 85.0) - 0.5);
+                    const double orlo = m + 0.10 * (soglia(x + 1, yy + 3) - 0.5);   // da un materiale all'altro si passa a chiazze
+                    const double ciglio = canaloni(px, py, 0.4 * qq, 130.0);
+                    const bool neve = qq > QUOTA_NEVE_M + 160.0 * (0.5 - m) && orlo > 0.42;
+                    const bool nuda = orlo > 0.6 || qq > 0.8 * QUOTA_NEVE_M || qq < 4.0 + 34.0 * ciglio;   // la roccia; in basso la scogliera
+                    if (nuda && !neve) l -= 0.16 * std::clamp(3.0 * std::fabs(2.0 * std::fmod(qq / 34.0 + 0.8 * m, 1.0) - 1.0) - 2.0, 0.0, 1.0);   // gli strati
+                    l = std::clamp(l, 0.0, 1.0);
+                    const double fos = std::min(1.0, 0.85 * nebbia(rr) + 0.15 * std::min(1.0, rr / 30000.0));
+                    const double tono = (neve ? 150.0 + 95.0 * l : nuda ? 48.0 + 120.0 * l : 32.0 + 76.0 * l) * (1.0 - fos) + TONO_FOSCHIA * fos;
+                    t.pixel(x, yy, neve || nuda ? in_rampa(RAMPA_ROCCIA, tono, soglia(x, yy)) : in_rampa(RAMPA_PRATO, tono, soglia(x, yy)));
+                }
+                prima = {r, q, lume, materia, y};
+                y_cima = std::max(y, y_alto);
+                cop.emplace_back(static_cast<float>(r), static_cast<short>(y_cima));
+                continue;
+            }
             const double n = frattale2(wx * 0.0015, wy * 0.0015, 241);
             int scuro = BOSCO_SCURO, chiaro = BOSCO_CHIARO;
             if (q > QUOTA_NEVE_M && n > 0.42) scuro = NEVE_SCURA, chiaro = NEVE_CHIARA;
