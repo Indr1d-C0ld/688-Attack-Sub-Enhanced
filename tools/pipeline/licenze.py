@@ -10,11 +10,13 @@ Scrive in USCITA:
 - un file per ogni licenza del codice di terzi compilato nel gioco o messo in lib/ (Lua.txt, tomlplusplus.txt,
   ymfm.txt, SDL3.txt, sndio.txt) e dei caratteri incorporati nei PDF del manuale (Charis.txt, Liberation.txt,
   LiberationSansNarrow.txt, JetBrainsMono.txt, DejaVu.txt), copiato dai testi che stanno nel progetto
-  (`testo_licenza` delle voci, nome in `file_licenza`). Un testo che manca ferma lo script: non si scarica;
+  (`testo_licenza` delle voci, nome in `file_licenza`). Un testo che manca ferma lo script: non si scarica. Con
+  --testi CARTELLA (per esempio la LICENZE/ del repo pubblico, che non ha tools/deps), un testo che manca si prende
+  da CARTELLA/<file_licenza>, gia' scritto da questo script;
 - LEGGIMI.txt: l'indice della cartella.
 
 Lo chiama tools/rilascio/pacchetto_linux.sh. Legge solo il progetto e scrive solo in USCITA.
-Uso: tools/venv/bin/python -I tools/pipeline/licenze.py USCITA [--mt32 CARTELLA_DEI_WAV] [--base] [--radice R]
+Uso: tools/venv/bin/python -I tools/pipeline/licenze.py USCITA [--mt32 CARTELLA_DEI_WAV] [--base] [--radice R] [--testi CARTELLA]
 """
 import argparse, os, re, sys, textwrap, tomllib
 
@@ -63,7 +65,13 @@ def modifiche_foto(v):
     return '; '.join(m)
 
 
-def testo_licenza(radice, voce):
+def testo_licenza(radice, voce, testi=None):
+    # un clone pubblico non ha tools/deps: il testo gia' scritto in una LICENZE/ precedente (--testi)
+    percorsi = [t.strip() for t in voce['testo_licenza'].split(' + ')]
+    if testi and not all(os.path.isfile(os.path.join(radice, t)) for t in percorsi):
+        f = os.path.join(testi, voce['file_licenza'])
+        if os.path.isfile(f):
+            return open(f, encoding='utf-8').read()
     return '\n\n'.join(un_testo(radice, voce, t.strip()) for t in voce['testo_licenza'].split(' + '))
 
 
@@ -225,6 +233,7 @@ def main():
     a.add_argument('uscita')
     a.add_argument('--mt32', help='la cartella dei WAV MT-32 messi nel pacchetto (solo nel privato)')
     a.add_argument('--base', action='store_true', help='pacchetto senza i file dell\'originale e senza MT-32')
+    a.add_argument('--testi', help='i testi delle licenze che mancano nel progetto, da una LICENZE/ gia\' scritta (repo pubblico)')
     a.add_argument('--radice', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
     o = a.parse_args()
     if o.base and o.mt32:
@@ -234,7 +243,7 @@ def main():
     scritti = {}
     for v in voci:
         if v.get('testo_licenza'):
-            scritti[v['file_licenza']] = (v, testo_licenza(radice, v))
+            scritti[v['file_licenza']] = (v, testo_licenza(radice, v, o.testi))
     os.makedirs(o.uscita, exist_ok=True)
     for nome, (_, t) in scritti.items():
         open(os.path.join(o.uscita, nome), 'w', encoding='utf-8').write(t)

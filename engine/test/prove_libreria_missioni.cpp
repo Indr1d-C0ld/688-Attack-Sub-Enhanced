@@ -237,7 +237,8 @@ TEST_CASE("libreria S01 «Vestfjord»: l'arancione colpito bonifica il fiordo, l
         t.unita[0].rotta = 270.0;
         t.unita[0].velocita = 0.0;
         Missione m(scrivi(t, "lib_s01_vittoria"), 1);
-        const auto classificato = [&] { const auto* o = obiettivo(m.esito_dettagliato(), "classificato"); return o && o->stato == Obiettivo::Stato::raggiunto; };
+        // l'esito in una variabile: obiettivo() rende un puntatore dentro l'esito, che da temporaneo sparirebbe a fine istruzione
+        const auto classificato = [&] { const auto e = m.esito_dettagliato(); const auto* o = obiettivo(e, "classificato"); return o && o->stato == Obiettivo::Stato::raggiunto; };
         while (m.tempo() < 2400.0 && !classificato()) m.avanza(2.0);
         REQUIRE(classificato());
         m.distruggi(2);

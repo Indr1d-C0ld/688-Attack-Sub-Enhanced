@@ -1,7 +1,9 @@
 #include "nucleo/sistema.hpp"
 
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 #include <system_error>
 
 #ifdef _WIN32
@@ -16,6 +18,9 @@
 #include <io.h>
 #else
 #include <unistd.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>   // _NSGetExecutablePath: macOS non ha /proc/self/exe (docs/33_macos.md)
+#endif
 #endif
 
 namespace fs = std::filesystem;
@@ -182,6 +187,26 @@ fs::path cartella_casa() {
     return h && *h ? fs::path(h) : fs::path{};
 }
 
+#ifdef __APPLE__
+// macOS (docs/33_macos.md): dati e preferenze in ~/Library/Application Support/melchior688, come %APPDATA% su Windows;
+// la cache in ~/Library/Caches/melchior688. $XDG_DATA_HOME e $XDG_CACHE_HOME valgono ancora (le usano le prove)
+fs::path cartella_dati_utente_o_vuota() {
+    if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return fs::path(x) / "melchior688";
+    if (const char* h = std::getenv("HOME"); h && *h) return fs::path(h) / "Library" / "Application Support" / "melchior688";
+    return {};
+}
+
+fs::path cartella_dati_utente() {
+    if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return fs::path(x) / "melchior688";
+    const char* casa = std::getenv("HOME");
+    return fs::path(casa ? casa : ".") / "Library" / "Application Support" / "melchior688";
+}
+
+fs::path cartella_config_utente() {
+    const char* casa = std::getenv("HOME");
+    return casa ? fs::path(casa) / "Library" / "Application Support" / "melchior688" : fs::path{};
+}
+#else
 fs::path cartella_dati_utente_o_vuota() {
     if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return fs::path(x) / "melchior688";
     if (const char* h = std::getenv("HOME"); h && *h) return fs::path(h) / ".local" / "share" / "melchior688";
@@ -198,17 +223,32 @@ fs::path cartella_config_utente() {
     const char* casa = std::getenv("HOME");
     return casa ? fs::path(casa) / ".config" / "melchior688" : fs::path{};
 }
+#endif
 
 fs::path cartella_cache_utente() {
     if (const char* x = std::getenv("XDG_CACHE_HOME"); x && *x) return fs::path(x) / "melchior688";
+#ifdef __APPLE__
+    if (const char* h = std::getenv("HOME"); h && *h) return fs::path(h) / "Library" / "Caches" / "melchior688";
+#else
     if (const char* h = std::getenv("HOME"); h && *h) return fs::path(h) / ".cache" / "melchior688";
+#endif
     return {};
 }
 
 fs::path eseguibile_in_corso() {
     std::error_code ec;
+#ifdef __APPLE__
+    uint32_t n = 0;
+    _NSGetExecutablePath(nullptr, &n);   // la lunghezza, poi il percorso (puo' contenere collegamenti e "..")
+    std::string b(n, '\0');
+    if (_NSGetExecutablePath(b.data(), &n) != 0) return {};
+    b.resize(std::char_traits<char>::length(b.c_str()));
+    const auto p = fs::weakly_canonical(fs::path(b), ec);   // come /proc/self/exe: il file vero, senza collegamenti
+    return ec ? fs::path{} : p;
+#else
     const auto p = fs::read_symlink("/proc/self/exe", ec);
     return ec ? fs::path{} : p;
+#endif
 }
 
 unsigned long id_processo() { return static_cast<unsigned long>(::getpid()); }

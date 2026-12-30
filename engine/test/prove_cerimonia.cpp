@@ -651,7 +651,10 @@ TEST_CASE("cartolina dell'affondamento: quale scena per chi, e gli altri eventi 
         EventoMissione e = affondamento(7, "petroliera", "nave", 0.0);
         e.tipo = t;
         CHECK(scena_affondamento(e) == ScenaAffondamento::nessuna);
-        const Nave* n = nave_in_foto(mondo_scena(e, &foto), 7);
+        // il mondo in una variabile: nave_in_foto rende un puntatore dentro il mondo, che da temporaneo sparirebbe a fine
+        // istruzione (su Linux la memoria liberata restava intatta e la prova passava; su macOS legge zeri)
+        const Mondo m = mondo_scena(e, &foto);
+        const Nave* n = nave_in_foto(m, 7);
         REQUIRE(n != nullptr);
         CHECK(n->posa.prodiero.sbandamento == doctest::Approx(-1.4));
         CHECK(n->posa.prodiero.immersione == doctest::Approx(0.6));

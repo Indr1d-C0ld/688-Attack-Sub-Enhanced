@@ -1,0 +1,118 @@
+# La versione per macOS (docs/33_macos.md): compila il motore su un Mac vero, Apple Silicon e Intel, lancia le prove e i
+# casi di regressione (che devono dare le impronte di tools/regressione/riferimento.txt, come Linux e Windows) e fa
+# l'app universale distribuibile (BASE=si, senza file di Electronic Arts).
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  SDL3_VERSIONE: 3.2.10          # la stessa dei pacchetti Linux e Windows
+  MACOSX_DEPLOYMENT_TARGET: "13.3"   # std::to_chars dei double nella libc++ di Apple (docs/33_macos.md)
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Apple Silicon: l'app universale (arm64 e x86_64), le prove su arm64, i casi su arm64 e su x86_64 (Rosetta)
+          - runner: macos-15
+            archi: arm64;x86_64
+            pacchetto: true
+          # Intel: le prove e i casi su un x86_64 vero
+          - runner: macos-15-intel
+            archi: x86_64
+            pacchetto: false
+    runs-on: ${{ matrix.runner }}
+    name: ${{ matrix.runner }} (${{ matrix.archi }})
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Strumenti
+        run: |
+          brew install ninja
+          python3 --version; cmake --version | head -1; xcodebuild -version | head -1
+
+      - name: SDL3 dalla cache
+        id: sdl3
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/sdl3
+          key: sdl3-${{ env.SDL3_VERSIONE }}-${{ matrix.runner }}-${{ matrix.archi }}-${{ env.MACOSX_DEPLOYMENT_TARGET }}
+
+      - name: SDL3 dai sorgenti
+        if: steps.sdl3.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch release-$SDL3_VERSIONE https://github.com/libsdl-org/SDL.git "$RUNNER_TEMP/sdl3-src"
+          cmake -S "$RUNNER_TEMP/sdl3-src" -B "$RUNNER_TEMP/sdl3-build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_OSX_ARCHITECTURES="${{ matrix.archi }}" -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sdl3" \
+                -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF
+          cmake --build "$RUNNER_TEMP/sdl3-build"
+          cmake --install "$RUNNER_TEMP/sdl3-build"
+
+      - name: Compilare (rilascio)
+        run: |
+          cmake -S engine -B engine/build_mac -G Ninja -DCMAKE_BUILD_TYPE=Release -DM688_RILASCIO=ON \
+                -DCMAKE_OSX_ARCHITECTURES="${{ matrix.archi }}" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/sdl3" \
+                -DCMAKE_BUILD_RPATH="$RUNNER_TEMP/sdl3/lib"
+          cmake --build engine/build_mac -- -k 0   # tutti gli errori in una volta
+          for x in melchior688 serie_sandbox serie_ab; do echo "$x: $(lipo -archs engine/build_mac/$x)"; done
+
+      # quali funzioni matematiche gli eseguibili chiedono a macOS: devono essere solo quelle esatte (fmod, floor...),
+      # le altre vengono da glibc (engine/terzi/glibc_libm, docs/33_macos.md §3)
+      - name: Funzioni matematiche da macOS
+        run: |
+          esito=0
+          for x in melchior688 serie_sandbox serie_ab prove; do
+            for a in $(lipo -archs engine/build_mac/$x); do
+              chieste=$(nm -arch $a -u engine/build_mac/$x | grep -E '^_(a?(sin|cos|tan)h?|atan2|exp|exp2|expm1|log|log2|log10|log1p|pow|cbrt|hypot|erfc?)[fl]?$|^___(sincos|sincosf|exp10|exp10f|sincospi|sincospif)(_stret)?$' | tr '\n' ' ' || true)
+              echo "$x ($a): ${chieste:-nessuna}"
+              [ -z "$chieste" ] || esito=1
+            done
+          done
+          exit $esito
+
+      - name: Pacchetto (app universale, senza file di Electronic Arts)
+        if: matrix.pacchetto
+        run: |
+          BASE=si SDL3="$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" tools/rilascio/pacchetto_macos.sh engine/build_mac/melchior688
+          ls -la rilascio/
+
+      - name: Caricare il pacchetto
+        if: matrix.pacchetto
+        uses: actions/upload-artifact@v4
+        with:
+          name: melchior688-macos-universal
+          path: rilascio/*.zip*
+          if-no-files-found: error
+
+      # le prove con la finestra scelgono da se' il driver video «dummy» di SDL (una variabile SDL_VIDEO_DRIVER lo
+      # scavalcherebbe: «offscreen» su macOS non ha EGL). «prove» dura circa 25 minuti su Linux, di piu' su Intel
+      - name: Prove
+        run: ctest --test-dir engine/build_mac --output-on-failure --timeout 7200
+
+      # i casi della principale con l'eseguibile della build di rilascio, in una cartella come quella del pacchetto
+      # (bin/, Frameworks/, data/): il gioco trova i dati da se'. Le impronte devono essere quelle di riferimento.txt
+      - name: Casi di regressione
+        run: |
+          set -o pipefail
+          prova_casi() {   # $1: l'architettura
+            P="$RUNNER_TEMP/pacchetto_$1"
+            mkdir -p "$P/bin" "$P/Frameworks"
+            lipo -thin "$1" engine/build_mac/melchior688 -output "$P/bin/melchior688" 2>/dev/null || cp engine/build_mac/melchior688 "$P/bin/"
+            cp -L "$RUNNER_TEMP/sdl3/lib/libSDL3.0.dylib" "$P/Frameworks/"
+            ln -sfn "$GITHUB_WORKSPACE/data" "$P/data"
+            mkdir -p "$RUNNER_TEMP/casi_$1"
+            CARTELLA="$RUNNER_TEMP/casi_$1" bash tools/regressione/casi.sh "$P/bin/melchior688" | grep -v '^manuale:' > "casi_$1.txt"
+            echo "--- casi $1 ---"; cat "casi_$1.txt"
+            grep -v '^manuale:' tools/regressione/riferimento.txt | diff - "casi_$1.txt"
+          }
+          esito=0
+          prova_casi "$(uname -m)" || esito=1
+          if [ "$(uname -m)" = arm64 ] && arch -x86_64 /usr/bin/true 2>/dev/null; then prova_casi x86_64 || esito=1; fi
+          exit $esito
+

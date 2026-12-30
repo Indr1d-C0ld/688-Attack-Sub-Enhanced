@@ -36,3 +36,15 @@ double tanh(double x) { return __tanh(x); }
 double erf(double x) { return __erf(x); }
 double erfc(double x) { return __erfc(x); }
 double hypot(double x, double y) { return __hypot(x, y); }
+
+#ifdef __APPLE__
+/* macOS (docs/33_macos.md): clang su Darwin riscrive due chiamate in funzioni di Apple che non sono qui sopra, e che
+   darebbero i numeri della libm di Apple. sin(x) e cos(x) dello stesso x diventano una __sincos_stret(x), che rende i
+   due valori in una struttura; pow(10, x) diventa __exp10(x). Qui fanno quello che il sorgente chiedeva, con glibc */
+struct m688_seno_coseno { double seno, coseno; };   /* come struct __double2 di <math.h> di Apple */
+struct m688_seno_coseno __sincos_stret(double x) {
+    struct m688_seno_coseno r = {__sin(x), __cos(x)};
+    return r;
+}
+double __exp10(double x) { return __pow(10.0, x); }
+#endif

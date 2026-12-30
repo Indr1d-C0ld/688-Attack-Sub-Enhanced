@@ -1,6 +1,7 @@
 # Funzioni matematiche di glibc 2.41 per la build Windows
 
-Solo per Windows (`engine/CMakeLists.txt`, `if(WIN32)`), mai su Linux: docs/32_windows.md §5.
+Solo per Windows e macOS (`engine/CMakeLists.txt`, `if(WIN32 OR APPLE)`), mai su Linux: docs/32_windows.md §5 e
+docs/33_macos.md.
 
 - Origine: `glibc-2.41.tar.xz` da ftp.gnu.org (15/12/2026, col permesso dell'utente; firma della chiave
   FD19E6D31B192EE4DC63EAD3DC2B16215ED5412A non verificabile senza la chiave, impronta controllata: MD5
