@@ -231,20 +231,15 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 - **Correzioni e scenari.** Esc nel briefing torna al menu, una missione fallita non dà decorazioni all'unità. Nuova
   scena S9 e variante della I17 con uno Sturgeon sotto il pack.
 
-## Scaricare l'anteprima
+## Pacchetti e requisiti
+
+Al momento non c'è un pacchetto da scaricare: per giocare si [compila dai sorgenti](#compilare). Le note qui sotto
+valgono per i pacchetti che si preparano da sé, come spiegato in [Il pacchetto di rilascio](#il-pacchetto-di-rilascio).
 
 ### Linux
 
-La release [`v0.6.0-anteprima`](../../releases/tag/v0.6.0-anteprima) contiene il pacchetto per Linux x86-64
-`melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz` (273 MB) e il suo `.sha256`. Per giocare in inglese:
-tasto `L` nel menu, oppure `bin/melchior688 --lingua en`.
-
-```bash
-sha256sum -c melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz.sha256
-tar -xJf melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO.tar.xz
-cd melchior688-anteprima-2026-12-25-linux-x86_64-PRIVATO
-bin/melchior688
-```
+Si estrae l'archivio e si avvia `bin/melchior688`. Per giocare in inglese: tasto `L` nel menu, oppure
+`bin/melchior688 --lingua en`.
 
 Il pacchetto è autonomo: SDL3 e sndio sono in `lib/` (RPATH `$ORIGIN/../lib`), i dati e le missioni in `data/`, la
 musica MT-32 in `data/mt32/`, il manuale in `manuale/`. Il gioco cerca tutto accanto al proprio eseguibile e non
@@ -257,14 +252,12 @@ X11 o Wayland, PulseAudio o PipeWire, ALSA.
 
 ### Windows
 
-- Scaricare dalla stessa release lo zip `melchior688-anteprima-2026-12-25-windows-x86_64-PRIVATO.zip` (303 MB),
-  controllarlo col suo `.sha256` (in PowerShell: `Get-FileHash` e confronto) ed estrarlo tutto, dove si vuole, anche in
-  una cartella con spazi o lettere accentate. Non c'è niente da installare.
+- Estrarre tutto lo zip, dove si vuole, anche in una cartella con spazi o lettere accentate. Non c'è niente da
+  installare.
 - Avviare `688.bat`, o `bin\melchior688.exe` con un doppio clic: si apre il menu. Gli eseguibili non sono firmati, quindi
   la prima volta SmartScreen può fermarli: «Ulteriori informazioni», poi «Esegui comunque».
-- Il pacchetto privato contiene già i file ricavati dal gioco del 1989 e la musica MT-32. Il pacchetto distribuibile
-  (senza «-PRIVATO») non contiene file di Electronic Arts: al primo avvio il gioco cerca la copia DOS di
-  *688 Attack Sub* (cartella utente, `C:\GOG Games`, `C:\Games`, `C:\DOSBox`, gli altri dischi) o la fa scegliere. Ne
+- Il pacchetto distribuibile, preparato con `BASE=si`, non contiene file di Electronic Arts: al primo avvio il gioco cerca
+  la copia DOS di *688 Attack Sub* (cartella utente, `C:\GOG Games`, `C:\Games`, `C:\DOSBox`, gli altri dischi) o la fa scegliere. Ne
   ricava font, palette, missioni e musica in `%APPDATA%\melchior688\originale\`. Da riga di comando:
   `bin\melchior688.exe --importa "C:\Giochi\688 attack sub"`; va bene anche lo zip.
 - Lingua: tasto `L` nel menu, o `688.bat --lingua en`. Da `cmd` o PowerShell le opzioni vanno al gioco e i messaggi
