@@ -111,9 +111,40 @@ bulkheads, the machinery, the racks with the actual load. Over the cutaway you s
 The depth at which the hull really fails is not shown: on board only the test depth is known, and the HULL sheet says whether the
 structure is deformed.
 
-On the Alfa the station stays at 640×480 and is the **PULT ZHIVUCHESTI**, the survivability panel: the same cutaway, with the six
-compartments in Roman numerals (I torpedoes, II batteries, III central command post, IV reactor, V turbines, VI
-auxiliaries) and the ballast tanks (TSGB).
+![The Alfa's damage control panel](../figure/stato_alfa.png)
+
+*Ritm, the Alfa's damage control panel, after a nearby explosion: the cutaway with the six compartments and the mimic panels;
+below, the on-board television, the compartment modules, the systems register and the screen.*
+
+**The Ritm console** (Alfa, Enhanced) is drawn at **960×540**. The cutaway is like the 688's, with the compartments in Roman
+numerals: I torpedoes, II batteries, III central command post, IV reactor, V turbines, VI auxiliaries. There are few men on board
+and the machinery spaces are empty, so you watch from a distance:
+- **the on-board television**, in black and white, in place of the lens: channels I to VI and AUTO, which goes to the worst hit
+  compartment. You see the water rising, the smoke and the fire; if the space floods, CAMERA LOST appears;
+- **three mimic panels**, with the names of the real systems: GAMMA for reactor and turbines, TEMBR for sonars, periscope, antenna
+  and navigator, TAKT-T for planes, rudder, air and pumps. Each lamp is a system: green from 90% up, amber from 50%, red below.
+  The power and the primary temperature follow the revolutions (**ESTIMATE**);
+- **six warning windows**: TEMP. OVER 60°, SMOKE ABOARD, LOW OXYGEN, LOW HP AIR, LOW BATTERY, HULL DEFORMED;
+- **the six OTSEKI modules**, one per compartment: four eight-lamp scales for water, fire, smoke and oxygen, two lamps for the
+  parties and the door key. III is the command post and cannot be sealed;
+- **the four dials**: depth in hundreds of meters (test depth 400), pitch, high-pressure air, battery;
+- **the register** SYSTEMS, IN REPAIR ORDER, in orange digits, and **the screen** with the 688's five sheets: REPORTS, PARTIES,
+  HULL, PLANT, HISTORY.
+
+The Alfa has two parties.
+
+| Where | Click | Wheel |
+|---|---|---|
+| cutaway, television channels | moves the camera to that compartment | |
+| door key | shuts at once; again, reopens | |
+| lamp on a mimic panel, register row | selects the system; again, puts it at the top of the repairs | on the register, the row above or below |
+| screen | the tabs | scrolls the sheet |
+
+The keys are the 688's (§7.3).
+
+![A fire seen on television](../figure/stato_alfa_incendio.png)
+
+*A fire among the auxiliaries (VI), behind shut doors: the television keeps an eye on it while it uses up the oxygen in the space.*
 
 You feel the damage outside the Status station too: the lights flicker and the view jolts with the shock, and the
 crew's reports come up in the message bar (“fire in compartment C2”, “repaired: propulsion at 100%”).
@@ -148,7 +179,7 @@ your call, with the row of buttons at the Status station.
 | **1 REOPEN** | with the doors shut: the parties can go back in, and whoever was inside comes back out |
 | **2 UP, 3 DOWN** | select a system |
 | **4 TOP** | moves the selected system to the top of the repairs. Breaches and fires always come before systems |
-| **5** | on the 688, the screen's next sheet. On the Alfa it opens, in place of the enlarged cutaway, the parties page, where 2, 3 and 4 work; 5 again goes back to the cutaway |
+| **5** | the screen's next sheet |
 
 ![Evacuating the engine room on the 688](../figure/squadre_688.png)
 
@@ -181,22 +212,9 @@ Whoever stays inside dies if the compartment becomes lethal before you reopen it
 the dead. Reopening on a live fire lets the oxygen back in and the smoke passes to the neighbors: the fire can flare up
 again. The details are in Volume 2, chapter B3 §2.13.
 
-![The parties page on the Alfa](../figure/squadre_alfa.png)
+![The PARTIES sheet on the Alfa](../figure/squadre_alfa.png)
 
-*The parties page on the Alfa's PULT ZHIVUCHESTI, with the turbines (V) shut: no evacuation and nobody inside.*
-
-**The Alfa's labels.** On the PULT ZHIVUCHESTI the page and the buttons are in transliterated Russian. The choice of
-words is ours, without a source (**ESTIMATE**):
-
-| On the 688 | On the Alfa |
-|---|---|
-| REPAIR PRIORITY, COMPARTMENTS | OCHERED REMONTA, OTSEKI |
-| PARTY, PARTIES, FREE | PARTIJA, PARTII, SVOBODNY |
-| SEAL, SHUT NOW, REOPEN | GERMETIZ., ZAKRYT NEMEDLENNO, OTKRYT |
-| UP, DOWN, TOP | VVERKH, VNIZ, V NACHALO |
-| 5 PARTIES, 5 CUTAWAY | 5 PARTII, 5 RAZREZ |
-| OPEN, SHUT, CONN (and NO SEALING) | OTKRYT, ZAKRYT, POST |
-| WATER, FIRE, INSIDE | VODA, OGON, V OTSEKE |
+*The PARTIES sheet on the Alfa, with the turbines (V) shut: no evacuation and nobody inside.*
 
 ## 7.4 When things go wrong
 

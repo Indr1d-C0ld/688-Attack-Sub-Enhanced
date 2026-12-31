@@ -71,6 +71,7 @@ section.cap { break-before: page; }
 .pagina-parte .parte-t { margin: 4mm 0 0; font: bold 30pt/1.15 "Charis"; color: var(--blu); }
 
 h1, h2, h3, h4 { font-family: "Liberation Sans", sans-serif; color: var(--blu); break-after: avoid; text-align: left; hyphens: none; }
+p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }   /* la riga che annuncia un elenco o una tabella non resta sola a piè di pagina */
 h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 8mm; padding-bottom: 3mm; border-bottom: 1.4pt solid var(--blu); }
 nav.indice h1 { margin-bottom: 6mm; }
 h2 { font-size: 13pt; line-height: 1.25; margin: 7mm 0 2.4mm; }

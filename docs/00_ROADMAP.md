@@ -696,6 +696,45 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
     spaccato a tutta larghezza (`app/stato_largo`). Da portare: Armi (F7), la pagina dell'intercettazione, poi l'Alfa con consolle sue, le
     schermate di contorno e la misura della finestra all'avvio.
 
+    25/12/2026, l'utente segnala che **mancano le schermate dell'Alfa**: sono sei da disegnare da capo, non quelle del 688
+    ricolorate (dossier 19, §3 e §6). Sonar «Okean» (schermo tondo di Enisej), Carta col plottatore «Sozh», Periscopio
+    «Signal» con la TV-1, Manovra «Boksit» (pulsanti luminosi, niente volantini), Radio «Molnija/Bulava» con «Bukhta»,
+    Stato «Ritm» (sinottici a lampade). Smalto crema, targhette rosse, quadranti bianchi, scritte latine a stampino.
+    Come per il 688: prima una schermata di prova da approvare, poi una alla volta. Le Armi restano a 640×480 per
+    scelta dell'utente, nei due battelli.
+    26/12/2026: **il Sonar «Okean» dell'Alfa è nel gioco** come schermata di prova (`app/sonar_largo_alfa`,
+    `strumenti/consolle_sonar_alfa`, prove in `prove_sonar_alfa`, immagini in `docs/bozze_960/alfa/`); approvato
+    dall'utente lo stesso giorno. **La Carta «Sozh» dell'Alfa è nel gioco** (`app/carta_larga_alfa`, misure in
+    `app/carta_alfa_posti.hpp`, `strumenti/consolle_carta_alfa`, prove in `prove_carta_alfa`): il plottatore col carrello che
+    porta il pennino sulla posizione stimata, l'astuccio degli strumenti, i contatori a tamburo; approvata
+    dall’utente. I materiali comuni dell'Alfa stanno in `strumenti/pezzi_alfa.hpp`. **Il Periscopio
+    «Signal» con la TV-1 è nel gioco** (`app/periscopio_largo_alfa`, misure in `app/periscopio_alfa_posti.hpp`,
+    `strumenti/consolle_periscopio_alfa`, prove in `prove_periscopio_alfa`): il telemetro a reticolo, la telecamera della
+    vela sempre accesa sul suo monitor e in testa col 7; verifica completa verde il 26/12; schermate approvate dall'utente.
+    La **Manovra «Boksit» è nel gioco** dal 30/12 (`app/manovra_larga_alfa`, misure in
+    `app/manovra_alfa_posti.hpp`, prove in `test/prove_manovra_alfa.cpp`, scatti con `tools/re/prove/boksit/scatti.sh`):
+    rotta e profondità a mano, in automatico o a programma, leva unica, telegrafo a tasti, quadro ПОКС; schermate
+    approvate dall'utente; verifica completa del 30/12 senza guasti nel gioco (una prova superata, corretta).
+    La **Radio «Molnija/Bulava» con «Bukhta»** è scritta e provata a fianco il 30/12
+    (`app/radio_larga_alfa`, misure in `app/radio_alfa_posti.hpp`, `strumenti/consolle_radio_alfa`, prove in
+    `test/prove_radio_alfa.cpp`, scatti con `tools/re/prove/molnija/scatti.sh`): niente satellite, al suo posto la seduta di
+    comunicazione; ora di Mosca, ELF di ZEVS; schermate approvate dall'utente il 30/12; poi `radio_alfa.con` e traduzioni
+    (`tools/re/prove/molnija/traduzioni.tsv`) nei dati, build principale e verifica completa. Lo **Stato
+    «Ritm»** è scritto e provato a fianco il 30/12 (`app/stato_largo_alfa`, misure in `app/stato_alfa_posti.hpp`,
+    `strumenti/consolle_stato_alfa`, prove in `test/prove_stato_alfa.cpp`, scatti con `tools/re/prove/ritm/scatti.sh`):
+    spaccato coi sei compartimenti, sinottico a lampade («Gamma», «Tembr», «Takt-T») con le finestre d'avaria, televisore
+    dei locali in bianco e nero a sette canali; schermate approvate dall'utente il 30/12. Con «Ritm» le sei stazioni
+    dell'Alfa sono ridisegnate. **Manuale** (30/12, IT e EN): i sei capitoli nel volume 1 (§2.2, 2.6, 3.11, 4.4, 4.7, 5.1, 7.2)
+    e nel volume 2 (B1-B3, C5, C9-C12, E9 §2.1.1), le voci del glossario, 12 figure per lingua
+    (`tools/anteprime/figure_alfa_manuale.sh`). La **scheda F11**
+    dell'Alfa elenca i comandi del mouse delle nuove consolle (30/12; fonte unica `tools/pipeline/tasti_schermate.toml`, da
+    cui nascono anche le tabelle dell'appendice A). **Verifica completa** di Radio e Stato chiusa il 30/12: Classico 0 partite
+    diverse su 110 nelle due lingue, 72 scene per lingua e casi identici a prima, 1514 casi di prova; una sola asserzione, a
+    tempo, superata dal carico della macchina e verde ripetuta da sola.
+    31/12/2026: **quattro pacchetti v0.7.0** (Linux e Windows, privato e distribuibile) composti e provati; Windows sotto
+    Wine identico a Linux (`docs/32_windows.md`). Catena unica: `tools/rilascio/prepara_tutto.sh AAAA-MM-GG`. Non ancora
+    pubblicati.
+
 41. **Tablet Android come monitor di postazione** (idea dell'utente, 22/12/2026; da studiare con cura insieme a lui, dopo
     la v0.5.1). Un'app fatta apposta riporta sul tablet il monitor di una postazione a scelta (sonar, carta, armi, stato,
     radio...), mentre il gioco gira sul PC. Grafica dell'app secondo la direttiva del punto 40: 960 × 540 pixel, 16:9,
@@ -707,6 +746,9 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
     Da decidere nello studio: che cosa si tocca in ogni postazione; se tablet e telefono si usano insieme; se il PC manda l'immagine
     della stazione o i dati da disegnare; collegamento e abbinamento in rete locale; ritardo accettabile; che cosa succede
     se il tablet si stacca. Vincoli: la simulazione resta deterministica e il Classico identico.
+
+    **Studio del 25/12/2026: `docs/33_tablet_postazioni.md`.** Il PC disegna la stazione e manda i pixel, il dispositivo
+    rimanda i tocchi. In attesa delle scelte dell'utente (paragrafo 11).
 
 ## Decisioni tecniche (22/10/2026)
 

@@ -78,11 +78,18 @@ Le stazioni si raggiungono da qualunque punto con i tasti funzione:
 | F9 | Centrale | vista d'insieme | 2 |
 
 Nell'Enhanced ogni stazione ha la sua consolle nella parte bassa dello schermo e la vista esterna sopra; la barra dei
-messaggi è sempre in fondo. Sull'Alfa le scritte sono in caratteri latini, con un font a stampino nello stile delle
-targhette sovietiche: «KURS» per la rotta, «GLUB» per la quota. Anche le testate sono in russo traslitterato: il
-quadro danni è il PULT ZHIVUCHESTI, coi compartimenti in numeri romani (OTSEK I-VI); alla Manovra ZADANO e FAKT
-(ordinato ed effettivo) e il PROFIL GLUBINY; alle Armi ORUZHIE V VODE e TORPEDNYE APPARATY; l'ecoscandaglio del quadro
-del fondale è il NEL-5.
+messaggi è sempre in fondo. Sonar, Carta, Periscopio, Manovra, Radio e Stato sono a 960×540 su tutti e due i battelli, e lì la
+consolle prende tutto lo schermo.
+
+**Le consolle dell'Alfa** non sono quelle del 688 ridipinte. Hanno smalto crema e verde chiaro, targhette rosse, quadranti bianchi
+con la lancetta nera, lampade a scarica arancioni per le cifre e tasti che si accendono: verde quando la funzione è attiva,
+ambra per un avviso, rosso per un pericolo. Ogni posto porta il nome del suo sistema: Okean il sonar, Sozh la carta, Signal il
+periscopio, Boksit la manovra, Molnija e Bukhta la radio, Ritm lo stato. I nomi dei sistemi sono veri; la disposizione degli
+strumenti è una nostra ricostruzione (**STIMA**), perché fotografie complete di quei posti non ne abbiamo trovate.
+
+Le scritte dell'Alfa sono nella lingua del gioco, in caratteri latini a stampino nello stile delle targhette sovietiche.
+Restano in russo traslitterato alle Armi: ORUZHIE V VODE e TORPEDNYE APPARATY. `--consolle no` riporta alle consolle di
+prima, a 640×480.
 
 ## 2.3 Le luci di bordo
 
@@ -183,7 +190,7 @@ ordinerebbe un clic.*
 *Di notte la consolle è in luce rossa. Le macchine accelerano da avanti 2/3 a tutta: l'elica gira già per 20 nodi mentre il battello
 ne fa 5, e cavita.*
 
-Nel classico e sull'Alfa la stazione resta a 640×480, com'era.
+Nel classico la stazione resta a 640×480, com'era. Quella dell'Alfa è al §2.6.
 
 ## 2.5 Le emergenze
 
@@ -238,36 +245,68 @@ durano il doppio ma non fanno rumore (cap. 6).
 
 ![Manovra dell'Alfa](../figure/manovra_alfa.png)
 
-*La Manovra dell'Alfa: il pulto Boksit con la rotta (KURS), i timoni verticale e orizzontale, la quota (GLUB) e la
-velocità (SKOR); il telegrafo; il pannello a pulsanti ПОКС (POKS). Sopra, i ripetitori in russo traslitterato: il
-profilo di quota e gli ordini.*
+*La Manovra dell'Alfa, a 960×540, col programma inserito: a sinistra la velocità e il telegrafo, al centro i due canali di
+Boksit, ROTTA e PROFONDITÀ, con la leva unica, a destra il pannello ПОКС col battello e le sue aperture.*
 
-Sull'Alfa il governo è automatico, come era davvero. I comandi di §2.4 valgono anche qui; in più ci sono questi
-sistemi (solo nell'Enhanced).
+Sull'Alfa il governo è automatico, come era davvero: un uomo solo, una leva sola. I comandi di §2.4 valgono anche qui; in
+più ci sono questi sistemi (solo nell'Enhanced).
 
-**Boksit**, il sistema di governo. Rotta (KURS) e quota (GLUB) hanno ciascuna tre modi, cambiati coi pulsanti del
-pulto o dalla tastiera:
-- RUCHN (manuale) e AVTO (automatico): nel gioco sono un'indicazione del modo sul pulto. In tutti e due la rotta e la
-  quota ordinate le tiene il motore, come sul 688;
-- PROGR (programma): una sequenza di tappe, i punti di rotta della carta. A ogni tappa Boksit accosta, cambia quota e
-  regola la velocità da solo.
+**Boksit**, il sistema di governo. Rotta e profondità sono due canali gemelli: ognuno ha il quadrante bianco, il contatore a
+rulli ORDINATA con la sua manopola e tre tasti per il modo:
+- **MANUALE**: governi tu con la leva. Passando a manuale il timone va al centro, o i piani in piano;
+- **AUTOMATICO**: Boksit tiene la rotta o la quota ordinata. Passando ad automatico tiene quelle di adesso;
+- **PROGRAMMA**: una sequenza di tappe, i punti di rotta della carta. A ogni tappa Boksit accosta, cambia quota e
+  regola la velocità da solo. Le lampade TAPPE, da 1 a 9, dicono a che punto è.
 
-Ctrl+B cambia il modo della rotta, Ctrl+U quello della quota. Ctrl+T (o PROGR sul pulto) carica nel programma i punti
-di rotta della carta, fino a nove, con la quota e la velocità di quel momento; sul pulsante compare la tappa
-corrente, per esempio «P 3/7». Toccare il timone lascia il programma.
+Il modo segue la mano: dare barra o angolo passa a manuale, chiedere una rotta o una quota passa ad automatico. Ctrl+B cambia
+il modo della rotta, Ctrl+U quello della profondità. Ctrl+T carica nel programma i punti di rotta della carta, fino a nove, con
+la quota e la velocità di quel momento. Toccare il timone lascia il programma.
 
-**Tan**, l'assetto automatico (Ctrl+N, pulsante TAN). Acceso, tiene il battello neutro: compensa il peso delle armi
+**La leva unica** governa tutti e due gli assi: in avanti si scende, indietro si sale, di lato si accosta. Una molla la
+riporta al centro: lasciandola, il timone torna a zero e il battello tiene la quota dov'è. Un tocco vale un passo, 5° di
+barra o 15 m; un tocco sul mozzo mette il timone al centro.
+
+**Gli altri strumenti:**
+- **la velocità**: il quadrante è rosso dalla velocità a cui l'elica cavita, il cuneo arancione è l'ordine. Sotto, i nove tasti
+  del telegrafo, la scala MACCHINE e le cifre dell'ordine in nodi, dei giri e di CAVITA DA, i nodi da cui a questa quota si fa
+  rumore;
+- **la profondità**: collaudo a 400 m, scala fino a 600;
+- **il governo**: piani di prua e di poppa, timone, i pendoli SBANDAMENTO e ASSETTO, VIRATA in gradi al minuto e RATEO in metri
+  al minuto. La manopola ANGOLO è l'angolo massimo di §2.4;
+- **le lampade** PROGRAMMA, PERISC. (si è a quota periscopica) e CAVITA, e le cifre con la forza del mare e il fondo;
+- **il ripetitore di manovra**, coi cinque fogli del 688: PROFILO, ORDINI, CASSE, ELICA, DIARIO.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| quadrante della velocità, ROTTA, PROFONDITÀ | ordina quel valore | un passo |
+| contatori ORDINATA, manopola ANGOLO | a destra di più, a sinistra di meno | girano la manopola |
+| telegrafo | quella campana, da 1 a 9 | una campana |
+| leva unica | si trascina; un tocco vale un passo | |
+| BARRA SX, CENTRO, BARRA DR, SALI, SCENDI, TIENI QUI | l'ordine scritto sul tasto | |
+| Q. PERISC., Q. MEDIA | quota periscopica; 46 m, la quota di sicurezza | |
+| scala dell'assetto | ordina quelle tonnellate | |
+| ripetitore | le linguette | cambia foglio |
+
+**ПОКС (POKS)**, il pannello delle casse:
+- **SOFFIA**, l'esaurimento d'emergenza, come Ctrl+E. Il pulsante sta sotto un coperchio a strisce: il primo clic lo alza per
+  quattro secondi, il secondo soffia tutte le casse;
+- **SFOGHI** (Ctrl+G): apre gli sfoghi, l'aria esce dalle casse e rientra l'acqua. Ferma una risalita dopo un soffiaggio;
+- **IMBARCA ed ESPELLI** (Ctrl+K e Ctrl+J, §2.5): mezzo metro cubo nelle casse d'assetto. Col Tan acceso non rispondono, e sul
+  tasto c'è scritto FA IL TAN;
+- **il battello in sezione**, coi sei compartimenti, e dodici lampade per le aperture: i sei tubi, gli sfoghi di prua e di poppa,
+  il Signal, l'antenna, il radar, la capsula. Verde chiusa, rossa aperta;
+- **gli strumenti** FALLE T, l'acqua entrata; ASSETTO T, le tonnellate oltre il neutro; ARIA BAR, la pressione delle bombole;
+- **le otto finestrelle rosse**: ALLAGAM., INCENDIO, TIMONE, PIANI, ARIA, POMPE, PROPULS., CASSE;
+- **gli altri tasti**: POSATI, SCANDAGLIO, SIGNAL, ANTENNA, RADAR, SILENZIO, IMMERSIONE, REGISTRO.
+
+**Tan**, l'assetto automatico (Ctrl+N, tasto TAN). Acceso, tiene il battello neutro: compensa il peso delle armi
 lanciate e delle mine posate, la compressione dello scafo con la quota e l'acqua delle falle piccole, finché le casse
 d'assetto ce la fanno. Si spegne da solo se le pompe scendono sotto metà efficienza. Spento, l'assetto si regola a
 mano.
 
-**ПОКС (POKS)**, il pannello a pulsanti delle casse:
-- PRODUV (soffia): l'esaurimento d'emergenza, come Ctrl+E. Il grande pulsante rosso coperto fa lo stesso;
-- VENTIL (sfoga, Ctrl+G): apre gli sfoghi, l'aria esce dalle casse e rientra l'acqua. Ferma una risalita dopo un
-  soffiaggio;
-- URAV+ e URAV- (Ctrl+K e Ctrl+J, §2.5): imbarca o espelle mezzo metro cubo nelle casse d'assetto. Con Tan acceso non
-  servono;
-- la finestrella AVAR si accende col guasto delle casse.
+![Il soffiaggio sull'Alfa](../figure/manovra_alfa_casse.png)
+
+*Dopo l'emersione d'emergenza, col foglio CASSE sul ripetitore.*
 
 **Akkord**, la direzione del tiro (alla stazione Armi):
 

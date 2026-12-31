@@ -3,6 +3,9 @@
 // stazione di sempre (interfaccia.cpp, pulsante_squadre); ogni comando e' un ordine, quindi entra nello storico, nel replay e
 // nella ripresa.
 //
+// Sull'Alfa il pulto e' quello di «Ritm»: stessi fogli e stessi ordini, in piu' il sinottico dei sistemi, le finestre
+// d'avaria e i canali del televisore.
+//
 // La quota a cui lo scafo cede davvero non si mostra: il comandante conosce quella di collaudo e i segni di deformazione.
 #include <algorithm>
 #include <cmath>
@@ -14,6 +17,7 @@
 #include "nucleo/battello.hpp"
 #include "nucleo/geometria.hpp"
 #include "nucleo/lingua.hpp"
+#include "stato_alfa_posti.hpp"
 #include "stato_largo.hpp"
 
 namespace m688 {
@@ -29,6 +33,7 @@ constexpr int PAGINE_STATO = 5, RIGHE_FOGLIO = 8;
 constexpr double T_M3 = 1.025;                        // tonnellate d'acqua di mare al metro cubo
 constexpr double CONFERMA_S = 4.0;                    // il secondo colpo sul tasto dell'emersione
 constexpr double PASSO_STORIA_S = 5.0;
+constexpr double PRIMARIO_FREDDO = 270.0, PRIMARIO_CALDO = 300.0;   // °C, il piombo-bismuto a potenza zero e piena (STIMA)
 constexpr std::size_t CAMPIONI_STORIA = 361;          // mezz'ora
 constexpr int ROSSO = 12, GIALLO = 14, VERDE = 10, CIANO = 11;
 
@@ -57,6 +62,7 @@ VoceSchermo tinta(VoceSchermo v, int colore) { v.colore = colore; return v; }
 RigaSchermo riga(std::vector<VoceSchermo> v, int alta = 10) { RigaSchermo r; r.voci = std::move(v); r.alta = alta; return r; }
 RigaSchermo filo() { RigaSchermo r; r.filo = true; return r; }
 
+double collaudo(bool alfa) { return alfa ? posti_ritm::COLLAUDO_M : ps_::COLLAUDO_M; }
 double frazione(const CompartimentoBattello& c) { return c.volume > 0.0 && c.acqua >= 0.05 ? std::clamp(c.acqua / c.volume, 0.0, 1.0) : 0.0; }
 
 }  // namespace
@@ -108,7 +114,7 @@ struct PagineStato {
             else if (q.compito == C::spegnere) che = trc("squadra", "SPEGNE L'INCENDIO"), come = forma("%d%%", intero(100.0 * c.fuoco)), col = ROSSO;
             else if (q.compito == C::riparare) che = trf("RIPARA {}", sistema(q.sistema)), come = q.sistema >= 0 ? forma("%d%%", intero(100.0 * b.sistema(static_cast<Sistema>(q.sistema)).efficienza)) : "";
             else che = trc("squadra", "POMPA FUORI L'ACQUA"), come = forma("%.1f T/MIN", q.portata * 60.0 * T_M3), col = CIANO;
-            r.push_back(riga({voce(SX, std::to_string(q.numero) + "X", 0.95), voce(24, sigla(q.compartimento), 0.6), tinta(voce(44, che), col), destra(DX, come)}));
+            r.push_back(riga({voce(SX, q.numero ? std::to_string(q.numero) + "X" : std::string("-"), 0.95), voce(24, sigla(q.compartimento), 0.6), tinta(voce(44, che), col), destra(DX, come)}));
         }
         if (r.empty()) r.push_back(riga({tinta(voce(SX, trc("squadra", "NESSUN LAVORO: TUTTE PRONTE")), VERDE)}));
         r.push_back(filo());
@@ -137,7 +143,7 @@ struct PagineStato {
         due(trc("scafo", "CASSE DI ZAVORRA"), rotte ? trf("{} SQUARCIATE", rotte) : std::string(trc("scafo", "INTEGRE")), rotte ? ROSSO : VERDE);
         const double d = b.danno_scafo();
         due(trc("scafo", "SCAFO RESISTENTE"), d < 0.01 ? trc("scafo", "INTEGRO") : d < 0.25 ? trc("scafo", "DEFORMATO") : trc("scafo", "GRAVEMENTE DEFORMATO"), d < 0.01 ? VERDE : d < 0.25 ? GIALLO : ROSSO);
-        due(trc("scafo", "QUOTA DI COLLAUDO"), forma("%.0f M", ps_::COLLAUDO_M), s.quota_m > ps_::COLLAUDO_M ? ROSSO : -1);
+        due(trc("scafo", "QUOTA DI COLLAUDO"), forma("%.0f M", collaudo(i.alfa())), s.quota_m > collaudo(i.alfa()) ? ROSSO : -1);
         salta(r);
         return r;
     }
@@ -234,11 +240,12 @@ void InterfacciaMissione::disegna_stato_largo(Tela& t, const StatoPannello& p) c
     const double ora = tempo_disegno_ >= 0.0 ? tempo_disegno_ : m_.tempo();
     const LimitiBattello l = b.limiti();
     const int scelto = compartimento_danni();
+    const bool su_alfa = alfa();
     StatoDanniLargo s;
     s.ora_utc_s = p.tempo_s;
     s.compressione = in_pausa() ? 0.0 : p.compressione;
     s.tempo_s = ora;
-    s.notte = tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
+    s.notte = !su_alfa && tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
     s.quota_m = d ? quota_a_schermo(m_, *g) : g->quota;
     s.assetto = d ? d->assetto_deg() : 0.0;
     s.nodi = d ? d->velocita_kn() : g->velocita;
@@ -246,7 +253,7 @@ void InterfacciaMissione::disegna_stato_largo(Tela& t, const StatoPannello& p) c
     s.disegno = spaccato_.get();
     s.danni = stato_spaccato();
     s.automatico = dettaglio_danni_ < 0;
-    s.squadre = dati_squadre(b, scelto, sistema_scelto_, false);
+    s.squadre = dati_squadre(b, scelto, sistema_scelto_, su_alfa);
     s.aria = b.aria_piena_Nm3() > 0.0 ? b.aria_bombole_Nm3() / b.aria_piena_Nm3() : 1.0;
     s.batteria = b.batteria();
     bool fuoco = false;
@@ -257,11 +264,22 @@ void InterfacciaMissione::disegna_stato_largo(Tela& t, const StatoPannello& p) c
         if (k < s.fumo.size()) s.fumo[k] = c.fumo;
     }
     for (const auto& q : b.squadre())
-        if (q.compartimento >= 0 && q.compartimento < ps_::COMPARTIMENTI)
+        if (q.compartimento >= 0 && q.compartimento < static_cast<int>(s.al_lavoro.size()))
             for (int n = 0; n < q.numero; ++n)
                 s.al_lavoro[static_cast<std::size_t>(q.compartimento)].push_back(q.compito == SquadraBattello::Compito::riparare ? StatoDanniLargo::ripara
                                                                                 : q.compito == SquadraBattello::Compito::pompare ? StatoDanniLargo::pompa : StatoDanniLargo::tampona);
     s.spie = {s.acqua_t > 0.5, fuoco, l.scram};
+    for (std::size_t k = 0; k < s.impianti.size(); ++k) s.impianti[k] = b.sistema(static_cast<Sistema>(k)).efficienza;
+    s.potenza = l.scram ? 0.0 : std::clamp(p.manovra ? std::fabs(p.manovra->giri) : 0.0, 0.0, 1.0);   // la potenza segue i giri (STIMA)
+    s.temperatura = PRIMARIO_FREDDO + (PRIMARIO_CALDO - PRIMARIO_FREDDO) * s.potenza;
+    for (const auto& c : b.compartimenti()) {
+        s.avarie[StatoDanniLargo::calore] |= c.fuoco > 0.02;         // un locale che brucia passa i 60 gradi
+        s.avarie[StatoDanniLargo::fumo_nei_locali] |= c.fumo > 0.3;
+        s.avarie[StatoDanniLargo::ossigeno] |= c.ossigeno < 0.17;
+    }
+    s.avarie[StatoDanniLargo::aria_bassa] = s.aria < 0.25;
+    s.avarie[StatoDanniLargo::batteria_bassa] = s.batteria < 0.25;
+    s.avarie[StatoDanniLargo::scafo] = b.danno_scafo() >= 0.01 || std::any_of(b.paratie().begin(), b.paratie().end(), [](const auto& q) { return q.ceduta; });
 
     // ---- i cappucci
     const auto luce = [](bool si) { return si ? LuceTasto::acceso : LuceTasto::spento; };
@@ -305,15 +323,15 @@ void InterfacciaMissione::disegna_stato_largo(Tela& t, const StatoPannello& p) c
     if (scelta_ == Scelta::nessuna && mouse_stato_.first >= 0) {
         using Sotto = StatoLargo::Zona;   // che cosa sta sotto il puntatore
         const auto [x, y] = mouse_stato_;
-        const auto q = StatoLargo::tocco(x, y);
+        const auto q = StatoLargo::tocco(x, y, su_alfa);
         std::string dove;
         switch (q.zona) {
             case Sotto::spaccato:
-                if (const int c = StatoLargo::compartimento_a(*spaccato_, x); c >= 0) dove = c == dettaglio_danni_ ? std::string(tr("CLICCA: LA LENTE TORNA AL PIÙ COLPITO")) : trf("{}: CLICCA PER INGRANDIRLO", pagine.nome(c));
+                if (const int c = StatoLargo::compartimento_a(*spaccato_, x, su_alfa); c >= 0) dove = c == dettaglio_danni_ ? std::string(tr("CLICCA: LA LENTE TORNA AL PIÙ COLPITO")) : trf("{}: CLICCA PER INGRANDIRLO", pagine.nome(c));
                 break;
             case Sotto::lente: dove = s.automatico ? tr("CLICCA: LA LENTE RESTA QUI   ROTELLA: IL PROSSIMO") : tr("CLICCA: LA LENTE TORNA AL PIÙ COLPITO"); break;
             case Sotto::quadrante:
-                dove = q.quale == ps_::Q_QUOTA ? trf("QUOTA {} M, COLLAUDO {} M", intero(s.quota_m), intero(ps_::COLLAUDO_M))
+                dove = q.quale == ps_::Q_QUOTA ? trf("QUOTA {} M, COLLAUDO {} M", intero(s.quota_m), intero(collaudo(su_alfa)))
                      : q.quale == ps_::Q_ASSETTO ? trf("ASSETTO {}°, PRUA IN SU POSITIVO", col_segno(s.assetto, 1))
                      : q.quale == ps_::Q_ARIA ? trf("ARIA DELLE BOMBOLE {}%", intero(s.aria * 100.0)) : trf("BATTERIA DI RISERVA {}%", intero(s.batteria * 100.0));
                 break;
@@ -335,6 +353,13 @@ void InterfacciaMissione::disegna_stato_largo(Tela& t, const StatoPannello& p) c
                          : s.squadre.porte[k].stato == S::comando ? trf("{}: IL POSTO DI COMANDO NON SI ISOLA", n) : trf("{}: CLICCA LA PORTA PER ISOLARLO", n);
                 }
                 break;
+            case Sotto::impianto: {
+                const auto k = static_cast<Sistema>(q.quale);
+                dove = trf("{} {}%, RIPARABILE FINO AL {}%", pagine.sistema(q.quale), intero(b.sistema(k).efficienza * 100.0), intero(b.sistema(k).massimo * 100.0));
+                break;
+            }
+            case Sotto::strumento: dove = q.quale == 0 ? trf("POTENZA DEL REATTORE {}%", intero(s.potenza * 100.0)) : trf("METALLO LIQUIDO DEL PRIMARIO {} GRADI", intero(s.temperatura)); break;
+            case Sotto::avaria: dove = tr("CLICCA UNA FINESTRA ACCESA: MOSTRA DOVE"); break;
             case Sotto::schermo: dove = tr("ROTELLA: SCORRI IL FOGLIO   5: IL PROSSIMO"); break;
             default: break;
         }
@@ -393,10 +418,18 @@ void InterfacciaMissione::comandi_stato_largo(const Comandi& c, double dt) {
             if (*n == sistema_scelto_ && *n > 0) pulsante_squadre(4, t);
             else sistema_scelto_ = *n;
         }
+        if (const auto n = numero("stato_canale_"); n && *n >= 0 && *n < n_comp) dettaglio_danni_ = *n;
+        if (const auto n = numero("stato_impianto_"); n && *n >= 0 && *n < n_sis) {   // la lampada del sinottico: come la sua riga
+            const auto& ordine = b.ordine_riparazioni();
+            const int posto = static_cast<int>(std::find(ordine.begin(), ordine.end(), static_cast<Sistema>(*n)) - ordine.begin());
+            if (posto == sistema_scelto_ && posto > 0) pulsante_squadre(4, t);
+            else sistema_scelto_ = std::min(posto, n_sis - 1);
+        }
         if (k == "stato_locale") dettaglio_danni_ = dettaglio_danni_ + 1 >= n_comp ? -1 : dettaglio_danni_ + 1;
         if (k == "stato_lente") dettaglio_danni_ = dettaglio_danni_ < 0 ? compartimento_danni() : -1;
         if (k == "stato_allagato") peggiore([](const auto& q) { return frazione(q); });
         if (k == "stato_in_fiamme") peggiore([](const auto& q) { return q.fuoco + 0.5 * q.fumo; });
+        if (k == "stato_senz_aria") peggiore([](const auto& q) { return 0.21 - q.ossigeno; });
         if (k == "stato_emersione") {   // col mouse serve un secondo colpo; Ctrl+E resta immediato
             if (viva.conferma_s > 0.0) viva.conferma_s = 0.0, azione_posto(Azione::emersione_emergenza);
             else viva.conferma_s = CONFERMA_S;
@@ -405,7 +438,7 @@ void InterfacciaMissione::comandi_stato_largo(const Comandi& c, double dt) {
     }
     if (c.rotella && c.mouse.first >= 0) {
         const int verso = c.rotella > 0 ? -1 : 1;
-        switch (StatoLargo::tocco(c.mouse.first, c.mouse.second).zona) {
+        switch (StatoLargo::tocco(c.mouse.first, c.mouse.second, alfa()).zona) {
             case Sotto::spaccato: case Sotto::lente: case Sotto::compartimento: prossimo(verso); break;
             case Sotto::sistemi: sistema_scelto_ = std::clamp(sistema_scelto_ + verso, 0, std::max(n_sis - 1, 0)); break;
             case Sotto::schermo: viva.foglio = std::clamp(viva.foglio + verso, 0, 200); break;

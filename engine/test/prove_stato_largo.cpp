@@ -106,9 +106,8 @@ TEST_CASE("stato largo: le due consolle hanno tutti i pezzi, nei loro colori" * 
     }
 }
 
-TEST_CASE("stato largo: la tela 960x540 solo allo Stato del 688 nell'Enhanced" * doctest::skip(!CON_STATO)) {
+TEST_CASE("stato largo: la tela 960x540 solo nell'Enhanced con le consolle" * doctest::skip(!CON_STATO)) {
     CHECK(QuadroProva().ui.stazione_larga());
-    CHECK_FALSE(QuadroProva("alfa").ui.stazione_larga());                                            // l'Alfa ha il suo pult
     CHECK_FALSE(QuadroProva("los_angeles", RegolaDanni::classica).ui.stazione_larga());
     CHECK_FALSE(QuadroProva("los_angeles", RegolaDanni::simulazione, false).ui.stazione_larga());    // --consolle no
 }

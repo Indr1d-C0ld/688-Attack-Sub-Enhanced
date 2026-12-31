@@ -36,8 +36,9 @@ public:
     void applica(Palette& p) const;
     bool ha(const std::string& nome) const { return pezzi_.count(nome) != 0; }
     const Pezzo* pezzo(const std::string& nome) const;
-    // un pezzo che non c'e' non disegna niente; lo 0 e' trasparente. `dx`: spostato a destra (un carrello che scorre)
-    void posa(Tela& t, const std::string& nome, int dx = 0) const;
+    // un pezzo che non c'e' non disegna niente; lo 0 e' trasparente. `dx`, `dy`: spostato a destra e in giu' (un carrello
+    // che scorre): chi lo sposta lo tiene dentro la tela
+    void posa(Tela& t, const std::string& nome, int dx = 0, int dy = 0) const;
     // Il testo stampato sulla consolle: il tratto con tutta la forza, le estremita' ammorbidite del font al 40%
     void incidi(Tela& t, const Font& f, int x, int y, const std::string& s, Rgb inchiostro, double forza = 1.0) const;
     void tingi(Tela& t, int x, int y, Rgb inchiostro, double forza) const;   // un punto solo: il segno di un pennino

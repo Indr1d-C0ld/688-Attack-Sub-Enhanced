@@ -13,6 +13,7 @@
 #include "nucleo/periscopi.hpp"
 #include "periscopio_largo.hpp"
 #include "rilievo_vista.hpp"
+#include "vista_ghiaccio.hpp"
 
 namespace m688 {
 
@@ -58,6 +59,8 @@ const char* nome_modo(ModoVista m) {
     static constexpr const char* NOMI[] = {N_("GIORNO"), N_("BASSA LUCE"), N_("INTENSIF."), N_("TV"), N_("TERMICO")};
     return trc("modo della vista", NOMI[static_cast<std::size_t>(m)]);
 }
+
+bool sul_monitor(const StatoPeriscopio& s) { return s.modo == ModoVista::tv || s.telecamera_verticale; }   // al posto dell'oculare
 
 }  // namespace
 
@@ -223,7 +226,7 @@ struct PaginePeriscopio {
 };
 
 void InterfacciaMissione::prepara_vista_larga(VistaPeriscopio& v) const {
-    v.oculare.posto = pp_::posto(v.oculare.modo == ModoOculare::tv);
+    v.oculare.posto = periscopio_largo_->posti().posto(v.oculare.modo == ModoOculare::tv);
     if (const Fondale* fo = m_.fondale(); fo && v.costa.attiva) {
         if (!rilievo_vista_ || rilievo_vista_->fondale() != fo) rilievo_vista_ = std::make_unique<RilievoVista>(*fo);
         v.costa.quota = [rl = rilievo_vista_.get()](Vec2 p) { return rl->quota(p); };
@@ -235,7 +238,7 @@ void InterfacciaMissione::prepara_vista_larga(VistaPeriscopio& v) const {
 double InterfacciaMissione::scala_vista_larga() const {   // pixel per radiante della vista larga
     const PostoPeriscopi& pp = *m_.posto_periscopi();
     ParametriOculare q = parametri_oculare(*pp.dati(), pp.stato());
-    q.posto = pp_::posto(q.modo == ModoOculare::tv);
+    q.posto = periscopio_largo_->posti().posto(sul_monitor(pp.stato()));
     return oculare::pixel_per_radiante(q);
 }
 
@@ -254,15 +257,23 @@ void InterfacciaMissione::disegna_periscopio_largo(Tela& t, const StatoPannello&
     s.compressione = in_pausa() ? 0.0 : p.compressione;
     s.mare = m_.meteo_qui().stato_mare();
     s.visibilita_m = m_.meteo_qui().visibilita_m;
-    s.notte = tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
-    s.tv = st.modo == ModoVista::tv;
-    if (colori) PeriscopioLargo::rifinisci_vista(t, *colori, s.tv, rollio_attuale());
+    s.notte = tema_consolle(alfa() ? BattelloTema::alfa : BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
+    s.tv = sul_monitor(st);
+    s.avaria = st.danneggiato;
+    if (alfa()) {   // la telecamera della vela, sempre accesa sul monitor della TV-1
+        const DatiTelecamera c = dati_telecamera(m_);
+        s.telecamera = StatoPeriscopioLargo::Telecamera{c.quota_m, p.luce, c.ghiaccio, ora};
+        s.telecamera_in_testa = st.telecamera_verticale;
+    }
+    const auto& po = periscopio_largo_->posti();
+    if (colori) PeriscopioLargo::rifinisci_vista(t, *colori, s.tv, rollio_attuale(), po);
 
     for (std::size_t k = 0; k < std::min<std::size_t>(pp.periscopi().size(), 2); ++k) s.nomi[k] = nome_periscopio_pulsante(pp.periscopi()[k].nome);
     s.nome = nome_periscopio_pulsante(d.nome);
     s.ruolo = d.ruolo == "attacco" ? trc("periscopio", "D'ATTACCO") : d.ruolo == "ricerca" ? trc("periscopio", "DI RICERCA") : "";
     const bool ascolta = (g->flag54 & 6) != 0;
     s.spie = {st.alzata > 0.0 && pp.indice() == 0, st.alzata > 0.0 && pp.indice() == 1, ascolta && !m_.intercettazioni().empty()};
+    if (alfa()) s.spie[1] = st.telecamera_verticale;
     s.testa_fuori = st.esposto_s > 0.0;
     s.rilevamento = ril_vista_;
     s.elevazione = st.elevazione;
@@ -302,7 +313,7 @@ void InterfacciaMissione::disegna_periscopio_largo(Tela& t, const StatoPannello&
             s.contatti.push_back(q);
         }
     for (const auto& q : s.contatti) polari.push_back(q.rilevamento - s.prua);
-    const auto posti = PeriscopioLargo::posti_cerchio(polari);
+    const auto posti = PeriscopioLargo::posti_cerchio(polari, periscopio_largo_->posti());
     for (std::size_t k = 0; k < posti.size(); ++k) s.contatti[k].sul_cerchio = posti[k];
     std::stable_partition(s.contatti.begin(), s.contatti.end(), [](const auto& q) { return !q.bersaglio; });
 
@@ -341,6 +352,11 @@ void InterfacciaMissione::disegna_periscopio_largo(Tela& t, const StatoPannello&
                 {"", "[", "", "valore_meno", Luce::spento},
                 {"", "]", "", "valore_piu", Luce::spento}}};
 
+    if (alfa()) {   // un periscopio solo: al posto della scelta, la telecamera della vela sul monitor grande
+        s.tasti[0] = {"7", trc("tasto", "TV-1"), st.telecamera_verticale ? trc("tasto", "IN TESTA") : trc("tasto", "VELA"), "pulsante_7", luce(st.telecamera_verticale)};
+        if (!aperto) s.tasti[12].nome = trc("tasto", "TELEMETRO");
+    }
+
     // lo schermo
     const PaginePeriscopio pagine{*this, m_, pp, *g, car.f57, p.tempo_s};
     static constexpr const char* PAGINE[PAGINE_PERISCOPIO] = {N_("ALBERI"), N_("CONTATTI"), "ESM", N_("GUARDATE")};
@@ -350,9 +366,9 @@ void InterfacciaMissione::disegna_periscopio_largo(Tela& t, const StatoPannello&
     // la striscia: a destra dove punta il mouse, o come si usa
     s.messaggi = {alto(p.missione), p.messaggio, p.barra_titolo, p.barra_dati, tr("ROTELLA INGRANDISCE   TRASCINA BRANDEGGIA   F11 COMANDI"), tr("F11 COMANDI"), {}};
     const auto [mx, my] = mouse_periscopio_;
-    const auto zona = PeriscopioLargo::tocco(mx, my, s.tv).zona;
-    if (scelta_ == Scelta::nessuna && (zona == PeriscopioLargo::Zona::vista || zona == PeriscopioLargo::Zona::nastro)) {
-        const double dx = gradi(std::atan((mx + 0.5 - pp_::OCCHIO_X) / s.pixel_per_radiante));
+    const auto zona = periscopio_largo_->tocco(mx, my, s.tv).zona;
+    if (!s.telecamera_in_testa && scelta_ == Scelta::nessuna && (zona == PeriscopioLargo::Zona::vista || zona == PeriscopioLargo::Zona::nastro)) {
+        const double dx = gradi(std::atan((mx + 0.5 - po.occhio_x) / s.pixel_per_radiante));
         std::string dove = forma("%05.1f°", std::fmod(std::round(normalizza_360(ril_vista_ + dx) * 10.0) / 10.0, 360.0));
         if (zona == PeriscopioLargo::Zona::vista) dove += trf("   ALTO {}°", forma("%+.1f", st.elevazione + gradi(std::atan((posto_vista_y(s.tv) - my - 0.5) / s.pixel_per_radiante))));
         else if (const int id = contatto_sul_nastro(mx); id >= 0) dove = nome_breve(barra_bersaglio(m_, id)) + "   " + dove;
@@ -374,9 +390,9 @@ void InterfacciaMissione::disegna_periscopio_largo(Tela& t, const StatoPannello&
         for (const int k : {y - 7, y + 6}) t.linea_orizzontale(x - 6, x + 6, k, colori::GIALLO);
         for (const int k : {x - 6, x + 6}) t.linea_verticale(k, y - 7, y + 6, colori::GIALLO);
     }
-    if (libretto && !registro_aperto_) {   // in mano, davanti ai pannelli di sinistra: quelli sotto non si toccano
-        const Rettangolo& r = pp_::LIBRETTO;
-        std::erase_if(aree_vista_, [&](const AreaAttiva& x) { return x.x < r.x + r.w && x.y >= r.y && x.y < r.y + r.h; });
+    if (libretto && !registro_aperto_) {   // in mano, davanti ai pannelli di lato: quelli sotto non si toccano
+        const Rettangolo& r = po.libretto;
+        std::erase_if(aree_vista_, [&](const AreaAttiva& x) { return x.x < r.x + r.w && x.x + x.w > r.x && x.y >= r.y && x.y < r.y + r.h; });
         for (int k = 0; k < 4; ++k) t.linea_verticale(r.x + r.w + k, r.y + 3 + k, r.y + r.h + 10, colori::NERO);
         disegna_libretto(t, car.f79, r);
     }
@@ -389,7 +405,7 @@ int InterfacciaMissione::contatto_sul_nastro(int x) const {   // il contatto sot
     int id = -1;
     double vicino = 9.0;
     for (const auto& s : segni())
-        if (const double d = std::fabs(PeriscopioLargo::x_nastro(normalizza_180(s.rilevamento - ril_vista_), ppr) - x); d < vicino) vicino = d, id = s.id;
+        if (const double d = std::fabs(PeriscopioLargo::x_nastro(normalizza_180(s.rilevamento - ril_vista_), ppr, periscopio_largo_->posti()) - x); d < vicino) vicino = d, id = s.id;
     return id;
 }
 
@@ -397,7 +413,7 @@ std::vector<std::pair<int, Vec2>> InterfacciaMissione::sul_cerchio() const {
     std::vector<double> polari;
     const auto lista = segni();
     for (const auto& s : lista) polari.push_back(s.rilevamento - m_.giocatore()->rotta);
-    const auto posti = PeriscopioLargo::posti_cerchio(polari);
+    const auto posti = PeriscopioLargo::posti_cerchio(polari, periscopio_largo_->posti());
     std::vector<std::pair<int, Vec2>> v;
     for (std::size_t k = 0; k < posti.size(); ++k) v.emplace_back(lista[k].id, posti[k]);
     return v;
@@ -407,9 +423,9 @@ void InterfacciaMissione::zone_nastro() {   // la scelta del bersaglio: i segni 
     const auto cerchio = sul_cerchio();
     std::size_t quale = 0;
     const double ppr = scala_vista_larga();
-    const Rettangolo& r = pp_::NASTRO;
+    const Rettangolo& r = periscopio_largo_->posti().nastro;
     for (const auto& s : segni()) {
-        const double x = PeriscopioLargo::x_nastro(normalizza_180(s.rilevamento - ril_vista_), ppr);
+        const double x = PeriscopioLargo::x_nastro(normalizza_180(s.rilevamento - ril_vista_), ppr, periscopio_largo_->posti());
         const Vec2 dove = cerchio[quale++].second;
         candidati_.emplace_back(s.traccia() && s.lettera ? s.lettera : '\0', s.id);
         posizioni_.push_back(x < r.x + 22 || x >= r.x + r.w - 22 ? dove : Vec2{x, r.y + pp_::NASTRO_NUMERI + 5.0});
@@ -424,11 +440,16 @@ void InterfacciaMissione::comandi_periscopio_largo(const Comandi& c, VistaPerisc
     const StatoPeriscopio& s = pp.stato();
     const DatiPeriscopio& d = *pp.dati();
     const double t = m_.tempo();
-    const bool tv = s.modo == ModoVista::tv, libretto = libretto_aperto_ && libretto_possibile();
-    const auto sotto_il_libretto = [&](int x, int y) { const Rettangolo& r = pp_::LIBRETTO; return libretto && x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h + 12; };
-    const auto tocco = [&](std::pair<int, int> q) { return q.first < 0 || sotto_il_libretto(q.first, q.second) ? PeriscopioLargo::Tocco{} : PeriscopioLargo::tocco(q.first, q.second, tv); };
+    const auto& po = periscopio_largo_->posti();
+    const bool tv = sul_monitor(s), libretto = libretto_aperto_ && libretto_possibile();
+    const auto sotto_il_libretto = [&](int x, int y) { const Rettangolo& r = po.libretto; return libretto && x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h + 12; };
+    const auto tocco = [&](std::pair<int, int> q) {
+        auto z = q.first < 0 || sotto_il_libretto(q.first, q.second) ? PeriscopioLargo::Tocco{} : periscopio_largo_->tocco(q.first, q.second, tv);
+        if (s.telecamera_verticale && z.zona == Zona::vista) z = {};   // la telecamera della vela e' fissa: non si trascina
+        return z;
+    };
     if (tempo_disegno_ >= 0.0) {   // in finestra il cappuccio va giu'
-        for (const int n : c.cifre) if (n >= 1 && n <= 6) periscopio_largo_->premi(n - 1);
+        for (const int n : c.cifre) if (n >= (alfa() ? 2 : 1) && n <= 6) periscopio_largo_->premi(n - 1); else if (n == 7 && alfa()) periscopio_largo_->premi(0);
         if (c.bersaglio) periscopio_largo_->premi(6);
         if (c.stadimetro) periscopio_largo_->premi(12);
         if (c.minuti) periscopio_largo_->premi(c.minuti < 0 ? 13 : 14);
@@ -482,8 +503,8 @@ void InterfacciaMissione::comandi_periscopio_largo(const Comandi& c, VistaPerisc
                 break;
             case Zona::manopola: manopola(q.quale, q.verso); break;
             case Zona::nastro:
-                if (const int id = y >= pp_::NASTRO.y + pp_::NASTRO_NUMERI ? contatto_sul_nastro(x) : -1; id >= 0) scelto_ = id, chiudi_bersaglio(false);
-                else brandeggio_ = normalizza_360(ril_vista_ + gradi(std::atan((x + 0.5 - pp_::OCCHIO_X) / scala_vista_larga())));
+                if (const int id = y >= po.nastro.y + pp_::NASTRO_NUMERI ? contatto_sul_nastro(x) : -1; id >= 0) scelto_ = id, chiudi_bersaglio(false);
+                else brandeggio_ = normalizza_360(ril_vista_ + gradi(std::atan((x + 0.5 - po.occhio_x) / scala_vista_larga())));
                 break;
             case Zona::cerchio: {   // sopra una lettera, proprio il suo rilevamento
                 brandeggio_ = normalizza_360(m_.giocatore()->rotta + q.gradi);
@@ -510,7 +531,7 @@ void InterfacciaMissione::comandi_periscopio_largo(const Comandi& c, VistaPerisc
         }
         if (q.cosa == PresaPeriscopio::Cosa::maniglia) maniglia_ = q.verso;   // tenuta: come la freccia, 20 gradi al secondo
         if (x >= 0 && q.cosa == PresaPeriscopio::Cosa::volantino) {   // il volantino si gira attorno al suo centro, uno scatto ogni 15 gradi
-            const auto angolo = [](int ax, int ay) { return gradi(std::atan2(ax + 0.5 - pp_::STADIMETRO_X, pp_::STADIMETRO_Y - ay - 0.5)); };
+            const auto angolo = [&](int ax, int ay) { return gradi(std::atan2(ax + 0.5 - po.stadimetro_x, po.stadimetro_y - ay - 0.5)); };
             const int scatti = static_cast<int>(normalizza_180(angolo(x, y) - angolo(q.x, q.y)) / 15.0);
             if (scatti) { sposta_telemetro(scatti, c.veloce); q.x = x, q.y = y; }
         }

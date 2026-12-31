@@ -371,8 +371,8 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `F10` | screen output: crisp, soft, soft with the CRT scan lines |
 | `Ctrl+L` | Enhanced: the ship's message log |
 | `Ctrl+R` | Enhanced: own-ship radar, surfaced or with the mast up |
-| `Ctrl+G` | Enhanced: apre gli sfoghi delle casse principali, per tornare sotto dopo un'emersione d'emergenza (§2.5) |
-| `Ctrl+K`, `Ctrl+J` | Enhanced: imbarca o espelle mezzo metro cubo nelle casse d'assetto (§2.5) |
+| `Ctrl+G` | Enhanced: opens the main ballast tank vents, to go back under after an emergency blow (§2.5) |
+| `Ctrl+K`, `Ctrl+J` | Enhanced: floods or pumps out half a cubic meter in the trim tanks (§2.5) |
 | `Ctrl+M` | Enhanced, 688: the BQS-15 mine-detection sonar |
 | `Ctrl+W` | Enhanced: intercept and torpedo warning page, at the Sonar station |
 | `Ctrl+H` | Enhanced: bottom display page, at the Navigation station (§5.5); again, or Esc, closes it |
@@ -402,8 +402,9 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | Keys | What it does |
 |---|---|
 | `Tab`, `Shift+Tab` | the enlarged compartment, one after another, then automatic selection |
-| `1`-`5` | Enhanced: 1 isola il compartimento mostrato, poi chiude subito, a porte chiuse riapre; 2 e 3 scelgono un sistema, 4 lo porta in cima alle riparazioni; 5 il foglio successivo dello schermo (sull'Alfa la pagina delle squadre, dove valgono 2, 3 e 4) (§7.3) |
+| `1`-`5` | Enhanced: 1 seals the compartment shown, then shuts it at once; with doors shut, reopens; 2 and 3 select a system, 4 moves it to the top of the repairs; 5 the screen's next sheet (§7.3) |
 | click | Enhanced, 688: on a compartment, puts it in the lens, again goes back to the hardest hit; a door light seals, shuts at once or reopens; on a system, selects it, again moves it to the top of the repairs; FLOODING and FIRE show the worst compartment; SURFACE takes two clicks; the wheel scrolls |
+| click | Enhanced, Alfa: on a compartment or a channel it takes the on-board television there; a door key shuts at once or reopens; on a plant lamp or a register row it selects the system, again it moves it to the top of the repairs; SURFACE takes two clicks; the wheel scrolls |
 
 **Ship Control (F4)**
 
@@ -418,11 +419,12 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `Ctrl+E` | emergency surface |
 | `Ctrl+D` | Enhanced: emergency dive, all ahead flank to safe depth |
 | `Ctrl+F` | Enhanced: bottom the boat |
-| `1`-`9` | Enhanced, 688: the engine order telegraph bells, from back full (1) to stop (4) to flank (9) |
-| `[`, `]` | Enhanced, 688: the maximum diving angle, 5° at a time |
-| `Tab`, `Shift+Tab` | Enhanced, 688: the sheet on the screen (profile, orders, tanks, screw, log) |
+| `1`-`9` | Enhanced: the engine order telegraph bells, from back full (1) to stop (4) to flank (9) |
+| `[`, `]` | Enhanced: the maximum diving angle, 5° at a time |
+| `Tab`, `Shift+Tab` | Enhanced: the sheet on the screen (profile, orders, tanks, screw, log) |
 | click | Enhanced, 688: on a dial it orders that value, on the telegraph that bell, on the rudder indicator that much rudder; drag the right yoke around for the rudder, the left one up and down for the diving angle; pull the red levers down to blow all the tanks; on the trim scale it orders that many tons |
 | mouse wheel | Enhanced, 688: turns the knob or the dial under the pointer: course, depth, speed, maximum angle, telegraph, yokes; the order goes out when the hand stops (Shift: longer steps) |
+| click, wheel | Enhanced, Alfa: on a dial it orders that value, on the telegraph that bell; the single lever is dragged forward to dive, back to rise, sideways to turn, and a touch is one step; the mode keys choose manual, automatic or program; the cover of BLOW opens at the first click and blows at the second; the wheel turns the knob or the dial under the pointer |
 
 **Periscope (F5)**
 
@@ -434,9 +436,9 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `Down`, `Up` | Classic: 1.5× or 6×; Enhanced, from other stations: next magnification |
 | `I` | magnification (Enhanced: the next one, like button 3) |
 | `1`-`7` | Enhanced: the other periscope, raise or lower, magnification, view mode, photo, filter (§4.1); on the Alfa, the vertical camera (§4.4) |
-| click | Enhanced, 688: dragging the view moves it by hand; on the tape and the circle it brings the line of sight there, on a contact's letter it designates the target (tape) or centers it (circle); keys, handles, knobs, quadrant, handwheel, lamps and the screen's rows give their command |
-| mouse wheel | Enhanced, 688: on the view it magnifies; on the tape and the circle it trains, on the quadrant and the left handle it raises the line of sight, on the stadimeter it moves the ghost image or the height, on the knobs it changes filter or sight mode |
-| `Tab`, `Shift+Tab` | Enhanced, 688: the screen's page (masts, contacts, ESM, looks) |
+| click | Enhanced: dragging the view moves it by hand; on the tape and the circle it brings the line of sight there, on a contact's letter it designates the target (tape) or centers it (circle); keys, handles, knobs, quadrant, handwheel, lamps and the screen's rows give their command |
+| mouse wheel | Enhanced: on the view it magnifies; on the tape and the circle it trains, on the quadrant and the left handle it raises the line of sight, on the stadimeter it moves the ghost image or the height, on the knobs it changes filter or sight mode |
+| `Tab`, `Shift+Tab` | Enhanced: the screen's page (masts, contacts, ESM, looks) |
 | `H` | stadimeter; with split-image rangefinders, opens the ghost image, then reads the range (§4.3) |
 | `[`, `]` | split-image stadimeter: moves the ghost image 2% (Shift 10%); 688, with the stadimeter closed: the height on the dial by 1 m (Shift 5 m) |
 | `Shift` held | faster training and stadimeter; longer steps in the chart tools |
@@ -482,9 +484,9 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `Ctrl+X` | Enhanced: clears the overlay (legs, lines, events, datum) |
 | `Ctrl+O` | realistic navigation: fix menu; the digit selects the fix |
 | `Ctrl+I` | DIRECT: the selected wire-guided torpedo to a point (arrows or click, Enter) |
-| click | Enhanced, 688: on a contact it designates the target, elsewhere, dragging, it moves the sheet; keys, tools in the tray, lamps, tabs and rows on the screen give their command |
-| mouse wheel | Enhanced, 688: on the sheet it zooms in or out around the point under the pointer; on the knobs it changes the scale or the minutes |
-| `Tab`, `Shift+Tab` | Enhanced, 688: the page of the plotting screen (contacts, route, ship, weather, the open tool) |
+| click | Enhanced: on a contact it designates the target, elsewhere, dragging, it moves the sheet; keys, tools in the tray, lamps, tabs and rows on the screen give their command |
+| mouse wheel | Enhanced: on the sheet it zooms in or out around the point under the pointer; on the knobs it changes the scale or the minutes |
+| `Tab`, `Shift+Tab` | Enhanced: the page of the plotting screen (contacts, route, ship, weather, the open tool) |
 
 **Navigation: the bottom display (Ctrl+H)**
 
@@ -570,6 +572,9 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | click | Enhanced, 688: on the bearing waterfall points the beam, on the LOFAR moves the cursor, on the DEMON the shaft line, on the contact list picks the tracker to follow; keys, sensor lamps and fields can be pressed; knobs turn left or right |
 | mouse wheel | Enhanced, 688: zooms the LOFAR, moves the beam on the bearings, turns the knob under the pointer, scrolls the library |
 | the trackball, dragged | Enhanced, 688: moves the cursor; a single tap changes its mode |
+| click | Enhanced, Alfa: on the round tube it steers the beam, on a tracker's tag it follows it; on the LOFAR it places the cursor, on the DEMON the shaft, on the contact list it selects the tracker to follow; keys, lights and display values are pressed, the knobs turn left or right |
+| mouse wheel | Enhanced, Alfa: zooms the LOFAR, moves the cursor on the handwheel, turns the knob under the pointer, scrolls the library |
+| the handwheel, dragged | Enhanced, Alfa: moves the cursor; a single tap changes its mode |
 
 **Sonar: reference library (B)**
 
@@ -587,9 +592,9 @@ the station. The digits are the station buttons. Chapters 2-7 explain each comma
 | `1`-`9` | Enhanced: antenna, floating wire, previous and next message, orders only, transmission type, transmit, satellite download (688), SLOT buoy (§4.7) |
 | `[`, `]` | Enhanced: SLOT buoy delay |
 | `Enter`, `Keypad Enter` | Enhanced: checks the authentication of the selected message |
-| `Tab`, `Shift+Tab` | Enhanced, 688: the terminal's sheet (traffic, on the air, antennas, intel, sent) |
-| click | Enhanced, 688: on an ESM peak, bearing or line chooses that radar, on the bands filters the register; on the paper or the terminal chooses the message, on the rules of engagement the one that gave them; the selector says what to transmit; the red guard opens at the first click and transmits at the second; POINT turns the periscope to the chosen radar |
-| mouse wheel | Enhanced, 688: scrolls the teletype paper (Shift faster), the radars, the messages, the seconds of the ESM trace; turns the selector and the delay knob |
+| `Tab`, `Shift+Tab` | Enhanced: the terminal's sheet (traffic, on the air, antennas, intel, sent) |
+| click | Enhanced: on an ESM peak, bearing or line chooses that radar, on the bands filters the register; on the paper or the terminal chooses the message, on the rules of engagement the one that gave them; the selector says what to transmit; the red guard opens at the first click and transmits at the second; POINT turns the periscope to the chosen radar |
+| mouse wheel | Enhanced: scrolls the teletype paper (Shift faster), the radars, the messages, the seconds of the ESM trace; turns the selector and the delay knob |
 
 ### A.17 At sea, in the sandbox
 
@@ -738,7 +743,9 @@ manual:
 | ADCAP | Advanced Capability: the version of the Mk 48 that entered service in 1988 |
 | AOB | angle on the bow, the target's aspect |
 | ASW | antisubmarine warfare |
+| Boksit, Tan | Alfa: automatic ship control and automatic trim |
 | BTR | broadband bearing waterfall (bearing-time record) |
+| Bukhta, Bulava | Alfa: the ESM receiver and the radar intercept |
 | CPA, TCPA | closest point of approach and time of closest approach |
 | CZ | convergence zone |
 | DEMON | analysis of the cavitation noise envelope (demodulated noise) |
@@ -747,17 +754,25 @@ manual:
 | ELF, VLF, HF, UHF | radio bands: extremely low, very low, high, ultra high frequency |
 | EMCON | emission control, discipline on emissions |
 | ESM | electronic support measures: listening to radars |
+| GAMMA, TEMBR, TAKT-T | Alfa: Ritm's mimic panels, that is reactor, sensors and plant |
 | KSF | keel shock factor |
 | LOFAR | low-frequency spectral analysis (low frequency analysis and recording) |
 | MAD | magnetic anomaly detector |
 | MATE | manual TMA tool (manual adaptive target estimator) |
+| Molnija | Alfa: the radio system |
 | NONSUB, POSSUB, PROBSUB, CERTSUB | classification steps: non-submarine, possible, probable, certain |
 | NTDS | US Navy tactical symbology: friendly, hostile, unknown, neutral |
 | NWP | US Navy doctrine publications (naval warfare publication) |
+| Okean, Enisej | Alfa: the sonar and its round screen |
+| otsek, OTSEKI | compartment, in Russian; the Alfa has six, I to VI |
+| POKS, ПОКС | Alfa: the ballast and trim tank panel |
+| Ritm | Alfa: the damage control panel and the watch over the spaces |
 | ROE | rules of engagement |
 | RTE | torpedo run distance before the seeker head activates |
 | SCRAM | emergency reactor shutdown |
+| Signal, TV-1 | Alfa: the periscope and its television |
 | SOSUS | network of fixed hydrophones on the seabed |
+| Sozh | Alfa: the navigator with the chart plotter |
 | SSIXS | satellite broadcasts to submarines |
 | SVP | sound velocity profile |
 | TMA | target motion analysis |

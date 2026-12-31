@@ -215,9 +215,11 @@ without blowing there is no coming up. With the air banks empty, after 10 minute
 
 `StazioniMissione` keeps, for the player's Alfa in the Enhanced, the mode of each of the two axes, course and depth
 (`ModoBoksit`):
-- **MANUAL** and **AUTOMATIC**: they are an indication of the mode on the pult, not two behaviors. In both, rudder and
-  ordered depth work as on the 688 (chapter B1), and the ordered depth and course are held by the engine anyway.
-  Volume 1 (§2.6) describes them as different modes: this chapter prevails;
+- **MANUAL** and **AUTOMATIC**: for the engine they are an indication, and it holds the ordered course and depth anyway, as on
+  the 688 (chapter B1). It is the station that makes the mode true, by giving the right order together with the mode
+  (`imposta_modo_boksit` in `app/interfaccia_manovra_larga.cpp`): manual puts the rudder amidships, or levels the planes;
+  automatic turns to the present heading, or holds the present depth. The key lit on the pult is the mode that really applies
+  (`modo_boksit_mostrato`): rudder or angle ordered is manual steering, a course or a depth asked for is automatic;
 - **PROGRAM**: for the course, the autopilot on the chart's waypoints. At each waypoint reached, Boksit takes the leg's
   depth (if depth too is on program) and its speed.
 
@@ -287,9 +289,10 @@ In the Enhanced, with the simulation rules:
 - **Ship Control (F4)** of the 688 (Volume 1, §2.4-2.5): the ballast control panel. The two blow levers with the air gauge, the mimic
   panel with the water in the tanks (`aria_piena_Nm3` gives the full volume) and in the compartments, the vents, the pumps, the trim
   scale from −15 to +15 t, the eighteen lights of the hull openings; the TANKS sheet on the screen gives the same numbers.
-- **Ship Control (F4)** of the Alfa (Volume 1, §2.6): the Boksit pult with KURS and GLUB and the three modes, the
-  program button with the current leg (“P 3/7”), the ПОКС panel with PRODUV, VENTIL, URAV+, URAV−, TAN and the AVAR
-  window.
+- **Ship Control (F4)** of the Alfa (Volume 1, §2.6), at 960×540: the two channels COURSE and DEPTH with the three modes and the
+  nine leg lamps, the single lever, the ПОКС panel with BLOW under its cover, VENTS, FLOOD, PUMP, TAN, the twelve opening lamps
+  and the tanks window. With `--consolle no` the 640×480 panel comes back, with the transliterated names (KURS, GLUB, PRODUV,
+  VENTIL, URAV+, URAV−, AVAR).
 - **Damage control board (F3)** (Volume 1, ch. 7): the water in the compartments, the air and pump systems.
 - **Keys**: Ctrl+E emergency surface, Ctrl+D emergency dive, Ctrl+F bottoming, Ctrl+G the vents, Ctrl+K and
   Ctrl+J compensation; on the Alfa Ctrl+B and Ctrl+U the Boksit modes, Ctrl+T the program, Ctrl+N the Tan.
@@ -324,8 +327,8 @@ In the Enhanced, with the simulation rules:
 - The trim tanks are a single volume, at the center: moving water between bow and stern to correct the trim is not
   possible.
 - The air banks are not recharged.
-- Boksit's MANUAL and AUTOMATIC do not change the behavior: they are an indication of the mode, and the type of order
-  given decides (decision of October 27, 2026).
+- Boksit's MANUAL and AUTOMATIC do not change the engine: the type of order given decides (decision of October 27, 2026). On the
+  960×540 pult the mode keys, and Ctrl+B and Ctrl+U, also give the order (§2.10); with `--consolle no` they change only the mode.
 - The Tan, engaged, resets the trim tank target to neutral at every step, and cancels the 2 t of bottoming. This is
   intended: the Tan is the automatic trim.
 - Legs with their own depth and speed have no key: Ctrl+T loads the waypoints without them.

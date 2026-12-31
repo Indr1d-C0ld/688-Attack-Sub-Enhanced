@@ -44,8 +44,25 @@ contatto compare il suo nome. I punti di rotta sono uniti a matita, con la rotta
 
 ![Carta dell'Alfa](../figure/carta_alfa.png)
 
-*La carta sovietica (GUNiO MO SSSR, edizione 1987) dell'Alfa, nella cornice del tracciatore Sozh: le profondità e
-le zone rilevate non sono quelle della carta NATO.*
+*Il tracciatore Sozh dell'Alfa, a 960×540: a destra il foglio, la carta sovietica GUNiO MO SSSR del 1987, col carrello che
+porta il pennino sul battello; a sinistra lo schermo PLOTTAGGIO, i tasti, l'ecoscandaglio NEL-5 e le due manopole.*
+
+**Il tracciatore Sozh** (Alfa, Enhanced) è disegnato a **960×540**. Fa le stesse cose del tavolo del 688, ma è una macchina:
+- **il carrello** corre fra due rotaie, e le sue aste portano il pennino dove il battello **crede** di essere: la posizione
+  stimata, non quella vera. Se si trascina il foglio finché il battello ne esce, il carrello aspetta al bordo, senza pennino;
+- **i tamburi** LAT e LON, sotto il foglio, danno la posizione a gradi e primi; il tamburo rosso è quello dei decimi. Senza
+  una carta vera restano sui trattini;
+- **la cassetta degli strumenti**, accanto ai tamburi: righello (4), segni (7), anelli (6), evento (E), regolo di Ekelund
+  (Q) e gomma (Ctrl+X);
+- **lo schermo PLOTTAGGIO** ha gli stessi quattro fogli del 688: CONTATTI, ROTTA, NAVE, METEO;
+- **i dodici tasti**: tutte le scie (1), la scia del bersaglio (2), proiezione (3), linee (5), CPA (8), ore dei rilevamenti (9),
+  MATE (T), punti di rotta (W), togli l'ultimo (K), stile della carta (B), fondale (Ctrl+H), punto nave (Ctrl+O);
+- **l'ecoscandaglio NEL-5** scrive sulla sua carta i sondaggi veri; sotto si legge quanta acqua c'è sotto la chiglia. Le
+  manopole SCALA e MINUTI e il tasto rosso CENTRA sono quelli del 688.
+
+Sull'architrave, le spie PILOTA, PUNTO NAVE e FONDALE si toccano come sul 688. La lampada **DERIVA** si accende quando
+l'incertezza sulla posizione passa il miglio: è ora di fare il punto (§5.2). RETE è la spia della corrente, sempre
+accesa. Clic e rotella sono quelli della tabella qui sopra.
 
 **La carta d'epoca.** Nell'Enhanced ogni parte naviga sulla sua carta: il 688 su quella americana (DMAHTC), l'Alfa
 su quella sovietica (GUNiO). Sono carte vere nello spirito: ricavate dal fondale reale, ma come lo conoscevano i
@@ -82,8 +99,7 @@ nel briefing e nel debriefing.
   vento e il mare del battello nella legenda in alto a destra (sul 688, nella pagina METEO), le celle temporalesche e la nebbia quando la testa è
   fuori, il ghiaccio, i fulmini sentiti al sonar.
 
-Sull'Alfa la carta occupa tutta la parte di sopra, e l'ingrandimento e la proiezione stanno nel pannello di sotto. L'edizione
-della carta d'epoca e il tratteggio delle zone non rilevate stanno nel cartiglio, in basso a sinistra.
+L'edizione della carta d'epoca e il tratteggio delle zone non rilevate stanno nel cartiglio della carta.
 
 ## 5.2 Dove sono?
 

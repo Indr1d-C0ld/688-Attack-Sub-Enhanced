@@ -78,8 +78,9 @@ le stesse nei due modi; cambia l'aspetto:
 - **moderno:** schermi dai colori viridis, come una radio SDR, con gli aiuti;
 - **1989:** due CRT a fosforo verde, con la persistenza regolabile e senza aiuti.
 
-Anche lo Stato (§7.2), la Radio (§4.7), la Manovra (§2.4), il Periscopio (§4.1) e la Carta (§5.1) del 688 sono a 960×540. Le altre stazioni, l'Alfa (§3.11) e tutto il modo classico restano a 640×480: la finestra si adatta da sola
-passando dall'una all'altra.
+Anche lo Stato (§7.2), la Radio (§4.7), la Manovra (§2.4), il Periscopio (§4.1) e la Carta (§5.1) sono a 960×540, e così le
+stesse sei stazioni dell'Alfa, che hanno consolle tutte loro (il suo sonar è al §3.11). La Centrale, le Armi, la pagina
+dell'intercettazione e tutto il modo classico restano a 640×480: la finestra si adatta da sola passando dall'una all'altra.
 
 **La consolle si usa anche col mouse.** I tasti fanno quello che fa la tastiera e si accendono quando la funzione è
 attiva; l'etichetta dice lo stato (per esempio FASCIO S1, INTEGR. 4).
@@ -460,22 +461,52 @@ l'altra, nelle preferenze (§2.9).
 
 ![Sonar dell'Alfa](../figure/sonar_alfa.png)
 
-*Okean, il sonar dell'Alfa, nel modo moderno: lo schermo tondo di Enisej come cascata dei rilevamenti relativi, a
-destra lo spettro (SPEKTR).*
+*Okean nel modo moderno. A sinistra il tubo tondo di Enisej, la cascata dei rilevamenti relativi con la prua in alto; a destra
+il tubo grande con l'analisi del fascio: spettro, LOFAR e DEMON. Sotto, i dodici tasti, la tabella dei contatti, il volantino
+del cursore e le tre manopole.*
 
-Sull'Alfa la stazione è Okean. Al posto della cascata dei rilevamenti c'è lo schermo tondo di Enisej, e anche questo
-è una cascata, ma polare:
+**La consolle MGK Okean** è disegnata a **960×540** e si usa anche col mouse. I comandi della tastiera sono quelli del 688; gli
+strumenti sono altri.
+
+**Enisej, il tubo tondo.** Al posto della cascata diritta ce n'è una polare:
 - **l'angolo** è il rilevamento relativo, con la prua in alto: L a sinistra, P a dritta, sul bordo una tacca ogni 5°
   e il numero ogni 30°;
-- **il raggio** è il tempo: l'ultima riga sul bordo, le più vecchie verso il centro, con un cerchio di puntini ogni
-  minuto. Un contatto fermo è un raggio; uno che si sposta disegna una spirale;
-- **il cieco di poppa**, oltre 120° per parte, è a tratteggio, come i fasci ciechi;
-- **il fascio puntato** ha le parentesi sul bordo e i lati a puntini, i tracker hanno la tacca e il nome sul bordo.
+- **il raggio** è il tempo: l'ultima riga sul bordo, le più vecchie verso il centro, coi cerchi a puntini che segnano i
+  minuti. Un contatto fermo è un raggio; uno che si sposta disegna una spirale;
+- **il cieco di poppa**, oltre 120° per parte, non ha cascata. In quello spicchio stanno le scritte: il fascio, il suo
+  rilevamento relativo, l'integrazione, i secondi per riga, il pavimento e il tetto in decibel;
+- **il fascio puntato** ha le staffe sul bordo e i lati a puntini; i tracker hanno la tacca e la targhetta, piena quella
+  seguita. Al centro c'è il battello.
 
-Le righe vecchie si girano con la prua di adesso: in virata le tracce piegano. Accanto c'è lo spettro, come il LOFAR
-del 688, e sotto le stesse righe di stato. Le scritte degli schermi sono in russo traslitterato: SPEKTR per il LOFAR,
-IST. per vero, GC per hertz. Nel modo 1989 gli schermi sono a fosforo verde giallino, nel moderno hanno i colori del
-688. I comandi sono gli stessi.
+Le righe vecchie si girano con la prua di adesso: in virata le tracce piegano.
+
+**Gli strumenti fra i due tubi:**
+- **RILEVAMENTO:** la lancetta nera è il fascio, la rossa la propria prua;
+- **LIVELLO:** quanto è forte il contatto che sta nel fascio;
+- **tre lampade:** SEGUE, il fascio è agganciato a un tracker; IGNOTO, c'è un contatto ancora senza classe o solo forse
+  sottomarino; SOTTOM., un contatto è probabile o certo sottomarino;
+- **PRESENTAZIONE:** pavimento, tetto, colori, scala dei tempi e gli altri valori che si regolano con Tab. Nel modo 1989 c'è
+  anche la persistenza del fosforo.
+
+**Sull'architrave** le spie dicono che cosa ascolta (ENISEJ, INTERCETT.) e se si sta pingando (ATTIVO); le lampade a scarica
+danno prua, nodi, quota in metri, ora Zulu e compressione del tempo. La lampada rossa SILURI lampeggia con un siluro in acqua,
+più in fretta se è in acquisizione. LUCH è il sonar antimine: nel gioco resta spento.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| tubo tondo | punta il fascio su quel rilevamento; su una targhetta, segue quel tracker | |
+| tubo grande | come lo spettro e il LOFAR del 688 (§3.3) | come sul 688 |
+| tabella dei contatti | sceglie il contatto | |
+| volantino CURSORE | trascinato, muove il cursore; un colpo solo ne cambia il modo, come il 9 | muove il cursore |
+| manopole GUADAGNO, FASCIO, CUFFIA | a destra avanti, a sinistra indietro | gira la manopola |
+| PRESENTAZIONE | sceglie il valore, che poi si cambia come sul 688 | |
+
+Con B la libreria si apre nel tubo tondo; col 4 l'analizzatore prende il tubo grande. Il tasto 3 porta la scritta ASSENTE:
+l'Alfa non ha schiera rimorchiata.
+
+![Il sonar dell'Alfa nel modo 1989](../figure/sonar_alfa_1989.png)
+
+*Il modo 1989: gli stessi strumenti, coi tubi a fosforo e senza gli aiuti.*
 
 Il sonar dell'Alfa è di seconda generazione: sente meno di quello del 688, e l'Alfa ad alta velocità è sordo e
 rumoroso. Si usa come lo si usava davvero: corse veloci e soste per ascoltare.

@@ -15,7 +15,7 @@ waterfalls. There is only one rule: the look of 1989, with what you see coming f
 ### 2.1 The canvas and the palette
 
 - **Canvas**: 640×480 in 256 indexed colors, square pixels (the style of VESA mode 101h). Since 24/12/2026 the Enhanced
-  stations are moving one at a time to **960×540** (16:9, still 256 colors): so far the 688's Sonar, Chart, Periscope, Ship Control, Radio and Status (§2.1.1). The
+  stations are moving one at a time to **960×540** (16:9, still 256 colors): Sonar, Chart, Periscope, Ship Control, Radio and Status, first the 688's and then the Alfa's (§2.1.1). The
   window follows the canvas of each frame (`Finestra::grandezza_tela`), so the two sizes live side by side in the same
   game. On the
   display it is scaled up by integer multiples, nearest-neighbor (`piattaforma/src/finestra.cpp`): this is the default
@@ -64,11 +64,11 @@ Whoever adds a ramp takes a free one and registers it in `grafica/palette.hpp`.
 #### 2.1.1 The 960×540 stations
 
 The 688's Sonar (`app/sonar_largo`) is the first wide station, the Chart (`app/carta_larga`) the second, the Periscope
-(`app/periscopio_largo`) the third, Ship Control (`app/manovra_larga`) the fourth, the Radio (`app/radio_larga`) the fifth, the Status station (`app/stato_largo`) the sixth; the others will
-follow with the same method. The first points are the Sonar's; those of the other stations are at the end.
+(`app/periscopio_largo`) the third, Ship Control (`app/manovra_larga`) the fourth, the Radio (`app/radio_larga`) the fifth, the Status station (`app/stato_largo`) the sixth. From 26 to
+30/12/2026 the same six of the Alfa followed, at the end of this section. The first points are the Sonar's, then come the others.
 
-- **When**: Enhanced rules, Los Angeles class boat, station F8, F6, F5, F4, F3 or F2 open. The intercept page, the F11 screen and the Museum stay
-  at 640×480, and so do every other station, the Alfa and the whole classic mode.
+- **When**: Enhanced rules, Los Angeles class or Alfa boat, station F8, F6, F5, F4, F3 or F2 open. The Conn, the Weapons, the intercept page, the
+  F11 screen and the Museum stay at 640×480, and so does the whole classic mode.
 - **The console** is a ready-drawn background (`data/motore/consolle/sonar_688_{moderno,1989}.con`), made by
   `engine/strumenti/consolle_sonar_688.cpp`: a height relief lit by the room's neon and by the glow of the screens, with
   wear, screws and stenciling, reduced to 138 colors. The file also carries the pieces that change: the twelve keys lit,
@@ -179,6 +179,31 @@ in `app/interfaccia_periscopio_largo.cpp`):
 - **What is not shown**: the depth at which the hull really fails.
 - **Tests**: `test/prove_stato_largo.cpp`; with the real window `tools/re/prove/stato_largo/prova_finestra.py`. Snapshots:
   `tools/anteprime/stato_960.sh`; the manuals' figures: `tools/anteprime/figure_stato_manuale.sh`.
+
+**The Alfa's stations** (from 26 to 30/12/2026) have consoles of their own, not the 688's repainted:
+
+| Station | Pult | Drawing (`app/`) | Console (`data/motore/consolle/`) | Tests (`test/`) |
+|---|---|---|---|---|
+| Sonar | Okean | `sonar_largo_alfa` | `sonar_alfa_moderno`, `sonar_alfa_1989` | `prove_sonar_alfa` |
+| Chart | Sozh | `carta_larga_alfa` | `carta_alfa` | `prove_carta_alfa` |
+| Periscope | Signal and TV-1 | `periscopio_largo_alfa` | `periscopio_alfa` | `prove_periscopio_alfa` |
+| Ship Control | Boksit and ПОКС | `manovra_larga_alfa` | `manovra_alfa` | `prove_manovra_alfa` |
+| Radio | Molnija, Bulava, Bukhta | `radio_larga_alfa` | `radio_alfa` | `prove_radio_alfa` |
+| Status | Ritm | `stato_largo_alfa` | `stato_alfa` | `prove_stato_alfa` |
+
+- **The same state, another drawing**: each station fills the same structure as the 688's (`StatoCartaLarga`, `StatoRadioLarga` and so
+  on), and chooses which console to draw and where a click falls. Commands, orders and the game's fingerprint do not change.
+- **Measurements**: `*_alfa_posti.hpp`, read by the generator (`strumenti/consolle_*_alfa.cpp`), the drawing and the mouse. The common
+  parts (nameplates, round lamps, white dials, plexiglass keys) are in `strumenti/pezzi_alfa.hpp`.
+- **One console only**: the Alfa's central post keeps its white light at night too, so there is no night file. The Sonar has two, for
+  its two modes.
+- **The orange digits** are gas-discharge lamps: each character has its own bulb and the glow around it.
+- **The colors** are the free ones of the corresponding 688 station. Ritm's television takes the first twelve of the console for its
+  grays, the Signal's TV-1 has eight: it stays black and white even with the green intensifier.
+- **The layout is ours (ESTIMATE)**: of the real pults we know the names, the tasks, the enamel and a few instruments (dossiers 19
+  and 20).
+- **Snapshots**: `tools/re/prove/{okean,sozh,signal,boksit,molnija,ritm}/scatti.sh`; the manuals' figures:
+  `tools/anteprime/figure_alfa_manuale.sh`.
 
 ### 2.2 The assets of the original
 

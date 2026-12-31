@@ -85,7 +85,7 @@ TEST_CASE("carta larga: le due consolle hanno tutti i pezzi, nei colori che la c
     }
 }
 
-TEST_CASE("carta larga: la tela 960x540 solo alla Carta del 688 nell'Enhanced" * doctest::skip(!CON_DATI)) {
+TEST_CASE("carta larga: la tela 960x540 alla Carta del 688 nell'Enhanced" * doctest::skip(!CON_DATI)) {
     Tavolo b;
     b.avanza(1.0);
     CHECK(b.ui.stazione_larga());
@@ -93,9 +93,6 @@ TEST_CASE("carta larga: la tela 960x540 solo alla Carta del 688 nell'Enhanced" *
     CHECK_FALSE(b.ui.stazione_larga());
     b.nome("aiuto_comandi");
     CHECK(b.ui.stazione_larga());
-    Tavolo alfa("alfa");
-    alfa.avanza(1.0);
-    CHECK_FALSE(alfa.ui.stazione_larga());
     Tavolo classico("los_angeles", RegolaDanni::classica);
     classico.avanza(1.0);
     CHECK_FALSE(classico.ui.stazione_larga());

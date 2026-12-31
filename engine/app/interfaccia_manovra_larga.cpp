@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "interfaccia.hpp"
+#include "manovra_alfa_posti.hpp"
 #include "manovra_larga.hpp"
 #include "missioni/danni_sottomarini.hpp"
 #include "missioni/periscopi_missione.hpp"
@@ -29,6 +30,7 @@ constexpr double ATTESA_S = 0.5;                      // la mano ferma sulla man
 constexpr double VOLANTE_GRADI_S = 45.0, PIANI_GRADI_S = 14.0;   // quanto in fretta girano la cloche e i piani a schermo
 constexpr double T_M3 = 1.025;                        // tonnellate d'acqua di mare al metro cubo
 constexpr double SPINTA_MAX = pm_::PIANI_MAX;
+constexpr double LEVA_BARRA = posti_boksit::LEVA_BARRA, COPERCHIO_S = 4.0;   // la leva unica dell'Alfa; il coperchio del soffiaggio resta alzato
 constexpr std::size_t DIARIO = 200;
 
 template <typename... A>
@@ -171,7 +173,7 @@ struct PagineManovra {
     // Quanto si puo' correre senza che l'elica si senta: la curva scende con la quota
     std::vector<RigaSchermo> cavitazione() const {
         constexpr int H = 97, X0 = 28, X1 = DX;
-        constexpr double KN = 35.0;
+        const double KN = i.alfa() ? posti_boksit::VELOCITA_MAX : pm_::VELOCITA_MAX;   // il fondo del quadrante
         const double scala = s.quota_m > 200.0 ? 500.0 : 250.0;
         GraficoSchermo k;
         const auto x_di = [&](double kn) { return X0 + std::clamp(kn / KN, 0.0, 1.0) * (X1 - X0); };
@@ -184,7 +186,7 @@ struct PagineManovra {
         for (double q = 0.0; q <= scala + 0.1; q += scala / 5.0) k.scritte.push_back({q < 10.0 ? 18 : q < 100.0 ? 12 : 6, std::max(0, intero(y_di(q)) - 3), forma("%.0f", q), 0.45});
         for (double v = 0.0; v <= KN; v += 5.0) {
             k.linee.push_back({x_di(v), H - 12.0, x_di(v), H - 10.0, fosf(0.5)});
-            if (std::fmod(v, 10.0) == 0.0) k.scritte.push_back({intero(x_di(v)) - (v < 10.0 ? 2 : 5), H - 8, forma("%.0f", v), 0.45});
+            if (std::fmod(v, 10.0) < 0.1) k.scritte.push_back({intero(x_di(v)) - (v < 10.0 ? 2 : 5), H - 8, forma("%.0f", v), 0.45});
         }
         k.linee.push_back({X0 - 0.0, 2.0, X0 - 0.0, H - 12.0, fosf(0.4)}), k.linee.push_back({X0 - 0.0, H - 12.0, X1 - 0.0, H - 12.0, fosf(0.4)});
         // l'elica cavita coi giri, non col cammino: chi accelera e' piu' a destra del suo battello (dinamica_sottomarino)
@@ -292,7 +294,7 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
     s.nodi = sm.velocita_kn;
     s.quota_m = sm.quota_m;
     s.mare = m_.meteo_qui().stato_mare();
-    s.notte = tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
+    s.notte = !alfa() && tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
     const auto eco = m_.ecoscandaglio(g->id);
     const bool misurato = eco && eco->ultimo && eco->ultimo->eco;
     if (misurato) {   // il fondo dell'ultimo eco, l'acqua sotto la chiglia alla quota di adesso
@@ -316,7 +318,7 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
         }
         for (std::size_t k = 0; k < 2; ++k) s.zavorra[k] = volume[k] > 0.0 ? std::clamp(1.0 - aria[k] / volume[k], 0.0, 1.0) : 1.0;
         const auto& comp = b->compartimenti();
-        for (std::size_t k = 0; k < std::min<std::size_t>(comp.size(), 3); ++k) {
+        for (std::size_t k = 0; k < std::min<std::size_t>(comp.size(), alfa() ? posti_boksit::LOCALI : 3); ++k) {
             s.allagamento[k] = comp[k].volume > 0.0 ? std::clamp(comp[k].acqua / comp[k].volume, 0.0, 1.0) : 0.0;
             if (comp[k].acqua < 0.05) s.allagamento[k] = 0.0;
             s.fuoco[k] = comp[k].fuoco;
@@ -355,6 +357,19 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
     else if (c && c->rotta) s.rotta_ordinata = *c->rotta;
     if (c && c->quota_m) s.quota_ordinata = sm.quota_ordinata_m;
     if (!c) s.quota_ordinata = s.quota_m;
+    if (alfa()) {   // «Boksit»: i modi, il programma, le finestrelle e le aperture sue
+        s.modo = {modo_boksit_mostrato(0), modo_boksit_mostrato(1)};
+        s.tappa = sm.tappa, s.tappe = sm.tappe;
+        s.coperchio = coperchio_poks_s_ > 0.0;
+        s.spie[1] = g->quota > 1.0 && g->quota <= PostoDiComando::QUOTA_PERISCOPICA + 0.5;
+        s.avvisi[7] = {trc("avviso", "CASSE"), sm.guasto_casse || s.squarciata[0] || s.squarciata[1]};
+        const bool signal = periscopio(0) || periscopio(1);
+        const std::array<StatoManovraLarga::Apertura, posti_boksit::APERTURE> sue{{{trc("apertura", "TUBO 1"), tubo(1)}, {trc("apertura", "TUBO 2"), tubo(2)}, {trc("apertura", "TUBO 3"), tubo(3)}, {trc("apertura", "TUBO 4"), tubo(4)},
+            {trc("apertura", "TUBO 5"), tubo(5)}, {trc("apertura", "TUBO 6"), tubo(6)}, {trc("apertura", "SFOGO PR."), s.sfoghi}, {trc("apertura", "SFOGO PP."), s.sfoghi},
+            {"SIGNAL", signal}, {trc("apertura", "ANTENNA"), antenna}, {trc("apertura", "RADAR"), radar}, {trc("apertura", "CAPSULA"), false}}};   // la camera di salvataggio nella vela
+        s.aperture = {};
+        std::copy(sue.begin(), sue.end(), s.aperture.begin());
+    }
     const double giri_ordinati = c ? c->giri : d.giri();
     s.nodi_ordinati = giri_ordinati >= 0.0 ? giri_ordinati * d.parametri().velocita_max_kn : giri_ordinati * d.parametri().velocita_max_kn * 0.5;
     if (attesa.rotta) s.rotta_ordinata = *attesa.rotta;
@@ -367,6 +382,7 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
     s.volante = mano.volante, s.piani_vela = mano.vela, s.piani_poppa = mano.poppa, s.spinta = mano.vela;
     if (presa_manovra_.cosa == PresaManovra::Cosa::timone) s.volante = presa_manovra_.valore;
     if (presa_manovra_.cosa == PresaManovra::Cosa::piani) s.spinta = presa_manovra_.valore;
+    if (presa_manovra_.cosa == PresaManovra::Cosa::leva_unica) s.volante = presa_manovra_.valore, s.spinta = presa_manovra_.piani;
     s.virata_gradi_s = d.rateo_virata_deg_s();
     s.assetto = d.assetto_deg();
     // virando il battello s'inclina verso l'interno (la vela fa da ala): STIMA, 6 gradi a 25 nodi con 2,4 gradi al secondo
@@ -414,6 +430,13 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
                 {corto("immersione_emergenza"), trc("tasto", "IMMERSIONE"), trc("tasto", "EMERGENZA"), "immersione_emergenza", Luce::spento},
                 {corto("registro_messaggi"), trc("tasto", "REGISTRO"), trc("tasto", "MESSAGGI"), "registro_messaggi", luce(registro_aperto_)}}};
 
+    if (alfa()) {
+        s.tasti[4].nome = "SIGNAL";
+        s.tasti[8] = {corto("tan"), "TAN", sm.tan ? trc("tasto", "ATTIVO") : trc("tasto", "SPENTO"), danni ? "tan" : "", luce(sm.tan)};
+        s.tasti[10].nome = trc("tasto", "Q. MEDIA");
+        if (sm.tan) for (const std::size_t k : {1u, 2u}) s.tasti[k].sotto = trc("tasto", "FA IL TAN"), s.tasti[k].comando.clear();   // con l'assetto automatico a mano non si tocca
+    }
+
     // lo schermo
     const PagineManovra pagine{*this, m_, *g, d, b, s, p.tempo_s};
     static constexpr const char* PAGINE[PAGINE_MANOVRA] = {N_("PROFILO"), N_("ORDINI"), N_("CASSE"), N_("ELICA"), N_("DIARIO")};
@@ -421,10 +444,10 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
     s.righe = pagina_manovra_ == 0 ? pagine.profilo() : pagina_manovra_ == 1 ? pagine.ordini() : pagina_manovra_ == 2 ? pagine.casse() : pagina_manovra_ == 3 ? pagine.cavitazione() : pagine.diario();
 
     // la striscia: a destra che cosa fa il punto sotto il mouse
-    s.messaggi = {alto(p.missione), p.messaggio, p.barra_titolo, p.barra_dati, tr("CLICCA I QUADRANTI, GIRA LE CLOCHE   1-9 CAMPANE   F11 COMANDI"), tr("F11 COMANDI"), {}};
+    s.messaggi = {alto(p.missione), p.messaggio, p.barra_titolo, p.barra_dati, alfa() ? tr("CLICCA I QUADRANTI, TRASCINA LA LEVA   1-9 CAMPANE   F11 COMANDI") : tr("CLICCA I QUADRANTI, GIRA LE CLOCHE   1-9 CAMPANE   F11 COMANDI"), tr("F11 COMANDI"), {}};
     if (scelta_ == Scelta::nessuna && mouse_manovra_.first >= 0) {
         using Sotto = ManovraLarga::Zona;   // che cosa sta sotto il puntatore
-        const auto q = ManovraLarga::tocco(mouse_manovra_.first, mouse_manovra_.second);
+        const auto q = ManovraLarga::tocco(mouse_manovra_.first, mouse_manovra_.second, alfa());
         std::string dove;
         switch (q.zona) {
             case Sotto::rotta: dove = trf("ACCOSTA PER {}", forma("%03d", sensato(s.prua + q.valore))); break;
@@ -432,10 +455,15 @@ void InterfacciaMissione::disegna_manovra_larga(Tela& t, const StatoPannello& p)
             case Sotto::quota: dove = trf("PRENDI {} METRI", intero(q.valore / 5.0) * 5); break;
             case Sotto::timone: dove = trf("BARRA A {}°", col_segno(intero(q.valore / 5.0) * 5)); break;
             case Sotto::telegrafo: dove = trf("MACCHINE: {}", tr(PostoEnhanced::nome_campana(intero(q.valore)))); break;
-            case Sotto::cloche: dove = q.quale ? tr("TRASCINA IN TONDO: LA BARRA") : tr("SU: PRUA GIÙ   GIÙ: PRUA SU   LASCIA: TIENE LA QUOTA"); break;
-            case Sotto::leva: dove = tr("TIRA LA LEVA IN GIÙ: SOFFIA TUTTE LE CASSE"); break;
+            case Sotto::cloche: dove = q.quale == 2 ? tr("AVANTI SCENDE, INDIETRO SALE, DI LATO ACCOSTA. LASCIA: TIENE LA QUOTA") : q.quale ? tr("TRASCINA IN TONDO: LA BARRA") : tr("SU: PRUA GIÙ   GIÙ: PRUA SU   LASCIA: TIENE LA QUOTA"); break;
+            case Sotto::leva: dove = alfa() ? (coperchio_poks_s_ > 0.0 ? tr("PREMI: SOFFIA TUTTE LE CASSE") : tr("ALZA IL COPERCHIO DEL SOFFIAGGIO D'EMERGENZA")) : tr("TIRA LA LEVA IN GIÙ: SOFFIA TUTTE LE CASSE"); break;
             case Sotto::manopola: dove = q.quale == 0 ? tr("ROTELLA: LA ROTTA ORDINATA") : q.quale == 1 ? tr("ROTELLA: LA QUOTA ORDINATA") : tr("ROTELLA: L'ANGOLO MASSIMO"); break;
             case Sotto::assetto: dove = trf("ASSETTO A {} TONNELLATE", col_segno(q.valore, 1)); break;
+            case Sotto::modo:
+                dove = q.verso == 0 ? (q.quale ? tr("PROFONDITA' A MANO: IN PIANO, POI LA LEVA") : tr("ROTTA A MANO: TIMONE AL CENTRO, POI LA LEVA"))
+                     : q.verso == 1 ? (q.quale ? tr("IN AUTOMATICO: TIENE LA QUOTA DI ADESSO") : tr("IN AUTOMATICO: TIENE LA ROTTA DI ADESSO"))
+                     : q.quale ? tr("LA QUOTA DI OGNI TAPPA DEL PROGRAMMA") : tr("IL PROGRAMMA DAI PUNTI DI ROTTA DELLA CARTA");
+                break;
             default: break;
         }
         if (!dove.empty()) s.messaggi.aiuto = s.messaggi.breve = dove;
@@ -464,15 +492,44 @@ void InterfacciaMissione::manda_attesa_manovra() {
 
 void InterfacciaMissione::lascia_manovra_larga() {
     if (attesa_manovra_.rotta || attesa_manovra_.quota_m || attesa_manovra_.nodi) manda_attesa_manovra();
-    if (presa_manovra_.cosa == PresaManovra::Cosa::piani && presa_manovra_.mossa) azione_posto(Azione::barra_zero);   // nessuno spinge piu'
+    if ((presa_manovra_.cosa == PresaManovra::Cosa::piani && presa_manovra_.mossa) || presa_manovra_.in_lungo) azione_posto(Azione::barra_zero);   // nessuno spinge piu'
+    coperchio_poks_s_ = 0.0;
     presa_manovra_ = {};
     cloche_.reset();
+}
+
+// Il modo che vale davvero: chi da' barra o angolo governa a mano, chi chiede una rotta o una quota e' in automatico
+int InterfacciaMissione::modo_boksit_mostrato(int asse) const {
+    const auto& c = st_.comandi_dinamica();
+    const bool programma = st_.modo_boksit(asse) == ModoBoksit::programma;
+    if (asse == 0) return m_.pilota_automatico() ? 2 : c ? (c->rotta ? 1 : 0) : 1;
+    return c && !c->quota_m ? 0 : programma ? 2 : 1;
+}
+
+// I tasti dei modi: oltre al modo danno l'ordine che lo rende vero (a mano la barra al centro o in piano, in automatico la rotta
+// o la quota di adesso)
+void InterfacciaMissione::imposta_modo_boksit(int asse, int modo) {
+    const DinamicaSottomarino& d = *m_.dinamica(m_.giocatore()->id);
+    const double t = m_.tempo();
+    if (asse == 0) attesa_manovra_.rotta.reset();
+    else attesa_manovra_.quota_m.reset();
+    if (asse == 0 && modo == 2) { comando_alfa("boksit_tappa"); if (m_.punti_di_rotta().empty()) ordina({t, TipoOrdine::modo_boksit, 2.0, 0.0, 0}); return; }   // senza punti lo dice la stazione
+    ordina({t, TipoOrdine::modo_boksit, static_cast<double>(modo), 0.0, asse});
+    if (asse == 0) {
+        if (modo == 0) ordina(posto_enh_->barra_diretta(0, t));
+        else ordina({t, TipoOrdine::accosta_per, sensato(d.rotta()) * 1.0, 15.0, 0});
+    } else if (modo == 0) ordina({t, TipoOrdine::angolo_immersione, 0.0, 0.0, 0});
+    else if (modo_boksit_mostrato(1) == 0 || modo == 1) azione_posto(Azione::barra_zero);
 }
 
 // Il mouse sul pannello: un clic su un quadrante ordina quel valore, il telegrafo la campana toccata; le cloche e le leve del
 // soffiaggio si trascinano; la rotella gira la manopola che sta sotto
 void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
     using Sotto = ManovraLarga::Zona;   // che cosa sta sotto il puntatore
+    namespace pb_ = posti_boksit;
+    const bool sovietico = alfa();
+    const auto tocco = [&](int x, int y) { return ManovraLarga::tocco(x, y, sovietico); };
+    coperchio_poks_s_ = std::max(0.0, coperchio_poks_s_ - dt);
     PostoEnhanced& posto = *posto_enh_;
     const auto* g = m_.giocatore();
     const DinamicaSottomarino& d = *m_.dinamica(g->id);
@@ -480,14 +537,14 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
     const double t = m_.tempo();
     if (tempo_disegno_ >= 0.0) {   // in finestra il cappuccio va giu'
         for (const auto& k : c.nominati) {
-            static const std::pair<const char*, int> TASTI[] = {{"sfoga", 0}, {"compensa_piu", 1}, {"compensa_meno", 2}, {"radar_giocatore", 6}, {"manovra_scandaglio", 15}, {"registro_messaggi", 19}};
+            static const std::pair<const char*, int> TASTI[] = {{"sfoga", 0}, {"compensa_piu", 1}, {"compensa_meno", 2}, {"radar_giocatore", 6}, {"manovra_scandaglio", 15}, {"registro_messaggi", 19}, {"tan", 8}};
             for (const auto& [nome, n] : TASTI) if (k == nome) manovra_larga_->premi(n);
         }
         for (const Azione a : c.azioni) {
             static constexpr std::pair<Azione, int> TASTI[] = {{Azione::posati, 3}, {Azione::periscopio, 4}, {Azione::antenna, 5}, {Azione::pilota_automatico, 8}, {Azione::quota_periscopica, 9},
                                                                {Azione::quota_150_piedi, 10}, {Azione::barra_zero, 11}, {Azione::timone_sinistra, 12}, {Azione::timone_centro, 13},
                                                                {Azione::timone_dritta, 14}, {Azione::barra_su, 16}, {Azione::barra_giu, 17}, {Azione::immersione_emergenza, 18}};
-            for (const auto& [azione, n] : TASTI) if (a == azione) manovra_larga_->premi(n);
+            for (const auto& [azione, n] : TASTI) if (a == azione && !(sovietico && n == 8)) manovra_larga_->premi(n);
         }
         if (c.silenzio) manovra_larga_->premi(7);
     }
@@ -503,7 +560,7 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
     const auto aspetta = [&] { attesa_manovra_.fra_s = tempo_disegno_ >= 0.0 ? ATTESA_S : 0.0; };
     const auto rotta = [&](double r) { attesa_manovra_.rotta = normalizza_360(std::round(r)); aspetta(); };
     const auto quota = [&](double q) { attesa_manovra_.quota_m = std::clamp(std::round(q), 0.0, std::max(quota_collaudo_, 450.0)); aspetta(); };
-    const auto nodi = [&](double v) { attesa_manovra_.nodi = std::clamp(std::round(v), pm_::VELOCITA_MIN, std::min(pm_::VELOCITA_MAX, d.parametri().velocita_max_kn)); aspetta(); };
+    const auto nodi = [&](double v) { attesa_manovra_.nodi = std::clamp(std::round(v), pm_::VELOCITA_MIN, std::min(sovietico ? pb_::VELOCITA_MAX : pm_::VELOCITA_MAX, d.parametri().velocita_max_kn)); aspetta(); };
     // da dove parte una manopola: l'ordine che aspetta, quello dato, o com'e' il battello
     const auto rotta_di = [&] { return attesa_manovra_.rotta.value_or(cd && cd->rotta ? *cd->rotta : d.rotta()); };
     const auto quota_di = [&] {
@@ -533,7 +590,7 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
     const auto attorno = [](int x, int y) { return gradi(std::atan2(x + 0.5 - pm_::CLOCHE_X[1], pm_::CLOCHE_Y - y - 0.5)); };
     auto& q = presa_manovra_;
     for (const auto& [x, y] : c.clic) {
-        const auto z = ManovraLarga::tocco(x, y);
+        const auto z = tocco(x, y);
         q = {};
         switch (z.zona) {
             case Sotto::rotta: rotta(d.rotta() + z.valore), manda_attesa_manovra(); break;
@@ -542,12 +599,18 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
             case Sotto::timone: barra(intero(z.valore / 5.0) * 5); break;
             case Sotto::telegrafo: campana(intero(z.valore)); break;
             case Sotto::manopola: gira(z.quale, z.verso, 5.0, 25.0); break;
+            case Sotto::modo: imposta_modo_boksit(z.quale, z.verso); break;
             case Sotto::cloche: {
+                if (z.quale == 2) { q = {PresaManovra::Cosa::leva_unica, x, y, x, y, 0.0, 0.0, false}; break; }
                 const double ora = z.quale ? (cd && !cd->rotta ? cd->barra_deg : d.barra_deg()) : 0.0;
                 q = {z.quale ? PresaManovra::Cosa::timone : PresaManovra::Cosa::piani, x, y, x, y, ora, z.quale ? ora : 1e9, false};
                 break;
             }
-            case Sotto::leva: q = {PresaManovra::Cosa::leva, x, y, x, y, 0.0, 0.0, false}; break;
+            case Sotto::leva:
+                if (sovietico) {   // il primo tocco alza il coperchio, il secondo soffia; poi ricade da solo
+                    if (coperchio_poks_s_ > 0.0) coperchio_poks_s_ = 0.0, azione_posto(Azione::emersione_emergenza);
+                    else coperchio_poks_s_ = COPERCHIO_S;
+                } else q = {PresaManovra::Cosa::leva, x, y, x, y, 0.0, 0.0, false}; break;
             case Sotto::assetto:
                 if (st_.danni()) {
                     const auto* sc = st_.danni()->sottomarino(g->id);
@@ -571,6 +634,13 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
                 const double ang = std::clamp(5.0 * std::round(q.valore * posto.angolo() / SPINTA_MAX / 5.0), -posto.angolo(), posto.angolo());
                 if (std::fabs(ang - q.ordinato) > 0.1) q.ordinato = ang, attesa_manovra_.quota_m.reset(), ordina({t, TipoOrdine::angolo_immersione, ang, 0.0, 0});
             }
+            if (q.mossa && q.cosa == PresaManovra::Cosa::leva_unica) {   // in avanti si scende, di lato si accosta: ognuno solo se la leva ci va
+                const double gradi_barra = std::clamp((x - q.x0) * 0.7, -LEVA_BARRA, LEVA_BARRA), piani = std::clamp((q.y0 - y) * 0.45, -SPINTA_MAX, SPINTA_MAX);
+                q.valore = gradi_barra, q.piani = piani;
+                if (const int b = intero(gradi_barra / 5.0) * 5; b != intero(q.ordinato)) q.ordinato = b, q.di_lato = true, barra(b);
+                const double ang = std::clamp(5.0 * std::round(piani * posto.angolo() / SPINTA_MAX / 5.0), -posto.angolo(), posto.angolo());
+                if (std::fabs(ang - q.angolo) > 0.1) q.angolo = ang, q.in_lungo = true, attesa_manovra_.quota_m.reset(), ordina({t, TipoOrdine::angolo_immersione, ang, 0.0, 0});
+            }
             if (q.cosa == PresaManovra::Cosa::leva && y - q.y0 >= 18) {   // la leva e' tirata: aria alle casse
                 q = {};
                 azione_posto(Azione::emersione_emergenza);
@@ -584,12 +654,25 @@ void InterfacciaMissione::comandi_manovra_larga(const Comandi& c, double dt) {
                 const int dx = fine.x0 - pm_::CLOCHE_X[1];
                 azione_posto(std::abs(dx) <= 22 ? Azione::timone_centro : dx > 0 ? Azione::timone_dritta : Azione::timone_sinistra);
             }
+            if (fine.cosa == PresaManovra::Cosa::leva_unica) {   // la molla la riporta al centro: barra a zero, e si tiene la quota di li'
+                if (fine.di_lato && intero(fine.ordinato) != 0) barra(0);
+                if (fine.in_lungo) azione_posto(Azione::barra_zero);
+                if (!fine.mossa) {
+                    const int dx = fine.x0 - pb_::LEVA_X, dy = fine.y0 - pb_::LEVA_Y;
+                    if (std::hypot(dx, dy) <= 20.0) azione_posto(Azione::timone_centro);
+                    else if (std::abs(dx) > std::abs(dy)) azione_posto(dx > 0 ? Azione::timone_dritta : Azione::timone_sinistra);
+                    else azione_posto(dy < 0 ? Azione::barra_giu : Azione::barra_su);
+                }
+            }
             if (fine.cosa == PresaManovra::Cosa::piani) azione_posto(fine.mossa ? Azione::barra_zero : fine.y0 < pm_::CLOCHE_Y ? Azione::barra_giu : Azione::barra_su);
         }
     }
     if (c.rotella && c.mouse.first >= 0) {
-        auto z = ManovraLarga::tocco(c.mouse.first, c.mouse.second);
-        if (z.zona == Sotto::nessuna)                 // sul perno dell'ago non c'e' un valore da toccare, ma la rotella gira lo strumento
+        auto z = tocco(c.mouse.first, c.mouse.second);
+        if (z.zona == Sotto::nessuna && sovietico) {
+            for (const auto& [cx, cy] : {std::pair{pb_::VELOCITA_X, pb_::VELOCITA_Y}, {pb_::ROTTA_X, pb_::QUADRANTI_Y}, {pb_::QUOTA_X, pb_::QUADRANTI_Y}})
+                if (std::hypot(c.mouse.first - cx, c.mouse.second - cy) < 10.0) z = tocco(cx, cy - 20);
+        } else if (z.zona == Sotto::nessuna)          // sul perno dell'ago non c'e' un valore da toccare, ma la rotella gira lo strumento
             for (const int cx : {pm_::VELOCITA_X, pm_::ROTTA_X, pm_::QUOTA_X})
                 if (std::hypot(c.mouse.first - cx, c.mouse.second - pm_::QUADRANTI_Y) < 10.0) z = ManovraLarga::tocco(cx, pm_::QUADRANTI_Y - 20);
         const int verso = c.rotella > 0 ? 1 : -1;

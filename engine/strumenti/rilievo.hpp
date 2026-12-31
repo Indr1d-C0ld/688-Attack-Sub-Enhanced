@@ -334,10 +334,11 @@ struct Sala {
     float forza = 1.30f;
     C3 riflesso{1, 1, 1};                  // quanto del tubo si specchia nei vetri
     float porta = 1.0f;                    // e della lampada rossa della porta: su uno schermo piccolo pare una macchia
+    C3 vetro{1, 1, 1};                     // la tinta dei vetri spenti: quelli del 688 tirano al blu
 };
 inline C3 luce_sala(const Scena& s, int x, int y, const std::vector<Lampada>& luci, const Sala& sala = {}) {
     const Punto& q = s.at(x, y);
-    if (q.vetro) return vetro_schermo(q.nx, q.ny, sala.riflesso, sala.porta);
+    if (q.vetro) return vetro_schermo(q.nx, q.ny, sala.riflesso, sala.porta) * sala.vetro;
     const auto z = [&](int i, int j) { return s.at(std::clamp(i, 0, W - 1), std::clamp(j, 0, H - 1)).z; };
     float nx = q.nx, ny = q.ny, nz = q.nz;
     if (!q.a_mano) {

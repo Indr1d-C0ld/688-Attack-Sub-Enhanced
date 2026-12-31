@@ -93,4 +93,34 @@ inline constexpr Rettangolo LIBRETTO{12, 38, 210, 340};
 
 inline constexpr Rettangolo STRISCIA{14, 516, 932, 16};         // i messaggi, come al sonar e alla carta
 
+// Quello che cambia di posto fra i due battelli: la testa del 688 al centro, il «Signal» dell'Alfa a sinistra (periscopio_alfa_posti.hpp).
+// L'oculare, il monitor e il nastro hanno le stesse misure
+struct Posti {
+    int occhio_x;
+    Rettangolo testa, vista_tv, nastro, targa_nome;
+    int lampada_x;
+    std::array<int, 2> manopola_x, scritta_manopola;
+    std::array<Rettangolo, 2> maniglia;
+    Rettangolo display_elevazione, display_ingrandimento, mobile, schermo;
+    int cerchio_x, cerchio_y, cerchio_r;
+    std::array<Rettangolo, 2> strumento;
+    int quadrante_x, quadrante_y, quadrante_r, quadrante_min, quadrante_max;   // la corsa del dito sull'elevazione, gradi
+    int stadimetro_x, stadimetro_y, stadimetro_r, disco_r;                      // disco_r 0: niente disco delle altezze
+    std::array<Rettangolo, 3> display_stadimetro;
+    std::array<Rettangolo, 3> tasti_stadimetro;
+    Rettangolo libretto;
+
+    constexpr PostoOculare posto(bool tv) const {
+        PostoOculare q = posti_periscopio::posto(tv);
+        q.cx += occhio_x - OCCHIO_X;
+        q.tela.x += occhio_x - OCCHIO_X;
+        return q;
+    }
+    constexpr Rettangolo manopola(int k) const { return {manopola_x[static_cast<std::size_t>(k)] - 18, MANOPOLA_Y - 18, 36, 36}; }
+    constexpr Rettangolo tasto(int k) const { return k < 12 ? posti_periscopio::tasto(k) : tasti_stadimetro[static_cast<std::size_t>(k - 12)]; }
+};
+inline constexpr Posti DEL_688{OCCHIO_X, TESTA, VISTA_TV, NASTRO, TARGA_NOME, LAMPADA_X, MANOPOLA_X, SCRITTA_MANOPOLA, MANIGLIA, DISPLAY_ELEVAZIONE, DISPLAY_INGRANDIMENTO, MOBILE, SCHERMO,
+                               CERCHIO_X, CERCHIO_Y, CERCHIO_R, STRUMENTO, QUADRANTE_X, QUADRANTE_Y, QUADRANTE_R, -12, 78, STADIMETRO_X, STADIMETRO_Y, STADIMETRO_R, DISCO_R, DISPLAY_STADIMETRO,
+                               {tasto(12), tasto(13), tasto(14)}, LIBRETTO};
+
 }  // namespace m688::posti_periscopio

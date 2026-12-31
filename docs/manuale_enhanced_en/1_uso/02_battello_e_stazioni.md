@@ -79,11 +79,18 @@ You reach the stations from anywhere with the function keys:
 | F9 | Conn | overview | 2 |
 
 In the Enhanced each station has its console in the lower part of the screen and the outside view above it; the
-message bar is always at the bottom. On the Alfa the labels are in Latin letters, in a stencil font in the style of
-Soviet nameplates: “KURS” for course, “GLUB” for depth. The panel headers are in transliterated Russian too: the damage
-control panel is the PULT ZHIVUCHESTI, with compartments in Roman numerals (OTSEK I-VI); at Ship Control, ZADANO and
-FAKT (ordered and actual) and the PROFIL GLUBINY; at Weapons, ORUZHIE V VODE and TORPEDNYE APPARATY; the echo sounder
-on the bottom display is the NEL-5.
+message bar is always at the bottom. Sonar, Chart, Periscope, Ship Control, Radio and Status are at 960×540 on both boats, and
+there the console takes the whole screen.
+
+**The Alfa's consoles** are not the 688's repainted. They have cream and pale green enamel, red nameplates, white dials with a
+black needle, orange gas-discharge lamps for the digits and keys that light up: green when the function is active, amber for a
+warning, red for a danger. Each station bears the name of its system: Okean the sonar, Sozh the chart, Signal the periscope,
+Boksit ship control, Molnija and Bukhta the radio, Ritm the status station. The names of the systems are real; the layout of the
+instruments is our reconstruction (**ESTIMATE**), because we found no complete photographs of those stations.
+
+The Alfa's labels are in the game's language, in Latin stencil letters in the style of Soviet nameplates. They stay in
+transliterated Russian at Weapons: ORUZHIE V VODE and TORPEDNYE APPARATY. `--consolle no` brings back the earlier consoles, at
+640×480.
 
 ## 2.3 Shipboard lighting
 
@@ -186,7 +193,7 @@ what a click would order.*
 *At night the console is in red light. The engines are speeding up from ahead 2/3 to full: the screw is already turning for 20 knots while
 the boat makes 5, and it cavitates.*
 
-In the Classic and on the Alfa the station stays at 640×480, as it was.
+In the Classic the station stays at 640×480, as it was. The Alfa's is in §2.6.
 
 ## 2.5 Emergencies
 
@@ -240,36 +247,68 @@ twice as long but make no noise (ch. 6).
 
 ![The Alfa's Ship Control](../figure/manovra_alfa.png)
 
-*The Alfa's Ship Control: the Boksit console with course (KURS), the rudder and the planes, depth (GLUB) and speed
-(SKOR); the engine order telegraph; the ПОКС (POKS) push-button panel. Above, the repeaters in transliterated Russian:
-the depth profile and the orders.*
+*The Alfa's Ship Control, at 960×540, with the program running: on the left speed and engine order telegraph, in the middle
+Boksit's two channels, COURSE and DEPTH, with the single lever, on the right the ПОКС panel with the boat and its openings.*
 
-On the Alfa ship control is automated, as it really was. The commands in §2.4 work here too; in addition there are
-these systems (Enhanced only).
+On the Alfa ship control is automated, as it really was: one man, one lever. The commands in §2.4 work here too; in addition
+there are these systems (Enhanced only).
 
-**Boksit**, the ship control system. Course (KURS) and depth (GLUB) each have three modes, switched with the console
-buttons or from the keyboard:
-- RUCHN (manual) and AVTO (automatic): in the game they are a mode indication on the console. In both, the ordered
-  course and depth are held by the engine, as on the 688;
-- PROGR (program): a sequence of legs, the waypoints on the chart. At each leg Boksit turns, changes depth and sets
-  the speed by itself.
+**Boksit**, the ship control system. Course and depth are twin channels: each has its white dial, the ORDERED roller counter
+with its knob and three mode keys:
+- **MANUAL**: you steer with the lever. Switching to manual puts the rudder amidships, or levels the planes;
+- **AUTOMATIC**: Boksit holds the ordered course or depth. Switching to automatic holds the present ones;
+- **PROGRAM**: a sequence of legs, the waypoints on the chart. At each leg Boksit turns, changes depth and sets the speed
+  by itself. The LEGS lamps, from 1 to 9, tell how far it has got.
 
-Ctrl+B changes the course mode, Ctrl+U the depth mode. Ctrl+T (or PROGR on the console) loads the chart's waypoints
-into the program, up to nine, with the depth and speed of that moment; the button shows the current leg, for example
-“P 3/7”. Touching the rudder takes you out of the program.
+The mode follows your hand: giving rudder or angle switches to manual, asking for a course or a depth switches to automatic.
+Ctrl+B changes the course mode, Ctrl+U the depth mode. Ctrl+T loads the chart's waypoints into the program, up to nine, with
+the depth and speed of that moment. Touching the rudder takes you out of the program.
 
-**Tan**, the automatic trim system (Ctrl+N, TAN button). When on, it keeps the boat neutral: it compensates for the
+**The single lever** governs both axes: forward dives, back rises, sideways turns. A spring brings it back to the center: when
+you let go, the rudder returns to zero and the boat holds the depth it is at. A touch is one step, 5° of rudder or 15 m; a touch
+on the hub puts the rudder amidships.
+
+**The other instruments:**
+- **speed**: the dial is red from the speed at which the screw cavitates, the orange wedge is the order. Below it, the nine
+  telegraph keys, the ENGINES scale and the digits for the ordered knots, the revolutions and the knots from which you make
+  noise at this depth;
+- **depth**: test depth at 400 m, scale to 600;
+- **steering**: bow and stern planes, rudder, the heel and pitch pendulums, the TURN rate in degrees per minute and the depth
+  RATE in meters per minute. The angle knob is the maximum angle of §2.4;
+- **the lamps** PROGRAM, PERI (you are at periscope depth) and CAVITAT., and the digits with the sea state and the bottom;
+- **the ship control repeater**, with the 688's five pages: PROFILE, ORDERS, TANKS, SCREW, LOG.
+
+| Where | Click | Wheel |
+|---|---|---|
+| speed, COURSE and DEPTH dials | orders that value | one step |
+| ORDERED counters, angle knob | to the right more, to the left less | turn the knob |
+| telegraph | that bell, from 1 to 9 | one bell |
+| single lever | drag it; a touch is one step | |
+| LEFT, AMIDSHIPS, RIGHT, UP, DOWN, HOLD | the order written on the key | |
+| PERI. DEPTH, MID DEPTH | periscope depth; 46 m, the safety depth | |
+| trim scale | orders that many tonnes | |
+| repeater | the tabs | changes page |
+
+**ПОКС (POKS)**, the tank panel:
+- **BLOW**, the emergency blow, like Ctrl+E. The button is under a striped cover: the first click lifts it for four seconds,
+  the second blows all the tanks;
+- **VENTS** (Ctrl+G): opens the vents, the air escapes from the tanks and the water comes back in. Stops a rise after a blow;
+- **FLOOD and PUMP** (Ctrl+K and Ctrl+J, §2.5): half a cubic meter in the trim tanks. With Tan on they do not respond, and
+  the key reads TAN DOES IT;
+- **the cutaway boat**, with the six compartments, and twelve lamps for the openings: the six tubes, the bow and stern vents, the
+  Signal, the mast, the radar, the escape capsule. Green shut, red open;
+- **the gauges** LEAKS T, the water taken in; TRIM T, the tonnes away from neutral; AIR BAR, the pressure in the flasks;
+- **the eight red windows**: flooding, fire, rudder, planes, air, pumps, propulsion, tanks;
+- **the other keys**: bottoming, single sounding, Signal, mast, radar, silent running, emergency dive, message log.
+
+**Tan**, the automatic trim system (Ctrl+N, TAN key). When on, it keeps the boat neutral: it compensates for the
 weight of weapons fired and mines laid, for hull compression with depth and for the water from small leaks, as long
 as the trim tanks can keep up. It switches itself off if the pumps drop below half efficiency. When off, you trim by
 hand.
 
-**ПОКС (POKS)**, the push-button panel for the tanks:
-- PRODUV (blow): the emergency blow, like Ctrl+E. The big covered red button does the same;
-- VENTIL (vent, Ctrl+G): opens the vents, the air escapes from the tanks and the water comes back in. Stops a rise
-  after a blow;
-- URAV+ and URAV- (Ctrl+K and Ctrl+J): floods or pumps out half a cubic meter in the trim tanks. With Tan on you don't
-  need them;
-- the AVAR window lights up when the tanks fail.
+![The blow on the Alfa](../figure/manovra_alfa_casse.png)
+
+*After the emergency surface, with the TANKS page on the repeater.*
 
 **Akkord**, the fire control system (at the Weapons station):
 

@@ -78,8 +78,9 @@ parts are the same in both modes; only the look changes:
 - **modern:** screens in viridis colors, like an SDR radio, with the aids;
 - **1989:** two green-phosphor CRTs, with adjustable persistence and no aids.
 
-The 688's Status station (§7.2), Radio (§4.7), Ship Control (§2.4), Periscope (§4.1) and Chart (§5.1) are at 960×540 as well. The other stations, the Alfa (§3.11) and the whole classic mode stay at 640×480: the window adapts by itself when
-you go from one to the other.
+The Status station (§7.2), Radio (§4.7), Ship Control (§2.4), Periscope (§4.1) and Chart (§5.1) are at 960×540 as well, and so
+are the same six stations of the Alfa, which have consoles of their own (its sonar is in §3.11). The Conn, the Weapons station,
+the intercept page and the whole classic mode stay at 640×480: the window adapts by itself when you go from one to the other.
 
 **The console also works with the mouse.** The keys do what the keyboard does and light up when the function is active;
 the label tells you the state (for example BEAM S1, INTEGR. 4).
@@ -462,22 +463,52 @@ the preferences (§2.9).
 
 ![The Alfa's sonar](../figure/sonar_alfa.png)
 
-*Okean, the Alfa's sonar, in modern mode: Enisej's round screen as the relative-bearing waterfall, and on the right the
-spectrum (SPEKTR).*
+*Okean in modern mode. On the left Enisej's round tube, the relative-bearing waterfall with the bow up; on the right the big
+tube with the beam analysis: spectrum, LOFAR and DEMON. Below, the twelve keys, the contact table, the cursor handwheel and
+the three knobs.*
 
-On the Alfa the station is Okean. In place of the bearing waterfall there is Enisej's round screen, and it too is a
-waterfall, but a polar one:
-- **the angle** is the relative bearing, bow up: L to the left, P to starboard, a tick every 5° around the rim and a
+**The MGK Okean console** is drawn at **960×540** and also works with the mouse. The keyboard commands are the 688's; the
+instruments are different.
+
+**Enisej, the round tube.** In place of the straight waterfall there is a polar one:
+- **the angle** is the relative bearing, bow up: L to the left, R to the right, a tick every 5° around the rim and a
   number every 30°;
-- **the radius** is time: the latest line on the rim, older ones toward the center, with a dotted circle every minute.
-  A stationary contact is a radius; one that moves traces a spiral;
-- **the stern blind zone**, beyond 120° on each side, is hatched, like the blind beams;
-- **the steered beam** has brackets on the rim and dotted sides; the trackers have a tick and their name on the rim.
+- **the radius** is time: the latest line on the rim, older ones toward the center, with dotted circles marking the
+  minutes. A stationary contact is a radius; one that moves traces a spiral;
+- **the stern blind zone**, beyond 120° on each side, has no waterfall. That sector holds the readings: the beam, its
+  relative bearing, the integration, the seconds per line, the floor and the ceiling in decibels;
+- **the steered beam** has brackets on the rim and dotted sides; the trackers have a tick and a tag, a bright one for the
+  tracker being followed. The boat is at the center.
 
-Old lines rotate with the current heading: in a turn the traces bend. Next to it is the spectrum, like the 688's LOFAR,
-and below it the same status lines. The screen labels are in transliterated Russian: SPEKTR for the LOFAR, IST. for
-true, GC for hertz. In 1989 mode the screens are yellowish-green phosphor; in modern mode they have the 688's colors.
-The commands are the same.
+Old lines rotate with the current heading: in a turn the traces bend.
+
+**The instruments between the two tubes:**
+- **BEARING:** the black needle is the beam, the red one your own heading;
+- **LEVEL:** how strong the contact inside the beam is;
+- **three lamps:** TRACK, the beam is locked to a tracker; UNKNOWN, there is a contact with no class yet, or only possibly a
+  submarine; SUB, a contact is a probable or certain submarine;
+- **DISPLAY:** floor, ceiling, colors, time scale and the other values you adjust with Tab. In 1989 mode the phosphor
+  persistence is there too.
+
+**On the top strip** the indicator lights tell you what is listening (ENISEJ, INTERCEPT) and whether you are pinging (ACTIVE);
+the gas-discharge digits give heading, knots, depth in meters, Zulu time and time compression. The red TORPEDO lamp flashes
+with a torpedo in the water, faster if it is homing. LUCH is the mine-hunting sonar: in the game it stays dark.
+
+| Where | Click | Wheel |
+|---|---|---|
+| round tube | steers the beam to that bearing; on a tag, follows that tracker | |
+| big tube | like the 688's spectrum and LOFAR (§3.3) | as on the 688 |
+| contact table | selects the contact | |
+| CURSOR handwheel | dragged, moves the cursor; a single click changes its mode, like 9 | moves the cursor |
+| GAIN, BEAM, PHONES knobs | to the right forward, to the left back | turns the knob |
+| DISPLAY | selects the value, which you then change as on the 688 | |
+
+With B the library opens in the round tube; with 4 the analyzer takes the big tube. Key 3 is marked NONE: the Alfa has no
+towed array.
+
+![The Alfa's sonar in 1989 mode](../figure/sonar_alfa_1989.png)
+
+*1989 mode: the same instruments, with phosphor tubes and without the aids.*
 
 The Alfa's sonar is second-generation: it hears less than the 688's, and the Alfa at high speed is deaf and noisy. You
 use it the way it was really used: fast sprints and stops to listen.

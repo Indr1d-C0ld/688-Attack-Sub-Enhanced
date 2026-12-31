@@ -410,7 +410,8 @@ The whole model of this chapter applies only in the Enhanced with the simulation
   series or the missing numbers, the line of received ROE with the serial that set them (DOUBTFUL in yellow). In the
   middle the teletype, below it the archive of received messages with their band. On the 688 it is a 960×540 console, with the
   mouse: the sheets of the terminal, the paper being typed, the antennas, the transmitter under its guard (Volume 1, §4.7; how it is
-  drawn: chapter E9, §2.1.1).
+  drawn: chapter E9, §2.1.1). On the Alfa it is the Molnija, Bulava and Bukhta pult, also at 960×540: key 8 is the communication
+  SESSION in place of the satellite, the clock runs on Moscow time (UTC+3) and the ELF gauge shows the ZEVS.
 - **Keys** (Volume 1, Appendix A): 1 antenna, 2 stream or retrieve the wire, 3 and 4 archive, 5 orders only, 6
   transmission type, 7 transmit, 8 satellite, 9 SLOT buoy; `[` `]` the buoy delay (5 to 30 minutes, in steps of 5);
   Enter verifies the authentication of the selected message.

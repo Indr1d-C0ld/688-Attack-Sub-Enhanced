@@ -4,6 +4,7 @@
 #include <stdexcept>
 
 #include "carta.hpp"
+#include "carta_alfa_posti.hpp"
 #include "grafica/carta_vga.hpp"
 #include "nucleo/geometria.hpp"
 #include "nucleo/lingua.hpp"
@@ -32,10 +33,12 @@ bool del_foglio(int i) { return i < 16 || (i >= 48 && i < 80) || (i >= 96 && i <
 
 }  // namespace
 
-CartaLarga::CartaLarga(const std::string& dati) : c_(larga::Caratteri::carica(dati)) {
+CartaLarga::CartaLarga(const std::string& dati, BattelloTema battello)
+    : alfa_(battello == BattelloTema::alfa), po_(alfa_ ? posti_sozh::POSTI : DEL_688), c_(larga::Caratteri::carica(dati)) {
     const std::vector<std::uint8_t> indici(COLORI_CONSOLLE.begin(), COLORI_CONSOLLE.end());
-    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/carta_688_giorno.con", indici));
-    notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/carta_688_notte.con", indici));
+    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + (alfa_ ? "/consolle/carta_alfa.con" : "/consolle/carta_688_giorno.con"), indici));
+    notte_ = alfa_ ? giorno_ : std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/carta_688_notte.con", indici));
+    if (alfa_) stampino_ = Font::carica(dati + "/font/stampino_urss_7.fnt");
     for (const auto& k : {giorno_, notte_})
         if (k->larghezza() != LARGO || k->altezza() != ALTO) throw std::runtime_error("consolle della carta: misure inattese");
 }
@@ -50,13 +53,13 @@ void CartaLarga::premi(int tasto) const {
     premuto_ancora_ = 7;
 }
 
-CartaLarga::Tocco CartaLarga::tocco(int x, int y) {
+CartaLarga::Tocco CartaLarga::tocco(int x, int y) const {
     const auto dentro = [&](const Rettangolo& r) { return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h; };
-    if (dentro(CARTA)) return {Zona::carta, 0, 0};
-    if (dentro(SCHERMO)) return {Zona::schermo, 0, 0};
+    if (dentro(po_.carta)) return {Zona::carta, 0, 0};
+    if (dentro(po_.schermo)) return {Zona::schermo, 0, 0};
     for (int k = 0; k < 2; ++k) {
-        const Rettangolo m = manopola(k), d = DISPLAY_POMELLI[static_cast<std::size_t>(k)];
-        if (dentro({m.x - 4, m.y - 4, m.w + 8, d.y + d.h - m.y + 4})) return {Zona::manopola, k, x < MANOPOLA_X[static_cast<std::size_t>(k)] ? -1 : 1};
+        const Rettangolo m = po_.manopola(k), d = po_.display_pomelli[static_cast<std::size_t>(k)];
+        if (dentro({m.x - 4, m.y - 4, m.w + 8, d.y + d.h - m.y + 4})) return {Zona::manopola, k, x < po_.manopola_x[static_cast<std::size_t>(k)] ? -1 : 1};
     }
     return {};
 }
@@ -82,25 +85,31 @@ void CartaLarga::palette(Palette& p, StileCarta stile, bool notte, bool pagina_f
             }
     if (pagina_fondale) {   // il quadro del fondale porta i suoi colori (16-47) al posto della terra
         Palette tema;
-        applica_tema(tema, tema_consolle(BattelloTema::usa688, 1.0));
+        applica_tema(tema, tema_consolle(alfa_ ? BattelloTema::alfa : BattelloTema::usa688, 1.0));
         for (int i = 0; i < 32; ++i) {
             const auto c = tema.rgb(16 + i);
             p.imposta(48 + i, c[0], c[1], c[2]);
         }
     }
     larga::rampa_colori(p, I_FOSFORO, N_FOSFORO, {{5, 16, 20}, {10, 62, 68}, {26, 146, 142}, {92, 226, 204}, {226, 255, 244}});
-    larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
+    if (alfa_) larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{40, 14, 6}, {140, 46, 10}, {255, 130, 36}, {255, 222, 170}});   // il gas delle lampade a cifre
+    else larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
     consolle(notte).applica(p);
 }
 
 // ------------------------------------------------------------------------------------------------- il tavolo
 void CartaLarga::base(Tela& t, const StatoCartaLarga& s) const {
     const std::string chiave = std::string(inglese() ? "en" : "it") + (s.notte ? "n" : "g");
-    if (!base_ || base_chiave_ != chiave) {
+    const bool nuova = !base_ || base_chiave_ != chiave;
+    if (nuova) {
         base_chiave_ = chiave;
         base_.emplace(LARGO, ALTO);
         const ConsolleLarga& k = consolle(s.notte);
         k.posa(*base_, "sfondo");
+        if (alfa_) base_alfa(k);
+    }
+    if (!alfa_ && nuova) {
+        const ConsolleLarga& k = consolle(s.notte);
         const auto centrata = [&](const Font& f, int cx, int y, const std::string& x, Rgb col, double forza) { k.incidi(*base_, f, cx - largo(f, x) / 2, y, x, col, forza); };
         const auto sceglie = [&](const std::string& x, int w) -> const Font& { return largo(c_.i7, x) <= w ? c_.i7 : c_.i5; };
         const Rgb scuro = s.notte ? Rgb{20, 8, 8} : Rgb{28, 32, 38}, chiaro = s.notte ? Rgb{255, 150, 120} : Rgb{226, 228, 220};
@@ -161,11 +170,16 @@ void CartaLarga::architrave(Tela& t, const StatoCartaLarga& s) const {
     }
 }
 
+void CartaLarga::cifre(Tela& t, Rettangolo r, const std::string& valore) const {
+    if (alfa_) larga::lampade_a_cifre(t, c_, r, posti_sozh::CIFRA_L, valore, rosso);
+    else larga::sette_segmenti(t, c_, r, valore, rosso);
+}
+
 void CartaLarga::vassoio(Tela& t, const StatoCartaLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     for (int i = 0; i < ATTREZZI; ++i) {
         const auto& a = s.attrezzi[static_cast<std::size_t>(i)];
-        const Rettangolo r = scomparto(i);
+        const Rettangolo r = po_.scomparto(i);
         const bool via = a.luce != StatoCartaLarga::spento;
         if (via && i != CRONOMETRO) k.posa(t, "via" + std::to_string(i));
         const std::string x = a.lettera.empty() ? a.nome : a.lettera + "  " + a.nome;
@@ -178,7 +192,7 @@ void CartaLarga::vassoio(Tela& t, const StatoCartaLarga& s) const {
     const auto lancetta = [&](double giro, double lunga, double coda, Rgb col) {
         const double a = giro * 2.0 * PI;
         for (double q = -coda; q <= lunga; q += 0.5)
-            k.tingi(t, static_cast<int>(std::lround(CRONO_X + std::sin(a) * q)), static_cast<int>(std::lround(CRONO_Y - std::cos(a) * q)), col, 1.0);
+            k.tingi(t, static_cast<int>(std::lround(po_.crono_x + std::sin(a) * q)), static_cast<int>(std::lround(po_.crono_y - std::cos(a) * q)), col, 1.0);
     };
     const double q = std::max(0.0, s.cronometro_s);
     lancetta(std::fmod(q / 3600.0, 1.0), 6.0, 0.0, {24, 28, 36});
@@ -189,7 +203,7 @@ void CartaLarga::tasti(Tela& t, const StatoCartaLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     if (premuto_ancora_ > 0) --premuto_ancora_;
     for (int i = 0; i <= TASTI; ++i) {
-        const Rettangolo r = i < TASTI ? tasto(i) : CENTRA;
+        const Rettangolo r = i < TASTI ? po_.tasto(i) : po_.centra;
         const StatoCartaLarga::Tasto centra{"", trc("carta", "CENTRA"), "", "carta_centra", s.spostata ? StatoCartaLarga::avviso : StatoCartaLarga::spento};
         const auto& x = i < TASTI ? s.tasti[static_cast<std::size_t>(i)] : centra;
         const bool giu = premuto_ancora_ > 0 && premuto_ == i;
@@ -197,7 +211,8 @@ void CartaLarga::tasti(Tela& t, const StatoCartaLarga& s) const {
         if (stato) k.posa(t, "tasto" + std::to_string(i) + stato);
         if (x.nome.empty()) continue;
         const int dy = giu ? 1 : 0;
-        const Rgb ink = x.luce != StatoCartaLarga::spento && !giu ? Rgb{6, 16, 18} : Rgb{18, 14, 18};
+        const bool scuro = alfa_ && i >= 6 && (x.luce == StatoCartaLarga::spento || giu);   // i cappucci neri dell'Alfa, e CENTRA rosso
+        const Rgb ink = scuro ? Rgb{244, 236, 224} : x.luce != StatoCartaLarga::spento && !giu ? Rgb{6, 16, 18} : Rgb{18, 14, 18};
         const int xl = x.lettera.empty() ? 0 : largo(c_.i5, x.lettera) + 3;
         if (!x.lettera.empty()) k.incidi(t, c_.i5, r.x + 4, r.y + 2 + dy, x.lettera, ink, 0.85);
         const Font& fn = largo(c_.i7, x.nome) <= r.w - 8 - 2 * xl ? c_.i7 : c_.i5;
@@ -213,7 +228,7 @@ void CartaLarga::tasti(Tela& t, const StatoCartaLarga& s) const {
 // La carta termica: il pennino brucia il fondo, il piu' recente a destra
 void CartaLarga::ecoscandaglio(Tela& t, const StatoCartaLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
-    const Rettangolo p{CARTA_ECO.x + 2, CARTA_ECO.y + 6, CARTA_ECO.w - 4, CARTA_ECO.h - 12};
+    const Rettangolo p{po_.carta_eco.x + 2, po_.carta_eco.y + 6, po_.carta_eco.w - 4, po_.carta_eco.h - 12};
     double massimo = 0.0;
     for (const auto& [fa, m] : s.sondaggi) massimo = std::max(massimo, m);
     double scala = 50.0;
@@ -230,21 +245,21 @@ void CartaLarga::ecoscandaglio(Tela& t, const StatoCartaLarga& s) const {
     k.incidi(t, c_.i5, p.x + 2, p.y + 2, "0", inchiostro, 0.8);
     k.incidi(t, c_.i5, p.x + 2, p.y + p.h - 7, larga::fmt("%.0f M", scala), inchiostro, 0.8);
     const double ultimo = s.sondaggi.empty() ? -1.0 : s.sondaggi.back().second;
-    larga::sette_segmenti(t, c_, DISPLAY_ECO, ultimo < 0.0 ? "---" : larga::fmt("%.0f", std::min(ultimo, 9999.0)), rosso);
-    area({ECO.x, ECO.y, ECO.w, ECO.h}, "carta_eco");
+    cifre(t, po_.display_eco, ultimo < 0.0 ? "---" : larga::fmt("%.0f", std::min(ultimo, 9999.0)));
+    area(po_.eco, "carta_eco");
 }
 
 void CartaLarga::manopole(Tela& t, const StatoCartaLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     const double frazioni[] = {(s.fattore - 1) / 25.0, (s.minuti - 1) / 98.0};
     for (int i = 0; i < 2; ++i) k.posa(t, "manopola" + std::to_string(i) + "_" + std::to_string(std::clamp(static_cast<int>(std::lround(frazioni[i] * (SCATTI - 1))), 0, SCATTI - 1)));
-    larga::sette_segmenti(t, c_, DISPLAY_POMELLI[0], larga::fmt("%02.0f", s.fattore), rosso);
-    larga::sette_segmenti(t, c_, DISPLAY_POMELLI[1], larga::fmt("%02.0f", s.minuti), rosso);
+    cifre(t, po_.display_pomelli[0], larga::fmt("%02.0f", s.fattore));
+    cifre(t, po_.display_pomelli[1], larga::fmt("%02.0f", s.minuti));
 }
 
 // ------------------------------------------------------------------------------------------------- lo schermo
 void CartaLarga::schermo(Tela& t, const StatoCartaLarga& s) const {
-    larga::Schermo q(t, c_, SCHERMO, fosf);
+    larga::Schermo q(t, c_, po_.schermo, fosf);
     larga::foglio(q, s.linguette, s.righe, "carta_pagina_", [this](Rettangolo r, std::string c) { area(r, std::move(c)); });
 }
 
@@ -270,7 +285,7 @@ void CartaLarga::ombra_del_bordo(Tela& t, const StatoCartaLarga& s) const {
                 }
             }
     }
-    const Rettangolo& r = CARTA;
+    const Rettangolo& r = po_.carta;
     for (int y = 0; y < r.h; ++y) {
         std::uint8_t* riga = t.riga(r.y + y) + r.x;
         const int fin = y < 5 ? r.w : 4;
@@ -289,15 +304,19 @@ void CartaLarga::disegna(Tela& t, const StatoCartaLarga& s, const std::function<
     foglio(t);
     t.togli_ritaglio();
     ombra_del_bordo(t, s);
-    for (int k = 0; k < 4 && !s.pagina_fondale; ++k) consolle(s.notte).posa(t, "nastro" + std::to_string(k));
-    architrave(t, s);
+    for (int k = 0; k < 4 && !alfa_ && !s.pagina_fondale; ++k) consolle(s.notte).posa(t, "nastro" + std::to_string(k));
+    if (alfa_) {
+        carrello_alfa(t, s);
+        architrave_alfa(t, s);
+        contatori_alfa(t, s);
+    } else architrave(t, s);
     vassoio(t, s);
     tasti(t, s);
     ecoscandaglio(t, s);
     manopole(t, s);
     schermo(t, s);
     larga::striscia(t, c_, STRISCIA, s.messaggi, fosf);
-    if (s.registro) larga::registro(t, c_, {CARTA.x + 14, CARTA.y + 20, CARTA.w - 28, 286}, *s.registro, fosf);
+    if (s.registro) larga::registro(t, c_, {po_.carta.x + 14, po_.carta.y + 20, po_.carta.w - 28, 286}, *s.registro, fosf);
     aree_ = nullptr;
 }
 

@@ -304,6 +304,12 @@ It is chosen per game. It changes the display and the aids, not the physics:
   theme's phosphor; in modern mode the 688's colors;
 - the labels are SPEKTR, IST. and GC (main session's choice). The DEMON title stays that of its view.
 
+The above is the 640×480 view, which stays with `--consolle no`. **Since 26/12/2026 Okean is a 960×540 console**
+(`SonarLargo::enisej` in `app/sonar_largo_alfa.cpp`; Volume 1, §3.11): the same polar waterfall, larger and with fine lines, with
+the blind sector beyond ±120° left to the readings. Beside it is the analysis tube, the same drawing as the 688's, with the
+analyzer page; the labels are in the game's language. The level on the dial is that of the strongest tracker within 3° of the
+beam.
+
 **Bearing color** (BRG, modern only; `SonarEnhanced::colore_rilevamento`): for each row, besides the spectrum of the
 steered beam, `spettro_fascio` computes those of the beams at ±10° and ±20° (non-coherent). A bin takes the side of the
 stronger neighbor, if it exceeds it by 3 dB and is above 3 dB: −2, −1, +1, +2 (−20°, −10°, +10°, +20°). On the LOFAR

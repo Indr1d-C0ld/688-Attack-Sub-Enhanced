@@ -176,7 +176,12 @@ RIGA	RULER	linguetta
 ROTTA	ROUTE	linguetta
 SEGNI	MARKS	linguetta
 T/RIL	T/BRG	linguetta
-VERIFICA	VERIFY	radio
+ARIA HP BASSA	LOW HP AIR	ritm
+BATTERIA BASSA	LOW BATTERY	ritm
+FUMO NEI LOCALI	SMOKE ABOARD	ritm
+OSSIGENO BASSO	LOW OXYGEN	ritm
+SCAFO DEFORMATO	HULL DEFORMED	ritm
+TEMP. OLTRE 60°	TEMP. OVER 60°	ritm
 attivo	active	sensore
 intercettazione	intercept	sensore
 nave	ship	sensore

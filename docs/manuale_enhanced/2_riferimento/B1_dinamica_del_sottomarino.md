@@ -285,7 +285,7 @@ dinamica, il giocatore e l'IA. Il rilievo delle 110 partite del classico resta i
 
 - **Manovra (F4)** (volume 1, §2.4): sul 688 la consolle a 960×540, coi quadranti di velocità, rotta e quota, gli indicatori dei
   piani e del timone, il telegrafo e la spia CAVITA; il settore rosso della velocità comincia alla soglia di cavitazione di questa
-  quota. Sull'Alfa, e senza le consolle, il pannello a 640×480: campane, barra, giri, assetto, quota e la scritta «CAVITA!».
+  quota. L'Alfa ha il pulto Boksit, anche lui a 960×540 (§2.6). Senza le consolle, il pannello a 640×480: campane, barra, giri, assetto, quota e la scritta «CAVITA!».
   - **Gli ordini diretti** del mouse (`PostoEnhanced::campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`): una
     campana qualunque, i giri per una velocità, i gradi di barra, una quota a passi di 5 m con l'angolo massimo scelto
     (`angolo`, da 5° a 30°, 15° all'inizio). Sono gli stessi ordini dei tasti, con valori liberi, e finiscono nel replay.
@@ -296,7 +296,7 @@ dinamica, il giocatore e l'IA. Il rilievo delle 110 partite del classico resta i
   - **Sullo schermo** la quota scende senza scalini da 60 m alla quota periscopica della missione
     (`quota_a_schermo`, `app/interfaccia.cpp`): prima restava ferma a 18 m per 12 m di risalita. Le collisioni tengono
     `chiglia_vera`.
-  - **La spia PERISC.** (solo 688; PERI sul pannello a 640×480): verde fra 1 m e 6,6 m sulla scala della missione, la stessa soglia del rifiuto del
+  - **La spia PERISC.** (688 e Alfa; PERI sul pannello a 640×480): verde fra 1 m e 6,6 m sulla scala della missione, la stessa soglia del rifiuto del
     periscopio.
   - **Sotto i 3 nodi** Ctrl+P dà il messaggio 469 («Timoniere: sotto i 3 nodi i piani non portano su, serve velocità»).
     Il periscopio o l'antenna fuori quota danno il 500 («... Ctrl+P e almeno 3 nodi»); nel classico resta il 212.

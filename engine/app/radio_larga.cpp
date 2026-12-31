@@ -1,5 +1,7 @@
 #include "radio_larga.hpp"
 
+#include "radio_alfa_posti.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -30,9 +32,11 @@ double ago_strumento(const Strumento& m, double v) { return -m.gradi + 2.0 * m.g
 
 }  // namespace
 
-RadioLarga::RadioLarga(const std::string& dati) : c_(larga::Caratteri::carica(dati)) {
-    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/radio_688_giorno.con"));
-    notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/radio_688_notte.con"));
+RadioLarga::RadioLarga(const std::string& dati, BattelloTema battello) : c_(larga::Caratteri::carica(dati)), alfa_(battello == BattelloTema::alfa) {
+    const std::string nome = dati + "/consolle/radio_";   // il posto centrale dell'Alfa tiene la luce bianca anche di notte
+    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + (alfa_ ? "alfa.con" : "688_giorno.con")));
+    notte_ = alfa_ ? giorno_ : std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + "688_notte.con"));
+    if (alfa_) stampino_ = Font::carica(dati + "/font/stampino_urss_7.fnt");
     for (const auto& k : {giorno_, notte_})
         if (k->larghezza() != LARGO || k->altezza() != ALTO) throw std::runtime_error("consolle della radio: misure inattese");
 }
@@ -47,7 +51,8 @@ void RadioLarga::premi(int tasto) const {
     premuto_ancora_ = 7;
 }
 
-RadioLarga::Tocco RadioLarga::tocco(int x, int y) {
+RadioLarga::Tocco RadioLarga::tocco(int x, int y, bool alfa) {
+    if (alfa) return tocco_alfa(x, y);
     const auto dentro = [&](const Rettangolo& r) { return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h; };
     const auto da = [&](int cx, int cy) { return std::hypot(x + 0.5 - cx, y + 0.5 - cy); };
     const auto angolo = [&](int cx, int cy) { return gradi(std::atan2(x + 0.5 - cx, cy - y - 0.5)); };   // dall'alto, orario
@@ -77,8 +82,13 @@ void RadioLarga::palette(Palette& p, bool notte) const {
     static constexpr int EGA[16][3] = {{0, 0, 0},    {0, 0, 170},   {0, 170, 0},   {0, 170, 170},  {170, 0, 0},   {170, 0, 170},  {170, 85, 0},   {170, 170, 170},
                                        {85, 85, 85}, {85, 85, 255}, {85, 255, 85}, {85, 255, 255}, {255, 85, 85}, {255, 85, 255}, {255, 255, 85}, {255, 255, 255}};
     for (int i = 0; i < 16; ++i) p.imposta(i, static_cast<std::uint8_t>(EGA[i][0]), static_cast<std::uint8_t>(EGA[i][1]), static_cast<std::uint8_t>(EGA[i][2]));
-    larga::rampa_colori(p, I_FOSFORO, N_FOSFORO, {{5, 16, 20}, {10, 62, 68}, {26, 146, 142}, {92, 226, 204}, {226, 255, 244}});
-    larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
+    if (alfa_) {   // il fosforo verde dei tubi, il gas arancione delle lampade a cifre e di «Bulava»
+        larga::rampa_colori(p, I_FOSFORO, N_FOSFORO, {{8, 18, 12}, {16, 70, 36}, {40, 152, 72}, {128, 234, 122}, {236, 255, 214}});
+        larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{40, 14, 6}, {140, 46, 10}, {255, 130, 36}, {255, 222, 170}});
+    } else {
+        larga::rampa_colori(p, I_FOSFORO, N_FOSFORO, {{5, 16, 20}, {10, 62, 68}, {26, 146, 142}, {92, 226, 204}, {226, 255, 244}});
+        larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
+    }
     larga::rampa_colori(p, I_VERDE, N_VERDE, {{6, 20, 10}, {16, 84, 40}, {60, 220, 96}, {214, 255, 206}});
     consolle(notte).applica(p);
 }
@@ -340,8 +350,8 @@ void RadioLarga::antenne(Tela& t, const StatoRadioLarga& s) const {
 void RadioLarga::carta(Tela& t, const StatoRadioLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     const Font& f = c_.f57;
-    const Rettangolo& r = TESTO_CARTA;
-    const Rgb inchiostro = s.notte ? Rgb{16, 4, 6} : Rgb{34, 32, 46}, rossa = s.notte ? Rgb{58, 0, 4} : Rgb{178, 28, 30}, chiara = s.notte ? Rgb{66, 22, 18} : Rgb{122, 114, 104}, matita = s.notte ? Rgb{20, 10, 60} : Rgb{38, 74, 176};
+    const Rettangolo r = alfa_ ? posti_molnija::TESTO_CARTA : TESTO_CARTA, foglio = alfa_ ? posti_molnija::CARTA : CARTA;
+    const Rgb inchiostro = s.notte ? Rgb{16, 4, 6} : Rgb{34, 32, 46}, rossa = s.notte ? Rgb{58, 0, 4} : Rgb{178, 28, 30}, chiara = alfa_ ? Rgb{84, 82, 76} : s.notte ? Rgb{66, 22, 18} : Rgb{122, 114, 104}, matita = alfa_ ? rossa : s.notte ? Rgb{20, 10, 60} : Rgb{38, 74, 176};
     if (s.carta)
         for (int i = 0; i < RIGHE_CARTA; ++i) {
             const int n = s.riga_alta + i, y = r.y + i * RIGA_CARTA;
@@ -357,7 +367,7 @@ void RadioLarga::carta(Tela& t, const StatoRadioLarga& s) const {
             }
             if (x.messaggio >= 0) {
                 if (x.messaggio == s.messaggio_scelto && x.tipo != RigaCarta::taglio) for (int q = 0; q < RIGA_CARTA; ++q) k.tingi(t, r.x - 4 + ((y + q) / 9) % 2, y + q, matita, 0.8);
-                area({CARTA.x, y, CARTA.w, RIGA_CARTA}, "radio_msg_" + std::to_string(x.messaggio));
+                area({foglio.x, y, foglio.w, RIGA_CARTA}, "radio_msg_" + std::to_string(x.messaggio));
             }
         }
     if (s.carta)   // i timbri di gomma, storti, sopra quello che c'e' scritto
@@ -371,7 +381,7 @@ void RadioLarga::carta(Tela& t, const StatoRadioLarga& s) const {
             const auto storto = [&](int px) { return -(px * 4 / std::max(w, 1)); };
             const auto segna = [&](int px, int py, double forza) {
                 const int yy = y0 + py + storto(px);
-                if (yy < CARTA.y || yy >= CARTA.y + CARTA.h) return;
+                if (yy < foglio.y || yy >= foglio.y + foglio.h) return;
                 const unsigned h1 = static_cast<unsigned>((x0 + px) * 73856093) ^ static_cast<unsigned>((n * 40 + py) * 19349663);
                 k.tingi(t, x0 + px, yy, ink, forza * (h1 % 11u < 2u ? 0.35 : 1.0));   // la gomma non inchiostra tutto
             };
@@ -382,17 +392,20 @@ void RadioLarga::carta(Tela& t, const StatoRadioLarga& s) const {
                 int lungo = 1;
                 while ((static_cast<unsigned char>(p[lungo]) & 0xC0) == 0x80) ++lungo;
                 const std::string z(p, static_cast<std::size_t>(lungo));
-                if (const int yy = y0 + 4 + storto(px); yy >= CARTA.y && yy + 7 < CARTA.y + CARTA.h) k.incidi(t, g, x0 + px, yy, z, ink, 0.85);
+                if (const int yy = y0 + 4 + storto(px); yy >= foglio.y && yy + 7 < foglio.y + foglio.h) k.incidi(t, g, x0 + px, yy, z, ink, 0.85);
                 px += largo(g, z) + g.spazio_predefinito();
                 p += lungo;
             }
         }
-    k.posa(t, "testina", static_cast<int>(std::lround(std::clamp(s.carrello, 0.0, 1.0) * (CARTA.w - TESTINA.w))));
+    k.posa(t, "testina", static_cast<int>(std::lround(std::clamp(s.carrello, 0.0, 1.0) * (foglio.w - TESTINA.w))));
     for (int i = 0; i < LUCI_TELEX; ++i) {
         const auto q = static_cast<std::size_t>(i);
-        if (s.luci_telex[q] && (i < 2 || std::fmod(s.tempo_s, 1.0) < 0.65) && !(i == 1 && std::fmod(s.tempo_s, 0.24) > 0.17)) luce(t, s, "telex" + std::to_string(i), luce_telex(i), trc("radio", TELEX_[q]));
+        if (!s.luci_telex[q] || (i >= 2 && std::fmod(s.tempo_s, 1.0) >= 0.65) || (i == 1 && std::fmod(s.tempo_s, 0.24) > 0.17)) continue;
+        if (alfa_) k.posa(t, "telex" + std::to_string(i));   // una lampadina: la scritta le sta accanto
+        else luce(t, s, "telex" + std::to_string(i), luce_telex(i), trc("radio", TELEX_[q]));
     }
-    area(luce_telex(0), "radio_pagina_2"), area(luce_telex(1), "radio_ultimo"), area(luce_telex(2), "radio_ultimo"), area(luce_telex(3), "radio_da_verificare");
+    static constexpr const char* COMANDI[LUCI_TELEX] = {"radio_pagina_2", "radio_ultimo", "radio_ultimo", "radio_da_verificare"};
+    for (int i = 0; i < LUCI_TELEX; ++i) area(alfa_ ? posti_molnija::luce_telex(i) : luce_telex(i), COMANDI[i]);
 }
 
 // ------------------------------------------------------------------------------------------------- a destra
@@ -417,9 +430,10 @@ void RadioLarga::regole(Tela& t, const StatoRadioLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     for (int c = 0; c < CATEGORIE; ++c) {
         const auto q = static_cast<std::size_t>(c);
+        const Rettangolo r = alfa_ ? posti_molnija::riga_roe(c) : riga_roe(c);
         if (s.roe[q] >= 0 && (!s.roe_dubbia[q] || std::fmod(s.tempo_s, 1.0) < 0.6)) k.posa(t, "roe" + std::to_string(c) + std::to_string(s.roe[q]));
-        if (s.roe_dubbia[q]) k.incidi(t, c_.i7, riga_roe(c).x + riga_roe(c).w - 12, riga_roe(c).y + 5, "?", ROSSO, 1.0);   // da un messaggio che non si autentica
-        area(riga_roe(c), "radio_roe_" + std::to_string(c));
+        if (s.roe_dubbia[q]) k.incidi(t, c_.i7, alfa_ ? r.x + 65 : r.x + r.w - 12, r.y + 5, "?", ROSSO, 1.0);   // da un messaggio che non si autentica
+        area(r, "radio_roe_" + std::to_string(c));
     }
 }
 
@@ -464,12 +478,14 @@ void RadioLarga::tasti(Tela& t, const StatoRadioLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     if (premuto_ancora_ > 0) --premuto_ancora_;
     for (int i = 0; i < TASTI; ++i) {
-        const Rettangolo r = tasto(i);
+        const Rettangolo r = alfa_ ? posti_molnija::tasto(i) : tasto(i);
         const auto& x = s.tasti[static_cast<std::size_t>(i)];
         const bool giu = premuto_ancora_ > 0 && premuto_ == i;
         const char* stato = giu ? "_premuto" : x.luce == StatoRadioLarga::acceso ? "_acceso" : x.luce == StatoRadioLarga::avviso ? "_ambra" : nullptr;
         if (stato) k.posa(t, "tasto" + std::to_string(i) + stato);
-        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoRadioLarga::spento, giu, true);
+        // sui cappucci neri e su quello rosso dell'Alfa le scritte sono chiare
+        const bool scuro = alfa_ && (i <= 1 || i == 6 || i == 8 || i == 10 || i == 13) && (x.luce == StatoRadioLarga::spento || giu);
+        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoRadioLarga::spento, giu, true, scuro ? std::optional<Rgb>({244, 236, 224}) : std::nullopt);
         if (!x.nome.empty()) area({r.x - 1, r.y - 1, r.w + 2, r.h + 2}, x.comando);
     }
 }
@@ -478,23 +494,20 @@ void RadioLarga::disegna(Tela& t, const StatoRadioLarga& s, std::vector<AreaAtti
     if (t.larghezza() != LARGO || t.altezza() != ALTO) throw std::runtime_error("la postazione Radio vuole una tela 960x540");
     aree_ = aree;
     t.togli_ritaglio();
-    base(t, s);
-    architrave(t, s);
-    esm(t, s);
-    antenne(t, s);
+    if (alfa_) base_alfa(t, s), architrave_alfa(t, s), bukhta(t, s), antenne_alfa(t, s);
+    else base(t, s), architrave(t, s), esm(t, s), antenne(t, s);
     carta(t, s);
     {
         larga::Schermo q(t, c_, SCHERMO, fosf);
         larga::foglio(q, s.linguette, s.righe, "radio_pagina_", [this](Rettangolo r, std::string c) { area(r, std::move(c)); });
     }
-    orologio(t, s);
+    if (alfa_) orologio_alfa(t, s), trasmettitore_alfa(t, s);
+    else orologio(t, s), trasmettitore(t, s), basso(t, s);
     regole(t, s);
-    trasmettitore(t, s);
-    basso(t, s);
     tasti(t, s);
     if (!s.allarme.empty()) {   // la targa dell'allarme siluro, in cima alla carta
         const Font& f = c_.f79;
-        const int w = largo(f, s.allarme) + 20, x = CARTA.x + CARTA.w / 2 - w / 2, y = CARTA.y + 6;
+        const int w = largo(f, s.allarme) + 20, x = (alfa_ ? posti_molnija::CARTA.x : CARTA.x) + CARTA.w / 2 - w / 2, y = CARTA.y + 6;
         const std::uint8_t col = s.allarme_rosso ? 12 : 14;
         t.rettangolo_pieno(x - 1, y - 1, w + 2, 17, 0);
         if (s.allarme_acceso) t.rettangolo_pieno(x, y, w, 15, col);

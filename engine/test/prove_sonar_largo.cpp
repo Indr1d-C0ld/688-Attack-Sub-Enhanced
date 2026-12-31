@@ -65,7 +65,7 @@ TEST_CASE("sonar largo: le stazioni del 688 che prendono la tela 960x540" * doct
 
     Banco alfa("alfa");
     alfa.avanza(1.0);
-    CHECK_FALSE(alfa.ui.stazione_larga());
+    CHECK(alfa.ui.stazione_larga());   // dal 26/12/2026 il pulto Okean: prove_sonar_alfa
     Banco classico("los_angeles", RegolaDanni::classica);
     classico.avanza(1.0);
     CHECK_FALSE(classico.ui.stazione_larga());

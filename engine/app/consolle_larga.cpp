@@ -73,14 +73,14 @@ const ConsolleLarga::Pezzo* ConsolleLarga::pezzo(const std::string& nome) const 
     return it == pezzi_.end() ? nullptr : &it->second;
 }
 
-void ConsolleLarga::posa(Tela& t, const std::string& nome, int dx) const {
+void ConsolleLarga::posa(Tela& t, const std::string& nome, int dx, int dy) const {
     const Pezzo* p = pezzo(nome);
     if (!p) return;
-    const int px = p->x + dx, w = std::min(p->w, t.larghezza() - px);
-    if (w <= 0 || px < 0) return;
-    for (int y = 0; y < p->h && p->y + y < t.altezza(); ++y) {
+    const int px = p->x + dx, py = p->y + dy, w = std::min(p->w, t.larghezza() - px);
+    if (w <= 0 || px < 0 || py < 0) return;
+    for (int y = 0; y < p->h && py + y < t.altezza(); ++y) {
         const std::uint8_t* da = p->indici.data() + static_cast<std::size_t>(y) * static_cast<std::size_t>(p->w);
-        std::uint8_t* a = t.riga(p->y + y) + px;
+        std::uint8_t* a = t.riga(py + y) + px;
         for (int x = 0; x < w; ++x)
             if (da[x]) a[x] = da[x];
     }

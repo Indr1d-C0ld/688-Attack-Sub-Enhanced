@@ -60,4 +60,24 @@ inline constexpr Rettangolo CENTRA{863, 480, 82, 20};
 
 inline constexpr Rettangolo STRISCIA{14, 516, 932, 16};   // i messaggi, come al sonar
 
+// Quello che cambia di posto fra i due battelli: il tavolo del 688 e il plottatore «Sozh» dell'Alfa (carta_alfa_posti.hpp).
+// Il foglio e lo schermo hanno le stesse misure: le pagine e la carta non sanno su quale battello stanno
+struct Posti {
+    Rettangolo carta, schermo, mobile, vasca, eco, carta_eco, display_eco, centra;
+    std::array<int, ATTREZZI + 1> scomparti;
+    int crono_x, crono_y;
+    Rettangolo primo_tasto;                 // gli altri ogni 74 e 31 pixel
+    std::array<int, 2> manopola_x;
+    int manopola_y;
+    std::array<Rettangolo, 2> display_pomelli;
+
+    constexpr Rettangolo tasto(int k) const { return {primo_tasto.x + (k % 3) * 74, primo_tasto.y + (k / 3) * 31, primo_tasto.w, primo_tasto.h}; }
+    constexpr Rettangolo scomparto(int k) const {
+        const auto i = static_cast<std::size_t>(k);
+        return {scomparti[i] + 1, VASSOIO.y, scomparti[i + 1] - scomparti[i] - 2, VASSOIO.h};
+    }
+    constexpr Rettangolo manopola(int k) const { return {manopola_x[static_cast<std::size_t>(k)] - 16, manopola_y - 16, 32, 32}; }
+};
+inline constexpr Posti DEL_688{CARTA, SCHERMO, MOBILE, VASCA_TASTI, ECO, CARTA_ECO, DISPLAY_ECO, CENTRA, SCOMPARTI, CRONO_X, CRONO_Y, posti_carta::tasto(0), MANOPOLA_X, MANOPOLA_Y, DISPLAY_POMELLI};
+
 }  // namespace m688::posti_carta

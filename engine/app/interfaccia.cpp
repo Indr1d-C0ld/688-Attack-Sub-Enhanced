@@ -262,6 +262,11 @@ void InterfacciaMissione::comando_alfa(const std::string& k) {
     const double t = m_.tempo();
     if (k == "boksit_rotta" || k == "boksit_quota") {   // manuale -> automatico -> programma
         const int asse = k == "boksit_quota" ? 1 : 0;
+        if (stazione_larga() && stazione_ == 4) {   // al pulto nuovo il tasto fa quello che fa il pulsante; senza punti il programma si salta
+            const int dopo = (modo_boksit_mostrato(asse) + 1) % 3;
+            imposta_modo_boksit(asse, asse == 0 && dopo == 2 && m_.punti_di_rotta().empty() ? 0 : dopo);
+            return;
+        }
         const int modo = (static_cast<int>(st_.modo_boksit(asse)) + 1) % 3;
         ordina({t, TipoOrdine::modo_boksit, static_cast<double>(modo), 0.0, asse});
     } else if (k == "boksit_tappa") {   // il programma: i punti di rotta della carta, con quota e velocita' correnti
@@ -311,7 +316,8 @@ void InterfacciaMissione::cifra(int n) {
         if (n == 5) radio_.commuta_ordini();
         if (n == 6) radio_.tipo_successivo();
         if (n == 7) ordina({t, TipoOrdine::radio_trasmetti, 0, 0, static_cast<int>(radio_.tipo())});
-        if (n == 8) ordina({t, TipoOrdine::radio_ssixs});
+        if (n == 8 && alfa() && radio_larga_) pagina_radio_ = 1, radio_viva_.foglio = 0;   // l'Alfa non ha il satellite: la seduta di comunicazione
+        else if (n == 8) ordina({t, TipoOrdine::radio_ssixs});
         if (n == 9) ordina({t, TipoOrdine::radio_slot, radio_.ritardo_s()});   // boa SLOT col ritardo scelto
         return;
     }
@@ -1394,40 +1400,40 @@ void InterfacciaMissione::imposta_consolle(const std::string& dati) {
 
 void InterfacciaMissione::imposta_larga(const std::string& dati) {
     const auto* g = m_.giocatore();
-    if (!g || g->classe != "los_angeles" || !consolle_) return;   // --consolle no: le stazioni di prima
+    if (!g || (g->classe != "los_angeles" && g->classe != "alfa") || !consolle_) return;   // --consolle no: le stazioni di prima
     try {
-        sonar_largo_ = std::make_unique<SonarLargo>(dati);
+        sonar_largo_ = std::make_unique<SonarLargo>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
         sonar_enh_.usa_vista_larga(true);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "sonar a 960x540 non disponibile: %s\n", e.what());
         sonar_largo_.reset();
     }
     try {
-        carta_larga_ = std::make_unique<CartaLarga>(dati);
+        carta_larga_ = std::make_unique<CartaLarga>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "carta a 960x540 non disponibile: %s\n", e.what());
         carta_larga_.reset();
     }
     try {
-        periscopio_largo_ = std::make_unique<PeriscopioLargo>(dati);
+        periscopio_largo_ = std::make_unique<PeriscopioLargo>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "periscopio a 960x540 non disponibile: %s\n", e.what());
         periscopio_largo_.reset();
     }
     try {
-        manovra_larga_ = std::make_unique<ManovraLarga>(dati);
+        manovra_larga_ = std::make_unique<ManovraLarga>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "manovra a 960x540 non disponibile: %s\n", e.what());
         manovra_larga_.reset();
     }
     try {
-        radio_larga_ = std::make_unique<RadioLarga>(dati);
+        radio_larga_ = std::make_unique<RadioLarga>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "radio a 960x540 non disponibile: %s\n", e.what());
         radio_larga_.reset();
     }
     try {
-        stato_largo_ = std::make_unique<StatoLargo>(dati);
+        stato_largo_ = std::make_unique<StatoLargo>(dati, alfa() ? BattelloTema::alfa : BattelloTema::usa688);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "stato a 960x540 non disponibile: %s\n", e.what());
         stato_largo_.reset();
@@ -1448,11 +1454,11 @@ bool InterfacciaMissione::stazione_larga() const {
 }
 
 void InterfacciaMissione::palette_larga(Palette& p, double luce) const {
-    if (stazione_ == 6) carta_larga_->palette(p, carta_.stile, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa, pagina_fondale_);
-    else if (stazione_ == 5) periscopio_largo_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
-    else if (stazione_ == 4) manovra_larga_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
-    else if (stazione_ == 2) radio_larga_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
-    else if (stazione_ == 3) stato_largo_->palette(p, tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    if (stazione_ == 6) carta_larga_->palette(p, carta_.stile, tema_consolle(alfa() ? BattelloTema::alfa : BattelloTema::usa688, luce).luce == LuceSala::rossa, pagina_fondale_);
+    else if (stazione_ == 5) periscopio_largo_->palette(p, tema_consolle(alfa() ? BattelloTema::alfa : BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 4) manovra_larga_->palette(p, !alfa() && tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 2) radio_larga_->palette(p, !alfa() && tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
+    else if (stazione_ == 3) stato_largo_->palette(p, !alfa() && tema_consolle(BattelloTema::usa688, luce).luce == LuceSala::rossa);
     else sonar_largo_->palette(p, sonar_enh_);
 }
 
@@ -1553,7 +1559,7 @@ void InterfacciaMissione::comandi_sonar_largo(const Comandi& c) {
         else if (const auto i = numero("riga_auto_")) s.scegli_riga_lista(*i);
     }
     for (const auto& [x, y] : c.clic) {
-        const auto q = SonarLargo::tocco(s, x, y);
+        const auto q = sonar_largo_->tocco(s, x, y);
         switch (q.zona) {
             case Zona::rilevamenti:
                 if (storia) s.storia_cursore_a(q.istante);
@@ -1590,7 +1596,7 @@ void InterfacciaMissione::comandi_sonar_largo(const Comandi& c) {
         }
     }
     if (c.rotella && c.mouse.first >= 0) {
-        const auto q = SonarLargo::tocco(s, c.mouse.first, c.mouse.second);
+        const auto q = sonar_largo_->tocco(s, c.mouse.first, c.mouse.second);
         if (s.libreria_aperta()) s.voce_successiva(-c.rotella);
         else if (q.zona == Zona::lofar) s.zoom(c.rotella > 0 ? +1 : -1);
         else if (q.zona == Zona::rilevamenti) s.sposta_fascio(c.rotella > 0 ? +1 : -1);

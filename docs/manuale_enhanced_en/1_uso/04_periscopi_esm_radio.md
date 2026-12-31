@@ -35,7 +35,7 @@ radar. Only one can be up at a time: choosing the other one lowers the raised on
 1. You need periscope depth: Ctrl+P. **You can't come up from a standstill:** below 3 knots the planes have no bite,
    and the helmsman tells you so. Ring up the engine order telegraph first, and the boat picks up speed slowly: from a
    standstill, after 4 minutes, `+` once gives 1.4 knots, `+` twice 5.1.
-2. Wait for the PERI indicator light at F4; the Alfa has no such light, so read the depth. Starting from 30-52 m it
+2. Wait for the PERI indicator light at F4, which both boats have. Starting from 30-52 m it
    takes 6-8 minutes with `+` once, about 5 with `+` twice.
 3. U, or button 2 at F5. They are the same command: pressing both lowers it again.
 4. 6 knots at most: above that it shakes, at 10 you see nothing, at 15 it breaks.
@@ -53,10 +53,10 @@ at least 3 knots.” F11 recalls these steps on the periscope card.
 | 4 | next viewing mode |
 | 5 | photo (only with the periscope that takes them, raised) |
 | 6 | filter: polaroid, red, green, yellow, none |
-| 7 | Alfa only: the sail's vertical camera, on or off |
+| 7 | Alfa only: the sail's vertical camera in place of the eyepiece, and back |
 | left and right arrows | rotate the periscope (Shift for faster; at 6× rotation slows down) |
 | up and down arrows | line-of-sight elevation: up to search for aircraft, down for the water nearby; stops at the spring detents |
-| Tab | 688: the next page of the screen |
+| Tab | the next page of the screen |
 | I | magnification (same as button 3) |
 | H | stadimeter (§4.3) |
 | Ctrl+Z | the recognition book beside the view (§4.3), from another station too; Tab pages through, Enter identifies, Z X the angle on the bow, Space sends it to the TMA |
@@ -104,7 +104,7 @@ plate, the same ship you see.*
 
 *At 22:00: the head in red light, the view in its night colors.*
 
-The Alfa's periscope, the intercept page and the Classic stay at 640×480.
+The Alfa's periscope has its own head, also at 960×540 (§4.4). The intercept page and the Classic stay at 640×480.
 
 Away from the Periscope station the Type 18's image reaches the control room on the television monitor: black and
 white, with video grain.
@@ -248,16 +248,37 @@ The library mission “Lights” (§11.3) is the night exercise in the Strait of
 
 ## 4.4 The Alfa's periscopes
 
+![The Alfa's periscope](../figure/periscopio_alfa.png)
+
+*The Signal with the rangefinder in use: the waterline on the middle line, the cursor on the masthead, and at bottom right
+height, angle and range. Above them, the TV-1 monitor with the sail camera.*
+
 The Alfa has a single periscope, “Signal” (Сигнал), with the TV-1 television system: 1.5× and 6×, day, intensifier and
 television modes, photos, smoked and red filters. The Alfa's periscope depth is shallower, 13 m.
 
-Two extras:
+**The Signal's head** is drawn at **960×540** and also works with the mouse, like the 688's (§4.1): drag the view to train
+it, the wheel zooms. Around the eyepiece:
+- **on the left**, the vibration scale and the one for the meters of head out of the water, the ELEVATION dial and the big
+  BEARING digits, with the RELATIVE angle and the field of view in degrees; below them, the FILTER and SIGHT knobs;
+- **above the eyepiece**, the bearing tape with the known contacts;
+- **the EXPOSED clock:** the red hand makes one turn a minute from the moment the head came out, and the number counts the full
+  minutes. It is the instrument to watch most: a good look lasts less than one turn;
+- **the HORIZON lamps** light up at each complete sweep of the horizon, up to three; **AIR SEARCH** when you have looked up as
+  well;
+- **the SURVEILLANCE screen**, with the pages MASTS, CONTACTS, ESM and LOOKS;
+- **the rangefinder**, with the digits for height, angle and range and the light that tells where the height comes from:
+  assumed, set by hand or from the book's plate. How to use it is in §4.3.
+
+Two extras compared with the 688:
 - **the radar warning receiver**: the Soviets raised a warning antenna first; if it hears a radar, the look is put
   off;
-- **the vertical camera** on the sail, which looks up: it shows the surface seen from below, or the pack ice with its
-  leads from under the ice. It is turned on with 7, even with the periscope down, and the image is grainy video: the
-  light fades with depth, and under the pack you see floes and leads. It is only a view: it changes nothing in the
-  game, and it exposes nothing above the boat.
+- **the vertical camera** on the sail, which looks up: it shows the surface seen from below, or the pack ice with its leads from
+  under the ice. The TV-1 monitor always shows it, even with the periscope down, with the depth and the percentage of ice; 7 (or a click on the monitor) puts it full size in place of the eyepiece, and back again. The light fades with depth.
+  It is only a view: it changes nothing in the game, and it exposes nothing above the boat.
+
+![The sail camera under the ice](../figure/periscopio_alfa_ghiaccio.png)
+
+*TV-1 on the head, under the pack: the dark floes and the bright leads.*
 
 The reticle follows the Soviet school: a grid with tick marks on one side only and an empty center, instead of the
 American crosshair.
@@ -277,7 +298,7 @@ which has ESM; the Type 2 does not.
 - the radar's identification on the third pass, from the emitter database: Top Sail, Head Net, SPS-49, the patrol
   craft radars. It can be wrong;
 - the trend, closing or opening;
-- the risk that that radar sees our head. The THREAT indicator light (UGROZA on the Alfa) comes on when the risk is
+- the risk that that radar sees our head. The THREAT indicator light comes on when the risk is
   probable.
 
 An ESM contact has only a bearing, never a position.
@@ -376,7 +397,43 @@ the terminal the ANTENNAS sheet: solid green where you receive everything, thin 
 
 *Before dawn, in red light: the FLASH about a missile submarine has just come in.*
 
-On the Alfa the radio room stays at 640×480, as it was.
+![The Alfa's radio](../figure/radio_alfa.png)
+
+*The Alfa's radio room after a transmission: on the left the teletype and the antennas, in the middle the Bukhta ESM and the Bulava
+intercept, on the right the terminal, Moscow time, the rules of engagement and the transmitter under its guard.*
+
+**The Alfa's radio room** is at **960×540** too, with three systems: Molnija the radio, Bulava the intercept, Bukhta the ESM. It
+works like the 688's, with these differences:
+- **Bukhta's round tube** shows the radars by bearing, bow up, with the N turning on the rim: the longer the ray, the
+  stronger the signal. A click selects the radar closest to that bearing;
+- **STRENGTH PER BAND**: nine lamps, from band B to J, with the keys that filter them. **The oscilloscope**, with its circular
+  scan, shows the rhythm of the selected radar: one turn is the time window of the SECONDS knob;
+- **RADAR INTERCEPTION** is Bulava's orange register: bearing, frequency, radar, risk, strength. COULD BE tells
+  which ships carry that radar. The THREAT lamp comes on when the risk is serious;
+- **the antennas**: mast, periscope, wire with its lights and radio buoy; WIRE X 100 M is how much wire is out. The Soviets
+  receive ELF at 82 Hz from the ZEVS transmitter, and the first of the four gauges below is its own;
+- **the communication session** (8) takes the place of the satellite, which the Alfa does not have. The SESSION IN digits count
+  the hours and minutes, then the minutes and seconds; the arc on the clock marks it over the twenty-four hours. The clock
+  runs on **Moscow time**, three hours ahead of Zulu;
+- **transmission is by burst** on HF: a message lasts less than a second, but HF is heard from far away;
+- **the radio buoy** (9) has its delay in minutes beside the lever.
+
+| Where | Click | Wheel |
+|---|---|---|
+| round tube, register | selects that radar | the next radar |
+| oscilloscope, SECONDS knob | | how many seconds you see |
+| a band's key | that band only; again, all of them | |
+| antenna and wire levers | raise the mast, pay out the wire | |
+| report keys | what to transmit | |
+| button under the guard | the first press lifts the guard, the second transmits | |
+
+Paper, terminal and rules of engagement are clicked as on the 688.
+
+![The Alfa's antennas](../figure/radio_alfa_antenne.png)
+
+*The ANTENNAS page: at what depth and speed you receive with each antenna.*
+
+The Classic stays at 640×480, as it was.
 
 **The antennas:**
 - **mast or periscope raised**, at periscope depth: they receive everything (VLF, HF, UHF, satellite). Above 10 knots
@@ -429,4 +486,4 @@ the launch point. It is useful if there is a friendly aircraft that can receive 
 not on the boat.
 
 **The other keys:** 1 antenna, 3 and 4 previous and next message in the archive, 5 mission orders only or
-everything; on the 688 Tab changes the sheet of the terminal.
+everything; Tab changes the sheet of the terminal.

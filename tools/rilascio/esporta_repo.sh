@@ -140,6 +140,7 @@ P /docs/immagini_readme/
 + /tools/re/*.lua
 + /tools/re/*.cpp
 + /tools/re/prove/
+- /tools/re/prove/armi_larga_sospesa/
 + /tools/re/prove/**/
 + /tools/re/prove/**.py
 + /tools/re/prove/**.sh

@@ -440,7 +440,8 @@ Enhanced's.
 - **Status station** (Volume 1, ch. 7): the cutaway with water, breaches, fire, smoke, parties, systems.
   “Ship's systems operational” is the mean efficiency of the thirteen systems (`app/interfaccia.cpp`). The PARTIES
   page (`grafica/pagina_squadre`) takes the place of the detail view; on the cutaway the shut compartment has colored
-  bulkheads, the tag and the countdown.
+  bulkheads, the tag and the countdown. The 960×540 consoles of the 688 and of the Alfa (Ritm) have the PARTIES sheet on the screen
+  instead; on Ritm the mimic panel lamps are green from 90% efficiency, amber from 50%, red below.
 - **Crew messages**, only for the player's boat:
   - 270 flooding, 271 system casualties, 272 SCRAM, 273 reactor critical again, 274 repair complete;
   - 275 breach plugged, 276 bulkhead failed, 277 blowing, 278 flask air exhausted, 279 pressure hull rupture,

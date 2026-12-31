@@ -543,7 +543,8 @@ std::string InterfacciaMissione::tasto_vero(const char* c) const {   // il primo
 VistaCarta InterfacciaMissione::vista_del_foglio() const {
     VistaCarta v = vista_carta(m_, carta_);
     if (!stazione_larga()) return v;
-    v.x = po::CARTA.x, v.y = po::CARTA.y, v.w = po::CARTA.w, v.h = po::CARTA.h;
+    const Rettangolo& r = carta_larga_->posti().carta;
+    v.x = r.x, v.y = r.y, v.w = r.w, v.h = r.h;
     v.centro = {v.centro.x + scarto_carta_.x, v.centro.y + scarto_carta_.y};
     v.postazione = true;
     return v;
@@ -576,7 +577,7 @@ void InterfacciaMissione::disegna_carta_larga(Tela& t, const StatoPannello& p) c
     s.quota_m = p.manovra ? p.manovra->quota_m : g->quota;
     s.compressione = in_pausa() ? 0.0 : p.compressione;
     if (const auto q = pagine.geografiche(qui)) s.dove = {q->lat, q->lon};
-    s.notte = tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
+    s.notte = tema_consolle(alfa() ? BattelloTema::alfa : BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
     s.stile = carta_.stile;
     s.pagina_fondale = pagina_fondale_;
     s.spostata = std::hypot(scarto_carta_.x, scarto_carta_.y) > 1.0;
@@ -648,8 +649,13 @@ void InterfacciaMissione::disegna_carta_larga(Tela& t, const StatoPannello& p) c
 
     // la striscia: a destra dov'e' la matita (il puntatore sul foglio), o i tasti che non stanno sui cappucci
     const VistaCarta v = vista_del_foglio();
+    if (alfa()) {
+        const Vec2 b = v.a_tela(qui);
+        s.battello = {static_cast<int>(std::clamp(std::floor(b.x), -10000.0, 10000.0)), static_cast<int>(std::clamp(std::floor(b.y), -10000.0, 10000.0))};
+        if (m_.con_navigazione()) if (const auto e = m_.ellisse_navigazione(g->id, ELLISSE_95)) s.deriva = e->maggiore_m > MIGLIO;
+    }
     s.messaggi = {alto(p.missione), p.messaggio, p.barra_titolo, p.barra_dati, trf("ROTELLA ZOOM   TRASCINA SPOSTA   {} MINUTI   F11 COMANDI", tasti_valore()), trf("{} MINUTI   F11 COMANDI", tasti_valore()), {}};
-    const bool sul_foglio = !pagina_fondale_ && CartaLarga::tocco(mouse_carta_.first, mouse_carta_.second).zona == CartaLarga::Zona::carta;
+    const bool sul_foglio = !pagina_fondale_ && carta_larga_->tocco(mouse_carta_.first, mouse_carta_.second).zona == CartaLarga::Zona::carta;
     if (sul_foglio) {
         const Vec2 q = v.a_mondo({mouse_carta_.first + 0.5, mouse_carta_.second + 0.5});
         std::string dove = forma("%03d°  %.1f NM", sensato(rilevamento(qui, q)), distanza(qui, q) / MIGLIO);
@@ -685,7 +691,7 @@ void InterfacciaMissione::disegna_carta_larga(Tela& t, const StatoPannello& p) c
 // Il quadro del fondale sul foglio: le stesse tre viste, piu' grandi. I loro colori (16-47) vanno dove la carta tiene la terra
 void InterfacciaMissione::foglio_fondale(Tela& t) const {
     const Font& f = carta_larga_->caratteri().f57;
-    const Rettangolo& r = po::CARTA;
+    const Rettangolo& r = carta_larga_->posti().carta;
     Tela q(po::LARGO, po::ALTO);
     q.riempi(colori::NERO);
     const auto* g = m_.giocatore();
@@ -781,13 +787,13 @@ void InterfacciaMissione::comandi_carta_larga(const Comandi& c) {
         if (const auto n = numero("carta_affiliazione_"); n && *n >= 0 && *n < 4) carta_.segni.affiliazione = static_cast<Segno::Affiliazione>(*n);
     }
     for (const auto& [x, y] : c.clic) {
-        const auto q = CartaLarga::tocco(x, y);
+        const auto q = carta_larga_->tocco(x, y);
         if (q.zona == Zona::manopola) manopola(q.quale, q.verso);
         if (q.zona != Zona::carta || strumento || pagina_fondale_) continue;
         if (const auto s = contatto_vicino({x, y})) scelto_ = s->segno.id, chiudi_bersaglio(false);
         else foglio_preso_ = {true, x, y};
     }
-    if (carta_.righello.aperto && c.premuto && c.clic.empty() && CartaLarga::tocco(c.mouse.first, c.mouse.second).zona == Zona::carta) {
+    if (carta_.righello.aperto && c.premuto && c.clic.empty() && carta_larga_->tocco(c.mouse.first, c.mouse.second).zona == Zona::carta) {
         auto& r = carta_.righello;   // tenuto giu', l'estremo scelto segue il puntatore
         if (!r.sposta_b) r.a_battello = false;
         (r.sposta_b ? r.b : r.a) = vista_del_foglio().a_mondo({c.mouse.first + 0.5, c.mouse.second + 0.5});
@@ -802,7 +808,7 @@ void InterfacciaMissione::comandi_carta_larga(const Comandi& c) {
         if (!c.premuto || !c.rilascio.empty()) foglio_preso_ = {};
     }
     if (c.rotella && c.mouse.first >= 0) {
-        const auto q = CartaLarga::tocco(c.mouse.first, c.mouse.second);
+        const auto q = carta_larga_->tocco(c.mouse.first, c.mouse.second);
         if (q.zona == Zona::manopola) manopola(q.quale, c.rotella > 0 ? 1 : -1);
         if (q.zona == Zona::carta && !pagina_fondale_) {   // lo zoom tiene fermo il punto sotto il puntatore
             const Vec2 p{c.mouse.first + 0.5, c.mouse.second + 0.5}, prima = vista_del_foglio().a_mondo(p);

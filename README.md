@@ -14,8 +14,9 @@ https://www.youtube.com/watch?v=CFubJLEGWzI
 > the player does. Around it come a career with briefings and debriefings, playable as the US Navy or the Soviet Navy,
 > and an in-game museum and encyclopedia. It runs on **Linux x86-64 and on Windows 10/11 (64-bit)**: the Windows build
 > plays exactly the same games as the Linux one, number for number, so seeds, mission codes and replays carry over.
-> Six stations of the 688 (Sonar, Chart, Periscope, Ship Control, Radio, Status) are redrawn at 960×540 in 256-color pixel
-> art and work with the mouse; everything else is at 640×480 for now. The preview packages are self-contained: binaries, data, FM and MT-32 music and a four-volume PDF manual; unpack and
+> Six stations (Sonar, Chart, Periscope, Ship Control, Radio, Status) are redrawn at 960×540 in 256-color pixel art and
+> work with the mouse, on both boats: the Los Angeles and the Soviet Alfa each have their own consoles, instruments and
+> systems. Everything else is at 640×480 for now. The preview packages are self-contained: binaries, data, FM and MT-32 music and a four-volume PDF manual; unpack and
 > play, no installation. The distributable package carries no Electronic Arts files: on first start it imports fonts,
 > palettes, missions and music from your own copy of the 1989 DOS game.
 > **The game is fully playable in English or Italian**: press `L` in the menu (*Lingua / Language*) or start it with
@@ -83,8 +84,8 @@ Il modo si cambia quando si vuole dal menu delle missioni, col tasto `O`, e la s
 
 ## Schermate
 
-Sei stazioni del 688 (Sonar, Carta, Periscopio, Manovra, Radio e Stato) sono a 960×540; le altre schermate sono a
-640×480. In finestra il gioco ingrandisce i pixel a multipli interi. Le due segnate «Windows» vengono da `melchior688.exe` del pacchetto Windows, girato
+Sei stazioni (Sonar, Carta, Periscopio, Manovra, Radio e Stato) sono a 960×540, sul 688 e sull'Alfa, ognuno con le sue
+consolle; le altre schermate sono a 640×480. In finestra il gioco ingrandisce i pixel a multipli interi. Le due segnate «Windows» vengono da `melchior688.exe` del pacchetto Windows, girato
 sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è identico.
 
 | | |
@@ -117,8 +118,39 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 | La Radio del 688 a 960×540: l'ESM, la telescrivente, il terminale del traffico e il trasmettitore. | La Radio mentre si trasmette un rapporto. |
 | ![Lo Stato: lo sgombero delle macchine](docs/immagini_readme/29_stato_sgombero.png) | ![Lo Stato di notte](docs/immagini_readme/30_stato_notte.png) |
 | Lo sgombero delle macchine prima di chiudere le porte: la targa sullo spaccato conta i secondi. | Lo Stato di notte, in luce rossa, col foglio dello scafo. |
+| ![Alfa: il sonar Okean col tubo tondo Enisej](docs/immagini_readme/31_alfa_sonar.png) | ![Alfa: il tavolo tracciatore Sozh](docs/immagini_readme/32_alfa_carta.png) |
+| L'Alfa, il Sonar «Okean»: a sinistra il tubo tondo «Enisej» con la cascata polare, a destra spettro, LOFAR e DEMON. | L'Alfa, la Carta: il complesso di navigazione «Sozh» col tavolo tracciatore. |
+| ![Alfa: la testa del periscopio Signal](docs/immagini_readme/33_alfa_periscopio.png) | ![Alfa: il pult di governo Boksit](docs/immagini_readme/34_alfa_manovra.png) |
+| L'Alfa, il Periscopio «Signal» col televisore TV-1. | L'Alfa, la Manovra «Boksit»: rotta e quota a mano, in automatico o a programma, con una leva sola. |
+| ![Alfa: la sala radio Molnija](docs/immagini_readme/35_alfa_radio.png) | ![Alfa: il quadro danni Ritm durante un incendio](docs/immagini_readme/36_alfa_stato.png) |
+| L'Alfa, la Radio «Molnija» con l'intercettazione «Bukhta», durante una trasmissione. | L'Alfa, lo Stato «Ritm»: i sei compartimenti, i quadri a lampade e la televisione di bordo durante un incendio. |
 | ![Sala siluri: il deposito, la rastrelliera e la scheda del Mk 48](docs/immagini_readme/17_sala_siluri.png) | ![Bacheca dei riconoscimenti](docs/immagini_readme/18_bacheca.png) |
 | La sala siluri: deposito, tubi, rastrelliera e scheda dell'arma. | La bacheca dei riconoscimenti, divisi in sette schede. |
+
+## Novità della v0.7.0
+
+- **Le sei stazioni dell'Alfa a 960×540.** L'Alfa sovietico non usa le consolle del 688 ridipinte: ha le sue, disegnate da
+  capo in smalto chiaro e bachelite, coi nomi dei sistemi veri del progetto 705. Si usano col mouse, come quelle del 688;
+  i tasti restano. Le Armi, la pagina dell'intercettazione, le schermate di contorno e tutto il Classico restano a 640×480.
+- **Sonar «Okean».** La cascata dei rilevamenti è polare, su un tubo tondo («Enisej»): la prua in alto, il tempo dal bordo
+  verso il centro, il settore cieco a poppavia. Accanto, il tubo dell'analisi con spettro, LOFAR e DEMON e l'elenco dei
+  contatti. Nei modi moderno e 1989.
+- **Carta «Sozh».** Il tavolo tracciatore del complesso di navigazione, con gli stessi strumenti della Carta del 688.
+- **Periscopio «Signal».** La testa con la scala della vista, la bussola dei rilevamenti, il telemetro e il cronometro
+  dell'esposizione, e il televisore TV-1 con la telecamera verticale sulla vela, per guardare il ghiaccio da sotto.
+- **Manovra «Boksit».** Rotta e quota sono due canali gemelli, a mano, in automatico o a programma lungo i punti della carta.
+  Una leva sola governa i due assi. Il pannello ПОКС ha le casse, gli sfoghi e le lampade delle aperture dello scafo.
+- **Radio «Molnija» e «Bukhta».** Telescrivente, ricevitore d'allarme radar, terminale del traffico e trasmettitore. Niente
+  satellite: ci sono la seduta di comunicazione, l'ora di Mosca e l'ELF di ZEVS.
+- **Stato «Ritm».** Lo spaccato coi sei compartimenti, tre quadri a lampade («Gamma», «Tembr», «Takt-T»), le finestre
+  d'avaria e la televisione di bordo in bianco e nero, che mostra l'acqua, il fumo e il fuoco nei locali.
+- **F11 per battello.** L'elenco dei comandi dice quelli del battello su cui si è, mouse compreso.
+- **Manuale.** I capitoli dell'Alfa sono riscritti nei volumi 1 e 2, nelle due lingue, con dodici figure nuove. Nel manuale
+  inglese tre righe dell'elenco dei comandi erano rimaste in italiano.
+- **Difetto corretto: due avvii insieme dopo un aggiornamento.** Col pacchetto distribuibile potevano guastare la cartella di
+  lavoro dei dati importati.
+
+La simulazione non cambia: partite, codici, replay e carriera della v0.6.0 restano validi.
 
 ## Novità della v0.6.0
 
@@ -233,8 +265,19 @@ sotto Wine: il gioco disegna da sé ogni pixel, quindi su Windows lo schermo è 
 
 ## Pacchetti e requisiti
 
-Al momento non c'è un pacchetto da scaricare: per giocare si [compila dai sorgenti](#compilare). Le note qui sotto
-valgono per i pacchetti che si preparano da sé, come spiegato in [Il pacchetto di rilascio](#il-pacchetto-di-rilascio).
+I pacchetti della v0.7.0 si scaricano dalla [pagina delle versioni](https://github.com/Indr1d-C0ld/688-Attack-Sub-Enhanced/releases):
+
+| File | Sistema | Dimensione |
+|---|---|---|
+| `melchior688-anteprima-2026-12-31-linux-x86_64.tar.xz` | Linux x86-64 | 250 MB |
+| `melchior688-anteprima-2026-12-31-windows-x86_64.zip` | Windows 10/11, 64 bit | 267 MB |
+
+Non contengono file di Electronic Arts: **serve la propria copia DOS di *688 Attack Sub* (1989)**, in una cartella o in uno
+zip. Al primo avvio il gioco la cerca da solo, o la fa scegliere, e ne ricava una volta per tutte font, palette, schermate,
+missioni e musica dei titoli. In alternativa si [compila dai sorgenti](#compilare).
+
+*Packages for Linux and Windows are on the [releases page](https://github.com/Indr1d-C0ld/688-Attack-Sub-Enhanced/releases). They contain no Electronic Arts files: you need your own
+DOS copy of the 1989 game, which is imported on first start.*
 
 ### Linux
 
@@ -412,29 +455,29 @@ che il gioco usa sono in `data/`.
 - **Pacchetti** (`tools/rilascio/verifica_pacchetto.sh` per Linux, `verifica_pacchetto_windows.sh` per Windows sotto
   Wine): il pacchetto estratto, isolato, con la casa vuota; importazione, casi, schermate e serie.
 
-Esito della verifica completa sul codice della v0.6.0 (25/12/2026): rilievo del Classico 0 su 110, suite 1458 casi passati
-e 0 falliti (3.373.358 controlli), 72 scene sandbox tutte con uscita 0. In inglese: stesse impronte dei casi, rilievo 0 su
-110, 72 scene con uscita 0, catalogo di 4451 testi senza voci mancanti. Le impronte delle partite sono quelle della v0.5.1:
-la simulazione non è cambiata. Nel riferimento dei casi cambiano solo quattro istantanee, quelle delle stazioni ridisegnate.
+Esito della verifica completa sul codice della v0.7.0 (30/12/2026): rilievo del Classico 0 su 110, suite 1514 casi e
+3.382.546 controlli, 72 scene sandbox tutte con uscita 0. Una sola verifica, quella del tempo per disegnare un ritratto, ha
+superato il limite sulla macchina carica; ripetuta da sola passa. In inglese: stesse impronte dei casi, rilievo 0 su 110, 72
+scene con uscita 0, catalogo di 4591 testi senza voci mancanti.
 
-I quattro pacchetti della v0.6.0 (privato e distribuibile, Linux e Windows) sono stati estratti e provati con la casa
+I quattro pacchetti della v0.7.0 (privato e distribuibile, Linux e Windows) sono stati estratti e provati con la casa
 vuota. Su Linux, nell'isola: 0 file aperti fuori dal pacchetto, casi identici, 19 schermate, serie S e A. Su Windows,
 sotto Wine e con le sole DLL del pacchetto: casi identici a Linux in italiano e in inglese, tracce di replay identiche
 byte per byte, nessun file del pacchetto modificato. I due distribuibili non contengono file del 1989 e ricavano 43 file su
-43 dalla copia del giocatore. Sempre sotto Wine, la suite dà gli stessi 3.373.358 controlli di Linux, tutti passati, e il
-rilievo 0 su 110 nelle due lingue.
+43 dalla copia del giocatore. Sempre sotto Wine, la suite passa per intero (1512 casi, 3.382.463 controlli: due casi di rete
+ci sono solo su Linux) e il rilievo dà 0 su 110 nelle due lingue.
 
 ## Manuale
 
 Quattro volumi in PDF, nel pacchetto (cartella `manuale/`):
 
-1. **Uso**: menu, stazioni, comandi, missioni, carriera, installazione su Linux e Windows (134 pagine).
-2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (436 pagine).
-3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (296 pagine).
-4. **Tattiche** (53 pagine).
+1. **Uso**: menu, stazioni, comandi, missioni, carriera, installazione su Linux e Windows (142 pagine).
+2. **Riferimento tecnico**: sensori, acustica, armi, danni, IA, formati (438 pagine).
+3. **Storia e unità**: la Guerra Fredda sotto il mare, le classi, gli episodi (301 pagine).
+4. **Tattiche** (55 pagine).
 
-In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (134 pagine), *Reference* (444), *History* (299),
-*Tactics* (53).
+In inglese, gli stessi quattro volumi in `manuale/en/`: *User* (142 pagine), *Reference* (446), *History* (304),
+*Tactics* (55).
 
 I sorgenti sono in `docs/manuale_enhanced/` e, in inglese, in `docs/manuale_enhanced_en/`; i PDF li impagina
 `tools/pdf/` (`tools/pipeline/manuale_pdf.py --lingua en` per l'inglese).

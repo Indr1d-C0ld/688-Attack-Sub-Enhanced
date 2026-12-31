@@ -211,9 +211,11 @@ senza soffiare non si risale. Con l'aria delle bombole finita, dopo 10 minuti pe
 
 `StazioniMissione` tiene, per l'Alfa del giocatore nell'Enhanced, il modo di ciascuno dei due assi, rotta e quota
 (`ModoBoksit`):
-- **MANUALE** e **AUTOMATICO**: sono un'indicazione del modo sul pulto, non due comportamenti. In entrambi la barra
-  e la quota ordinata funzionano come sul 688 (capitolo B1), e la quota e la rotta ordinate le tiene comunque il
-  motore. Il volume 1 (§2.6) li descrive come modi diversi: vale questo capitolo;
+- **MANUALE** e **AUTOMATICO**: per il motore sono un'indicazione, e la rotta e la quota ordinate le tiene comunque lui come
+  sul 688 (capitolo B1). Il modo lo rende vero la stazione, che insieme al modo dà l'ordine giusto
+  (`imposta_modo_boksit` in `app/interfaccia_manovra_larga.cpp`): manuale mette la barra al centro, o i piani in piano;
+  automatico accosta per la rotta di adesso, o tiene la quota di adesso. Sul pulto è acceso il modo che vale davvero
+  (`modo_boksit_mostrato`): barra o angolo ordinati sono governo a mano, una rotta o una quota chieste sono automatico;
 - **PROGRAMMA**: per la rotta, il pilota automatico sui punti di rotta della carta. A ogni punto raggiunto, Boksit
   prende la quota della tappa (se anche la quota è a programma) e la sua velocità.
 
@@ -283,8 +285,10 @@ Nell'Enhanced, con la regola di simulazione:
 - **Manovra (F4)** del 688 (volume 1, §2.4-2.5): il quadro delle casse. Le due leve del soffiaggio col manometro dell'aria, il
   sinottico con l'acqua nelle casse (`aria_piena_Nm3` dà il volume pieno) e nei compartimenti, gli sfoghi, le pompe, la scala
   dell'assetto da −15 a +15 t, le diciotto spie delle aperture dello scafo; il foglio CASSE dello schermo dà gli stessi numeri.
-- **Manovra (F4)** dell'Alfa (volume 1, §2.6): il pulto Boksit con KURS e GLUB e i tre modi, il pulsante del programma
-  con la tappa corrente («P 3/7»), il pannello ПОКС con PRODUV, VENTIL, URAV+, URAV−, TAN e la finestrella AVAR.
+- **Manovra (F4)** dell'Alfa (volume 1, §2.6), a 960×540: i due canali ROTTA e PROFONDITÀ coi tre modi e le nove lampade delle
+  tappe, la leva unica, il pannello ПОКС con SOFFIA sotto il coperchio, SFOGHI, IMBARCA, ESPELLI, TAN, le dodici lampade delle
+  aperture e la finestrella CASSE. Con `--consolle no` torna il pannello a 640×480, coi nomi traslitterati (KURS, GLUB, PRODUV,
+  VENTIL, URAV+, URAV−, AVAR).
 - **Quadro danni (F3)** (volume 1, cap. 7): l'acqua nei compartimenti, i sistemi aria e pompe.
 - **Tasti**: Ctrl+E emersione d'emergenza, Ctrl+D immersione d'emergenza, Ctrl+F posarsi, Ctrl+G gli sfoghi, Ctrl+K e
   Ctrl+J la compensazione; sull'Alfa Ctrl+B e Ctrl+U i modi di Boksit, Ctrl+T il programma, Ctrl+N il Tan.
@@ -319,8 +323,8 @@ Nell'Enhanced, con la regola di simulazione:
 - Le casse d'assetto sono un volume solo, al centro: spostare acqua fra prua e poppa per correggere l'assetto non si
   può.
 - L'aria delle bombole non si ricarica.
-- MANUALE e AUTOMATICO di Boksit non cambiano il comportamento: sono un'indicazione del modo, e decide il tipo
-  d'ordine che si dà (decisione del 27/10/2026).
+- MANUALE e AUTOMATICO di Boksit non cambiano il motore: decide il tipo d'ordine che si dà (decisione del 27/10/2026). Sul
+  pulto a 960×540 i tasti dei modi, e Ctrl+B e Ctrl+U, danno anche l'ordine (§2.10); con `--consolle no` cambiano solo il modo.
 - Il Tan, inserito, rimette ogni passo l'obiettivo delle casse d'assetto al neutro, e annulla le 2 t del posarsi. È
   voluto: il Tan è l'assetto automatico.
 - Le tappe con quota e velocità proprie non hanno un tasto: Ctrl+T carica i punti senza.

@@ -112,9 +112,8 @@ TEST_CASE("manovra larga: le due consolle hanno tutti i pezzi, nei loro colori" 
     }
 }
 
-TEST_CASE("manovra larga: la tela 960x540 solo alla Manovra del 688 nell'Enhanced" * doctest::skip(!CON_MANOVRA)) {
+TEST_CASE("manovra larga: la tela 960x540 solo alla Manovra dell'Enhanced" * doctest::skip(!CON_MANOVRA)) {
     CHECK(Plancia().ui.stazione_larga());
-    CHECK_FALSE(Plancia("alfa").ui.stazione_larga());                                             // l'Alfa ha il Boksit
     CHECK_FALSE(Plancia("los_angeles", RegolaDanni::classica).ui.stazione_larga());
     CHECK_FALSE(Plancia("los_angeles", RegolaDanni::simulazione, false).ui.stazione_larga());     // --consolle no
 }

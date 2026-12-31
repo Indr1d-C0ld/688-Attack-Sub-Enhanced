@@ -120,14 +120,16 @@ void scrivi_righe(Schermo& q, const std::vector<RigaSchermo>& righe, int y, cons
 void foglio(Schermo& q, const std::vector<std::pair<std::string, bool>>& linguette, const std::vector<RigaSchermo>& righe, const std::string& prefisso,
             const std::function<void(Rettangolo, std::string)>& area);
 
+// Le lampade a cifre dell'Alfa: ogni carattere nel suo palloncino largo `passo`, a destra, col gas acceso attorno
+void lampade_a_cifre(Tela& t, const Caratteri& c, Rettangolo r, int passo, const std::string& valore, Rampa arancio);
 void sette_segmenti(Tela& t, const Caratteri& c, Rettangolo r, const std::string& valore, Rampa rosso);
 
 // Una lancetta tinta sulla consolle, a `gradi` dall'alto in senso orario, da `da` a `a` pixel dal centro: la punta e' piu' sottile
 void lancetta(Tela& t, const ConsolleLarga& k, double cx, double cy, double gradi, double da, double a, ConsolleLarga::Rgb col, double mezza);
 // Le scritte di un cappuccio: la lettera del tasto nell'angolo, il nome al centro, sotto lo stato. `tre_righe`: la lettera
-// sta sopra il nome, non accanto (lo fanno sempre i cappucci stretti)
+// sta sopra il nome, non accanto (lo fanno sempre i cappucci stretti). `inchiostro`: per i cappucci neri e rossi dell'Alfa
 void cappuccio(Tela& t, const ConsolleLarga& k, const Caratteri& c, Rettangolo r, const std::string& lettera, const std::string& nome, const std::string& sotto,
-               bool acceso, bool giu, bool tre_righe = false);
+               bool acceso, bool giu, bool tre_righe = false, std::optional<ConsolleLarga::Rgb> inchiostro = std::nullopt);
 
 // La striscia in basso: la scelta del bersaglio, l'ultimo messaggio, o il bersaglio delle armi e la missione; a destra i
 // tasti che non stanno sui cappucci (`breve` accanto a un messaggio)

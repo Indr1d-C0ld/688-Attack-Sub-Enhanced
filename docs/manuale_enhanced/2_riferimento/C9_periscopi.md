@@ -809,7 +809,9 @@ costa.
   su e giù muovono l'elevazione; H stadimetro, `[` `]` lo sdoppiamento; F1 la scheda del periscopio
   nell'enciclopedia. Ctrl+Z il libretto di riconoscimento (§2.16).
 - **La testa del periscopio del 688** a 960×540, col mouse (volume 1, §4.1; com'è disegnata: capitolo E9, §2.1.1). Le voci qui
-  sotto sono della cornice a 640×480, che resta all'Alfa e a `--consolle no`; sulla testa gli stessi dati stanno negli strumenti.
+  sotto sono della cornice a 640×480, che resta a `--consolle no`; sulla testa gli stessi dati stanno negli strumenti.
+- **La testa del Signal** dell'Alfa, anche lei a 960×540 (volume 1, §4.4): il telemetro a reticolo, l'orologio dell'esposizione, i
+  giri d'orizzonte e il monitor TV-1, che mostra la telecamera della vela anche a periscopio giù.
 - **Cornice**: la corsa (GIÙ, IN SALITA, SU, IN DISCESA, AVARIA), il rilevamento, l'elevazione, gli avvisi
   «ONDA SULLA FINESTRA», «TREMA» e «TREMA: TROPPO VELOCI» (tremolio oltre 0,05 e oltre 0,5).
 - **Contatore ESPOSTI**: verde, giallo oltre 8 s (un giro d'orizzonte), rosso da 30 s.

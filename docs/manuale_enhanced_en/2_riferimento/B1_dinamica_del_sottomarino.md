@@ -287,7 +287,7 @@ AI alike. The 110-game survey of the Classic stays identical (`docs/11` §10).
 
 - **Ship Control (F4)** (Volume 1, §2.4): on the 688 the console at 960×540, with the speed, course and depth dials, the planes and
   rudder indicators, the engine order telegraph and the CAVITAT. light; the red sector of the speed dial starts at the cavitation
-  threshold for this depth. On the Alfa, and without the consoles, the 640×480 panel: bells, rudder, revolutions, pitch, depth and
+  threshold for this depth. The Alfa has the Boksit pult, also at 960×540 (§2.6). Without the consoles, the 640×480 panel: bells, rudder, revolutions, pitch, depth and
   the “CAVITATING!” legend.
   - **The direct orders** of the mouse (`PostoEnhanced::campana_diretta`, `giri_diretti`, `barra_diretta`, `quota_diretta`): any bell,
     the turns for a speed, the degrees of rudder, a depth in 5 m steps with the chosen maximum angle (`angolo`, from 5° to 30°, 15° at
@@ -298,7 +298,7 @@ AI alike. The 110-game survey of the Classic stays identical (`docs/11` §10).
     (Ctrl+P) about 57.
   - **On screen** depth decreases without steps from 60 m to the mission's periscope depth (`quota_a_schermo`,
     `app/interfaccia.cpp`): before, it stayed stuck at 18 m for 12 m of ascent. Collisions keep `chiglia_vera`.
-  - **The PERI light** (688 only): green between 1 m and 6.6 m on the mission scale, the same threshold as the
+  - **The PERI light** (688 and Alfa): green between 1 m and 6.6 m on the mission scale, the same threshold as the
     periscope refusal.
   - **Below 3 knots** Ctrl+P gives message 469 (“Helm: below 3 knots the planes won't lift us, we need speed”). The
     periscope or the antenna out of depth give 500 (“... Ctrl+P and at least 3 knots”); in the Classic 212 remains.

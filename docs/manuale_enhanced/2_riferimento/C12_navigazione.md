@@ -526,7 +526,8 @@ Con la navigazione realistica, sulla carta della stazione Navigazione (F6; `app/
 - nell'intestazione «POSIZIONE +-x NM», col semiasse maggiore al 95%, e il punto nave in corso: «TRANSIT FRA 34 MIN»
   in attesa del satellite, poi i secondi d'esposizione rimasti;
 - la croce del cursore misura rilevamento e distanza dalla posizione stimata; l'evento del lucido (E) e il pennino del
-  plottatore Sož dell'Alfa stanno sulla posizione stimata.
+  plottatore Sož dell'Alfa stanno sulla posizione stimata. Sulla consolle Sozh a 960×540 la lampada DERIVA si accende quando il
+  semiasse maggiore dell'ellisse al 95% passa un miglio (volume 1, §5.1).
 
 **Il menu dei punti nave** (Ctrl+O, `punto_nave` in `tasti_predefiniti.toml`;
 `InterfacciaMissione::disegna_menu_punto_nave`):

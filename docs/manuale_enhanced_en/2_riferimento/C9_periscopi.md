@@ -822,7 +822,9 @@ coast.
   periscope, up and down move the elevation; H stadimeter, `[` `]` the split; F1 the periscope's card in the
   encyclopedia. Ctrl+Z the recognition book (§2.16).
 - **The 688's periscope head** at 960×540, with the mouse (Volume 1, §4.1; how it is drawn: chapter E9, §2.1.1). The items below
-  belong to the 640×480 frame, which stays on the Alfa and with `--consolle no`; on the head the same data sit in the instruments.
+  belong to the 640×480 frame, which stays with `--consolle no`; on the head the same data sit in the instruments.
+- **The Signal's head** on the Alfa, also at 960×540 (Volume 1, §4.4): the reticle rangefinder, the exposure clock, the horizon sweeps
+  and the TV-1 monitor, which shows the sail camera even with the periscope down.
 - **Frame**: the travel (DOWN, RAISING, UP, LOWERING, DISABLED), the bearing, the elevation, the warnings
   “WAVE OVER THE WINDOW”, “SHAKING” and “SHAKING: TOO FAST” (shake above 0.05 and above 0.5).
 - **EXPOSED counter**: green, yellow beyond 8 s (one sweep of the horizon), red from 30 s.

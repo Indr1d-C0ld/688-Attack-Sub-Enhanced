@@ -81,6 +81,14 @@ double quota_da_schermo(const Missione& m, UnitaClassica u, double mostrata_m);
 // il nome di un radar per le tabelle dell'ESM, senza la banda (interfaccia_periscopio_largo.cpp)
 std::string radar_breve(const Intercettazione& x);
 
+// Uno schermo in piu' (docs/33): che cosa e' suo e non della stazione che mostra
+struct AltroPosto {
+    int stazione = 3;
+    std::vector<AreaAttiva> aree;          // quelle dell'ultimo disegno, per i tocchi
+    std::pair<int, int> mouse{-1, -1};
+    bool registro = false;                 // il registro dei messaggi aperto qui
+};
+
 class InterfacciaMissione {
 public:
     InterfacciaMissione(Missione& m, StazioniMissione& st, PostoDiComando& posto, RegistroOrdini& ordini,
@@ -175,6 +183,12 @@ public:
     // posto della tela che prepara_vista_larga mette nella vista, con la terraferma liscia
     bool vista_larga() const { return stazione_ == 5 && stazione_larga(); }
     void prepara_vista_larga(VistaPeriscopio& v) const;
+    // Gli altri posti (app/interfaccia_posti.cpp): una stazione larga su un altro schermo, viva insieme a quella del PC, col suo
+    // puntatore e i suoi tocchi. Per ora lo Stato. `disegna_posto` vuole i dati del pannello gia' pronti; falso: la stazione
+    // non si puo' mostrare. `comandi_posto` si chiama nel giro dei fotogrammi, dopo comandi(); falso: tocchi non accolti
+    bool posto_possibile(int stazione) const;
+    bool disegna_posto(AltroPosto& p, Tela& t, const StatoPannello& s, Palette& pal);
+    bool comandi_posto(AltroPosto& p, const Comandi& c, double dt);
     void messaggio_barra(std::string m) { messaggio_barra_ = std::move(m); }   // dal pannello: per le pagine che lo coprono
     // Stazione Radio del classico: l'archivio dei messaggi di bordo gia' composti (da main, che ha i testi)
     void storico(std::vector<RigaStorico> s) { storico_ = std::move(s); }
@@ -188,6 +202,7 @@ public:
     void imposta_tempo_disegno(double t) { tempo_disegno_ = t; }
 
 private:
+    struct Scambio;
     enum class Scelta { nessuna, bersaglio, punto, conferma_taglio, direct };   // direct: il punto per il siluro (C4)
     void ordina(const Ordine& o) { ordini_.ordina(o); }
     bool comandi_stazioni(const Comandi& c, VistaPeriscopio& vista, double dt);
@@ -336,11 +351,16 @@ private:
     int pagina_manovra_ = 0;                       // 0 il profilo, 1 gli ordini, 2 le casse, 3 la cavitazione, 4 il diario
     std::pair<int, int> mouse_manovra_{-1, -1};
     struct PresaManovra {                          // che cosa tiene il tasto sinistro
-        enum class Cosa : std::uint8_t { niente, timone, piani, leva } cosa = Cosa::niente;
+        enum class Cosa : std::uint8_t { niente, timone, piani, leva, leva_unica } cosa = Cosa::niente;
         int x = 0, y = 0, x0 = 0, y0 = 0;
         double valore = 0.0, ordinato = 0.0;       // gradi di barra o di piani: dove sta la cloche, l'ultimo ordine dato
         bool mossa = false;
+        double piani = 0.0, angolo = 0.0;          // la leva unica dell'Alfa: anche i piani, e che cosa ha gia' ordinato
+        bool di_lato = false, in_lungo = false;
     } presa_manovra_;
+    double coperchio_poks_s_ = 0.0;                // il coperchio del soffiaggio dell'Alfa, alzato ancora per
+    int modo_boksit_mostrato(int asse) const;
+    void imposta_modo_boksit(int asse, int modo);
     struct Cloche { double volante = 0.0, vela = 0.0, poppa = 0.0; };   // dove stanno le cloche e i piani, con la loro inerzia
     std::optional<Cloche> cloche_;
     Cloche cloche_volute() const;                  // dove tendono: la barra ordinata, la stima dei piani

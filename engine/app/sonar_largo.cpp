@@ -1,5 +1,6 @@
 #include "sonar_largo.hpp"
 #include "sonar_interni.hpp"
+#include "sonar_alfa_posti.hpp"
 #include "sonar_largo_posti.hpp"
 #include "stazione_radio.hpp"
 
@@ -53,10 +54,6 @@ std::string nome_sensore(const std::string& id) {   // sulla spia: corto
 
 }  // namespace
 
-struct SonarLargo::Schermo : larga::Schermo {
-    Schermo(Tela& tela, const Caratteri& car, Rettangolo r) : larga::Schermo(tela, car, r, fosf) {}
-};
-
 const std::vector<float>& SonarLargo::Memoria::riga(const Spettro& s, long numero, double a, double b) {
     if (a != f0 || b != f1) righe.clear(), f0 = a, f1 = b;
     auto [it, nuova] = righe.try_emplace(numero);
@@ -64,10 +61,12 @@ const std::vector<float>& SonarLargo::Memoria::riga(const Spettro& s, long numer
     return it->second;
 }
 
-SonarLargo::SonarLargo(const std::string& dati)
-    : moderna_(std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/sonar_688_moderno.con"))),
-      anni_89_(std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/sonar_688_1989.con"))),
+SonarLargo::SonarLargo(const std::string& dati, BattelloTema battello)
+    : alfa_(battello == BattelloTema::alfa),
+      moderna_(std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + (alfa_ ? "/consolle/sonar_alfa_moderno.con" : "/consolle/sonar_688_moderno.con")))),
+      anni_89_(std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + (alfa_ ? "/consolle/sonar_alfa_1989.con" : "/consolle/sonar_688_1989.con")))),
       c_(Caratteri::carica(dati)) {
+    if (alfa_) stampino_ = Font::carica(dati + "/font/stampino_urss_7.fnt");
     for (const auto& k : {moderna_, anni_89_})
         if (k->larghezza() != LARGO || k->altezza() != ALTO || k->primo() != I_CONSOLLE) throw std::runtime_error("consolle del sonar: misure inattese");
 }
@@ -118,6 +117,22 @@ void SonarLargo::palette(Palette& p, const SonarEnhanced& s) const {
     rampa_colori(p, I_AMBRA, N_AMBRA, {{26, 9, 3}, {84, 30, 6}, {190, 84, 14}, {255, 152, 40}, {255, 226, 160}});
     rampa_colori(p, I_VERDE, N_VERDE, {{4, 20, 14}, {12, 84, 52}, {60, 214, 126}, {206, 255, 214}});
     rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
+    if (alfa_) {   // il fosforo verde giallino dei tubi sovietici, l'arancio delle lampade a cifre, il verde azzurro dei tabelloni
+        if (s.palette() == PaletteSonar::fosforo)
+            for (int i = 0; i < N_CASCATA; ++i) {
+                const double u = static_cast<double>(i) / (N_CASCATA - 1), k = std::min(1.0, 0.18 + 2.6 * u);
+                const auto c = cascate::colore(cascate::Tinta::fosforo_alfa, 0.04 + 0.96 * u);
+                p.imposta(I_CASCATA + i, static_cast<std::uint8_t>(c[0] * k), static_cast<std::uint8_t>(c[1] * k), static_cast<std::uint8_t>(c[2] * k));
+            }
+        rampa_colori(p, I_FOSFORO, N_FOSFORO, {{12, 16, 6}, {48, 62, 16}, {124, 150, 36}, {196, 222, 84}, {244, 255, 206}});
+        rampa_colori(p, I_AMBRA, N_AMBRA, {{34, 12, 4}, {112, 34, 8}, {226, 84, 18}, {255, 146, 52}, {255, 226, 176}});
+        rampa_colori(p, I_VERDE, N_VERDE, {{5, 22, 22}, {12, 84, 78}, {58, 214, 186}, {206, 255, 238}});
+        if (d89) {   // un colore solo: gli stessi gradini di luce, sulla tinta di questo tubo
+            static constexpr int GIALLINI[16][3] = {{0, 0, 0},      {44, 56, 14},  {76, 94, 24},  {100, 122, 34}, {112, 134, 34}, {54, 68, 18},   {76, 90, 24},   {118, 138, 58},
+                                                    {40, 50, 16},   {150, 174, 66}, {178, 208, 72}, {214, 238, 116}, {222, 244, 92}, {188, 212, 98}, {240, 255, 140}, {246, 255, 216}};
+            for (int i = 0; i < 16; ++i) p.imposta(i, static_cast<std::uint8_t>(GIALLINI[i][0]), static_cast<std::uint8_t>(GIALLINI[i][1]), static_cast<std::uint8_t>(GIALLINI[i][2]));
+        }
+    }
     consolle(s).applica(p);
 }
 
@@ -209,7 +224,7 @@ void SonarLargo::tasti(Tela& t, const SonarEnhanced& s, const StatoSonarLargo& s
     enum Luce { spento, acceso, avviso };
     struct Cappuccio { std::string numero, nome, sotto; Luce luce; };
     const std::string fascio = s.fascio_fisso_ ? std::string(trc("sonar", "A MANO")) : s.segue_tracker_ ? "S" + std::to_string(s.segue_tracker_) : trc("sonar", "BERSAGLIO");
-    const Cappuccio v[TASTI] = {
+    Cappuccio v[TASTI] = {
         {"1", trc("sonar", "FILTRO"), s.passa_alto_ ? trc("sonar", "PASSA ALTO") : trc("sonar", "PASSA BANDA"), s.passa_alto_ ? acceso : spento},
         {"2", trc("sonar", "IMPULSO"), tr("ATTIVO"), st.impulso ? acceso : spento},
         {"3", st.schiera, st.schiera_stato.empty() ? "TB-16" : st.schiera_stato, st.schiera_fuori ? acceso : spento},
@@ -225,17 +240,21 @@ void SonarLargo::tasti(Tela& t, const SonarEnhanced& s, const StatoSonarLargo& s
     };
     static constexpr const char* COMANDI[TASTI] = {"pulsante_1", "pulsante_2", "pulsante_3", "pulsante_4", "pulsante_6", "pulsante_7",
                                                    "pulsante_8", "pulsante_9", "sfondo",     "siluro",     "mate",       "cancella_punto"};
+    if (alfa_) {   // cappucci piu' stretti; e l'Alfa non rimorchia niente
+        v[0].sotto = s.passa_alto_ ? trc("sonar", "ALTI") : trc("sonar", "BANDA");
+        if (!st.schiera_fuori) v[2].nome = trc("sonar", "SCHIERA"), v[2].sotto = trc("sonar", "ASSENTE");
+    }
     const ConsolleLarga& k = consolle(s);
     if (premuto_ancora_ > 0) --premuto_ancora_;
     for (int i = 0; i < TASTI; ++i) {
         const auto& x = v[i];
-        const Rettangolo r = tasto(i);
+        const Rettangolo r = alfa_ ? posti_okean::tasto(i) : tasto(i);
         const bool giu = premuto_ancora_ > 0 && premuto_ == i;
         const bool rosso_ = i == 1;
         const char* stato = giu ? "_premuto" : x.luce == acceso ? "_acceso" : x.luce == avviso ? "_ambra" : nullptr;
         if (stato) k.posa(t, "tasto" + std::to_string(i) + stato);
         const int dy = giu ? 1 : 0;
-        const ConsolleLarga::Rgb ink = rosso_ ? ConsolleLarga::Rgb{244, 236, 224} : x.luce != spento && !giu ? ConsolleLarga::Rgb{6, 16, 18} : ConsolleLarga::Rgb{18, 20, 26};
+        const ConsolleLarga::Rgb ink = rosso_ || (alfa_ && i >= 8 && (x.luce == spento || giu)) ? ConsolleLarga::Rgb{244, 236, 224} : x.luce != spento && !giu ? ConsolleLarga::Rgb{6, 16, 18} : ConsolleLarga::Rgb{18, 20, 26};
         k.incidi(t, c_.i7, r.x + 4, r.y + 3 + dy, x.numero, ink, 0.90);
         const Font& fn = largo(c_.i7, x.nome) <= r.w - 8 ? c_.i7 : c_.i5;
         k.incidi(t, fn, r.x + (r.w - largo(fn, x.nome)) / 2, r.y + (x.sotto.empty() ? 14 : 11) + dy, x.nome, ink, 1.0);
@@ -259,13 +278,14 @@ void SonarLargo::sfera_e_manopole(Tela& t, const SonarEnhanced& s) const {
 
 // Il blocco del sonarista: i contatti come li annota lui, a matita, ogni lettera un po' fuori riga
 void SonarLargo::blocco(Tela& t, const SonarEnhanced& s) const {
-    int y = BLOCCO.y + 5, n = 0;
+    const Rettangolo foglio = alfa_ ? posti_okean::GIORNALE : BLOCCO;
+    int y = foglio.y + 5, n = 0;
     for (const auto& q : s.tracker_) {
         if (n >= 5) break;
         const double r = q.rateo();
         const std::string x = "S" + std::to_string(q.numero) + " " + fmt("%03.0f", std::fmod(std::round(normalizza_360(q.rilevamento)), 360.0)) +
                               (q.perso ? " ?" : std::fabs(r) < 0.6 ? " =" : r > 0 ? std::string(" ") + trc("rateo", "DR") : std::string(" ") + trc("rateo", "SN"));
-        int cx = BLOCCO.x + 15;
+        int cx = foglio.x + 15;
         for (std::size_t i = 0; i < x.size(); ++i) {
             const std::string l(1, x[i]);
             consolle(s).incidi(t, c_.i7, cx, y - 1 + static_cast<int>(grana(static_cast<long>(i), n, 41) * 1.5f), l, {44, 46, 58}, 0.90);
@@ -1014,6 +1034,7 @@ void SonarLargo::libreria_scheda(Schermo& q, const SonarEnhanced& s) const {
 // -------------------------------------------------------------------------------------------- il plasma e i messaggi
 void SonarLargo::contatti(Schermo& q, const SonarEnhanced& s) const {
     const Font &f7 = c_.f79, &f5 = c_.f57;
+    const larga::Rampa ambra = alfa_ ? verde : m688::ambra;   // sull'Alfa un tabellone verde azzurro
     const auto riga = [&](const Font& f, int x, int y, const std::string& t, double u) {
         f.scrivi_toni(q.t, q.ox + x, q.oy + y, t, {ambra(u * 0.28), ambra(u * 0.86), ambra(u)}, 1, f.spazio_predefinito());
     };
@@ -1087,6 +1108,11 @@ void SonarLargo::disegna(Tela& t, const SonarEnhanced& s, const StatoSonarLargo&
     if (t.larghezza() != LARGO || t.altezza() != ALTO) throw std::runtime_error("la postazione Sonar vuole una tela 960x540");
     aree_ = aree;
     t.togli_ritaglio();
+    if (alfa_) {
+        disegna_alfa(t, s, st);
+        aree_ = nullptr;
+        return;
+    }
     base(t, s, st);
     architrave(t, s, st);
     tasti(t, s, st);
@@ -1113,25 +1139,29 @@ void SonarLargo::disegna(Tela& t, const SonarEnhanced& s, const StatoSonarLargo&
 }
 
 // ------------------------------------------------------------------------------------------------------ il mouse
-SonarLargo::Tocco SonarLargo::tocco(const SonarEnhanced& s, int x, int y) {
+SonarLargo::Tocco SonarLargo::tocco(const SonarEnhanced& s, int x, int y) const {
     Tocco r;
     const auto dentro = [&](int x0, int y0, int w, int h) { return x >= x0 && y >= y0 && x < x0 + w && y < y0 + h; };
     const bool storia = s.cursore_ == Cursore::storia;
-    if (!s.libreria_aperta_ && !s.pagina_analisi_ && dentro(A.x + BX, A.y + BY - 16, BL, BH + 16)) {
+    const bool analisi = !s.libreria_aperta_ && !(alfa_ && s.pagina_analisi_);   // sull'Alfa l'analizzatore sta sul tubo B
+    if (alfa_ && x < B.x) return tocco_alfa(s, x, y);
+    if (!alfa_ && !s.libreria_aperta_ && !s.pagina_analisi_ && dentro(A.x + BX, A.y + BY - 16, BL, BH + 16)) {
         if (lista_righe(s) && y >= A.y + LISTA_Y) return r;   // la lista ha le sue aree
         r.zona = Zona::rilevamenti;
         r.valore = x - A.x - BX + 0.5;
         r.riga = std::max(0, y - A.y - BY);
         if (storia && s.storia_btr_) r.istante = s.vista_storia_.t_a({A.x + BX, A.y + BY, BL, BH}, *s.storia_btr_, y, s.tempo_);
-    } else if (!s.libreria_aperta_ && dentro(B.x + LX, B.y + SY - 12, LL, LY + LH - SY + 24)) {
+    } else if (analisi && dentro(B.x + LX, B.y + SY - 12, LL, LY + LH - SY + 24)) {
         const auto [f0, f1] = s.vista_hz();
         r.zona = Zona::lofar;
         r.valore = f0 + (x - B.x - LX + 0.5) * (f1 - f0) / LL;
         r.riga = std::clamp(y - B.y - LY, 0, LH - 1);
         if (storia && s.storia_lofar_) r.istante = s.vista_storia_.t_a({B.x + LX, B.y + LY, LL, LH}, *s.storia_lofar_, y, s.tempo_);
-    } else if (!s.libreria_aperta_ && dentro(B.x + LX, B.y + DC - 6, LL, DH + 16)) {
+    } else if (analisi && dentro(B.x + LX, B.y + DC - 6, LL, DH + 16)) {
         r.zona = Zona::demon;
         r.valore = (x - B.x - LX + 0.5) / DEMON_PX_HZ;
+    } else if (alfa_) {
+        return tocco_alfa(s, x, y);
     } else if (std::hypot(x - SFERA_X, y - SFERA_Y) <= SFERA_R + 6) {
         r.zona = Zona::sfera;
     } else {

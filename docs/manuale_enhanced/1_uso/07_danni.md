@@ -112,9 +112,40 @@ paratie, i macchinari, le rastrelliere col carico vero. Sopra lo spaccato si ved
 La quota a cui lo scafo cede davvero non c'è: a bordo si conosce quella di collaudo, e il foglio SCAFO dice se la struttura è
 deformata.
 
-Sull'Alfa la stazione resta a 640×480 ed è il **PULT ZHIVUCHESTI**, il quadro della sopravvivenza: lo stesso spaccato, coi sei
-compartimenti in numeri romani (I siluri, II accumulatori, III posto centrale, IV reattore, V turbine, VI ausiliari) e
-le casse zavorra (TSGB).
+![Il quadro danni dell'Alfa](../figure/stato_alfa.png)
+
+*Ritm, il quadro danni dell'Alfa, dopo un'esplosione vicina: lo spaccato coi sei compartimenti e i sinottici degli impianti; sotto, la
+televisione di bordo, i moduli dei compartimenti, il registro dei sistemi e lo schermo.*
+
+**La consolle Ritm** (Alfa, Enhanced) è disegnata a **960×540**. Lo spaccato è come quello del 688, coi compartimenti in numeri
+romani: I siluri, II accumulatori, III posto centrale, IV reattore, V turbine, VI ausiliari. A bordo sono in pochi e i locali
+tecnici sono vuoti, perciò si guarda da lontano:
+- **la televisione di bordo**, in bianco e nero, al posto della lente: i canali da I a VI e AUTO, che va sul compartimento più
+  colpito. Si vedono l'acqua che sale, il fumo e il fuoco; se il locale si allaga compare TELECAMERA PERSA;
+- **tre sinottici**, coi nomi dei sistemi veri: GAMMA per reattore e turbine, TEMBR per sonar, periscopio, antenna e navigatore,
+  TAKT-T per piani, timone, aria e pompe. Ogni lampada è un sistema: verde dal 90% in su, ambra dal 50%, rossa sotto. La potenza e la
+  temperatura del primario seguono i giri (**STIMA**);
+- **sei finestrelle d'avviso**: TEMP. OLTRE 60°, FUMO NEI LOCALI, OSSIGENO BASSO, ARIA HP BASSA, BATTERIA BASSA, SCAFO DEFORMATO;
+- **i sei moduli OTSEKI**, uno per compartimento: quattro scale a otto lampade per acqua, fuoco, fumo e ossigeno, due lampade per le
+  squadre e il tasto della porta. Il III è il posto di comando e non si isola;
+- **i quattro quadranti**: quota in centinaia di metri (collaudo 400), assetto, aria ad alta pressione, batteria;
+- **il registro** SISTEMI, IN ORDINE DI RIPARAZIONE, in cifre arancioni, e **lo schermo** coi cinque fogli del 688: RAPPORTI, SQUADRE,
+  SCAFO, IMPIANTI, STORICO.
+
+Le squadre dell'Alfa sono due.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| spaccato, canali della televisione | porta la telecamera in quel compartimento | |
+| tasto della porta | chiude subito; di nuovo, riapre | |
+| lampada di un sinottico, riga del registro | sceglie il sistema; di nuovo, lo mette in cima alle riparazioni | sul registro, la riga prima o dopo |
+| schermo | le linguette | scorre il foglio |
+
+I tasti sono quelli del 688 (§7.3).
+
+![Un incendio visto dalla televisione](../figure/stato_alfa_incendio.png)
+
+*Un incendio fra gli ausiliari (VI), a porte chiuse: la televisione lo tiene d'occhio mentre consuma l'ossigeno del locale.*
 
 Anche fuori dalla stazione Stato i danni si sentono: le luci tremano e la vista sobbalza con la scossa, e i rapporti
 dell'equipaggio arrivano nella barra dei messaggi («Incendio nel compartimento C2», «Riparato: propulsione al 100 per
@@ -149,7 +180,7 @@ pulsanti della stazione Stato.
 | **1 RIAPRI** | a porte chiuse: le squadre possono rientrare, chi era dentro torna fuori |
 | **2 SU, 3 GIÙ** | scelgono un sistema |
 | **4 IN CIMA** | porta il sistema scelto in cima alle riparazioni. Falle e incendi restano sempre davanti ai sistemi |
-| **5** | sul 688, il foglio successivo dello schermo. Sull'Alfa apre, al posto dello spaccato ingrandito, la pagina delle squadre, dove valgono 2, 3 e 4; di nuovo 5 torna allo spaccato |
+| **5** | il foglio successivo dello schermo |
 
 ![Lo sgombero delle macchine sul 688](../figure/squadre_688.png)
 
@@ -182,22 +213,9 @@ Chi resta dentro muore se il compartimento diventa letale prima che tu riapra, e
 riaprire su un fuoco vivo l'ossigeno torna e il fumo passa ai vicini: l'incendio può ripartire. I dettagli sono nel
 volume 2, capitolo B3 §2.13.
 
-![La pagina delle squadre sull'Alfa](../figure/squadre_alfa.png)
+![Il foglio delle squadre sull'Alfa](../figure/squadre_alfa.png)
 
-*La pagina delle squadre sul PULT ZHIVUCHESTI dell'Alfa, con le turbine (V) chiuse: nessuno sgombero e nessuno dentro.*
-
-**Le scritte dell'Alfa.** Sul PULT ZHIVUCHESTI la pagina e i pulsanti sono in russo traslitterato. La scelta delle parole è
-nostra, senza una fonte (**STIMA**):
-
-| Sul 688 | Sull'Alfa |
-|---|---|
-| ORDINE DI RIPARAZIONE, COMPARTIMENTI | OCHERED REMONTA, OTSEKI |
-| SQUADRA, SQUADRE, LIBERE | PARTIJA, PARTII, SVOBODNY |
-| ISOLA, CHIUDI SUBITO, RIAPRI | GERMETIZ., ZAKRYT NEMEDLENNO, OTKRYT |
-| SU, GIÙ, IN CIMA | VVERKH, VNIZ, V NACHALO |
-| 5 SQUADRE, 5 SPACCATO | 5 PARTII, 5 RAZREZ |
-| APERTO, CHIUSO, COMANDO (e NON SI ISOLA) | OTKRYT, ZAKRYT, POST |
-| ACQUA, FUOCO, DENTRO | VODA, OGON, V OTSEKE |
+*Il foglio SQUADRE sull'Alfa, con le turbine (V) chiuse: nessuno sgombero e nessuno dentro.*
 
 ## 7.4 Quando va male
 

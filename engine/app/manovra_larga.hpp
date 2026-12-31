@@ -1,5 +1,6 @@
 #pragma once
-// La postazione Manovra del 688 a 960x540, 16:9, 256 colori (roadmap 40, dopo Sonar, Carta e Periscopio): il quadro delle
+// La postazione Manovra a 960x540, 16:9, 256 colori (roadmap 40, dopo Sonar, Carta e Periscopio), del 688 e dell'Alfa (il
+// pulto di «Boksit», manovra_larga_alfa.cpp e manovra_alfa_posti.hpp). Quella del 688: il quadro delle
 // casse col soffiaggio d'emergenza, il sinottico, le aperture dello scafo e gli avvisi; il pannello di governo coi
 // quadranti e gli indicatori d'angolo; le due cloche; il telegrafo di macchina; lo schermo coi suoi fogli.
 //
@@ -15,6 +16,8 @@
 
 #include "consolle_larga.hpp"
 #include "larga_comune.hpp"
+#include "grafica/tema_stazioni.hpp"
+#include "grafica/font.hpp"
 #include "manovra_larga_posti.hpp"
 #include "scena_prova.hpp"
 
@@ -33,8 +36,8 @@ struct StatoManovraLarga {
     bool soffio = false, sfoghi = false;             // l'esaurimento d'emergenza in corso; gli sfoghi aperti
     std::array<double, 2> zavorra{1.0, 1.0};         // l'acqua nelle casse di prua e di poppa, 0-1
     std::array<bool, 2> squarciata{};
-    std::array<double, 3> allagamento{};             // l'acqua nei compartimenti, 0-1
-    std::array<double, 3> fuoco{};                   // 0-1
+    std::array<double, 6> allagamento{};             // l'acqua nei compartimenti, 0-1: tre sul 688, sei sull'Alfa
+    std::array<double, 6> fuoco{};                   // 0-1
     double assetto_t = 0.0, assetto_ordinato_t = 0.0;   // l'acqua oltre il neutro: pesante +, leggero -
     double imbarcata_t = 0.0;                        // l'acqua entrata dalle falle
     bool pompe = false;                              // le pompe lavorano
@@ -61,6 +64,10 @@ struct StatoManovraLarga {
     double risposta = posti_manovra::STOP;           // la campana a cui corrispondono i giri veri
     double giri = 0.0;                               // frazione della massima
     double volante = 0.0, spinta = 0.0;              // dove stanno le cloche: gradi di barra e di piani
+    // ---- l'Alfa: Boksit e ПОКС
+    std::array<int, 2> modo{1, 1};                   // rotta e profondita': 0 a mano, 1 in automatico, 2 a programma
+    int tappa = 0, tappe = 0;                        // il punto verso cui si va, quanti ne ha il programma
+    bool coperchio = false, guasto_casse = false;    // il coperchio del soffiaggio e' alzato
     // ---- i tasti e lo schermo
     enum Luce { spento, acceso, avviso };
     struct Tasto {
@@ -78,21 +85,23 @@ struct StatoManovraLarga {
 
 class ManovraLarga {
 public:
-    explicit ManovraLarga(const std::string& dati);  // <dati>/consolle e <dati>/font; lancia std::runtime_error
+    explicit ManovraLarga(const std::string& dati, BattelloTema battello = BattelloTema::usa688);   // <dati>/consolle e <dati>/font; lancia std::runtime_error
 
     void palette(Palette& p, bool notte) const;
     void disegna(Tela& t, const StatoManovraLarga& s, std::vector<AreaAttiva>* aree = nullptr) const;
     const larga::Caratteri& caratteri() const { return c_; }
     void premi(int tasto) const;                     // il cappuccio va giu' per qualche fotogramma
 
-    enum class Zona : std::uint8_t { nessuna, rotta, velocita, quota, timone, telegrafo, cloche, leva, manopola, assetto, schermo };
+    enum class Zona : std::uint8_t { nessuna, rotta, velocita, quota, timone, telegrafo, cloche, leva, manopola, assetto, schermo, modo };
     struct Tocco {
         Zona zona = Zona::nessuna;
-        int quale = 0, verso = 0;   // cloche, leva, manopola: quale; la meta' toccata della manopola, -1 o +1
+        int quale = 0, verso = 0;   // cloche (2: la leva unica dell'Alfa), leva, manopola: quale; la meta' toccata della manopola,
+                                    // -1 o +1. Modo: l'asse (0 rotta, 1 profondita') e il modo
         double valore = 0.0;        // rotta: gradi dalla prua; velocita: nodi; quota: metri; timone: gradi di barra; telegrafo:
                                     // la campana; assetto: tonnellate
     };
-    static Tocco tocco(int x, int y);
+    static Tocco tocco(int x, int y, bool alfa = false);
+    bool alfa() const { return alfa_; }
 
 private:
     using Rgb = ConsolleLarga::Rgb;
@@ -107,10 +116,21 @@ private:
     void tasti(Tela& t, const StatoManovraLarga& s) const;
     void ago(Tela& t, const ConsolleLarga& k, double cx, double cy, double gradi, double da, double a, Rgb col, double mezza, double mozzo) const;
     void area(Rettangolo r, std::string comando) const;
+    // il pulto dell'Alfa (manovra_larga_alfa.cpp)
+    static Tocco tocco_alfa(int x, int y);
+    void base_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void architrave_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void macchina_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void canali_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void rosa_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void leva_alfa(Tela& t, const StatoManovraLarga& s) const;
+    void poks_alfa(Tela& t, const StatoManovraLarga& s) const;
     const ConsolleLarga& consolle(bool notte) const { return notte ? *notte_ : *giorno_; }
 
     std::shared_ptr<const ConsolleLarga> giorno_, notte_;
     larga::Caratteri c_;
+    bool alfa_ = false;
+    std::optional<Font> stampino_;                   // le scritte dei pulti sovietici
     mutable std::vector<AreaAttiva>* aree_ = nullptr;
     mutable std::optional<Tela> base_;               // lo sfondo con le scritte ferme
     mutable std::string base_chiave_;

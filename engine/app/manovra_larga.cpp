@@ -1,5 +1,7 @@
 #include "manovra_larga.hpp"
 
+#include "manovra_alfa_posti.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -42,9 +44,11 @@ void arco(double cx, double cy, double r0, double r1, double da, double a, F&& p
 
 }  // namespace
 
-ManovraLarga::ManovraLarga(const std::string& dati) : c_(larga::Caratteri::carica(dati)) {
-    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/manovra_688_giorno.con"));
-    notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/manovra_688_notte.con"));
+ManovraLarga::ManovraLarga(const std::string& dati, BattelloTema battello) : c_(larga::Caratteri::carica(dati)), alfa_(battello == BattelloTema::alfa) {
+    const std::string nome = dati + "/consolle/manovra_";   // il posto centrale dell'Alfa tiene la luce bianca anche di notte
+    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + (alfa_ ? "alfa.con" : "688_giorno.con")));
+    notte_ = alfa_ ? giorno_ : std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + "688_notte.con"));
+    if (alfa_) stampino_ = Font::carica(dati + "/font/stampino_urss_7.fnt");
     for (const auto& k : {giorno_, notte_})
         if (k->larghezza() != LARGO || k->altezza() != ALTO) throw std::runtime_error("consolle della manovra: misure inattese");
 }
@@ -59,7 +63,8 @@ void ManovraLarga::premi(int tasto) const {
     premuto_ancora_ = 7;
 }
 
-ManovraLarga::Tocco ManovraLarga::tocco(int x, int y) {
+ManovraLarga::Tocco ManovraLarga::tocco(int x, int y, bool alfa) {
+    if (alfa) return tocco_alfa(x, y);
     const auto dentro = [&](const Rettangolo& r) { return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h; };
     const auto da = [&](int cx, int cy) { return std::hypot(x + 0.5 - cx, y + 0.5 - cy); };
     const auto angolo = [&](int cx, int cy) { return gradi(std::atan2(x + 0.5 - cx, cy - y - 0.5)); };   // dall'alto, orario
@@ -98,7 +103,8 @@ void ManovraLarga::palette(Palette& p, bool notte) const {
                                        {85, 85, 85}, {85, 85, 255}, {85, 255, 85}, {85, 255, 255}, {255, 85, 85}, {255, 85, 255}, {255, 255, 85}, {255, 255, 255}};
     for (int i = 0; i < 16; ++i) p.imposta(i, static_cast<std::uint8_t>(EGA[i][0]), static_cast<std::uint8_t>(EGA[i][1]), static_cast<std::uint8_t>(EGA[i][2]));
     larga::rampa_colori(p, I_FOSFORO, N_FOSFORO, {{5, 16, 20}, {10, 62, 68}, {26, 146, 142}, {92, 226, 204}, {226, 255, 244}});
-    larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
+    if (alfa_) larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{40, 14, 6}, {140, 46, 10}, {255, 130, 36}, {255, 222, 170}});   // il gas delle lampade a cifre
+    else larga::rampa_colori(p, I_ROSSO, N_ROSSO, {{26, 4, 6}, {92, 12, 14}, {238, 44, 34}, {255, 178, 150}});
     consolle(notte).applica(p);
 }
 
@@ -459,12 +465,14 @@ void ManovraLarga::tasti(Tela& t, const StatoManovraLarga& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     if (premuto_ancora_ > 0) --premuto_ancora_;
     for (int i = 0; i < TASTI; ++i) {
-        const Rettangolo r = tasto(i);
+        const Rettangolo r = alfa_ ? posti_boksit::tasto(i) : tasto(i);
         const auto& x = s.tasti[static_cast<std::size_t>(i)];
         const bool giu = premuto_ancora_ > 0 && premuto_ == i;
         const char* stato = giu ? "_premuto" : x.luce == StatoManovraLarga::acceso ? "_acceso" : x.luce == StatoManovraLarga::avviso ? "_ambra" : nullptr;
         if (stato) k.posa(t, "tasto" + std::to_string(i) + stato);
-        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoManovraLarga::spento, giu);
+        // sui cappucci neri e su quello rosso dell'Alfa le scritte sono chiare
+        const bool scuro = alfa_ && ((i >= 3 && i <= 7) || i == 15 || i >= 18) && (x.luce == StatoManovraLarga::spento || giu);
+        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoManovraLarga::spento, giu, false, scuro ? std::optional<Rgb>({244, 236, 224}) : std::nullopt);
         if (!x.nome.empty()) area({r.x - 1, r.y - 1, r.w + 2, r.h + 2}, x.comando);
     }
 }
@@ -473,22 +481,32 @@ void ManovraLarga::disegna(Tela& t, const StatoManovraLarga& s, std::vector<Area
     if (t.larghezza() != LARGO || t.altezza() != ALTO) throw std::runtime_error("la postazione Manovra vuole una tela 960x540");
     aree_ = aree;
     t.togli_ritaglio();
-    base(t, s);
-    architrave(t, s);
-    casse(t, s);
-    quadranti(t, s);
-    bussola(t, s);
-    indicatori(t, s);
-    cloche(t, s);
-    telegrafo(t, s);
+    if (alfa_) {
+        base_alfa(t, s);
+        architrave_alfa(t, s);
+        macchina_alfa(t, s);
+        canali_alfa(t, s);
+        rosa_alfa(t, s);
+        leva_alfa(t, s);
+        poks_alfa(t, s);
+    } else {
+        base(t, s);
+        architrave(t, s);
+        casse(t, s);
+        quadranti(t, s);
+        bussola(t, s);
+        indicatori(t, s);
+        cloche(t, s);
+        telegrafo(t, s);
+    }
     tasti(t, s);
     {
         larga::Schermo q(t, c_, SCHERMO, fosf);
         larga::foglio(q, s.linguette, s.righe, "manovra_pagina_", [this](Rettangolo r, std::string c) { area(r, std::move(c)); });
     }
-    if (!s.allarme.empty()) {   // la targa dell'allarme siluro, fra i quadranti e gli indicatori
+    if (!s.allarme.empty()) {   // la targa dell'allarme siluro, fra i quadranti e gli indicatori (sull'Alfa sopra i quadranti)
         const Font& f = c_.f79;
-        const int w = largo(f, s.allarme) + 20, x = ROTTA_X - w / 2, y = 176;
+        const int w = largo(f, s.allarme) + 20, x = ROTTA_X - w / 2, y = alfa_ ? 40 : 176;
         const std::uint8_t col = s.allarme_rosso ? 12 : 14;
         t.rettangolo_pieno(x - 1, y - 1, w + 2, 17, 0);
         if (s.allarme_acceso) t.rettangolo_pieno(x, y, w, 15, col);

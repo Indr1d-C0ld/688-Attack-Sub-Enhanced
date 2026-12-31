@@ -100,11 +100,21 @@ void lancetta(Tela& t, const ConsolleLarga& k, double cx, double cy, double g, d
         }
 }
 
+void lampade_a_cifre(Tela& t, const Caratteri& c, Rettangolo r, int passo, const std::string& valore, Rampa arancio) {
+    const int vuote = r.w / passo - static_cast<int>(valore.size());
+    for (std::size_t i = 0; i < valore.size(); ++i) {
+        const std::string l(1, valore[i]);
+        const int x = r.x + (vuote + static_cast<int>(i)) * passo + (passo - 1 - largo(c.f79, l)) / 2, y = r.y + 6;
+        for (const auto& [dx, dy] : {std::pair{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) c.f79.scrivi(t, x + dx, y + dy, l, arancio(0.26), 1, c.f79.spazio_predefinito());
+        c.f79.scrivi_toni(t, x, y, l, {arancio(0.40), arancio(0.80), arancio(0.92)}, 1, c.f79.spazio_predefinito());
+    }
+}
+
 void cappuccio(Tela& t, const ConsolleLarga& k, const Caratteri& c, Rettangolo r, const std::string& lettera, const std::string& nome, const std::string& sotto,
-               bool acceso, bool giu, bool tre_righe) {
+               bool acceso, bool giu, bool tre_righe, std::optional<ConsolleLarga::Rgb> inchiostro) {
     if (nome.empty()) return;
     const int dy = giu ? 1 : 0;
-    const ConsolleLarga::Rgb ink = acceso && !giu ? ConsolleLarga::Rgb{6, 16, 18} : ConsolleLarga::Rgb{18, 14, 18};
+    const ConsolleLarga::Rgb ink = inchiostro ? *inchiostro : acceso && !giu ? ConsolleLarga::Rgb{6, 16, 18} : ConsolleLarga::Rgb{18, 14, 18};
     const bool tre = !sotto.empty() && (tre_righe || (!lettera.empty() && r.w < 60));
     if (!lettera.empty()) k.incidi(t, c.i5, r.x + 4, r.y + (tre ? 2 : 3) + dy, lettera, ink, 0.75);
     const Font& fn = largo(c.i7, nome) <= r.w - 6 ? c.i7 : c.i5;

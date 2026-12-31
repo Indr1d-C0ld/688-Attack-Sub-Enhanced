@@ -42,8 +42,25 @@ contact its name appears. The waypoints are joined in pencil, with the course an
 
 ![The Alfa's chart](../figure/carta_alfa.png)
 
-*The Alfa's Soviet chart (GUNiO MO SSSR, 1987 edition), in the frame of the Sozh plotter: the depths and the surveyed
-areas are not those of the NATO chart.*
+*The Alfa's Sozh plotter, at 960×540: on the right the sheet, the Soviet GUNiO MO SSSR chart of 1987, with the carriage that
+holds the pen over the boat; on the left the PLOTTING screen, the keys, the NEL-5 echo sounder and the two knobs.*
+
+**The Sozh plotter** (Alfa, Enhanced) is drawn at **960×540**. It does the same things as the 688's table, but it is a machine:
+- **the carriage** runs between two rails, and its rods hold the pen where the boat **believes** it is: the estimated
+  position, not the true one. If you drag the sheet until the boat is off it, the carriage waits at the edge, without the pen;
+- **the drums** LATITUDE and LONGITUDE, below the sheet, give the position in degrees and minutes; the red drum is the tenths. Without a
+  real chart they show dashes;
+- **the instrument case**, beside the drums: ruler (4), marks (7), rings (6), event (E), Ekelund slide rule (Q) and eraser
+  (Ctrl+X);
+- **the PLOTTING screen** has the same four pages as the 688's: CONTACTS, ROUTE, SHIP, WEATHER;
+- **the twelve keys**: all tracks (1), the target's track (2), projection (3), bearing lines (5), CPA (8), bearing times (9), MATE
+  (T), waypoints (W), remove the last one (K), chart style (B), bottom (Ctrl+H), navigation fix (Ctrl+O);
+- **the NEL-5 echo sounder** writes the real soundings on its paper; below it you read how much water is under the keel. The
+  SCALE and MINUTES knobs and the red CENTER key are the 688's.
+
+On the top strip, the AUTOPILOT, NAV FIX and BOTTOM lights are clicked as on the 688. The **DRIFT** lamp comes on when the
+uncertainty of the position exceeds one mile: time to take a fix (§5.2). POWER is the mains light, always on. Clicks and
+wheel are those of the table above.
 
 **The period chart.** In the Enhanced each side navigates on its own chart: the 688 on the American one (DMAHTC), the
 Alfa on the Soviet one (GUNiO). They are real charts in spirit: drawn from the real seabed, but as the surveys of the
@@ -80,8 +97,7 @@ border and names, appears in the briefing and the debriefing.
   wind and sea in the legend at top right (on the 688, on the WEATHER page), thunderstorm cells and fog when the head is out, the ice, lightning heard
   on sonar.
 
-On the Alfa the chart takes up the whole upper part; zoom and projection are in the lower panel. The period chart's edition and
-the hatching of the unsurveyed areas are in the title block, at bottom left.
+The period chart's edition and the hatching of the unsurveyed areas are in the chart's title block.
 
 ## 5.2 Where am I?
 

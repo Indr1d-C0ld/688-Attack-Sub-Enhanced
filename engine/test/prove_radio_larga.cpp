@@ -110,9 +110,8 @@ TEST_CASE("radio larga: le due consolle hanno tutti i pezzi, nei loro colori" * 
     }
 }
 
-TEST_CASE("radio larga: la tela 960x540 solo alla Radio del 688 nell'Enhanced" * doctest::skip(!CON_RADIO)) {
+TEST_CASE("radio larga: la tela 960x540 solo nell'Enhanced" * doctest::skip(!CON_RADIO)) {
     CHECK(SalaProva().ui.stazione_larga());
-    CHECK_FALSE(SalaProva("alfa").ui.stazione_larga());                                             // l'Alfa ha la sua radiorubka
     CHECK_FALSE(SalaProva("los_angeles", RegolaDanni::classica).ui.stazione_larga());
     CHECK_FALSE(SalaProva("los_angeles", RegolaDanni::simulazione, false).ui.stazione_larga());     // --consolle no
 }

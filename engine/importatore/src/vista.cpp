@@ -4,6 +4,7 @@
 #include "nucleo/sistema.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdint>
 #include <fstream>
 #include <iterator>
@@ -11,6 +12,7 @@
 #include <sstream>
 #include <set>
 #include <system_error>
+#include <thread>
 
 namespace fs = std::filesystem;
 
@@ -144,23 +146,32 @@ std::optional<fs::path> prepara_vista(const fs::path& dati_pacchetto, const fs::
         f << (ec ? 0LL : static_cast<long long>(t.time_since_epoch().count())) << "\n";
         for (const auto& i : s.importati) f << i << "\n";
         const std::string firma = f.str();
-        {
+        const auto pronta = [&] {
             std::ifstream in(vista / ".firma");
-            const std::string vecchia((std::istreambuf_iterator<char>(in)), {});
-            if (in && vecchia == firma) return vista;
-        }
+            const std::string scritta((std::istreambuf_iterator<char>(in)), {});
+            return in && scritta == firma;
+        };
+        if (pronta()) return vista;
         const std::string pid = std::to_string(id_processo()) + "." + std::to_string(std::random_device{}());
         const fs::path nuova = importati / ("vista.nuova." + pid), vecchia = importati / ("vista.vecchia." + pid);
         fs::remove_all(nuova, ec);   // i collegamenti si tolgono senza toccare cio' a cui puntano
         const std::set<std::string> imp(s.importati.begin(), s.importati.end());
         specchia(dati_pacchetto, nuova, fs::path{}, imp, importati);
         std::ofstream(nuova / ".firma") << firma;
+        if (pronta()) {   // mentre si preparava, un altro processo l'ha rifatta uguale: vale la sua, senza scambi inutili
+            fs::remove_all(nuova, ec);
+            return vista;
+        }
         fs::rename(vista, vecchia, ec);
         fs::rename(nuova, vista, ec);
-        if (ec) fs::remove_all(nuova, ec);   // un altro processo l'ha appena rifatta: vale la sua
+        if (ec) fs::remove_all(nuova, ec);
         fs::remove_all(vecchia, ec);
-        if (!fs::exists(vista / ".firma")) throw std::runtime_error("vista non pronta");
-        return vista;
+        // un altro processo puo' essere fra le sue due rinomine, e per un istante la vista non c'e': si aspetta la sua
+        for (int k = 0; k < 100; ++k) {
+            if (pronta()) return vista;
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
+        throw std::runtime_error("vista non pronta");
     } catch (const std::exception& e) {
         if (errore) *errore = e.what();
         return std::nullopt;

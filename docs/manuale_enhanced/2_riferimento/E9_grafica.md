@@ -15,7 +15,7 @@ cascate del sonar. La regola è una sola: l'aspetto del 1989, con quello che si 
 ### 2.1 La tela e la palette
 
 - **Tela**: 640×480 a 256 colori indicizzati, pixel quadrati (lo stile del modo VESA 101h). Dal 24/12/2026 le stazioni
-  dell'Enhanced passano una alla volta a **960×540** (16:9, sempre 256 colori): finora il Sonar, la Carta, il Periscopio, la Manovra, la Radio e lo Stato del 688 (§2.1.1). La
+  dell'Enhanced passano una alla volta a **960×540** (16:9, sempre 256 colori): finora il Sonar, la Carta, il Periscopio, la Manovra, la Radio e lo Stato, prima del 688 e poi dell'Alfa (§2.1.1). La
   finestra segue la tela del fotogramma (`Finestra::grandezza_tela`), quindi le due misure convivono nella stessa partita.
   Sullo schermo si ingrandisce a multipli interi, al pixel più vicino (`piattaforma/src/finestra.cpp`): è
   l'uscita predefinita, e il classico resta così. Dal 31/10/2026 (decisione del 22/10/2026) ci sono anche
@@ -63,11 +63,11 @@ Chi aggiunge una rampa ne prende una libera e la registra in `grafica/palette.hp
 #### 2.1.1 Le stazioni a 960×540
 
 Il Sonar del 688 (`app/sonar_largo`) è la prima stazione larga, la Carta (`app/carta_larga`) la seconda, il Periscopio
-(`app/periscopio_largo`) la terza, la Manovra (`app/manovra_larga`) la quarta, la Radio (`app/radio_larga`) la quinta, lo Stato (`app/stato_largo`) la sesta; le altre
-seguiranno con lo stesso metodo. I primi punti sono del Sonar; quelli delle altre sono in fondo.
+(`app/periscopio_largo`) la terza, la Manovra (`app/manovra_larga`) la quarta, la Radio (`app/radio_larga`) la quinta, lo Stato (`app/stato_largo`) la sesta. Dal 26 al
+30/12/2026 sono seguite le stesse sei dell'Alfa, in fondo a questo paragrafo. I primi punti sono del Sonar, poi vengono le altre.
 
-- **Quando**: regola Enhanced, battello di classe Los Angeles, stazione F8, F6, F5, F4, F3 o F2 aperta. La pagina dell'intercettazione, la
-  schermata F11 e il Museo restano a 640×480, e così ogni altra stazione, l'Alfa e tutto il classico.
+- **Quando**: regola Enhanced, battello di classe Los Angeles o Alfa, stazione F8, F6, F5, F4, F3 o F2 aperta. La Centrale, le Armi, la
+  pagina dell'intercettazione, la schermata F11 e il Museo restano a 640×480, e così tutto il classico.
 - **La consolle** è un pezzo di sfondo già disegnato (`data/motore/consolle/sonar_688_{moderno,1989}.con`), fatto da
   `engine/strumenti/consolle_sonar_688.cpp`: un rilievo di altezze illuminato dal neon della sala e dal bagliore degli
   schermi, con usura, viti, stampigliature, ridotto a 138 colori. Il file porta anche i pezzi che cambiano: i dodici tasti
@@ -179,6 +179,30 @@ seguiranno con lo stesso metodo. I primi punti sono del Sonar; quelli delle altr
 - **Che cosa non si mostra**: la quota a cui lo scafo cede davvero.
 - **Prove**: `test/prove_stato_largo.cpp`; con la finestra vera `tools/re/prove/stato_largo/prova_finestra.py`. Le istantanee:
   `tools/anteprime/stato_960.sh`; le figure dei manuali: `tools/anteprime/figure_stato_manuale.sh`.
+
+**Le stazioni dell'Alfa** (dal 26 al 30/12/2026) hanno consolle proprie, non quelle del 688 ridipinte:
+
+| Stazione | Pulto | Disegno (`app/`) | Consolle (`data/motore/consolle/`) | Prove (`test/`) |
+|---|---|---|---|---|
+| Sonar | Okean | `sonar_largo_alfa` | `sonar_alfa_moderno`, `sonar_alfa_1989` | `prove_sonar_alfa` |
+| Carta | Sozh | `carta_larga_alfa` | `carta_alfa` | `prove_carta_alfa` |
+| Periscopio | Signal e TV-1 | `periscopio_largo_alfa` | `periscopio_alfa` | `prove_periscopio_alfa` |
+| Manovra | Boksit e ПОКС | `manovra_larga_alfa` | `manovra_alfa` | `prove_manovra_alfa` |
+| Radio | Molnija, Bulava, Bukhta | `radio_larga_alfa` | `radio_alfa` | `prove_radio_alfa` |
+| Stato | Ritm | `stato_largo_alfa` | `stato_alfa` | `prove_stato_alfa` |
+
+- **Lo stesso stato, un altro disegno**: ogni stazione riempie la stessa struttura del 688 (`StatoCartaLarga`, `StatoRadioLarga` e
+  così via), e sceglie quale consolle disegnare e dove cade un clic. Comandi, ordini e impronta della partita non cambiano.
+- **Misure**: `*_alfa_posti.hpp`, letti dal generatore (`strumenti/consolle_*_alfa.cpp`), dal disegno e dal mouse. I pezzi comuni
+  (targhette, spie tonde, quadranti bianchi, tasti di plexiglas) stanno in `strumenti/pezzi_alfa.hpp`.
+- **Una consolle sola**: il posto centrale dell'Alfa tiene la luce bianca anche di notte, quindi non c'è il file notturno. Il Sonar ne
+  ha due per i suoi due modi.
+- **Le cifre** arancioni sono lampade a scarica di gas: ogni carattere ha il suo palloncino e l'alone attorno.
+- **I colori** sono quelli liberi della stazione corrispondente del 688. Il televisore di Ritm prende i primi dodici della consolle per
+  i suoi grigi, la TV-1 del Signal ne ha otto: resta in bianco e nero anche con l'intensificatore verde.
+- **La disposizione è nostra (STIMA)**: dei pulti veri si conoscono i nomi, i compiti, lo smalto e qualche strumento (dossier 19 e 20).
+- **Istantanee**: `tools/re/prove/{okean,sozh,signal,boksit,molnija,ritm}/scatti.sh`; le figure dei manuali:
+  `tools/anteprime/figure_alfa_manuale.sh`.
 
 ### 2.2 Gli asset dell'originale
 

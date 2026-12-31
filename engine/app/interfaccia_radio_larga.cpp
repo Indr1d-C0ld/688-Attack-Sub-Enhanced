@@ -16,11 +16,13 @@
 #include "nucleo/geometria.hpp"
 #include "nucleo/lingua.hpp"
 #include "nucleo/radio.hpp"
+#include "radio_alfa_posti.hpp"
 #include "radio_larga.hpp"
 
 namespace m688 {
 
 namespace pr_ = posti_radio;
+namespace pa_ = posti_molnija;   // l'Alfa: la carta, lo schermo e il registro hanno le stesse misure
 using LuceTasto = StatoRadioLarga::Luce;
 
 namespace {
@@ -240,7 +242,7 @@ struct PagineRadio {
         int ry = 2;
         const auto lato = [&](const std::string& a, const std::string& b, double forza) { k.scritte.push_back({186, ry, a, 0.6}), k.scritte.push_back({216, ry, b, forza}), ry += 10; };
         for (const Banda b : {Banda::elf, Banda::vlf, Banda::hf, Banda::uhf}) {
-            if (b == Banda::elf && !r.elf()) continue;
+            if ((b == Banda::elf && !r.elf()) || (b == Banda::uhf && i.alfa())) continue;   // l'Alfa non ha il satellite
             const Ricezione q = r.ricezione(b);
             lato(nome_banda(b), q == Ricezione::si ? trc("radio", "PIENA") : q == Ricezione::meta ? trc("radio", "A METÀ") : trc("radio", "NIENTE"), q == Ricezione::si ? 1.0 : q == Ricezione::meta ? 0.7 : 0.4);
         }
@@ -273,6 +275,13 @@ struct PagineRadio {
         return v;
     }
 
+    static std::string sensore(const std::string& s) {   // chi ha visto il contatto, come lo scrivono le missioni
+        if (s == "aereo") return trc("intelligence", "AEREO");
+        if (s == "costiera") return trc("intelligence", "COSTIERA");
+        if (s == "comando") return trc("intelligence", "COMANDO");
+        if (s == "satellite") return trc("intelligence", "SATELLITE");
+        return alto(s);   // sigle: SOSUS, P3, LAMPS, TU95...
+    }
     std::vector<RigaSchermo> intelligence() const {
         std::vector<RigaSchermo> v;
         const auto lista = i.radio_.archivio(r);
@@ -285,7 +294,7 @@ struct PagineRadio {
         if (contatti.empty()) v.push_back(riga({voce(SX, tr("NESSUN CONTATTO D'INTELLIGENCE"), 0.62)}));
         for (const auto& c : contatti) {
             const Vec2 q = c.centro(ora);
-            RigaSchermo l = riga({destra(26, std::to_string(c.serie)), voce(33, larga::entro(f, alto(c.dati.sensore), 50), 0.8), destra(108, forma("%03d", sensato(rilevamento(g.pos, q)))), destra(148, forma("%.1f", distanza(g.pos, q) / MIGLIO)),
+            RigaSchermo l = riga({destra(26, std::to_string(c.serie)), voce(33, larga::entro(f, sensore(c.dati.sensore), 50), 0.8), destra(108, forma("%03d", sensato(rilevamento(g.pos, q)))), destra(148, forma("%.1f", distanza(g.pos, q) / MIGLIO)),
                                   destra(196, forma("%.1f", c.semiasse_rotta(ora) / MIGLIO), 0.7), destra(DX, minuti_e(c.eta(ora)), 0.7)});
             l.comando = posto(c.serie);
             v.push_back(std::move(l));
@@ -323,7 +332,7 @@ struct PagineRadio {
         v.push_back(riga({voce(SX, trf("VERIFICATI {}", verificati), 0.8), destra(DX, trf("FALSI {}", falsi), 0.8)}));
         v.push_back(riga({voce(SX, trf("TRASMISSIONI {}", static_cast<int>(miei.size())), 0.8), destra(DX, trf("IN ARIA {} S IN TUTTO", forma("%.1f", in_aria)), 0.8)}));
         v.push_back(filo());
-        if (const auto s = m.slot_in_attesa()) v.push_back(riga({tinta(voce(SX, trf("BOA SLOT: TRASMETTE ALLE {}, FRA {}", z(*s), minuti_e(*s - ora)), 0.92), 14)}));
+        if (const auto s = m.slot_in_attesa()) v.push_back(riga({tinta(voce(SX, i.alfa() ? trf("BOA: TRASMETTE ALLE {}, FRA {}", z(*s), minuti_e(*s - ora)) : trf("BOA SLOT: TRASMETTE ALLE {}, FRA {}", z(*s), minuti_e(*s - ora)), 0.92), 14)}));
         if (miei.empty()) v.push_back(riga({voce(SX, tr("NESSUNA TRASMISSIONE: SILENZIO RADIO"), 0.62)}));
         for (auto it = miei.rbegin(); it != miei.rend(); ++it) {
             const auto t = static_cast<TipoTrasmissione>((*it)->codice);
@@ -438,7 +447,7 @@ void InterfacciaMissione::disegna_radio_larga(Tela& t, const StatoPannello& p) c
     s.prua = p.manovra ? p.manovra->rotta : g->rotta;
     s.nodi = p.manovra ? p.manovra->velocita_kn : g->velocita;
     s.quota_m = p.manovra ? p.manovra->quota_m : quota_a_schermo(m_, *g);
-    s.notte = tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;
+    s.notte = !alfa() && tema_consolle(BattelloTema::usa688, p.luce).luce == LuceSala::rossa;   // il posto centrale dell'Alfa tiene la luce bianca
     s.tempo_s = vivo;
     s.persi = static_cast<int>(r.persi().size());
     s.giri = viva.giri;
@@ -535,7 +544,8 @@ void InterfacciaMissione::disegna_radio_larga(Tela& t, const StatoPannello& p) c
         return q == Ricezione::si ? 0.84 + tremito : q == Ricezione::meta ? 0.46 + 2.0 * tremito : 0.02;
     };
     const auto adesso = r.in_onda();
-    s.strumenti = {ago(r.ricezione(Banda::vlf), 0), ago(r.ricezione(Banda::hf), 1), ago(r.ricezione(Banda::uhf), 2), std::min(r.progresso(), 1.0), 0.0};
+    if (alfa()) s.strumenti = {ago(r.elf() ? r.ricezione(Banda::elf) : Ricezione::no, 0), ago(r.ricezione(Banda::vlf), 1), ago(r.ricezione(Banda::hf), 2), std::min(r.progresso(), 1.0), 0.0};   // niente satellite: l'ELF di ZEVS
+    else s.strumenti = {ago(r.ricezione(Banda::vlf), 0), ago(r.ricezione(Banda::hf), 1), ago(r.ricezione(Banda::uhf), 2), std::min(r.progresso(), 1.0), 0.0};
 
     // ---- la telescrivente
     const auto lista = radio_.archivio(r);
@@ -608,6 +618,11 @@ void InterfacciaMissione::disegna_radio_larga(Tela& t, const StatoPannello& p) c
                 {"", trc("tasto", "PUNTA"), scelto >= 0 ? forma("%03d°", sensato(echi[static_cast<std::size_t>(scelto)]->rilevamento)) : std::string(trc("tasto", "IL PERISC.")), scelto >= 0 && pp && periscopio_largo_ ? "radio_punta" : "", LuceTasto::spento},
                 {corto("registro_messaggi"), trc("tasto", "REGISTRO"), trc("tasto", "MESSAGGI"), "registro_messaggi", luce(registro_aperto_)}}};
 
+    if (alfa()) {   // niente satellite: al suo posto la seduta di comunicazione; la boa non e' l'AN/BRT-6 americana
+        s.tasti[7] = {"8", trc("molnija", "SEDUTA"), s.finestra_aperta ? trc("molnija", "APERTA") : trf("FRA {}", minuti_e(s.finestra_s)), "radio_pagina_1", luce(s.finestra_aperta)};
+        s.tasti[8].nome = trc("molnija", "BOA RADIO");
+    }
+
     // ---- lo schermo
     const PagineRadio pagine{*this, m_, r, *g, antenne, ora, f};
     static constexpr const char* PAGINE[PAGINE_RADIO] = {N_("TRAFFICO"), N_("IN ONDA"), N_("ANTENNE"), N_("INTELL."), N_("INVIATI")};
@@ -620,7 +635,7 @@ void InterfacciaMissione::disegna_radio_larga(Tela& t, const StatoPannello& p) c
         const auto [x, y] = mouse_radio_;
         const auto dentro = [&](const Rettangolo& q) { return x >= q.x && y >= q.y && x < q.x + q.w && y < q.y + q.h; };
         using Zona = RadioLarga::Zona;
-        const auto q = RadioLarga::tocco(x, y);
+        const auto q = RadioLarga::tocco(x, y, alfa());
         std::string dove;
         switch (q.zona) {
             case Zona::panoramica: dove = tr("CLICCA UN PICCO: IL SUO RADAR"); break;
@@ -631,17 +646,17 @@ void InterfacciaMissione::disegna_radio_larga(Tela& t, const StatoPannello& p) c
             case Zona::carta: dove = tr("ROTELLA: LA CARTA, CLICCA UN MESSAGGIO"); break;
             case Zona::selettore: dove = q.quale >= 0 ? trf("TRASMETTI: {}", alto(tr(nome_trasmissione(static_cast<TipoTrasmissione>(q.quale))))) : std::string(tr("CHE COSA SI TRASMETTE")); break;
             case Zona::contametri: dove = trf("FILO GALLEGGIANTE: {} M FUORI", intero(s.filo_m)); break;
-            case Zona::ritardo: dove = tr("ROTELLA: IL RITARDO DELLA BOA SLOT"); break;
+            case Zona::ritardo: dove = alfa() ? trc("molnija", "ROTELLA: IL RITARDO DELLA BOA") : std::string(tr("ROTELLA: IL RITARDO DELLA BOA SLOT")); break;
             default: break;
         }
-        if (dentro(pr_::GUARDIA)) dove = !puo ? std::string(tr("PER TRASMETTERE SERVE UN ALBERO FUORI")) : viva.guardia ? trf("PREMI: {} IN {}, {} SECONDI", alto(tr(nome_trasmissione(radio_.tipo()))), nome_banda(via.banda), s.durata) : std::string(tr("APRI LA GUARDIA DEL PULSANTE"));
+        if (dentro(alfa() ? pa_::GUARDIA : pr_::GUARDIA)) dove = !puo ? std::string(tr("PER TRASMETTERE SERVE UN ALBERO FUORI")) : viva.guardia ? trf("PREMI: {} IN {}, {} SECONDI", alto(tr(nome_trasmissione(radio_.tipo()))), nome_banda(via.banda), s.durata) : std::string(tr("APRI LA GUARDIA DEL PULSANTE"));
         for (int c = 0; c < pr_::CATEGORIE; ++c)
-            if (dentro(pr_::riga_roe(c))) {
+            if (dentro(alfa() ? pa_::riga_roe(c) : pr_::riga_roe(c))) {
                 const auto k = static_cast<std::size_t>(c);
                 dove = std::string(tr(nome_stato_roe(roe.stato[k])));
                 dove = alto(dove) + (roe.serie[k] ? ", " + trf("DAL MESSAGGIO {}", roe.serie[k]) : ", " + std::string(tr("DAGLI ORDINI DI MISSIONE"))) + (roe.dubbia[k] ? ", " + std::string(tr("DUBBIA")) : std::string());
             }
-        for (int b = 0; b < pr_::BANDE; ++b) if (dentro(pr_::banda(b))) dove = trf("BANDA {}: {}-{} GHZ, CLICCA PER FILTRARE", std::string(1, BANDE_ESM[b]), forma("%g", GHZ[static_cast<std::size_t>(b)].first), forma("%g", GHZ[static_cast<std::size_t>(b)].second));
+        for (int b = 0; b < pr_::BANDE; ++b) if (dentro(alfa() ? pa_::banda(b) : pr_::banda(b))) dove = trf("BANDA {}: {}-{} GHZ, CLICCA PER FILTRARE", std::string(1, BANDE_ESM[b]), forma("%g", GHZ[static_cast<std::size_t>(b)].first), forma("%g", GHZ[static_cast<std::size_t>(b)].second));
         if (!dove.empty()) s.messaggi.aiuto = s.messaggi.breve = dove;
     }
     if (scelta_ == Scelta::bersaglio)
@@ -734,7 +749,7 @@ void InterfacciaMissione::comandi_radio_larga(const Comandi& c, double dt) {
         if (k == "radio_punta" && eco >= 0 && periscopio_largo_) vai_al_periscopio = true;
     }
     for (const auto& [x, y] : c.clic) {
-        const auto q = RadioLarga::tocco(x, y);
+        const auto q = RadioLarga::tocco(x, y, alfa());
         switch (q.zona) {
             case Zona::panoramica: piu_vicino([&](const Intercettazione& e) { return std::fabs(posto(e) - q.valore); }, 0.06); break;
             case Zona::mirino: piu_vicino([&](const Intercettazione& e) { return std::fabs(normalizza_180(e.rilevamento - m_.giocatore()->rotta - q.valore)); }, 25.0); break;
@@ -749,7 +764,7 @@ void InterfacciaMissione::comandi_radio_larga(const Comandi& c, double dt) {
         }
     }
     if (c.rotella && c.mouse.first >= 0) {
-        const auto q = RadioLarga::tocco(c.mouse.first, c.mouse.second);
+        const auto q = RadioLarga::tocco(c.mouse.first, c.mouse.second, alfa());
         const int verso = c.rotella > 0 ? 1 : -1;
         switch (q.zona) {
             case Zona::panoramica: case Zona::mirino: case Zona::elenco: gira_eco(-verso); break;

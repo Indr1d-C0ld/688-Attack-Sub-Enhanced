@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 from PIL import Image
 
@@ -148,8 +149,14 @@ def stampa(html, pdf, profilo):
            f"--user-data-dir={profilo}", "--no-pdf-header-footer", "--generate-pdf-document-outline",
            "--virtual-time-budget=60000",   # i caratteri caricati e le sillabe fatte prima di stampare
            f"--print-to-pdf={pdf}", html.as_uri()]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
-    if r.returncode != 0 or not pdf.exists():
+    for prova in range(4):   # sulla macchina carica il processo che disegna ogni tanto cade: si riprova
+        pdf.unlink(missing_ok=True)   # mai quello di una stampa precedente
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+        if r.returncode == 0 and pdf.exists():
+            break
+        print(f"  Chromium è caduto (prova {prova + 1})", flush=True)
+        time.sleep(15)
+    else:
         sys.exit(f"Chromium non ha stampato {html.name}:\n{r.stderr[-2000:]}")
 
 

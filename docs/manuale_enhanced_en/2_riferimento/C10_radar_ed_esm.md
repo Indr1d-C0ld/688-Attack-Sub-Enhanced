@@ -413,6 +413,9 @@ In the Enhanced with the simulation rule:
 - **The WLR-8 on the 688's console** at 960×540 (Volume 1, §4.5): the panorama with the frequency of the set, the time trace with the
   antenna's scan, the bearing tube, the band filter and the register. The measured scan has an error that shrinks with the passes; the
   frequency is fixed for each ship, inside the radar's band (ESTIMATE) (`engine/app/interfaccia_radio_larga.cpp`).
+- **The Bukhta on the Alfa's console**, also at 960×540 (Volume 1, §4.7): the same data on a round bearing tube (the ray as long as
+  the strength), nine lamps for the bands, an oscilloscope with circular scan and the RADAR INTERCEPTION register
+  (`engine/app/radio_larga_alfa.cpp`). There the light is THREAT; UGROZA stays with `--consolle no`.
 - **Over the other stations** (not on the chart, the radio, damage and sonar), with the antenna or the periscope up:
   the original's ESM bar and up to five intercepts with bearing, band, identity, amplitude (A1-A5), trend (CLS.,
   OPN.) and risk. Green if safe, yellow on caution, red with high risk.

@@ -7,6 +7,7 @@
 
 #include "nucleo/geometria.hpp"
 #include "nucleo/lingua.hpp"
+#include "stato_alfa_posti.hpp"
 
 namespace m688 {
 
@@ -32,10 +33,25 @@ std::string conto(int s) {
 
 }  // namespace
 
-StatoLargo::StatoLargo(const std::string& dati) : c_(larga::Caratteri::carica(dati)) {
-    const std::vector<std::uint8_t> indici(COLORI_CONSOLLE.begin(), COLORI_CONSOLLE.end());
-    giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/stato_688_giorno.con", indici));
-    notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(dati + "/consolle/stato_688_notte.con", indici));
+StatoLargo::StatoLargo(const std::string& dati, BattelloTema battello) : c_(larga::Caratteri::carica(dati)), alfa_(battello == BattelloTema::alfa) {
+    const std::string nome = dati + "/consolle/stato_";
+    if (alfa_) {   // il posto centrale dell'Alfa tiene la luce bianca anche di notte; i primi colori sono i grigi del televisore
+        const std::vector<std::uint8_t> indici(COLORI_CONSOLLE.begin() + posti_ritm::N_TV, COLORI_CONSOLLE.end());
+        giorno_ = notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + "alfa.con", indici));
+        stampino_ = Font::carica(dati + "/font/stampino_urss_7.fnt");
+        Palette p;
+        palette_alfa(p);
+        for (int i = 0; i < 256; ++i) {
+            const auto c = p.rgb(i);
+            const double caldo = std::clamp((c[0] - c[2] - 40) / 160.0, 0.0, 1.0);   // il tubo della telecamera vede bene il rosso: le fiamme abbagliano
+            const double u = std::min(1.0, std::pow((0.30 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255.0, 0.68) + 0.35 * caldo);
+            grigi_[static_cast<std::size_t>(i)] = posti_ritm::tv(std::clamp(static_cast<int>(std::lround(u * (posti_ritm::N_TV - 1))), 0, posti_ritm::N_TV - 1));
+        }
+    } else {
+        const std::vector<std::uint8_t> indici(COLORI_CONSOLLE.begin(), COLORI_CONSOLLE.end());
+        giorno_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + "688_giorno.con", indici));
+        notte_ = std::make_shared<ConsolleLarga>(ConsolleLarga::carica(nome + "688_notte.con", indici));
+    }
     for (const auto& k : {giorno_, notte_})
         if (k->larghezza() != LARGO || k->altezza() != ALTO) throw std::runtime_error("consolle dello stato: misure inattese");
 }
@@ -50,7 +66,8 @@ void StatoLargo::premi(int tasto) const {
     premuto_ancora_ = 7;
 }
 
-StatoLargo::Tocco StatoLargo::tocco(int x, int y) {
+StatoLargo::Tocco StatoLargo::tocco(int x, int y, bool alfa) {
+    if (alfa) return tocco_alfa(x, y);
     const auto dentro = [&](const Rettangolo& r) { return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h; };
     if (dentro(VETRO)) return {Zona::spaccato, 0, -1};
     if (dentro(LENTE)) return {Zona::lente, 0, -1};
@@ -69,11 +86,12 @@ StatoLargo::Tocco StatoLargo::tocco(int x, int y) {
     return {};
 }
 
-int StatoLargo::compartimento_a(const Spaccato& d, int x) {
+int StatoLargo::compartimento_a(const Spaccato& d, int x, bool alfa) {
+    const Rettangolo& vetro = alfa ? posti_ritm::SPACCATO : SPACCATO;
     for (int k = 0; k < d.compartimenti(); ++k) {
         double x0 = 0.0, x1 = 0.0;
         if (!d.estensione(k, x0, x1)) continue;
-        const int a = d.x_tela(SPACCATO, x0), b = d.x_tela(SPACCATO, x1);
+        const int a = d.x_tela(vetro, x0), b = d.x_tela(vetro, x1);
         if (x >= std::min(a, b) && x < std::max(a, b)) return k;
     }
     return -1;
@@ -81,6 +99,7 @@ int StatoLargo::compartimento_a(const Spaccato& d, int x) {
 
 // ------------------------------------------------------------------------------------------------- i 256 colori
 void StatoLargo::palette(Palette& p, bool notte) const {
+    if (alfa_) { palette_alfa(p); consolle(false).applica(p); return; }
     static constexpr int EGA[16][3] = {{0, 0, 0},    {0, 0, 170},   {0, 170, 0},   {0, 170, 170},  {170, 0, 0},   {170, 0, 170},  {170, 85, 0},   {170, 170, 170},
                                        {85, 85, 85}, {85, 85, 255}, {85, 255, 85}, {85, 255, 255}, {255, 85, 85}, {255, 85, 255}, {255, 255, 85}, {255, 255, 255}};
     static constexpr int FIAMME[6][3] = {{116, 24, 8}, {186, 52, 10}, {232, 96, 18}, {252, 152, 36}, {255, 206, 88}, {255, 246, 196}};   // la brace, poi il bianco-giallo
@@ -351,20 +370,39 @@ void StatoLargo::tasti(Tela& t, const StatoDanniLargo& s) const {
     const ConsolleLarga& k = consolle(s.notte);
     if (premuto_ancora_ > 0) --premuto_ancora_;
     for (int i = 0; i < TASTI; ++i) {
-        const Rettangolo r = tasto(i);
+        const Rettangolo r = alfa_ ? posti_ritm::tasto(i) : tasto(i);
         const auto& x = s.tasti[static_cast<std::size_t>(i)];
         const bool giu = premuto_ancora_ > 0 && premuto_ == i;
         const char* stato = giu ? "_premuto" : x.luce == StatoDanniLargo::acceso ? "_acceso" : x.luce == StatoDanniLargo::avviso ? "_ambra" : nullptr;
         if (stato) k.posa(t, "tasto" + std::to_string(i) + stato);
-        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoDanniLargo::spento, giu, true);
+        const bool scuro = alfa_ && (i >= 13 || (i >= 4 && i <= 6)) && x.luce == StatoDanniLargo::spento;   // i cappucci neri e quello rosso
+        larga::cappuccio(t, k, c_, r, x.lettera, x.nome, x.sotto, x.luce != StatoDanniLargo::spento, giu, true, scuro ? std::optional<Rgb>(Rgb{240, 232, 208}) : std::nullopt);
         if (!x.nome.empty()) area({r.x - 1, r.y - 1, r.w + 2, r.h + 2}, x.comando);
     }
+}
+
+void StatoLargo::finale(Tela& t, const StatoDanniLargo& s, Rettangolo vetro) const {
+    if (!s.allarme.empty()) {   // la targa dell'allarme siluro, in cima al vetro
+        const Font& f = c_.f79;
+        const int w = largo(f, s.allarme) + 20, x = vetro.x + vetro.w / 2 - w / 2, y = vetro.y + 5;
+        const std::uint8_t col = s.allarme_rosso ? ROSSO : GIALLO;
+        t.rettangolo_pieno(x - 1, y - 1, w + 2, 17, 0);
+        if (s.allarme_acceso) t.rettangolo_pieno(x, y, w, 15, col);
+        f.scrivi(t, x + 10, y + 3, s.allarme, s.allarme_acceso ? std::uint8_t{0} : col, 1, f.spazio_predefinito());
+    }
+    larga::striscia(t, c_, STRISCIA, s.messaggi, fosf);
+    if (s.registro) larga::registro(t, c_, {130, 110, 700, 300}, *s.registro, fosf);
 }
 
 void StatoLargo::disegna(Tela& t, const StatoDanniLargo& s, std::vector<AreaAttiva>* aree) const {
     if (t.larghezza() != LARGO || t.altezza() != ALTO) throw std::runtime_error("la postazione Stato vuole una tela 960x540");
     aree_ = aree;
     t.togli_ritaglio();
+    if (alfa_) {
+        disegna_alfa(t, s);
+        aree_ = nullptr;
+        return;
+    }
     base(t, s);
     architrave(t, s);
     spaccato(t, s);
@@ -378,16 +416,7 @@ void StatoLargo::disegna(Tela& t, const StatoDanniLargo& s, std::vector<AreaAtti
         larga::foglio(q, s.linguette, s.righe, "stato_pagina_", [this](Rettangolo r, std::string c) { area(r, std::move(c)); });
     }
     tasti(t, s);
-    if (!s.allarme.empty()) {   // la targa dell'allarme siluro, in cima al vetro
-        const Font& f = c_.f79;
-        const int w = largo(f, s.allarme) + 20, x = VETRO.x + VETRO.w / 2 - w / 2, y = VETRO.y + 5;
-        const std::uint8_t col = s.allarme_rosso ? ROSSO : GIALLO;
-        t.rettangolo_pieno(x - 1, y - 1, w + 2, 17, 0);
-        if (s.allarme_acceso) t.rettangolo_pieno(x, y, w, 15, col);
-        f.scrivi(t, x + 10, y + 3, s.allarme, s.allarme_acceso ? std::uint8_t{0} : col, 1, f.spazio_predefinito());
-    }
-    larga::striscia(t, c_, STRISCIA, s.messaggi, fosf);
-    if (s.registro) larga::registro(t, c_, {130, 110, 700, 300}, *s.registro, fosf);
+    finale(t, s, VETRO);
     aree_ = nullptr;
 }
 

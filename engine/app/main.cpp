@@ -56,6 +56,9 @@
 //   melchior688 --menu --uscita nitida|sharp [--crt|--senza-crt]   l'uscita a schermo (se no da preferenze.toml [schermo])
 //   melchior688 --menu --schermo-intero|--finestra      a schermo intero o in finestra (Alt+Invio lo cambia e lo ricorda)
 //   melchior688 --missione X --regola simulazione --briefing   la sala briefing prima della missione (Fase 4a, docs/12)
+//   melchior688 ... --postazioni [--porta-postazioni N]   un tablet in rete mostra una stazione (docs/33); il codice e' nel titolo
+//   melchior688 --missione X ... --istantanea FILE --altro-posto 3   anche FILE_posto.bmp: la stazione di un secondo schermo
+//     (docs/33); nei tasti a tempo la riga «secondi posto comando...» e' per lui
 //   melchior688 --missione X --regola simulazione --schermata briefing --istantanea FILE   la schermata senza finestra
 //   melchior688 --missione X --regola simulazione --secondi N --schermata debriefing [--evento K] --istantanea FILE (K 0 l'esito, -1 e -2 le pagine dopo)
 //                                                       il debriefing dopo N secondi, sull'evento K (0: l'esito)
@@ -163,6 +166,7 @@
 #include "regolazioni_sandbox.hpp"
 #include "registro_tempi.hpp"
 #include "video_apertura.hpp"
+#include "rete_postazioni.hpp"
 #include "schermata_serie.hpp"
 #include "replay.hpp"
 #include "editor_missione.hpp"
@@ -213,6 +217,9 @@ struct Opzioni {
     RegolazioniSandbox regolazioni; // le sue regolazioni (V dalla scelta della missione)
     std::vector<double> istantanee;  // senza finestra: altre istantanee agli istanti dati, dalla stessa partita
     std::string tasti_a_tempo;      // senza finestra: file dei comandi dei tasti a tempo
+    bool postazioni = false;        // le postazioni in rete (docs/33, app/rete_postazioni)
+    int porta_postazioni = RetePostazioni::PORTA;
+    int altro_posto = 0;            // senza finestra: la stazione di un secondo schermo (docs/33), 0 nessuno
     std::string meteo = "semplificato";   // Enhanced: meteo fisso o dinamico del teatro e della stagione
     std::string asw = "normale";          // Enhanced: difficolta' dell'ASW aereo (dossier 17 §10.3)
     std::string navigazione = "perfetta";   // Enhanced: perfetta o realistica (posizione propria incerta, punti nave)
@@ -317,6 +324,12 @@ Opzioni leggi_opzioni(int argc, char** argv) {
             std::stringstream ss(valore());
             for (std::string x; std::getline(ss, x, ',');) o.istantanee.push_back(std::stod(x));
             std::sort(o.istantanee.begin(), o.istantanee.end());
+        } else if (a == "--postazioni") {
+            o.postazioni = true;
+        } else if (a == "--porta-postazioni") {
+            o.porta_postazioni = std::stoi(valore());
+        } else if (a == "--altro-posto") {
+            o.altro_posto = std::stoi(valore());
         } else if (a == "--tasti-a-tempo") {
             o.tasti_a_tempo = valore();
         } else if (a == "--replay") {
@@ -438,15 +451,20 @@ Palette componi(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, 
     return pal;
 }
 
-// La stazione a 960x540 (InterfacciaMissione::stazione_larga) con la sua palette, al posto di componi e del pannello
-// Al Periscopio prima il mare, dentro l'oculare della postazione, poi la testa e i pannelli attorno
-Palette componi_larga(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, const InterfacciaMissione& i, const Opzioni& o, StatoPannello s, int id_proprio,
-                      double tempo_s, const Effetti* effetti, Vec2 dove) {
+// L'ora e la luce di fuori nei dati del pannello, per le stazioni a 960x540
+void ora_e_luce(StatoPannello& s, const Opzioni& o, double tempo_s, const Effetti* effetti, Vec2 dove) {
     DataOra ora = o.inizio;
     ora.ore_utc = std::fmod(o.inizio.ore_utc + tempo_s / 3600.0, 24.0);
     s.tempo_s = ora.ore_utc * 3600.0;
     s.elevazione_sole = elevazione_sole(ora, o.latitudine, o.longitudine);
     s.luce = luce_di_fuori(o.vista, s.elevazione_sole, dove, effetti);
+}
+
+// La stazione a 960x540 (InterfacciaMissione::stazione_larga) con la sua palette, al posto di componi e del pannello
+// Al Periscopio prima il mare, dentro l'oculare della postazione, poi la testa e i pannelli attorno
+Palette componi_larga(Tela& t, const Risorse& r, const Periscopio& p, const Mondo& m, const InterfacciaMissione& i, const Opzioni& o, StatoPannello s, int id_proprio,
+                      double tempo_s, const Effetti* effetti, Vec2 dove) {
+    ora_e_luce(s, o, tempo_s, effetti, dove);
     Palette pal;
     if (const Nave* np = i.vista_larga() ? m.trova(id_proprio) : nullptr) {
         VistaPeriscopio v = o.vista;
@@ -462,6 +480,13 @@ Palette componi_larga(Tela& t, const Risorse& r, const Periscopio& p, const Mond
     }
     i.palette_larga(pal, s.luce);
     return pal;
+}
+
+Comandi con_puntatore(std::pair<int, int> mouse) { Comandi c; c.mouse = mouse; return c; }
+// La stazione di un altro posto (docs/33): un tablet, o l'istantanea di prova. Falso se quella stazione non si puo' mostrare
+bool componi_altro(Tela& t, Palette& pal, AltroPosto& posto, InterfacciaMissione& i, const Opzioni& o, StatoPannello s, double tempo_s, const Effetti* effetti, Vec2 dove) {
+    ora_e_luce(s, o, tempo_s, effetti, dove);
+    return i.disegna_posto(posto, t, s, pal);
 }
 
 // Schermata originale 320x200 (Scale2x e 5:6) con la sua palette.
@@ -872,7 +897,23 @@ void leggi_passi_prova(const std::string& percorso) {
     }
 }
 
+// Le postazioni in rete (docs/33), se accese; il codice da scrivere sul tablet sta nel titolo della finestra e sulla console
+std::unique_ptr<RetePostazioni> rete_postazioni;
+void titolo_postazioni(Finestra& w) {
+    if (!rete_postazioni) return;
+    static std::string prima;
+    static const std::string dove = RetePostazioni::indirizzo();
+    const std::string chi = rete_postazioni->dispositivo();
+    const std::string ora = chi.empty() ? trf("TABLET: {} CODICE {}", dove.empty() ? std::string("-") : dove, rete_postazioni->codice()) : trf("TABLET COLLEGATO: {}", chi);
+    if (ora == prima) return;
+    prima = ora;
+    w.imposta_titolo("688 Attack Sub - Enhanced  |  " + ora);
+    std::printf("%s\n", ora.c_str());
+    std::fflush(stdout);
+}
+
 void presenta(Finestra& w, const Tela& t, const Palette& p, const std::string& brano, bool in_loop = true) {
+    titolo_postazioni(w);
     if (!foto_prova.empty()) {
         t.salva_bmp(foto_prova, p);
         foto_prova.clear();
@@ -1304,6 +1345,7 @@ int main(int argc, char** argv) {
             std::printf("tasti scritti in %s\n", o.scrivi_tasti.c_str());
             return 0;
         }
+        if (o.postazioni && o.istantanea.empty()) rete_postazioni = std::make_unique<RetePostazioni>(o.porta_postazioni);
         Tela tela;
         Tela tela_larga(SonarLargo::LARGO, SonarLargo::ALTO);   // le stazioni a 960x540 (roadmap 40)
 
@@ -2289,6 +2331,27 @@ int main(int argc, char** argv) {
                     std::printf("istantanea %s dopo %.0f s simulati (impronta %016llx, contatti %016llx)\n", file.c_str(), t_sim,
                                 static_cast<unsigned long long>(mondo.impronta()), static_cast<unsigned long long>(mis ? mis->impronta_contatti() : 0));
                 };
+                // l'altro posto (docs/33): un secondo schermo con la sua stazione, disegnato e comandato accanto al primo
+                AltroPosto altro;
+                altro.stazione = o.altro_posto;
+                Tela tela_altra(SonarLargo::LARGO, SonarLargo::ALTO);
+                const auto disegna_altro = [&](Palette& pal) {
+                    if (!o.altro_posto || !interfaccia || !mis || !mis->giocatore()) return false;
+                    pannello.missione = mis->titolo();
+                    pannello.manovra = stato_manovra();
+                    interfaccia->pannello(pannello);
+                    pannello.messaggio = partita->ultimo_messaggio();
+                    if (altro.registro) interfaccia->registro(partita->storico_messaggi());
+                    return componi_altro(tela_altra, pal, altro, *interfaccia, o, pannello, mis->tempo(), &effetti, mis->giocatore()->pos);
+                };
+                const auto scatta_altro = [&](const std::string& file) {
+                    if (!o.altro_posto) return;
+                    Palette pal;
+                    const std::filesystem::path f(file);
+                    const std::string nome = (f.parent_path() / (f.stem().string() + "_posto" + f.extension().string())).string();
+                    if (disegna_altro(pal)) tela_altra.salva_bmp(nome, pal), std::printf("altro posto in %s (stazione %d)\n", nome.c_str(), altro.stazione);
+                    else std::printf("altro posto: la stazione %d non si puo' mostrare\n", altro.stazione);
+                };
                 // i comandi dei tasti a tempo: «secondi comando [comando...]»
                 std::vector<std::pair<double, std::vector<std::string>>> tasti;
                 if (!o.tasti_a_tempo.empty()) {
@@ -2355,8 +2418,10 @@ int main(int argc, char** argv) {
                         for (; prossimo_tasto < tasti.size() && tasti[prossimo_tasto].first <= mis->tempo() + 1e-9; ++prossimo_tasto)
                             if (interfaccia) {
                                 Comandi c;
+                                bool per_altro = false;
                                 for (const auto& k : tasti[prossimo_tasto].second) {
-                                    if (k == "su") c.su_giu = +1;
+                                    if (k == "posto") per_altro = true;
+                                    else if (k == "su") c.su_giu = +1;
                                     else if (k == "giu") c.su_giu = -1;
                                     else if (k == "sinistra") c.ruota = -1;
                                     else if (k == "destra") c.ruota = +1;
@@ -2366,7 +2431,9 @@ int main(int argc, char** argv) {
                                     else if (std::sscanf(k.c_str(), "rotella:%d", &x) == 1) c.rotella = x;
                                     else applica(k, c);
                                 }
-                                interfaccia->comandi(c, o.vista, orologio.passo());
+                                if (per_altro) {
+                                    if (Palette pal; disegna_altro(pal)) interfaccia->comandi_posto(altro, c, orologio.passo());   // il disegno da' le aree ai tocchi
+                                } else interfaccia->comandi(c, o.vista, orologio.passo());
                             }
                         avanza_missione(passo_sim);
                         if (mixer_prova) {
@@ -2378,6 +2445,7 @@ int main(int argc, char** argv) {
                             char nome[32];
                             std::snprintf(nome, sizeof nome, "_%05d", static_cast<int>(std::lround(o.istantanee[prossima_istantanea])));
                             scatta((base.parent_path() / (base.stem().string() + nome + base.extension().string())).string());
+                            scatta_altro((base.parent_path() / (base.stem().string() + nome + base.extension().string())).string());
                         }
                     }
                     if (o.sandbox && o.schermata == "statistiche-sandbox" && partita->traccia()) {   // la schermata, senza finestra
@@ -2535,6 +2603,7 @@ int main(int argc, char** argv) {
                 (larga ? tela_larga : tela).salva_bmp(o.istantanea, pal);
                 std::printf("istantanea %s dopo %.0f s simulati (impronta %016llx, contatti %016llx)\n", o.istantanea.c_str(), t_sim,
                             static_cast<unsigned long long>(mondo.impronta()), static_cast<unsigned long long>(mis ? mis->impronta_contatti() : 0));
+                scatta_altro(o.istantanea);
                 if (mis) salva_ordini();
                 return 0;
             }
@@ -2582,6 +2651,9 @@ int main(int argc, char** argv) {
                 if (!pausa) regia->aggiorna_brano();
             };
             std::vector<AreaAttiva> aree;   // aree attive del pannello dell'ultimo fotogramma (mouse)
+            AltroPosto posto_rete;   // il tablet (docs/33); alla fine della missione glielo si dice, comunque si esca
+            Tela tela_rete(SonarLargo::LARGO, SonarLargo::ALTO);
+            const std::unique_ptr<RetePostazioni, void (*)(RetePostazioni*)> saluto(rete_postazioni.get(), [](RetePostazioni* x) { x->niente(RetePostazioni::Vuoto::nessuna_missione); });
             double t_prec = Finestra::secondi();
             if (o.briefing && !ripresa && mis && o.regola == RegolaDanni::simulazione) {   // sala briefing (Fase 4a): Invio in mare, Esc rifiuta
                 SchermataBriefing b(*mis, urss, o.sonar == "1989", stile_carta, o.dati);
@@ -2763,6 +2835,17 @@ int main(int argc, char** argv) {
 
                 if (interfaccia) {
                     if (interfaccia->comandi(c, o.vista, dt)) break;
+                    if (rete_postazioni && !o.sandbox) {   // il dito sul tablet: stesso giro della tastiera, un tocco alla volta
+                        for (const Tocco& q : rete_postazioni->tocchi()) {
+                            Comandi ct;
+                            if (q.fase != Tocco::Fase::su) ct.mouse = {q.x, q.y};   // alzato il dito, niente puntatore
+                            if (q.fase == Tocco::Fase::giu) ct.clic.emplace_back(q.x, q.y);
+                            else if (q.fase == Tocco::Fase::su) ct.rilascio.emplace_back(q.x, q.y);
+                            ct.premuto = q.fase != Tocco::Fase::su;
+                            interfaccia->comandi_posto(posto_rete, ct, 0.0);
+                        }
+                        interfaccia->comandi_posto(posto_rete, con_puntatore(posto_rete.mouse), dt);   // il tempo della stazione
+                    }
                     if (mis) mis->silenzio_giocatore(interfaccia->silenzio());   // i transitori dello scafo, piu' rari in silenzio
                     // il grado della persistenza del fosforo resta fra le partite: si salva quando cambia
                     static int persistenza_salvata = leggi_persistenza_sonar();
@@ -2908,6 +2991,15 @@ int main(int argc, char** argv) {
                     interfaccia->audio(dt, pannello.compressione);
                 }
                 if (effetti_bordo) effetti_bordo->aggiorna(*mis);
+                if (rete_postazioni && rete_postazioni->vuole_immagine()) {   // la stazione del tablet, solo quando la puo' ricevere
+                    posto_rete.stazione = rete_postazioni->stazione();
+                    Palette pt;
+                    if (interfaccia && mis && mis->giocatore() && !o.sandbox) {
+                        if (posto_rete.registro) interfaccia->registro(partita->storico_messaggi());
+                        if (componi_altro(tela_rete, pt, posto_rete, *interfaccia, o, pannello, t_disegno, &effetti, mis->giocatore()->pos)) rete_postazioni->immagine(tela_rete, pt, posto_rete.stazione);
+                        else rete_postazioni->niente(RetePostazioni::Vuoto::stazione_assente);
+                    } else rete_postazioni->niente(RetePostazioni::Vuoto::stazione_assente);
+                }
                 suona(interfaccia && interfaccia->in_pausa());
                 presenta(finestra, schermo, pal, "");
                 chiudi_fotogramma(finestra, "partita", interfaccia ? interfaccia->stazione() : 0, mis ? mis->tempo() : mondo.tempo());

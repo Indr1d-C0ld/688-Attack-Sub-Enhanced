@@ -3,7 +3,7 @@
 La spiegazione di ogni tasto sta in tools/pipeline/tasti_schermate.toml, perche' il codice delle schermate non la dice.
 I tasti invece vengono dalla fonte unica: un comando di data/motore/tasti_predefiniti.toml si scrive coi suoi tasti, e
 un campo di Comandi (engine/piattaforma/include/piattaforma/finestra.hpp) coi tasti dei comandi che lo accendono in
-applica() (engine/piattaforma/src/finestra.cpp). Se un tasto si rimappa, la tabella si rifà da sola.
+applica() (engine/piattaforma/src/comandi.cpp). Se un tasto si rimappa, la tabella si rifà da sola.
 
 Il controllo (manuale.py --controlla) legge le funzioni dei comandi di ogni schermata (le `funzioni` del file) e ne
 raccoglie l'uso: i campi di Comandi letti dal parametro, le lettere fra apici, i comandi per nome confrontati con ==.
@@ -31,7 +31,7 @@ if str(RADICE / 'tools' / 'lingua') not in sys.path:
 from catalogo import T, inglese  # noqa: E402
 TABELLA = RADICE / 'tools' / 'pipeline' / 'tasti_schermate.toml'
 FINESTRA_HPP = RADICE / 'engine' / 'piattaforma' / 'include' / 'piattaforma' / 'finestra.hpp'
-FINESTRA_CPP = RADICE / 'engine' / 'piattaforma' / 'src' / 'finestra.cpp'
+COMANDI_CPP = RADICE / 'engine' / 'piattaforma' / 'src' / 'comandi.cpp'
 APP = RADICE / 'engine' / 'app'
 
 # i campi che non sono tasti: la finestra chiusa, il puntatore e il trascinamento (si scrivono col clic)
@@ -56,15 +56,25 @@ PAROLE_TASTI = {'Tastierino': T('Tastierino', contesto='tasto'), 'Invio': T('Inv
 _PAROLA_TASTO = re.compile(r'(?<![\w])(' + '|'.join(sorted(PAROLE_TASTI, key=len, reverse=True)) + r')(?![\w])')
 
 
+TESTE = {'classico': 'Classic', 'Enhanced, 688': 'Enhanced, 688', 'Enhanced, Alfa': 'Enhanced, Alfa', 'Enhanced': 'Enhanced'}
+
+
 def cosa_tradotta(cosa):
-    """La spiegazione nella lingua del manuale. La schermata F11 mette a catalogo il testo senza «Enhanced, 688: » in testa:
-    se la frase intera non c'e', si traduce quella (fino al 24/12/2026 restava in italiano nel manuale inglese)"""
+    """La spiegazione nella lingua del manuale. La schermata F11 mette a catalogo il testo diviso per modo di gioco, senza
+    «Enhanced, 688: » in testa e senza il rimando «(§7.3)» in coda: se la frase intera non c'e', si traduce a pezzi (fino al
+    30/12/2026 le righe col rimando restavano in italiano nel manuale inglese). None se manca anche cosi' in inglese"""
     t = T(cosa)
-    if t == cosa and inglese():
-        for testa in ('Enhanced, 688: ', 'Enhanced: '):
-            if cosa.startswith(testa):
-                return testa + T(cosa[len(testa):])
-    return t
+    if t != cosa or not inglese():
+        return t
+    out = []
+    for pezzo in re.split(r'; (?=(?:classico|Enhanced)\b)', cosa):
+        testa, corpo = re.match(r'(?:(classico|Enhanced(?:, (?:688|Alfa))?): )?(.*)', pezzo, re.S).groups()
+        corpo, coda = re.match(r'(.*?)( *\((?:cap\.|§)[^)]*\))?$', corpo, re.S).groups()
+        en = T(corpo)
+        if en == corpo:
+            return None
+        out.append((TESTE[testa] + ': ' if testa else '') + en + (coda or '').replace('cap.', 'ch.'))
+    return '; '.join(out)
 
 
 def nome_tasto(t):
@@ -89,8 +99,8 @@ def campi_comandi():
 
 
 def comandi_dei_campi():
-    """campo di Comandi -> i comandi che lo accendono, da applica() in finestra.cpp"""
-    testo = FINESTRA_CPP.read_text(encoding='utf-8').split('void applica(', 1)[1].split('\n}\n', 1)[0]
+    """campo di Comandi -> i comandi che lo accendono, da applica() in comandi.cpp"""
+    testo = COMANDI_CPP.read_text(encoding='utf-8').split('void applica(', 1)[1].split('\n}\n', 1)[0]
     mappa = {}
     for nome, campo in re.findall(r'k == "([a-z0-9_]+)"\) c\.([a-z_]+)', testo):
         mappa.setdefault(campo, []).append(nome)
@@ -211,7 +221,7 @@ def tasti_schermate(dati):
                 if gruppo:
                     out.append(f'**{T(gruppo)}**\n')
                 out += [T('| Tasti | Che cosa fa |'), '|---|---|']
-            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {cosa_tradotta(r['cosa'].strip())} |")
+            out.append(f"| {scrivi_tasti(r.get('tasti', r['uso']), dei_campi, predefiniti)} | {cosa_tradotta(r['cosa'].strip()) or r['cosa'].strip()} |")
         out.append('')
     return '\n'.join(out)
 
@@ -231,6 +241,9 @@ def controlla_tasti():
             problemi.append(f"tasti, {s['titolo']}: {u} è nel codice ma non nel manuale")
         for u in sorted(scritto - nel_codice):
             problemi.append(f"tasti, {s['titolo']}: {u} è nel manuale ma non più nel codice")
+    if inglese():   # nessuna riga dell'appendice inglese resta in italiano
+        problemi += [f"tasti: senza inglese nell'appendice: {r['cosa'].strip()[:90]}"
+                     for s in carica() for r in s['tasto'] if cosa_tradotta(r['cosa'].strip()) is None]
     if not USCITA_SCHERMATA.exists() or USCITA_SCHERMATA.read_text(encoding='utf-8') != schermata_comandi():
         problemi.append('tasti: data/motore/comandi_schermata.toml non è aggiornato (manuale_tasti.py --schermata)')
     return problemi

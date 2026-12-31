@@ -35,7 +35,7 @@ Si alza uno solo alla volta: scegliere l'altro abbassa prima quello su.
 1. Serve la quota periscopica: Ctrl+P. **Da fermo non si sale:** sotto i 3 nodi i piani non portano su, e il timoniere lo
    dice. Il telegrafo va prima avanti, e il battello accelera piano: da fermo, dopo 4 minuti, `+` una volta dà 1,4 nodi,
    `+` due volte 5,1.
-2. Si aspetta la spia PERISC. alla F4; sull'Alfa la spia non c'è e si legge la quota. Partendo da 30-52 m ci vogliono 6-8
+2. Si aspetta la spia PERISC. alla F4, che c'è su tutti e due i battelli. Partendo da 30-52 m ci vogliono 6-8
    minuti con `+` una volta, circa 5 con `+` due volte.
 3. U, o il pulsante 2 alla F5. Sono lo stesso comando: premerli tutti e due lo riabbassa.
 4. Al massimo 6 nodi: oltre trema, a 10 non si vede, a 15 si rompe.
@@ -53,10 +53,10 @@ nodi». F11 ricorda questi passi sulla scheda del periscopio.
 | 4 | modo di visione successivo |
 | 5 | foto (solo col periscopio che la fa, alzato) |
 | 6 | filtro: polaroid, rosso, verde, giallo, nessuno |
-| 7 | solo Alfa: la telecamera verticale della vela, accesa o spenta |
+| 7 | solo Alfa: la telecamera verticale della vela al posto dell'oculare, e ritorno |
 | frecce sinistra e destra | ruotano il periscopio (Maiusc più veloce; a 6× la rotazione rallenta) |
 | frecce su e giù | elevazione della linea di mira: su per cercare gli aerei, giù per l'acqua vicina; si ferma ai fermi a molla |
-| Tab | 688: il foglio successivo dello schermo |
+| Tab | il foglio successivo dello schermo |
 | I | ingrandimento (come il pulsante 3) |
 | H | stadimetro (§4.3) |
 | Ctrl+Z | il libretto di riconoscimento accanto alla vista (§4.3), anche da un'altra stazione; Tab sfoglia, Invio identifica, Z X l'angolo sulla prora, Spazio lo manda alla TMA |
@@ -104,7 +104,8 @@ la stessa nave che si vede.*
 
 *Alle 22: la testa in luce rossa, la vista coi colori della notte.*
 
-Il periscopio dell'Alfa, la pagina dell'intercettazione e il classico restano a 640×480.
+Il periscopio dell'Alfa ha la sua testa, anche lei a 960×540 (§4.4). La pagina dell'intercettazione e il classico restano a
+640×480.
 
 Fuori dalla stazione Periscopio l'immagine del Type 18 arriva in centrale dal monitor televisivo: in bianco e nero,
 con la grana del video.
@@ -242,15 +243,38 @@ La missione «Fanali» della libreria (§11.3) è l'esercizio di notte nello Str
 
 ## 4.4 I periscopi dell'Alfa
 
-L'Alfa ha un solo periscopio, «Signal» (Сигнал), col sistema televisivo TV-1: 1,5× e 6×, modi giorno,
-intensificatore e televisione, foto, filtri affumicato e rosso. La quota periscopica dell'Alfa è più bassa, 13 m.
+![Il periscopio dell'Alfa](../figure/periscopio_alfa.png)
 
-Due cose in più:
+*Il Signal col telemetro in funzione: il galleggiamento sulla linea di mezzo, il cursore sulla testa d'albero, e a destra in basso
+altezza, angolo e distanza. Sopra, il monitor della TV-1 con la telecamera della vela.*
+
+L'Alfa ha un solo periscopio, «Signal» (Сигнал), col sistema televisivo TV-1: 1,5× e 6×, modi giorno, intensificatore e
+televisione, foto, filtri affumicato e rosso. La quota periscopica dell'Alfa è più bassa, 13 m.
+
+**La testa del Signal** è disegnata a **960×540** e si usa anche col mouse, come quella del 688 (§4.1): si trascina la vista per
+brandeggiare, la rotella ingrandisce. Attorno all'oculare:
+- **a sinistra**, le scale VIBRAZIONE e TESTA M (quanti metri di testa sono fuori), il quadrante ELEVAZIONE e le cifre grandi del
+  RILEVAMENTO, con l'angolo DALLA PRUA e il CAMPO in gradi; sotto, le manopole FILTRO e VISTA;
+- **sopra l'oculare**, il nastro dei rilevamenti coi contatti noti;
+- **l'orologio TESTA FUORI:** la lancetta rossa fa un giro al minuto da quando la testa è uscita, e il numero conta i minuti
+  interi. È lo strumento da guardare di più: una guardata buona dura meno di un giro;
+- **le lampade GIRI** si accendono a ogni giro d'orizzonte completo, fino a tre; **RICERCA AEREA** quando si è guardato anche
+  in alto;
+- **lo schermo SORVEGLIANZA**, coi fogli ALBERI, CONTATTI, ESM e GUARDATE;
+- **il telemetro**, con le cifre di altezza, angolo e distanza e la spia che dice da dove viene l'altezza: presunta, a mano o
+  dalla tavola del libretto. Come si usa è al §4.3.
+
+Due cose in più rispetto al 688:
 - **l'avvisatore radar**: i sovietici alzavano prima un'antenna d'allarme; se sente un radar, la guardata si
   rimanda;
-- **la telecamera verticale** sulla vela, che guarda in su: mostra la superficie vista da sotto, o il pack coi canali
-  sotto il ghiaccio. Si accende col 7, anche a periscopio giù, e l'immagine è un video a grana: la luce cala con la quota, e sotto
-  il pack si vedono lastre e canali. È solo una vista: non cambia niente nella partita, e sopra il battello non espone niente.
+- **la telecamera verticale** sulla vela, che guarda in su: mostra la superficie vista da sotto, o il pack coi canali sotto il
+  ghiaccio. Il monitor TV-1 la mostra sempre, anche a periscopio giù, con la quota e la percentuale di ghiaccio; il 7
+  (o un clic sul monitor) la porta in grande al posto dell'oculare, e di nuovo indietro. La luce cala con la quota. È solo una
+  vista: non cambia niente nella partita, e sopra il battello non espone niente.
+
+![La telecamera della vela sotto il ghiaccio](../figure/periscopio_alfa_ghiaccio.png)
+
+*La TV-1 in testa, sotto il pack: le lastre scure e i canali chiari.*
 
 Il reticolo segue la scuola sovietica: una griglia con le tacche da un solo lato e il centro vuoto, invece della croce
 americana.
@@ -270,7 +294,7 @@ che ha l'ESM; il Type 2 no.
 - l'identificazione del radar al terzo passaggio, dalla banca dati degli emettitori: Top Sail, Head Net, SPS-49, i
   radar dei pattugliatori. Può sbagliare;
 - la tendenza, in avvicinamento o in allontanamento;
-- il rischio che quel radar veda la nostra testa. La spia THREAT (UGROZA sull'Alfa) si accende quando il rischio è
+- il rischio che quel radar veda la nostra testa. La spia THREAT (MINACCIA sull'Alfa) si accende quando il rischio è
   probabile.
 
 Un contatto ESM ha solo il rilevamento, mai la posizione.
@@ -369,7 +393,43 @@ il foglio ANTENNE: verde pieno dove si riceve tutto, rado dove se ne perde metà
 
 *Prima dell'alba, in luce rossa: è appena arrivato il FLASH su un sottomarino lanciamissili.*
 
-Sull'Alfa la sala radio resta a 640×480, com'era.
+![La radio dell'Alfa](../figure/radio_alfa.png)
+
+*La sala radio dell'Alfa dopo una trasmissione: a sinistra la telescrivente e le antenne, al centro l'ESM Bukhta e l'intercettazione
+Bulava, a destra il terminale, l'ora di Mosca, le regole d'ingaggio e il trasmettitore sotto la guardia.*
+
+**La sala radio dell'Alfa** è anche lei a **960×540**, con tre sistemi: Molnija la radio, Bulava l'intercettazione, Bukhta
+l'ESM. Funziona come quella del 688, con queste differenze:
+- **il tubo tondo di Bukhta** mostra i radar per rilevamento, con la prua in alto e la N che gira sul bordo: più lungo è il
+  raggio, più forte il segnale. Un clic sceglie il radar più vicino a quel rilevamento;
+- **FORZA PER BANDA**: nove lampade, dalla banda B alla J, coi tasti che filtrano. **L'oscilloscopio** a scansione circolare fa vedere
+  il ritmo del radar scelto: un giro è la finestra di tempo della manopola SECONDI;
+- **INTERCETTAZIONE RADAR** è il registro arancione di Bulava: rilevamento, frequenza, radar, rischio, forza. PUÒ ESSERE dice
+  quali navi lo portano. La lampada MINACCIA si accende quando il rischio è serio;
+- **le antenne**: albero, periscopio, filo con le sue luci e boa radio; FILO X100 M è quanto filo è fuori. I sovietici ricevono
+  l'ELF a 82 Hz dal trasmettitore ZEVS, e il primo dei quattro strumenti in basso è il suo;
+- **la seduta di comunicazione** (8) sta al posto del satellite, che l'Alfa non ha. Le cifre SEDUTA FRA contano le ore e i
+  minuti, poi i minuti e i secondi; l'arco sull'orologio la segna sulle ventiquattro ore. L'orologio va all'**ora di Mosca**,
+  tre ore avanti sullo Zulu;
+- **si trasmette a raffica** in HF: un messaggio dura meno di un secondo, ma l'HF si sente da lontano;
+- **la boa radio** (9) ha il suo ritardo in minuti accanto alla leva.
+
+| Dove | Clic | Rotella |
+|---|---|---|
+| tubo tondo, registro | sceglie quel radar | il radar successivo |
+| oscilloscopio, manopola SECONDI | | quanti secondi si vedono |
+| tasto di una banda | solo quella banda; di nuovo, tutte | |
+| leve ANT. e FILO | alzano l'albero, filano il filo | |
+| tasti dei rapporti | che cosa trasmettere | |
+| pulsante sotto la guardia | il primo colpo alza la guardia, il secondo trasmette | |
+
+Carta, terminale e regole d'ingaggio si toccano come sul 688.
+
+![Le antenne dell'Alfa](../figure/radio_alfa_antenne.png)
+
+*Il foglio ANTENNE: a che quota e velocità si riceve con ogni antenna.*
+
+Il classico resta a 640×480, com'era.
 
 **Le antenne:**
 - **albero o periscopio alzati**, a quota periscopica: ricevono tutto (VLF, HF, UHF, satellite). Oltre 10 nodi si
@@ -421,4 +481,4 @@ chilometri. Ti dice che in quella zona c'è qualcuno, non dove tirare. Non sale 
 di lancio. Serve se c'è un aereo amico che può riceverla; un fix nemico cade sulla boa, non sul battello.
 
 **Gli altri tasti:** 1 antenna, 3 e 4 messaggio precedente e successivo dell'archivio, 5 solo gli ordini di missione
-oppure tutto; sul 688 Tab cambia il foglio del terminale.
+oppure tutto; Tab cambia il foglio del terminale.

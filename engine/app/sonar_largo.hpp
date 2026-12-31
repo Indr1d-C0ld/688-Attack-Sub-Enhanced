@@ -24,6 +24,7 @@
 #include "nucleo/intercettazione.hpp"
 #include "scena_prova.hpp"
 #include "sonar_enhanced.hpp"
+#include "sonar_largo_posti.hpp"
 
 namespace m688 {
 
@@ -47,7 +48,8 @@ class SonarLargo {
 public:
     static constexpr int LARGO = 960, ALTO = 540;
 
-    explicit SonarLargo(const std::string& dati);   // <dati>/consolle e <dati>/font; lancia std::runtime_error
+    // <dati>/consolle e <dati>/font; lancia std::runtime_error. L'Alfa ha il pulto «Okean» (app/sonar_largo_alfa)
+    explicit SonarLargo(const std::string& dati, BattelloTema battello = BattelloTema::usa688);
 
     // Tutti e 256 i colori della postazione: vale per l'intera tela
     void palette(Palette& p, const SonarEnhanced& s) const;
@@ -65,10 +67,13 @@ public:
         int verso = 0;           // manopola: la meta' sinistra -1, la destra +1
         double istante = 0.0;    // nel modo storia, il tempo di missione della riga
     };
-    static Tocco tocco(const SonarEnhanced& s, int x, int y);
+    Tocco tocco(const SonarEnhanced& s, int x, int y) const;
 
 private:
-    struct Schermo;
+    // il fosforo del 688 o quello dell'Alfa, sugli stessi indici
+    struct Schermo : larga::Schermo {
+        Schermo(Tela& tela, const larga::Caratteri& car, Rettangolo r) : larga::Schermo(tela, car, r, {posti_sonar::I_FOSFORO, posti_sonar::N_FOSFORO}) {}
+    };
     using Caratteri = larga::Caratteri;
     struct Tono { std::uint8_t chiaro, scuro; };
     // la cascata del LOFAR gia' portata sui pixel, riga per riga: si rifa' solo quello che e' nuovo
@@ -107,7 +112,18 @@ private:
     void area(int x, int y, int w, int h, std::string comando) const;
     static bool lista_righe(const SonarEnhanced& s);   // il modo RIGHE: la lista copre il fondo della cascata dei rilevamenti
 
+    // il pulto dell'Alfa: la cascata polare di Enisej, gli strumenti, il tabellino dei valori
+    void disegna_alfa(Tela& t, const SonarEnhanced& s, const StatoSonarLargo& st) const;
+    void base_alfa(Tela& t, const SonarEnhanced& s, const StatoSonarLargo& st) const;
+    void strumenti_alfa(Tela& t, const SonarEnhanced& s, const StatoSonarLargo& st) const;
+    void valori_alfa(Schermo& q, const SonarEnhanced& s) const;
+    void enisej(Schermo& q, const SonarEnhanced& s, const StatoSonarLargo& st) const;
+    void libreria_alfa(Schermo& q, const SonarEnhanced& s) const;
+    Tocco tocco_alfa(const SonarEnhanced& s, int x, int y) const;
+
+    const bool alfa_;
     std::shared_ptr<const ConsolleLarga> moderna_, anni_89_;
+    std::optional<Font> stampino_;              // le scritte del pulto sovietico
     Caratteri c_;
     mutable std::vector<AreaAttiva>* aree_ = nullptr;
     mutable std::optional<Tela> base_;          // lo sfondo con le scritte ferme

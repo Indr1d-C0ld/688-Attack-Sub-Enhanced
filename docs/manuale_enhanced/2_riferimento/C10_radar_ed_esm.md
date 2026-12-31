@@ -410,6 +410,9 @@ Nell'Enhanced con la regola di simulazione:
 - **Il WLR-8 sulla consolle del 688** a 960×540 (volume 1, §4.5): la panoramica con la frequenza dell'apparato, la traccia nel tempo col
   giro dell'antenna, il tubo dei rilevamenti, il filtro per banda e il registro. Il giro misurato ha un errore che cala coi passaggi; la
   frequenza è fissa per ogni nave, dentro la banda del radar (STIMA) (`engine/app/interfaccia_radio_larga.cpp`).
+- **Il Bukhta sulla consolle dell'Alfa**, anche lei a 960×540 (volume 1, §4.7): gli stessi dati su un tubo tondo dei rilevamenti (il
+  raggio lungo quanto la forza), nove lampade per le bande, un oscilloscopio a scansione circolare e il registro
+  INTERCETTAZIONE RADAR (`engine/app/radio_larga_alfa.cpp`). La spia lì è MINACCIA; UGROZA resta con `--consolle no`.
 - **Sopra le altre stazioni** (non sulla carta, la radio, i danni e il sonar), con l'antenna o il periscopio su: la
   barra ESM dell'originale e fino a cinque intercettazioni con rilevamento, banda, identità, ampiezza (A1-A5), tendenza
   (AVV., ALL.) e rischio. Verde se sicuro, giallo con attenzione, rosso con rischio alto.

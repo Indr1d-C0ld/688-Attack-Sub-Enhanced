@@ -304,6 +304,12 @@ Si sceglie per partita. Cambia la presentazione e gli aiuti, non la fisica:
   fosforo del tema; nel moderno i colori del 688;
 - le scritte sono SPEKTR, IST. e GC (scelta della principale). Il titolo del DEMON resta quello della sua vista.
 
+Quanto sopra è la vista a 640×480, che resta con `--consolle no`. **Dal 26/12/2026 Okean è una consolle a 960×540**
+(`SonarLargo::enisej` in `app/sonar_largo_alfa.cpp`; volume 1, §3.11): la stessa cascata polare, più grande e dalle righe
+fini, col cieco oltre ±120° lasciato alle scritte. Accanto c'è il tubo dell'analisi, lo stesso disegno del 688, con la pagina
+dell'analizzatore; le scritte sono nella lingua del gioco. Il livello sul quadrante è quello del tracker più forte entro
+3° dal fascio.
+
 **Il colore per rilevamento** (RIL, solo moderno; `SonarEnhanced::colore_rilevamento`): a ogni riga, oltre allo
 spettro del fascio puntato, `spettro_fascio` calcola quelli dei fasci a ±10° e ±20° (non coerenti). Un bin prende il
 lato del vicino più forte, se lo supera di 3 dB e sta sopra i 3 dB: −2, −1, +1, +2 (−20°, −10°, +10°, +20°). Sulla cascata del LOFAR, a

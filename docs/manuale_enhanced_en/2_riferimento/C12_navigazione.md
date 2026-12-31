@@ -528,7 +528,8 @@ With realistic navigation, on the chart of the Navigation station (F6; `app/cart
 - in the header “POSITION +-x NM”, with the 95% semi-major axis, and the fix in progress: “TRANSIT IN 34 MIN” while
   waiting for the satellite, then the seconds of exposure left;
 - the cursor cross measures bearing and range from the estimated position; the overlay event (E) and the pen of the
-  Alfa's Sož plotter sit on the estimated position.
+  Alfa's Sož plotter sit on the estimated position. On the 960×540 Sozh console the DRIFT lamp comes on when the semi-major axis of
+  the 95% ellipse exceeds one mile (Volume 1, §5.1).
 
 **The fix menu** (Ctrl+O, `punto_nave` in `tasti_predefiniti.toml`;
 `InterfacciaMissione::disegna_menu_punto_nave`):

@@ -403,7 +403,8 @@ Tutto il modello di questo capitolo vale solo nell'Enhanced con la regola di sim
   la serie completa o i numeri che mancano, la riga delle ROE ricevute con la serie che le ha stabilite (DUBBIA in
   giallo). Al centro la telescrivente, sotto l'archivio dei messaggi ricevuti con la banda. Sul 688 è una consolle a 960×540, col
   mouse: i fogli del terminale, la carta che si scrive, le antenne, il trasmettitore sotto la guardia (volume 1, §4.7; com'è
-  disegnata: capitolo E9, §2.1.1).
+  disegnata: capitolo E9, §2.1.1). Sull'Alfa è il pulto Molnija, Bulava e Bukhta, anche lui a 960×540: il tasto 8 è la SEDUTA
+  di comunicazione al posto del satellite, l'orologio va all'ora di Mosca (UTC+3) e lo strumento dell'ELF segna lo ZEVS.
 - **Tasti** (volume 1, appendice A): 1 antenna, 2 cala o recupera il filo, 3 e 4 archivio, 5 solo gli ordini, 6 tipo
   di trasmissione, 7 trasmetti, 8 satellite, 9 boa SLOT; `[` `]` il ritardo della boa (da 5 a 30 minuti, passi di 5);
   Invio verifica l'autenticazione del messaggio scelto.

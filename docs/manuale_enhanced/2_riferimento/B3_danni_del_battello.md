@@ -441,7 +441,8 @@ dell'Enhanced.
 - **Stazione Stato** (volume 1, cap. 7): lo spaccato con l'acqua, le falle, il fuoco, il fumo, le squadre, i sistemi.
   «Sistemi di bordo operativi» è la media dell'efficienza dei tredici sistemi (`app/interfaccia.cpp`). La pagina SQUADRE
   (`grafica/pagina_squadre`) sta al posto del dettaglio; sullo spaccato il compartimento chiuso ha le paratie colorate, la
-  targa e il conto alla rovescia.
+  targa e il conto alla rovescia. Le consolle a 960×540 del 688 e dell'Alfa (Ritm) hanno invece il foglio SQUADRE sullo schermo; su
+  Ritm le lampade dei sinottici sono verdi dal 90% di efficienza, ambra dal 50%, rosse sotto.
 - **Messaggi dell'equipaggio**, solo per il battello del giocatore:
   - 270 allagamento, 271 avarie ai sistemi, 272 SCRAM, 273 reattore di nuovo critico, 274 riparazione completata;
   - 275 falla tamponata, 276 paratia ceduta, 277 esaurimento, 278 aria delle bombole esaurita, 279 rottura dello scafo

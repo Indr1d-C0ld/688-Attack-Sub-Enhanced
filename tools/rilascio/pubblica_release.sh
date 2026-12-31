@@ -14,8 +14,13 @@ for f in "$@"; do [ -f "$f" ] || { dice "manca $f"; exit 1; }; done
 id=$(gh api "repos/$REPO/releases?per_page=30" --jq ".[] | select(.tag_name==\"$T\") | .id" | head -1)
 if [ -z "$id" ]; then
     gh release create "$T" --repo "$REPO" --target "$C" --title "$N" --notes-file "$NOTE" --draft > /dev/null || exit 1
-    id=$(gh api "repos/$REPO/releases?per_page=30" --jq ".[] | select(.tag_name==\"$T\") | .id" | head -1)
+    # appena creata, la bozza puo' non essere ancora nell'elenco: si riprova (25/12/2026)
+    for k in 1 2 3 4 5 6 7 8 9 10; do
+        id=$(gh api "repos/$REPO/releases?per_page=30" --jq ".[] | select(.tag_name==\"$T\") | .id" | head -1)
+        [ -n "$id" ] && break; sleep 3
+    done
 fi
+[ -n "$id" ] || { dice "la bozza $T non si trova: rilanciare"; exit 1; }
 dice "bozza $id"
 remota() { gh api "repos/$REPO/releases/$id/assets?per_page=100" --jq ".[] | select(.name==\"$(basename "$1")\" and .state==\"uploaded\") | .digest" 2>/dev/null; }
 esito=0

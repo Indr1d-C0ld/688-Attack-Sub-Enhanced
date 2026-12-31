@@ -97,6 +97,7 @@ public:
     Finestra& operator=(const Finestra&) = delete;
 
     Comandi eventi();
+    void imposta_titolo(const std::string& t);
     void imposta_tasti(MappaTasti m);   // tasti rimappati (predefiniti: MappaTasti::predefinita())
     // Digitazione del testo (le note sulla carta): con la digitazione accesa i caratteri arrivano in Comandi::testo
     void modo_testo(bool si);
