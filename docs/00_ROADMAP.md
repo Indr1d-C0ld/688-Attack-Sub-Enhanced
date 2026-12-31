@@ -732,8 +732,8 @@ dell'epoca 486. Motore di simulazione riscritto da zero, realistico e documentat
     diverse su 110 nelle due lingue, 72 scene per lingua e casi identici a prima, 1514 casi di prova; una sola asserzione, a
     tempo, superata dal carico della macchina e verde ripetuta da sola.
     31/12/2026: **quattro pacchetti v0.7.0** (Linux e Windows, privato e distribuibile) composti e provati; Windows sotto
-    Wine identico a Linux (`docs/32_windows.md`). Catena unica: `tools/rilascio/prepara_tutto.sh AAAA-MM-GG`. Non ancora
-    pubblicati.
+    Wine identico a Linux (`docs/32_windows.md`). Catena unica: `tools/rilascio/prepara_tutto.sh AAAA-MM-GG`. Pubblicata lo
+    stesso giorno coi soli distribuibili.
 
 41. **Tablet Android come monitor di postazione** (idea dell'utente, 22/12/2026; da studiare con cura insieme a lui, dopo
     la v0.5.1). Un'app fatta apposta riporta sul tablet il monitor di una postazione a scelta (sonar, carta, armi, stato,
